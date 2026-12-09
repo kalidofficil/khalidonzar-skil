@@ -232,12 +232,36 @@
     document.getElementById('bottom-nav').innerHTML = bottom;
   }
 
+  // Month tabs, like the coloured tabs on a paper planner.
+  // Laptop: a column on the right edge of every page. Phone: a strip on top of the month pages.
+  var MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTH_ROUTES = ['budget', 'calendar', 'reports'];
+  function activeMonth() { return (ui.route === 'calendar' ? ui.calMonth : ui.month) || C.monthKey(today()); }
+  function monthTabs() {
+    var m = activeMonth(), y = m.slice(0, 4), now = C.monthKey(today());
+    return '<span class="mt-year">' + esc(y) + '</span>' + MONTH_SHORT.map(function (name, i) {
+      var key = y + '-' + (i < 9 ? '0' : '') + (i + 1);
+      return '<button type="button" class="mt mt-' + (i + 1) + '" data-action="month-tab" data-id="' + key + '"' +
+        (key === m ? ' aria-current="true"' : '') + ' aria-label="' + esc(monthLabel(key) + (key === now ? ', this month' : '')) + '">' +
+        name + (key === now ? '<span class="mt-dot" aria-hidden="true"></span>' : '') + '</button>';
+    }).join('');
+  }
+  function renderMonthTabs() {
+    var side = document.getElementById('month-tabs');
+    side.hidden = false;
+    side.innerHTML = monthTabs();
+    var strip = main.querySelector('.month-strip'), on = strip && strip.querySelector('[aria-current]');
+    if (on) strip.scrollLeft = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
+  }
+
   function render() {
-    if (!state.settings.onboarded && !CONFIG.demo) { renderWelcome(); return; }
+    if (!state.settings.onboarded && !CONFIG.demo) { document.getElementById('month-tabs').hidden = true; renderWelcome(); return; }
     document.getElementById('welcome').hidden = true;
     var view = VIEWS[ui.route] || VIEWS.home;
-    main.innerHTML = view() + '<p class="disclaimer">For planning only. Not financial advice.</p>';
+    main.innerHTML = (MONTH_ROUTES.indexOf(ui.route) >= 0 ? '<nav class="month-strip" aria-label="Months">' + monthTabs() + '</nav>' : '') +
+      view() + '<p class="disclaimer">For planning only. Not financial advice.</p>';
     renderNav();
+    renderMonthTabs();
     applyDynamic(main);
     document.getElementById('fab').hidden = ['settings', 'home'].indexOf(ui.route) >= 0;
   }
@@ -1167,6 +1191,11 @@
     'cal-prev': function () { ui.calMonth = C.monthKey(C.addMonths((ui.calMonth || C.monthKey(today())) + '-01', -1)); render(); },
     'cal-next': function () { ui.calMonth = C.monthKey(C.addMonths((ui.calMonth || C.monthKey(today())) + '-01', 1)); render(); },
     'cal-day': function (d) { ui.calDay = d; render(); },
+    'month-tab': function (key) {
+      if (!/^\d{4}-\d{2}$/.test(key)) return;
+      ui.month = key; ui.calMonth = key; ui.calDay = null;
+      if (MONTH_ROUTES.indexOf(ui.route) < 0) go('budget'); else render();
+    },
     theme: function (id) { change(function () { state.settings.theme = id; applyTheme(); }, 'Theme changed.', true); },
     dark: function () { change(function () { state.settings.dark = !state.settings.dark; applyTheme(); }, state.settings.dark ? 'Light mode.' : 'Dark mode.', true); },
     'pin-on': sheetPin,

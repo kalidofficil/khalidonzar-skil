@@ -12,6 +12,8 @@ One web app with:
 - reports
 - settings
 
+Coloured month tabs, like a paper planner, sit on the right edge on laptops and along the top of the month pages on phones.
+
 It works on laptops and phones, keeps data on the device (localStorage), and works offline after the first visit.
 
 ## Folders

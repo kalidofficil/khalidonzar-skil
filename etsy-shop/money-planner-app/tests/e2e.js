@@ -100,6 +100,15 @@ async function fullApp(browser, url) {
   st = await page.evaluate(() => window.QWM.state());
   check(st.expenses.length === 1 && st.bills.length === 1, 'data is still there after reload');
 
+  // Month tabs: a tab opens that month's budget
+  const year = new Date().getFullYear();
+  await page.goto(url + '#home');
+  await page.click('#month-tabs [data-id="' + year + '-03"]');
+  check(page.url().endsWith('#budget') && /March/.test(await page.textContent('main .month-nav strong')), 'March tab opens the March budget');
+  await page.click('#month-tabs [data-id="' + year + '-05"]');
+  check(/May/.test(await page.textContent('main .month-nav strong')) &&
+    (await page.getAttribute('#month-tabs [data-id="' + year + '-05"]', 'aria-current')) === 'true', 'May tab switches the month and is marked');
+
   // Every screen opens without errors
   for (const r of ['home', 'spending', 'bills', 'paycheck', 'budget', 'calendar', 'savings', 'debt', 'reports', 'settings']) {
     await page.goto(url + '#' + r);
@@ -203,6 +212,30 @@ async function contrast(browser, url) {
     }
   }
   console.log('  lowest ratio: ' + worst.toFixed(2));
+
+  for (const dark of ['0', '1']) {
+    const low = await page.evaluate((dark) => {
+      document.documentElement.setAttribute('data-dark', dark);
+      const box = document.createElement('div');
+      document.body.appendChild(box);
+      const out = [];
+      const rgb = (c) => c.match(/[\d.]+/g).slice(0, 3).map((v) => +v / 255)
+        .map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)))
+        .reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
+      for (let i = 1; i <= 12; i++) {
+        const b = document.createElement('button');
+        b.className = 'mt mt-' + i;
+        box.appendChild(b);
+        const cs = getComputedStyle(b);
+        const a = rgb(cs.color), c = rgb(cs.backgroundColor);
+        const r = (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05);
+        if (r < 4.5) out.push(i + ': ' + r.toFixed(2));
+      }
+      box.remove();
+      return out;
+    }, dark);
+    check(low.length === 0, 'month tabs readable, ' + (dark === '1' ? 'dark' : 'light') + (low.length ? ': ' + low.join(', ') : ''));
+  }
   await page.close();
 }
 
