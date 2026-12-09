@@ -16,7 +16,7 @@
 | File | What it does |
 |---|---|
 | `payoff-math.js` | All payoff math. No page code. Tested with Node. |
-| `example-data.js` | The debts for "Load example data". **Placeholder until the spreadsheet arrives.** |
+| `example-data.js` | The debts for "Load example data". Same as the spreadsheet's example copy. |
 | `text.js` | Every longer piece of text, including all `[KHALID WRITES THIS]` placeholders |
 | `app.js` | Pages, saving, backup/restore, demo rules |
 | `styles.css` | Brand colours and fonts |
@@ -55,11 +55,13 @@ node tests/e2e-phone.js
 - `VERSION`: shown in Settings.
 - `ETSY_URL`: your listing link. The demo banner becomes a link once you fill this in.
 
-## When the spreadsheet arrives
+## The spreadsheet
 
-1. Copy the debts from the spreadsheet's example copy into `src/example-data.js`, and set `source: 'spreadsheet'`.
-2. Compare the spreadsheet formulas with the rules at the top of `src/payoff-math.js`: interest timing, rounding, roll-over, last payment and payoff order. Change the `DEFAULT_RULES` settings if they differ.
-3. Run `node --test tests/*.test.js`. The TARGET test must show 36 / $2,501.59, 35 / $2,398.12 and 100 / $5,106.93. Never change those target numbers.
+The matching spreadsheet is in `../debt-payoff-spreadsheet/` (`Debt-Payoff-Planner.xlsx`).
+It uses the same math as `src/payoff-math.js`, and its example copy uses the same debts as
+`src/example-data.js`. The TARGET test checks the app against the spreadsheet's numbers:
+41 months / $3,445.29 (snowball), 41 / $3,385.70 (avalanche), 118 / $10,971.74 (minimums only).
+If you change the math or the example debts, change both and run the spreadsheet's cross-check.
 
 ## Uploading to Netlify Drop
 

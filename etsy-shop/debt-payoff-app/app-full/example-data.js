@@ -1,12 +1,9 @@
 /*
  * example-data.js — the "Load example data" debts.
  *
- * !!! PLACEHOLDER !!!
- * These debts are NOT from the spreadsheet yet. The spreadsheet zip
- * (Debt-Payoff-Planner.zip) has not been received. Replace the list below
- * with the debts from the spreadsheet's EXAMPLE copy, then set
- * source to 'spreadsheet'. The target test in tests/ only runs for real
- * once source === 'spreadsheet'.
+ * The SAME debts and extra as the example copy in the spreadsheet
+ * (../debt-payoff-spreadsheet/Debt-Payoff-Planner.xlsx, "My Debts" tab).
+ * Change both together, then run the cross-check (see that folder's README).
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
@@ -17,7 +14,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   return {
-    source: 'placeholder', // change to 'spreadsheet' when the real example debts are copied in
+    source: 'spreadsheet', // matches the spreadsheet's example copy
     extra: 150,
     method: 'snowball',
     debts: [

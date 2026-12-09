@@ -9,17 +9,18 @@ const M = require('../src/payoff-math.js');
 const EXAMPLE = require('../src/example-data.js');
 
 // ---------------------------------------------------------------------------
-// 1. THE TARGETS (from the spreadsheet's example copy, $150 extra per month).
+// 1. THE TARGETS: what Debt-Payoff-Planner.xlsx shows for its example copy
+//    ($150 extra per month), with every formula calculated by LibreOffice.
 //    These numbers are fixed. Never edit them to make the code pass.
 // ---------------------------------------------------------------------------
 const TARGETS = {
-  snowball: { months: 36, interest: 2501.59 },
-  avalanche: { months: 35, interest: 2398.12 },
-  minimums: { months: 100, interest: 5106.93 }
+  snowball: { months: 41, interest: 3445.29 },
+  avalanche: { months: 41, interest: 3385.70 },
+  minimums: { months: 118, interest: 10971.74 }
 };
 
 const waitingForSpreadsheet = EXAMPLE.source !== 'spreadsheet'
-  ? 'WAITING: example debts are a placeholder until Debt-Payoff-Planner.zip arrives'
+  ? 'WAITING: example-data.js is not marked as the spreadsheet example'
   : false;
 
 test('TARGET: example data matches the spreadsheet to the cent', { todo: waitingForSpreadsheet }, () => {

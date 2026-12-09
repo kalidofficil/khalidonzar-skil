@@ -5,7 +5,7 @@
  * build.js changes CACHE_NAME for every build, so phones pick up updates.
  * It never sends anything anywhere: it only answers the app's own file requests.
  */
-var CACHE_NAME = 'qwm-debt-planner-demo-1.0.0-202612090243';
+var CACHE_NAME = 'qwm-debt-planner-demo-1.0.0-202612090307';
 var FILES = [
   './',
   'index.html',
