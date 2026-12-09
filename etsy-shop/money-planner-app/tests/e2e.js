@@ -342,6 +342,58 @@ async function contrast(browser, url) {
   await page.close();
 }
 
+async function offlineFile(browser, file) {
+  console.log('Offline one-file copy (opened from disk)');
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, acceptDownloads: true });
+  const page = await ctx.newPage();
+  const errors = [], outside = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('request', (r) => { if (!/^(file|data|blob):/.test(r.url())) outside.push(r.url()); });
+  const url = 'file://' + file;
+  await page.goto(url);
+  check(await page.locator('#welcome').isVisible(), 'offline: welcome screen shows');
+  await page.fill('#w-amount', '1800');
+  await page.click('#welcome button[type=submit]');
+  await page.click('main [data-action=add-expense]');
+  await page.fill('#sheet input[name=amount]', '9');
+  await page.click('#sheet button[type=submit]');
+  await page.reload();
+  const st = await page.evaluate(() => window.QWM.state());
+  check(st.settings.payAmount === 1800 && st.expenses.length === 1, 'offline: data stays after reopening');
+  await page.evaluate(() => document.fonts.ready);
+  const fonts = await page.evaluate(() => [...document.fonts].filter((f) => f.status !== 'loaded').map((f) => f.family + ' ' + f.weight));
+  check(fonts.length === 0, 'offline: all fonts load' + (fonts.length ? ': missing ' + fonts.join(', ') : ''));
+  check(await page.$eval('.topbar .brand img', (i) => i.naturalWidth > 0), 'offline: logo shows');
+  await page.goto(url + '#settings');
+  const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 4000 }).catch(() => null), page.click('main [data-action=backup]')]);
+  check(!!dl && /backup.*\.json$/.test(dl.suggestedFilename()), 'offline: backup downloads');
+  check(/Last backup/.test(await page.textContent('main')), 'offline: settings shows the last backup date');
+  check(errors.length === 0, 'offline: no errors' + (errors.length ? ': ' + errors.join(' | ') : ''));
+  check(outside.length === 0, 'offline: no internet requests' + (outside.length ? ': ' + outside.join(', ') : ''));
+  await ctx.close();
+}
+
+async function backupReminder(browser, url) {
+  console.log('Backup reminder');
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  await page.goto(url);
+  await page.fill('#w-amount', '2000');
+  await page.click('#welcome button[type=submit]');
+  await page.click('main [data-action=add-expense]');
+  await page.fill('#sheet input[name=amount]', '5');
+  await page.click('#sheet button[type=submit]');
+  check(await page.locator('.backup-nudge').count() === 0, 'no reminder on day one');
+  await page.evaluate(() => localStorage.setItem('qwm-money-first-use', '2020-01-01'));
+  await page.goto(url + '#settings'); await page.goto(url + '#home');
+  check(await page.locator('.backup-nudge').isVisible(), 'reminder shows after two weeks with no backup');
+  await page.click('.backup-nudge [data-action=backup-later]');
+  check(await page.locator('.backup-nudge').count() === 0, '"Later" hides the reminder');
+  check(/^\d{4}-\d{2}-\d{2}$/.test(await page.evaluate(() => localStorage.getItem('qwm-money-backup-snooze'))), 'snooze date saved');
+  await ctx.close();
+}
+
 (async () => {
   const root = path.join(__dirname, '..');
   const full = await serve(path.join(root, 'app-full'));
@@ -351,6 +403,8 @@ async function contrast(browser, url) {
     await fullApp(browser, 'http://127.0.0.1:' + full.address().port + '/');
     await demoApp(browser, 'http://127.0.0.1:' + demo.address().port + '/');
     await contrast(browser, 'http://127.0.0.1:' + full.address().port + '/');
+    await backupReminder(browser, 'http://127.0.0.1:' + full.address().port + '/');
+    await offlineFile(browser, path.join(root, 'release', 'Money-Planner-Offline.html'));
   } finally {
     await browser.close();
     full.close();

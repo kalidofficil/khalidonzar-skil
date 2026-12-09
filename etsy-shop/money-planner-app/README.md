@@ -27,7 +27,8 @@ It works on laptops and phones, keeps data on the device (localStorage), and wor
 | `src/` | **The one copy of the code.** Fix things here only. |
 | `app-full/` | Full app, ready for Netlify Drop. Made by `node build.js`. |
 | `app-demo/` | Free demo with example data. Nothing is saved. Made by `node build.js`. |
-| `release/` | `app-full.zip` and `app-demo.zip` |
+| `release/` | `app-full.zip`, `app-demo.zip`, and the 3 files buyers get on Etsy: `START-HERE.pdf`, `Money-Planner-User-Guide.pdf`, `Money-Planner-Offline.html` |
+| `delivery/` | `make-pdfs.js` (makes the two PDFs) and `listing-text.md` (Etsy listing draft) |
 | `tests/` | Math tests and the browser test |
 
 ## Files in `src/`
@@ -47,10 +48,16 @@ It works on laptops and phones, keeps data on the device (localStorage), and wor
 
 ## Commands (run inside this folder)
 
-Rebuild app-full, app-demo and the zips:
+Rebuild app-full, app-demo, the zips and the one-file offline copy:
 
 ```bash
 node build.js
+```
+
+Make the buyer PDFs (after `node build.js`; needs `npm i qrcode` once):
+
+```bash
+node delivery/make-pdfs.js
 ```
 
 Math tests:
@@ -69,6 +76,8 @@ Browser test. Build first. It covers:
 - archive and fresh start
 - backup and restore
 - offline use
+- the one-file offline copy opened from disk: fonts, logo, saving, backup, no internet requests
+- the backup reminder
 - demo rules: the change counter and the full-version card
 - every screen fits a phone
 - colour contrast in every theme, light and dark
@@ -81,6 +90,17 @@ node tests/e2e.js
 
 - `VERSION`: shown in Settings.
 - `ETSY_URL`: your listing link. The demo banner becomes a link once you fill this in.
+- `APP_URL`: the web address of the full app on Netlify. The PDFs link to it and the QR code opens it. Change it, then run `node build.js` and `node delivery/make-pdfs.js` again.
+
+## What the buyer gets
+
+Upload these 3 files from `release/` to the Etsy listing (no zip):
+
+1. `START-HERE.pdf`: button and QR code to the app, 3 steps, good to know.
+2. `Money-Planner-User-Guide.pdf`: every page with a screenshot, and common questions.
+3. `Money-Planner-Offline.html`: the full app in one file for computers. Double-click to open. No internet, no install.
+
+The app keeps data safe by asking the browser not to clear it (`navigator.storage.persist`) and by reminding the buyer to download a backup: 14 days after first use, then every 30 days.
 
 ## Uploading to Netlify Drop
 

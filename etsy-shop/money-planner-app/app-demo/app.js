@@ -375,6 +375,24 @@
     return '<div class="mini" role="status" style="margin-bottom:18px"><span><span class="badge">Example data</span> <span class="small muted">These numbers are an example.</span></span>' +
       '<button type="button" class="btn btn-soft btn-small" data-action="clear-example">Start with my own numbers</button></div>';
   }
+  // Backup reminder: data lives only in this browser, so nudge a download now and then.
+  var BK_AT = 'qwm-money-backup-at', BK_FIRST = 'qwm-money-first-use', BK_SNOOZE = 'qwm-money-backup-snooze';
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  function backupNudge() {
+    if (CONFIG.demo || state.isExample) return '';
+    var t = today(), first = lsGet(BK_FIRST);
+    if (!C.isDate(first)) { lsSet(BK_FIRST, t); return ''; }
+    var last = lsGet(BK_AT), snooze = lsGet(BK_SNOOZE) || '';
+    var due = C.isDate(last) ? C.addDays(last, 30) : C.addDays(first, 14);
+    if (due > t || snooze > t) return '';
+    if (!state.expenses.length && !state.bills.length && !state.income.length) return '';
+    return '<div class="mini backup-nudge" role="status" style="margin-bottom:18px"><span><span class="badge">Backup</span> <span class="small muted">' +
+      (C.isDate(last) ? 'Your last backup was ' + esc(dateLabel(last, { month: 'short', day: 'numeric' })) + '.' : 'You have not saved a backup yet.') +
+      ' It takes one tap and keeps your numbers safe.</span></span>' +
+      '<span class="head-actions"><button type="button" class="btn btn-soft btn-small" data-action="backup">Download backup</button>' +
+      '<button type="button" class="btn btn-ghost btn-small" data-action="backup-later">Later</button></span></div>';
+  }
   function tile(n, label, iconName, value, sub) {
     return '<div class="tile tile-' + n + '"><div class="t-label">' + icon(iconName) + esc(label) + '</div><div class="t-value num">' + value + '</div>' +
       (sub ? '<div class="t-sub">' + sub + '</div>' : '') + '</div>';
@@ -400,7 +418,7 @@
     var html = head(dateLabel(s.start) + ' – ' + dateLabel(C.addDays(s.end, -1)) + ' · this pay period', title,
       '<button type="button" class="btn btn-ghost" data-action="add-income">' + icon('income') + 'Add income</button>' +
       '<button type="button" class="btn btn-main" data-action="add-expense">' + icon('plus') + 'Add expense</button>');
-    html += exampleNote();
+    html += exampleNote() + backupNudge();
 
     // Hero
     html += '<section class="hero" aria-labelledby="left-label"><div>' +
@@ -1006,6 +1024,9 @@
       '<button type="button" class="btn btn-ghost" data-action="export-csv">' + icon('download') + 'Spreadsheet (CSV)</button></div>' +
       '<div class="head-actions" style="margin-top:12px"><button type="button" class="btn btn-ghost" data-action="load-example">Load example data</button>' +
       '<button type="button" class="btn btn-danger" data-action="clear-all">' + icon('trash') + 'Clear all data</button></div>' +
+      (CONFIG.demo ? '' : '<p class="tiny muted" style="margin-top:12px">' + (C.isDate(lsGet(BK_AT)) ? 'Last backup: ' + esc(dateLabel(lsGet(BK_AT), { month: 'short', day: 'numeric', year: 'numeric' })) + '.' : 'No backup yet.') +
+        ' Your numbers live only in this browser. A backup file lets you move them to a new phone or get them back.' +
+        (CONFIG.offline ? ' This is the computer copy: open it from the same place, in the same browser, each time.' : '') + '</p>') +
       '<input type="file" id="restore-file" accept="application/json,.json" hidden></section>';
     var year = String(new Date().getFullYear());
     html += '<section class="card settings-section"><div class="card-head"><h2>New year, fresh start</h2></div>' +
@@ -1432,7 +1453,9 @@
     if (CONFIG.demo) return;
     try {
       download('quietwins-money-backup-' + today() + '.json', JSON.stringify({ app: APP_ID, version: DATA_VERSION, exportedAt: new Date().toISOString(), data: state }, null, 2), 'application/json');
-      toast('Backup downloaded.');
+      lsSet(BK_AT, today());
+      toast('Backup downloaded. Keep the file somewhere safe.');
+      if (ui.route === 'home' || ui.route === 'settings') render();
     } catch (e) { toast('Could not make the backup file.'); }
   }
   function restoreFile(file) {
@@ -1623,6 +1646,7 @@
         '<button type="button" class="btn btn-ghost" data-action="close">Back</button><button type="button" class="btn btn-danger" data-action="clear-all">Clear all data</button></div>');
     },
     backup: backup,
+    'backup-later': function () { lsSet(BK_SNOOZE, C.addDays(today(), 7)); render(); },
     restore: function () { var f = document.getElementById('restore-file'); if (f) { f.value = ''; f.click(); } },
     'export-csv': exportCsv,
     'load-example': function () {
@@ -1737,6 +1761,10 @@
     else render();
     if (CONFIG.demo) demoWelcome();
 
+    // Ask the browser to keep this app's data even when the device is low on space.
+    if (!CONFIG.demo && navigator.storage && navigator.storage.persist) {
+      try { navigator.storage.persist().catch(function () { /* optional */ }); } catch (e) { /* optional */ }
+    }
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('sw.js').catch(function () { /* offline support is optional */ });
     }

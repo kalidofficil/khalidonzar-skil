@@ -589,3 +589,7 @@ button.row { width: 100%; border: 0; border-bottom: 1px solid var(--line); backg
   .line-tiles .t-sub { display: none; }
   .line-tiles .t-value { font-size: 21px; margin: 0; }
 }
+
+/* Backup reminder on Home */
+.backup-nudge { flex-wrap: wrap; gap: 10px; }
+.backup-nudge .head-actions { margin: 0; }
