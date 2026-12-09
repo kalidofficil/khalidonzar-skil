@@ -213,6 +213,99 @@
     return { start: start, end: end, income: round2(pay + extra), spent: spent, byCat: byCat, groups: groups };
   }
 
+  // ---- Monthly envelopes ------------------------------------------------------
+  // state.months['YYYY-MM'] = { income: number|null, budgets: { catId: amount }, note: '' }
+  // A category's own `limit` is its default budget; a month can set its own amount.
+  function monthEntry(state, m) { return (state.months && state.months[m]) || {}; }
+  function nextMonthKey(m) { return monthKey(addMonths(m + '-01', 1)); }
+
+  function envelopeBudget(state, m, catId) {
+    var e = monthEntry(state, m);
+    if (e.budgets && e.budgets[catId] != null) return Number(e.budgets[catId]) || 0;
+    for (var i = 0; i < state.categories.length; i++) {
+      if (state.categories[i].id === catId) return Number(state.categories[i].limit) || 0;
+    }
+    return 0;
+  }
+
+  /** Starting balance, counted once, in the month the planner starts. */
+  function startFor(state, m) {
+    var s = state.settings;
+    return s.startMonth === m ? (Number(s.startBalance) || 0) : 0;
+  }
+
+  /**
+   * Money rolled into month m from earlier months (when rollover is on).
+   * Only finished months pass money on, and only what was left over (never a minus).
+   */
+  function carryIn(state, m, day) {
+    var s = state.settings;
+    if (!s.rollover) return 0;
+    var first = /^\d{4}-\d{2}$/.test(s.startMonth || '') ? s.startMonth : m;
+    var floor = monthKey(addMonths(m + '-01', -36));
+    if (first < floor) first = floor;
+    var current = monthKey(day || today());
+    var carry = 0;
+    for (var k = first; k < m; k = nextMonthKey(k)) {
+      if (k >= current) return 0; // that month is not over yet
+      var t = monthTotals(state, k);
+      carry = Math.max(0, round2(t.income + carry + startFor(state, k) - t.spent));
+    }
+    return carry;
+  }
+
+  /** Everything the monthly budget page needs for month m. */
+  function monthPlan(state, m, day) {
+    var t = monthTotals(state, m);
+    var e = monthEntry(state, m);
+    var carry = carryIn(state, m, day), start = startFor(state, m);
+    var incomeSet = e.income != null && isFinite(Number(e.income));
+    var budgets = {};
+    var budgeted = sum(state.categories, function (c) { budgets[c.id] = envelopeBudget(state, m, c.id); return budgets[c.id]; });
+    var actualIn = round2(t.income + carry + start);
+    var expectedIn = round2((incomeSet ? Number(e.income) : t.income) + carry + start);
+    return {
+      month: m, totals: t, carry: carry, start: start, incomeSet: incomeSet,
+      actualIn: actualIn, expectedIn: expectedIn, budgets: budgets, budgeted: budgeted,
+      leftToBudget: round2(expectedIn - budgeted), spent: t.spent, left: round2(actualIn - t.spent),
+      note: e.note || ''
+    };
+  }
+
+  // ---- The year at a glance ---------------------------------------------------
+  function yearSummary(state, year, day) {
+    day = day || today();
+    var y = String(year), current = monthKey(day);
+    var months = [], byCat = {}, income = 0, spent = 0;
+    for (var i = 1; i <= 12; i++) {
+      var m = y + '-' + pad(i);
+      if (m > current) { months.push({ month: m, income: 0, spent: 0, left: 0, future: true }); continue; }
+      // Months before the planner was started are not counted: there is no spending for them.
+      var first = state.settings && state.settings.startMonth;
+      if (first && m < first) { months.push({ month: m, income: 0, spent: 0, left: 0, future: false, before: true }); continue; }
+      var t = monthTotals(state, m);
+      months.push({ month: m, income: t.income, spent: t.spent, left: round2(t.income - t.spent), future: false });
+      income += cents(t.income); spent += cents(t.spent);
+      Object.keys(t.byCat).forEach(function (k) { byCat[k] = round2((byCat[k] || 0) + t.byCat[k]); });
+    }
+    var inYear = function (d) { return d.slice(0, 4) === y && d <= day; };
+    var debtPaid = sum((state.debtLog || []).filter(function (x) { return inYear(x.date); }), function (x) { return x.amount; });
+    var billsPaid = 0;
+    state.bills.forEach(function (b) { (b.paid || []).forEach(function (d) { if (inYear(d)) billsPaid++; }); });
+    // No-spend days, counted from the first day the planner has data for.
+    var firstData = state.expenses.reduce(function (a, x) { return x.date < a ? x.date : a; }, day);
+    var from = y + '-01-01' > firstData ? y + '-01-01' : firstData;
+    var to = y + '-12-31' < day ? y + '-12-31' : day;
+    var spentDays = {};
+    state.expenses.forEach(function (x) { if (x.date >= from && x.date <= to) spentDays[x.date] = true; });
+    var noSpend = from <= to ? Math.max(0, diffDays(from, to) + 1 - Object.keys(spentDays).length) : 0;
+    var goalsDone = (state.milestones || []).filter(function (g) { return g.status === 'done'; }).length;
+    return {
+      year: y, months: months, income: income / 100, spent: spent / 100, left: round2(income / 100 - spent / 100),
+      byCat: byCat, debtPaid: debtPaid, billsPaid: billsPaid, noSpendDays: noSpend, goalsDone: goalsDone
+    };
+  }
+
   /** Days this month (up to `day`) with no expenses logged. */
   function noSpendDays(state, day) {
     var start = monthStart(day), spentDays = {};
@@ -262,6 +355,7 @@
     billDates: billDates, billsDue: billsDue, yearlyCost: yearlyCost,
     perPayday: perPayday, periodSummary: periodSummary,
     monthByCategory: monthByCategory, monthTotals: monthTotals, noSpendDays: noSpendDays, insights: insights,
+    envelopeBudget: envelopeBudget, carryIn: carryIn, monthPlan: monthPlan, yearSummary: yearSummary,
     id: id
   };
 });

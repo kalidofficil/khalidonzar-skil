@@ -49,7 +49,8 @@
 
     var settings = {
       onboarded: true, currency: 'USD', theme: 'rose', dark: false,
-      payFreq: 'biweekly', payAnchor: anchor, semiDays: [1, 15], payAmount: 2140, name: ''
+      payFreq: 'biweekly', payAnchor: anchor, semiDays: [1, 15], payAmount: 2140, name: 'Maya',
+      rollover: false, startBalance: 0
     };
 
     var bills = [
@@ -116,11 +117,37 @@
       { id: 'd-student', name: 'Student loan', balance: 9500, original: 9500, apr: 5.5, minPayment: 110 }
     ];
 
+    var thisMonth = C.monthKey(day), months = {};
+    months[thisMonth] = {
+      income: null,
+      budgets: { 'c-gifts': 200, 'c-dining': 150 },
+      note: 'Gift month: keep eating out small so the gifts fit.\nCall the phone company about a cheaper plan.'
+    };
+
+    var milestones = [
+      { id: 'm-1', title: 'Build a $1,000 safety net', status: 'doing', date: C.addMonths(day, 3), note: '' },
+      { id: 'm-2', title: 'Pay off Card A', status: 'doing', date: C.addMonths(day, 8), note: '' },
+      { id: 'm-3', title: 'Cancel one unused subscription', status: 'done', date: C.addDays(day, -12), note: '' },
+      { id: 'm-4', title: 'Start a 3-month spending streak', status: 'todo', date: C.addMonths(day, 2), note: '' }
+    ];
+
+    var dayNotes = [
+      { id: 'n-1', date: C.addDays(day, 3), text: 'Ask about a pay rise' },
+      { id: 'n-2', date: C.addDays(day, -6), text: 'Returned the jeans: refund in 5 days' }
+    ];
+
+    var debtLog = [];
+    for (var k = 5; k >= 0; k--) {
+      var ld = C.addDays(day, -30 * k - 4);
+      if (ld.slice(0, 4) !== day.slice(0, 4)) continue;
+      debtLog.push({ date: ld, debtId: 'd-a', name: 'Card A', amount: 150 });
+    }
+
     return {
-      settings: settings,
+      settings: settings, months: months, milestones: milestones, dayNotes: dayNotes,
       categories: CATEGORIES.map(function (c) { return Object.assign({}, c); }),
       expenses: expenses, income: income, bills: bills, goals: goals,
-      debts: debts, debtPlan: { method: 'snowball', extra: 150 }, debtLog: []
+      debts: debts, debtPlan: { method: 'snowball', extra: 150 }, debtLog: debtLog
     };
   }
 

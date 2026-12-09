@@ -109,8 +109,72 @@ async function fullApp(browser, url) {
   check(/May/.test(await page.textContent('main .month-nav strong')) &&
     (await page.getAttribute('#month-tabs [data-id="' + year + '-05"]', 'aria-current')) === 'true', 'May tab switches the month and is marked');
 
+  // Envelopes: a budget for the month on screen, the month's income, rollover
+  await page.goto(url + '#budget');
+  const envInput = page.locator('main input[data-change=env-budget]').first();
+  const envCat = await envInput.getAttribute('data-id');
+  await envInput.fill('120');
+  await envInput.press('Enter');
+  st = await page.evaluate(() => window.QWM.state());
+  check(Object.values(st.months).some((e) => e.budgets[envCat] === 120), 'envelope budget saved for that month');
+  await page.fill('#m-income', '2500');
+  await page.press('#m-income', 'Enter');
+  st = await page.evaluate(() => window.QWM.state());
+  check(Object.values(st.months).some((e) => e.income === 2500), 'month income saved');
+  check(/give a job|every dollar has a job|more planned/i.test(await page.textContent('main .ltb')), 'left to budget shows');
+  await page.click('main input.switch[data-change=rollover]');
+  st = await page.evaluate(() => window.QWM.state());
+  check(st.settings.rollover === true, 'rollover switch turns on');
+
+  // Goals with a status
+  await page.goto(url + '#goals');
+  await page.click('main [data-action=add-ms]');
+  await page.fill('#sheet input[name=title]', 'Pay off the store card');
+  await page.click('#sheet button[type=submit]');
+  st = await page.evaluate(() => window.QWM.state());
+  check(st.milestones.length === 1 && st.milestones[0].status === 'todo', 'goal added as not started');
+  await page.click('main [data-action=ms-cycle]');
+  st = await page.evaluate(() => window.QWM.state());
+  check(st.milestones[0].status === 'doing', 'tapping the status moves it to in progress');
+
+  // Calendar: tap a day, add a note
+  await page.goto(url + '#calendar');
+  await page.click('main [data-action=cal-add][data-id^="note|"]');
+  await page.fill('#sheet textarea[name=text]', 'Call the bank');
+  await page.click('#sheet button[type=submit]');
+  st = await page.evaluate(() => window.QWM.state());
+  check(st.dayNotes.length === 1 && st.dayNotes[0].text === 'Call the bank', 'note added to a day');
+  check(await page.locator('main .cal .tag.note').count() === 1, 'note shows on the calendar');
+
+  // Year in review
+  await page.goto(url + '#reports');
+  await page.click('main [data-action=report-view][data-id=year]');
+  const thisMonth = new Date().toISOString().slice(0, 7);
+  check(await page.locator('main .year-row[data-id="' + thisMonth + '"]').count() === 1, 'year view lists this month');
+  check(await page.locator('main .year-row.is-before').count() === (thisMonth.endsWith('-01') ? 0 : 1), 'months before the start are grouped in one row');
+
+  // Own colour stays readable
+  await page.goto(url + '#settings');
+  await page.locator('main input[type=color]').evaluate((el) => { el.value = '#ffe066'; el.dispatchEvent(new Event('change', { bubbles: true })); });
+  st = await page.evaluate(() => window.QWM.state());
+  const accentRatio = await page.evaluate(() => {
+    const cs = getComputedStyle(document.documentElement);
+    const lum = (hex) => {
+      const h = hex.trim().replace('#', '');
+      return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+        .map((c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4)))
+        .reduce((s, c, i) => s + c * [0.2126, 0.7152, 0.0722][i], 0);
+    };
+    const r = (a, b) => { const x = lum(cs.getPropertyValue('--' + a)), y = lum(cs.getPropertyValue('--' + b)); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    return Math.min(r('accent-ink', 'accent'), r('accent-soft-ink', 'accent-soft'), r('accent', 'surface') / 3 * 4.5);
+  });
+  check(st.settings.accent === '#ffe066' && accentRatio >= 4.5, 'own colour is saved and text on it stays readable (' + accentRatio.toFixed(2) + ')');
+  await page.click('main [data-action=accent-reset]');
+  st = await page.evaluate(() => window.QWM.state());
+  check(st.settings.accent === '', 'colour goes back to the theme');
+
   // Every screen opens without errors
-  for (const r of ['home', 'spending', 'bills', 'paycheck', 'budget', 'calendar', 'savings', 'debt', 'reports', 'settings']) {
+  for (const r of ['home', 'spending', 'bills', 'paycheck', 'budget', 'calendar', 'savings', 'goals', 'debt', 'reports', 'settings', 'guide']) {
     await page.goto(url + '#' + r);
     await page.waitForTimeout(80);
   }
@@ -139,6 +203,15 @@ async function fullApp(browser, url) {
   st = await page.evaluate(() => window.QWM.state());
   check(st.expenses.length === 1, 'a wrong file changes nothing');
 
+  // New year, fresh start
+  await page.goto(url + '#settings');
+  await page.fill('#arch-label', '2026');
+  await page.click('main [data-action=archive]');
+  await page.click('#sheet [data-action=archive-yes]');
+  st = await page.evaluate(() => window.QWM.state());
+  check(st.archives.length === 1 && st.expenses.length === 0 && st.bills.length === 1, 'archive saves a copy and starts fresh, bills stay');
+  check(JSON.parse(st.archives[0].data).expenses.length === 1, 'the archive holds the old spending');
+
   // Works offline after the first visit
   await page.goto(url);
   await page.evaluate(() => navigator.serviceWorker.ready);
@@ -159,14 +232,44 @@ async function demoApp(browser, url) {
   await page.goto(url);
   check(await page.locator('.demo-banner').isVisible(), 'demo banner shows');
   check(await page.locator('#welcome').isHidden(), 'demo opens straight on the example');
+  check(await page.locator('#sheet[open]').isVisible(), 'demo welcome card shows once');
+  await page.click('#sheet [data-action=close]');
+  check(/15 of 15/.test(await page.textContent('.demo-banner')), 'banner counts 15 free changes');
   const before = await page.evaluate(() => window.QWM.state().expenses.length);
   check(before > 50, 'demo has example spending');
   await page.click('main [data-action=add-expense]');
   await page.fill('#sheet input[name=amount]', '9');
   await page.click('#sheet button[type=submit]');
+  check(/14 of 15/.test(await page.textContent('.demo-banner')), 'one change used');
   await page.reload();
   const after = await page.evaluate(() => window.QWM.state().expenses.length);
   check(after === before, 'demo saves nothing');
+  check(await page.locator('#sheet[open]').count() === 0, 'welcome card does not come back');
+
+  // Last free change, then the full-version card
+  await page.evaluate(() => localStorage.setItem('qwm-money-demo-left', '1'));
+  await page.reload();
+  await page.click('main [data-action=add-expense]');
+  await page.fill('#sheet input[name=amount]', '9');
+  await page.click('#sheet button[type=submit]');
+  await page.waitForTimeout(1100);
+  check(await page.locator('#sheet .full-version').isVisible(), 'full-version card shows after the last free change');
+  await page.click('#sheet [data-action=close]');
+  const n = await page.evaluate(() => window.QWM.state().expenses.length);
+  await page.click('main [data-action=add-expense]');
+  await page.fill('#sheet input[name=amount]', '9');
+  await page.click('#sheet button[type=submit]');
+  await page.waitForTimeout(200);
+  check(await page.evaluate(() => window.QWM.state().expenses.length) === n, 'no more changes after the free ones');
+  check(await page.locator('#sheet .full-version').isVisible(), 'and the full-version card shows again');
+  // Nothing is wider than a phone screen
+  const wide = [];
+  for (const r of ['home', 'spending', 'bills', 'paycheck', 'budget', 'calendar', 'savings', 'goals', 'debt', 'reports', 'settings', 'guide']) {
+    await page.goto(url + '#' + r);
+    await page.waitForTimeout(60);
+    if (await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) wide.push(r);
+  }
+  check(wide.length === 0, 'every screen fits a phone' + (wide.length ? ': ' + wide.join(', ') : ''));
   await page.goto(url + '#settings');
   check(await page.locator('[data-action=backup]').isDisabled(), 'backup is off in the demo');
   await ctx.close();

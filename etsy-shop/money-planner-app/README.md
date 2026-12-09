@@ -5,14 +5,18 @@ One web app with:
 - spending
 - bills
 - a paycheck plan
-- a monthly budget
-- a calendar
-- savings goals
+- a monthly budget with envelopes: a budget per category for each month, "left to budget", optional rollover of unspent money, and notes for the month
+- a calendar: tap a day to add an expense, income, bill or note
+- savings funds
+- goals with a status (not started, in progress, done)
 - debt payoff
-- reports
-- settings
+- reports: the month, plan vs real, and a year in review
+- "How it works", a short guide inside the app
+- settings: 5 themes or your own colour, dark mode, PIN, backup, a starting balance, and "New year, fresh start" (archives the year, keeps up to 3)
 
 Coloured month tabs, like a paper planner, sit on the right edge on laptops and along the top of the month pages on phones.
+
+The demo has a colourful banner that counts 15 free changes. After the last one it shows what the full app adds, with a link to the Etsy listing.
 
 It works on laptops and phones, keeps data on the device (localStorage), and works offline after the first visit.
 
@@ -30,7 +34,7 @@ It works on laptops and phones, keeps data on the device (localStorage), and wor
 
 | File | What it does |
 |---|---|
-| `core.js` | Money, dates, paydays, bill due dates, pay-period summary, monthly totals, insights. No page code. |
+| `core.js` | Money, dates, paydays, bill due dates, pay-period summary, monthly totals, envelopes, rollover, year summary, insights. No page code. |
 | `payoff-math.js` | Debt snowball / avalanche math. Same as the debt app, plus the balance after each month for the chart. |
 | `example-data.js` | The example household for "Load example data" and the demo. Dates are built from today. |
 | `app.js` | Screens, forms, saving, undo, PIN, backup/restore, CSV, demo rules |
@@ -59,9 +63,14 @@ Browser test. Build first. It covers:
 - onboarding
 - adding, editing and undoing an expense
 - marking a bill paid
+- envelopes, month income, rollover
+- goals, calendar notes, year in review
+- your own colour staying readable
+- archive and fresh start
 - backup and restore
 - offline use
-- demo rules
+- demo rules: the change counter and the full-version card
+- every screen fits a phone
 - colour contrast in every theme, light and dark
 
 ```bash
@@ -80,5 +89,5 @@ Go to https://app.netlify.com/drop. Drag the **`app-full` folder** (not the zip)
 ## Before you list it on Etsy
 
 - Say in the listing that AI helped make it (Etsy's rules).
-- Write the buyer guide and instructions in your own words.
+- Write the buyer guide and instructions in your own words. The texts in the in-app "How it works" page (`GUIDE` in `app.js`) are a draft: rewrite them in your own words too.
 - Use your own photos and mockups.

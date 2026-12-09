@@ -84,5 +84,6 @@
       '<path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>';
   }
 
+  /** rows: [{ label, plan, real, color }] — a planned bar and a spent bar for each envelope. */
   root.Charts = { donut: donut, ring: ring, bars: bars, area: area };
 })(typeof self !== 'undefined' ? self : this);

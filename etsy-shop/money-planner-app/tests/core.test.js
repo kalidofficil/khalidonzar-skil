@@ -105,3 +105,73 @@ test('a goal topped up this period is not counted twice', () => {
   assert.equal(C.periodSummary(base, '2026-12-14').saving, 150);
   assert.equal(C.periodSummary(base, '2026-12-14').left, 850);
 });
+
+// A small household for the envelope, rollover and year tests.
+function household(extra) {
+  return Object.assign({
+    settings: { payFreq: 'monthly', payAnchor: '2026-10-01', payAmount: 3000, rollover: true, startMonth: '2026-10', startBalance: 500 },
+    categories: [{ id: 'home', limit: 1000, group: 'needs' }, { id: 'food', limit: 400, group: 'needs' }],
+    bills: [{ id: 'rent', name: 'Rent', amount: 1000, freq: 'monthly', due: '2026-10-05', catId: 'home', paid: ['2026-10-05', '2026-11-05'] }],
+    expenses: [
+      { date: '2026-10-10', amount: 300, catId: 'food' },
+      { date: '2026-11-10', amount: 500, catId: 'food' },
+      { date: '2026-12-03', amount: 100, catId: 'food' }
+    ],
+    income: [], goals: [], debtLog: [], milestones: [{ status: 'done' }, { status: 'doing' }],
+    months: { '2026-12': { income: 3200, budgets: { food: 450 }, note: 'Gifts this month' } }
+  }, extra || {});
+}
+
+test('envelopes: a month can set its own budget, otherwise the category default', () => {
+  const s = household();
+  assert.equal(C.envelopeBudget(s, '2026-12', 'food'), 450);
+  assert.equal(C.envelopeBudget(s, '2026-12', 'home'), 1000);
+  assert.equal(C.envelopeBudget(s, '2026-11', 'food'), 400);
+  assert.equal(C.envelopeBudget(s, '2026-11', 'nope'), 0);
+});
+
+test('rollover: leftovers of finished months carry forward, with the starting balance once', () => {
+  const s = household();
+  // Oct: 3000 + 500 start - 1300 = 2200. Nov: 3000 + 2200 - 1500 = 3700.
+  assert.equal(C.carryIn(s, '2026-11', '2026-12-09'), 2200);
+  assert.equal(C.carryIn(s, '2026-12', '2026-12-09'), 3700);
+  assert.equal(C.carryIn(s, '2027-01', '2026-12-09'), 0, 'December is not over yet');
+  assert.equal(C.carryIn(household({ settings: Object.assign({}, s.settings, { rollover: false }) }), '2026-12', '2026-12-09'), 0);
+  // An overspent month passes on nothing, never a minus.
+  const broke = household({ expenses: [{ date: '2026-10-10', amount: 9000, catId: 'food' }] });
+  assert.equal(C.carryIn(broke, '2026-11', '2026-12-09'), 0);
+});
+
+test('month plan: expected income, budgeted, left to budget, left', () => {
+  const p = C.monthPlan(household(), '2026-12', '2026-12-09');
+  assert.equal(p.carry, 3700);
+  assert.equal(p.incomeSet, true);
+  assert.equal(p.expectedIn, 6900); // 3200 typed in + 3700 carried
+  assert.equal(p.actualIn, 6700);   // 3000 paycheck + 3700 carried
+  assert.equal(p.budgeted, 1450);
+  assert.equal(p.leftToBudget, 5450);
+  assert.equal(p.spent, 1100);      // rent + food
+  assert.equal(p.left, 5600);
+  assert.equal(p.note, 'Gifts this month');
+  const oct = C.monthPlan(household(), '2026-10', '2026-12-09');
+  assert.equal(oct.start, 500);
+  assert.equal(oct.expectedIn, 3500);
+});
+
+test('year summary: totals, debt paid, no-spend days', () => {
+  const s = household({ debtLog: [{ date: '2026-03-01', amount: 100 }, { date: '2025-12-01', amount: 50 }] });
+  const y = C.yearSummary(s, 2026, '2026-12-09');
+  assert.equal(y.months.length, 12);
+  assert.ok(y.months.slice(0, 9).every((m) => m.before), 'months before the start are not counted');
+  assert.equal(y.income, 9000); // Oct, Nov, Dec paychecks
+  assert.equal(y.spent, 3900);
+  assert.equal(y.left, 5100);
+  assert.equal(y.debtPaid, 100);
+  assert.equal(y.billsPaid, 2);
+  assert.equal(y.noSpendDays, 58); // Oct 10 to Dec 9 is 61 days, 3 of them with spending
+  assert.equal(y.goalsDone, 1);
+  assert.equal(y.byCat.food, 900);
+  const next = C.yearSummary(s, 2027, '2026-12-09');
+  assert.ok(next.months.every((m) => m.future));
+  assert.equal(next.income, 0);
+});
