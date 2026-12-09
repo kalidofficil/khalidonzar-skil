@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="rose" data-dark="0">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Demo · Money Planner · QuietWinsMoney</title>
+  <meta name="description" content="Your budget, bills, paychecks, savings and debt payoff in one calm app.">
+  <meta name="theme-color" content="#FBF4F2">
+  <!-- No outside requests: fonts, icons and code are all local files. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'self'">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/app-icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Money Demo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="demo-banner" class="demo-banner" hidden></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Main">
+      <a class="brand" href="#home"><img src="icons/logo-mark-only.svg" alt="" width="30" height="30"><span class="wordmark">QuietWins<em>Money</em></span></a>
+      <nav id="side-nav" aria-label="Pages"></nav>
+    </aside>
+    <header class="topbar">
+      <a class="brand" href="#home"><img src="icons/logo-mark-only.svg" alt="" width="28" height="28"><span class="wordmark">QuietWins<em>Money</em></span></a>
+      <a class="icon-btn" href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></a>
+    </header>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+  <nav id="bottom-nav" class="bottom-nav" aria-label="Pages"></nav>
+  <button type="button" id="fab" class="fab" data-action="add-expense" aria-label="Add expense">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <dialog id="sheet" class="sheet" aria-label="Form"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <div id="welcome" class="fullscreen" hidden></div>
+  <div id="lock" class="fullscreen" hidden></div>
+  <noscript><p style="padding:20px">This app needs JavaScript turned on.</p></noscript>
+
+  <script src="config.js"></script>
+  <script src="core.js"></script>
+  <script src="payoff-math.js"></script>
+  <script src="icons.js"></script>
+  <script src="charts.js"></script>
+  <script src="example-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
