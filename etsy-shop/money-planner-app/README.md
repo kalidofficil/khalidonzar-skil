@@ -29,8 +29,9 @@ It works on laptops and phones, keeps data on the device (localStorage), and wor
 | `app-demo/` | Free demo with example data. Nothing is saved. Made by `node build.js`. |
 | `release/` | `app-full.zip`, `app-demo.zip`, and the 3 files buyers get on Etsy: `START-HERE.pdf`, `Money-Planner-User-Guide.pdf`, `Money-Planner-Offline.html` |
 | `delivery/` | `make-pdfs.js` (the two PDFs), `make-listing-photos.js` (the 14 Etsy photos), `make-listing-videos.js` (the 2 videos), `app-shots.js` + `brand-kit.js` (screenshots and the shared look) and `listing-text.md` (title, tags, description, price) |
-| `listing-photos/` | The 14 Etsy listing photos, 3000 x 2250. Made by `node delivery/make-listing-photos.js` |
+| `listing-photos/` | The 15 Etsy listing photos (01–14 made by `node delivery/make-listing-photos.js`, 15 is a plain screenshot of the app) |
 | `listing-videos/` | `etsy-listing-video.mp4` (15 s, 4:3, no sound) and `social-vertical-video.mp4` (20 s, 9:16). Made by `node delivery/make-listing-videos.js` (needs ffmpeg) |
+| `pinterest/` | 5 Pinterest pins (2000 x 3000) and `pins.md` (titles, descriptions, links, boards). Made by `node delivery/make-pins.js` |
 | `tests/` | Math tests and the browser test |
 
 ## Files in `src/`
