@@ -47,10 +47,10 @@ TikTok and Pinterest. Etsy does not need it.
 
 ---
 
-## 2. Title (139 of 140 characters)
+## 2. Title (103 of 140 characters, 14 words, no repeated words)
 
 ```
-Budget Planner App, ADHD Friendly Paycheck Budget, Bill Tracker, Debt Payoff Tracker, Savings Goals, HTML Planner, Offline, No Subscription
+ADHD Budget Planner App: Paycheck, Bills, Debt Payoff & Savings Tracker, Works Offline, No Subscription
 ```
 
 ---
@@ -138,7 +138,7 @@ US dollars and 39 other currencies.
 
 | Field | What to choose |
 |---|---|
-| Category | Type "budget planner" and pick what Etsy suggests (usually Paper & Party Supplies → Paper → Calendars & Planners) |
+| Category | Paper & Party Supplies → Paper → Stationery → Design & Templates → Templates → **Personal Finance Templates** (type "personal finance templates" in the category box). The top-selling budget app listing uses this one. |
 | Type | **Digital files** |
 | Who made it | I did |
 | What is it | A finished product |
