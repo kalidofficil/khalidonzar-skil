@@ -7,7 +7,7 @@ Read it once and change any words you want to say your own way. Keep the facts t
 
 ## 1. Photos and video (in this order)
 
-Upload the 14 files in `listing-photos/`, 01 first (01 is the thumbnail people see in search).
+Upload the 15 files in `listing-photos/`, 01 first (01 is the thumbnail people see in search).
 Each is 3000 x 2250 (4:3), JPG. Etsy takes up to 20 photos. If your form only allows 10, use
 01, 02, 03, 04, 05, 07, 10, 12, 13, 14.
 
@@ -27,6 +27,7 @@ Each is 3000 x 2250 (4:3), JPG. Etsy takes up to 20 photos. If your form only al
 | 12 | `12-every-device.jpg` | Phone, tablet, computer; no account, no bank login, offline, private |
 | 13 | `13-what-you-get.jpg` | The 3 files + how to start in 3 steps |
 | 14 | `14-free-demo.jpg` | Free demo address |
+| 15 | `15-real-app-screenshot.jpg` | Plain, unedited screenshot of the real app (laptop, 2880 x 1800). Etsy asks for at least one real, unedited picture of the item |
 
 **Listing video:** upload `listing-videos/etsy-listing-video.mp4` in the Video box
 (15 seconds, 1440 x 1080, no sound, as Etsy asks).
