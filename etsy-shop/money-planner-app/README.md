@@ -28,7 +28,8 @@ It works on laptops and phones, keeps data on the device (localStorage), and wor
 | `app-full/` | Full app, ready for Netlify Drop. Made by `node build.js`. |
 | `app-demo/` | Free demo with example data. Nothing is saved. Made by `node build.js`. |
 | `release/` | `app-full.zip`, `app-demo.zip`, and the 3 files buyers get on Etsy: `START-HERE.pdf`, `Money-Planner-User-Guide.pdf`, `Money-Planner-Offline.html` |
-| `delivery/` | `make-pdfs.js` (makes the two PDFs) and `listing-text.md` (Etsy listing draft) |
+| `delivery/` | `make-pdfs.js` (the two PDFs), `make-listing-photos.js` (the 10 Etsy photos) and `listing-text.md` (title, tags, description, price) |
+| `listing-photos/` | The 10 Etsy listing photos, 3000 x 2250. Made by `node delivery/make-listing-photos.js` |
 | `tests/` | Math tests and the browser test |
 
 ## Files in `src/`
