@@ -18,6 +18,7 @@ const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const { serve, capture, ROOT, APP_DIR } = require('./app-shots.js');
 const K = require('./brand-kit.js');
+const D = require('./desk-scene.js');
 const { C, icon, phone, laptop, tablet, callout, lines, strip, badge, ring, zoom, logo, leaf, coin, sparkle, arrow, floor, page } = K;
 
 const OUT = path.join(ROOT, 'listing-photos');
@@ -51,20 +52,30 @@ const checkList = (items) => items.map(([t, s]) => `<div style="display:grid;gri
 // ---- The photos ------------------------------------------------------------------
 const PHOTOS = [
   ['01-cover', (S) => {
-    const L = laptop(S['laptop-home'], 790, 240, 640, { z: 1 });
-    const P = phone(S['phone-home'], 690, 345, 270, { z: 3 });
-    return logo() +
-      `<div class="abs" style="left:80px;top:150px;width:640px;z-index:4">
-        <div class="kicker"><i></i>Budget planner app</div>
-        <h1 style="font-size:90px;margin-top:26px">Know what’s <em>safe to spend</em>, every day.</h1>
-        <p class="lead" style="margin-top:26px;width:560px">A calm, ADHD-friendly money app for your paycheck, bills, debt and savings. On your phone and your computer.</p>
-      </div>` +
-      pill(80, 760, 'Pay once · no subscription', 'tag', 2) + pill(400, 760, 'Works offline', 'offline', 1) +
-      pill(80, 822, 'No bank login', 'lock', 3) + pill(290, 822, 'Instant download', 'download', 4) +
-      floor(760, 650, 760, 90) + floor(660, 880, 340, 70) + L.html + P.html +
-      badge(1250, 70, 200, 'Try the', 'Free<br>demo', 'before you buy', -10) +
-      sparkle(1210, 300, 34) + sparkle(1460, 330, 22, C.mintInk) + leaf(1380, 760, 130, 18) + coin(615, 905, 64, -14) +
-      strip(80, 965, 1340, [['devices', 'Phone + computer', 'One app on every screen'], ['brain', 'ADHD friendly', 'One clear next step'], ['shield', 'Private', 'Your data stays with you'], ['infinity', 'Yours to keep', 'No monthly fees, ever']]);
+    const deskY = 780;
+    const L = laptop(S['laptop-home'], 340, 330, 820, { z: 3 });
+    const P = phone(S['phone-home'], 1095, 505, 215, { z: 6, rot: 5 });
+    const stat = (x, y, w, ic, k, label, big, sub, rot) => `<div class="abs glass" style="left:${x}px;top:${y}px;width:${w}px;padding:16px 18px;border-radius:22px;transform:rotate(${rot}deg);z-index:7;display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:center">
+      <span style="width:50px;height:50px;border-radius:15px;background:${K.TINT[k][0]};display:grid;place-items:center">${icon(ic, 26, K.TINT[k][1], 2.1)}</span>
+      <div><span style="display:block;font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:${C.muted}">${label}</span>
+      <b style="display:block;font-family:Fraunces,serif;font-size:31px;line-height:1.1;letter-spacing:-.5px;white-space:nowrap">${big}</b><span style="display:block;font-size:14.5px;color:${C.muted}">${sub}</span></div></div>`;
+    return D.room(W, H, deskY) +
+      `<div class="abs" style="left:0;right:0;top:46px;text-align:center;z-index:5"><span style="display:inline-flex;align-items:center;gap:16px;font-size:17px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:${C.roseInk}">
+        <i style="width:70px;height:1.5px;background:${C.roseInk};opacity:.5"></i><img src="${K.LOGO}" style="width:30px" alt="">QuietWinsMoney<i style="width:70px;height:1.5px;background:${C.roseInk};opacity:.5"></i></span></div>
+      <h1 class="abs" style="left:0;right:0;top:96px;text-align:center;font-size:82px;z-index:5;letter-spacing:-2px">Know what’s safe to spend,</h1>
+      <div class="abs script" style="left:0;right:0;top:168px;text-align:center;font-size:132px;line-height:1;color:${C.rose};z-index:5;transform:rotate(-2deg)">every single day</div>
+      <svg class="abs" style="left:560px;top:292px;z-index:5" width="420" height="30" viewBox="0 0 420 30"><path d="M6 20 C 120 4, 280 4, 414 14" stroke="${C.rose}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/></svg>` +
+      D.plant(1320, 880, 0.92) +
+      D.contact(250, 880, 1000, 60, 0.38) + L.html +
+      D.contact(1080, 950, 260, 40, 0.4) + P.html +
+      D.mug(150, 960, 0.95) + D.notebooks(20, 1035, 250) +
+      stat(190, 455, 262, 'wallet', 0, 'Left until payday', '$1,114.47', 'about $139 a day', -4) +
+      stat(1075, 318, 255, 'target', 3, 'Debt-free date', 'Apr 2030', '41 months to go', 4) +
+      `<div class="hand" style="left:40px;top:330px;width:250px;transform:rotate(-8deg);z-index:8;font-size:42px">less stress,<br>more quiet wins ♡</div>` +
+      `<div class="hand" style="left:1285px;top:222px;width:200px;transform:rotate(7deg);z-index:8;font-size:34px;text-align:center">made for<br>busy brains</div>` +
+      badge(1300, 36, 168, 'Try the', 'Free<br>demo', 'before you buy', 10) +
+      `<div class="abs" style="left:0;right:0;top:1048px;display:flex;justify-content:center;gap:14px;z-index:9">` +
+      [['devices', 'Phone + computer', 0], ['offline', 'Works offline', 1], ['tag', 'Pay once, no subscription', 2], ['lock', 'No bank login', 3]].map(([ic, t, k]) => `<span class="chip glass" style="font-size:19px;padding:11px 18px"><span style="display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:${K.TINT[k][0]}">${icon(ic, 19, K.TINT[k][1], 2.2)}</span>${t}</span>`).join('') + '</div>';
   }],
 
   ['02-safe-to-spend', (S) => {
@@ -218,8 +229,9 @@ const PHOTOS = [
     const T = tablet(S['tablet-home'], 80, 370, 620, { z: 1, rot: -2 });
     const L = laptop(S['laptop-calendar'], 760, 340, 660, { z: 1 });
     const P = phone(S['phone-home'], 600, 450, 230, { z: 3 });
-    return logo() + head(80, 130, 1340, 'Works everywhere', 'Phone, tablet <em>or computer</em>.', 'iPhone, Android, iPad, Chromebook, Mac, Windows. No app store needed.', 62) +
-      floor(60, 780, 1400, 100) + T.html + L.html + P.html +
+    return D.room(W, H, 700) + logo() + head(80, 130, 1340, 'Works everywhere', 'Phone, tablet <em>or computer</em>.', 'iPhone, Android, iPad, Chromebook, Mac, Windows. No app store needed.', 62) +
+      D.contact(60, 790, 680, 50, 0.4) + D.contact(700, 790, 780, 50, 0.4) + D.contact(580, 930, 280, 40, 0.45) + T.html + L.html + P.html +
+      `<div class="hand" style="left:1180px;top:200px;width:280px;transform:rotate(6deg);z-index:8;text-align:center">your data stays<br>on your device ♡</div>` +
       strip(80, 960, 1340, [['user', 'No account', 'No sign-up, no password'], ['bank', 'No bank login', 'You type what you want'], ['offline', 'Works offline', 'Use it with no signal'], ['shield', 'Private', 'Data stays on your device']]);
   }],
 

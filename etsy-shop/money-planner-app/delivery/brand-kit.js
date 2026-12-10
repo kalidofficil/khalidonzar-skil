@@ -11,6 +11,7 @@ const { Icons } = require('../src/icons.js');
 const ROOT = path.join(__dirname, '..');
 const b64 = (f) => fs.readFileSync(f).toString('base64');
 const font = (f) => `url(data:font/woff2;base64,${b64(path.join(ROOT, 'src', 'fonts', f))}) format('woff2')`;
+const dfont = (f) => `url(data:font/woff2;base64,${b64(path.join(__dirname, 'fonts', f))}) format('woff2')`; // Allura + Caveat (SIL OFL)
 const LOGO = 'data:image/svg+xml;base64,' + b64(path.join(ROOT, 'src', 'icons', 'logo-mark-only.svg'));
 // A few extra line icons for the listing (same 24px grid and stroke style as the app's icons).
 const EXTRA = {
@@ -45,6 +46,8 @@ const CSS = (W, H) => `
 @font-face { font-family: Inter; font-weight: 700; src: ${font('inter-latin-700-normal.woff2')}; }
 @font-face { font-family: Fraunces; font-weight: 600; src: ${font('fraunces-latin-600-normal.woff2')}; }
 @font-face { font-family: Fraunces; font-weight: 600; font-style: italic; src: ${font('fraunces-latin-600-italic.woff2')}; }
+@font-face { font-family: Script; src: ${dfont('allura-400.woff2')}; }
+@font-face { font-family: Hand; font-weight: 600; src: ${dfont('caveat-600.woff2')}; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: ${W}px; height: ${H}px; overflow: hidden; }
 body { font-family: Inter, sans-serif; color: ${C.ink}; background: ${C.bg}; position: relative; -webkit-font-smoothing: antialiased; }
@@ -96,7 +99,9 @@ h1 em, h2 em, h3 em { color: ${C.rose}; }
 .badge small { display: block; font-size: 15px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; opacity: .92; }
 .badge strong { display: block; font-family: Fraunces, serif; font-size: 44px; line-height: .95; margin: 4px 0; }
 /* hand note */
-.hand { position: absolute; font-family: Fraunces, serif; font-style: italic; color: ${C.roseInk}; font-size: 30px; line-height: 1.15; }
+.hand { position: absolute; font-family: Hand, cursive; font-weight: 600; color: ${C.roseInk}; font-size: 40px; line-height: 1.05; }
+.script { font-family: Script, cursive; font-weight: 400; letter-spacing: 0; }
+.glass { background: rgba(255,255,255,.66); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1.5px solid rgba(255,255,255,.85); box-shadow: 0 24px 50px -18px rgba(70,35,40,.35); }
 .card { background: #fff; border: 1.5px solid ${C.line}; border-radius: 28px; box-shadow: 0 22px 44px -18px rgba(46,31,42,.22); }
 .chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 99px; font-size: 17px; font-weight: 700; }
 `;
