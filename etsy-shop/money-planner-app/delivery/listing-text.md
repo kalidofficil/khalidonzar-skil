@@ -5,13 +5,35 @@ Read it once and change any words you want to say your own way. Keep the facts t
 
 ---
 
-## 1. Photos (in this order)
+## 1. Photos and video (in this order)
 
-Upload the 10 files in `listing-photos/`, 01 first (01 is the thumbnail people see in search).
-Each is 3000 x 2250 (4:3), JPG, under 1 MB.
+Upload the 14 files in `listing-photos/`, 01 first (01 is the thumbnail people see in search).
+Each is 3000 x 2250 (4:3), JPG. Etsy takes up to 20 photos. If your form only allows 10, use
+01, 02, 03, 04, 05, 07, 10, 12, 13, 14.
 
 | # | File | What it shows |
 |---|---|---|
+| 1 | `01-cover.jpg` | Laptop + phone, "safe to spend", free demo badge, 4 key promises |
+| 2 | `02-safe-to-spend.jpg` | Home screen explained with 5 callouts |
+| 3 | `03-add-a-spend.jpg` | 3 steps: tap, type + category, numbers update |
+| 4 | `04-twelve-tools.jpg` | All 12 tools in one grid |
+| 5 | `05-bills-calendar.jpg` | Tick bills paid, paydays + due dates calendar, subscriptions |
+| 6 | `06-monthly-budget.jpg` | Laptop + zoom: plan vs real, envelopes |
+| 7 | `07-debt-payoff.jpg` | Debt-free date, snowball or avalanche, payoff order |
+| 8 | `08-savings-goals.jpg` | Sinking funds, save per payday, life goals |
+| 9 | `09-reports.jpg` | Year in review: month by month, quiet wins |
+| 10 | `10-adhd-friendly.jpg` | 6 design choices for busy brains, one next step |
+| 11 | `11-make-it-yours.jpg` | 5 themes + dark mode + your own colour |
+| 12 | `12-every-device.jpg` | Phone, tablet, computer; no account, no bank login, offline, private |
+| 13 | `13-what-you-get.jpg` | The 3 files + how to start in 3 steps |
+| 14 | `14-free-demo.jpg` | Free demo address |
+
+**Listing video:** upload `listing-videos/etsy-listing-video.mp4` in the Video box
+(15 seconds, 1440 x 1080, no sound, as Etsy asks).
+`listing-videos/social-vertical-video.mp4` (20 s, 1080 x 1920) is for Instagram Reels,
+TikTok and Pinterest. Etsy does not need it.
+
+---|---|---|
 | 1 | `01-cover.jpg` | Laptop + phone, "Budget Planner App", phone + computer, offline, no subscription |
 | 2 | `02-what-you-get.jpg` | The app, START HERE guide, picture guide, offline HTML copy |
 | 3 | `03-safe-to-spend.jpg` | Left until payday, one next step, add a purchase |

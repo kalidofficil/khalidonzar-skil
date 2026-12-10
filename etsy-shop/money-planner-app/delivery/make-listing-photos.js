@@ -2,340 +2,322 @@
  * delivery/make-listing-photos.js — makes the Etsy listing photos from the real app.
  *
  *   node build.js                       (first)
- *   node delivery/make-listing-photos.js
+ *   node delivery/make-listing-photos.js            (all photos)
+ *   node delivery/make-listing-photos.js 03 07      (only some)
  *
- * Output: listing-photos/01-cover.jpg ... 10-try-the-demo.jpg  (3000 x 2250, 4:3)
- * The phone and laptop frames are drawn here in plain CSS (no outside mockups).
+ * Output: listing-photos/01-cover.jpg ... 14-free-demo.jpg  (3000 x 2250, 4:3)
+ * Every screen is a real screenshot of the app with its example data. Device frames,
+ * callouts, badges and decorations are drawn in CSS by delivery/brand-kit.js.
+ * Set SHOTS_CACHE=/some/file.json to reuse screenshots between runs while designing.
  */
 'use strict';
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
-const http = require('http');
 const { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
+const { serve, capture, ROOT, APP_DIR } = require('./app-shots.js');
+const K = require('./brand-kit.js');
+const { C, icon, phone, laptop, tablet, callout, lines, strip, badge, ring, zoom, logo, leaf, coin, sparkle, arrow, floor, page } = K;
 
-const ROOT = path.join(__dirname, '..');
-const APP_DIR = path.join(ROOT, 'app-full');
 const OUT = path.join(ROOT, 'listing-photos');
-const buildJs = fs.readFileSync(path.join(ROOT, 'build.js'), 'utf8');
+const W = 1500, H = 1125;
 const DEMO_URL = 'quietwinsmoney-demo.netlify.app';
 
-const b64 = (f) => fs.readFileSync(f).toString('base64');
-const font = (f) => `url(data:font/woff2;base64,${b64(path.join(ROOT, 'src', 'fonts', f))}) format('woff2')`;
-const LOGO = 'data:image/svg+xml;base64,' + b64(path.join(ROOT, 'src', 'icons', 'logo-mark-only.svg'));
-const png = (buf) => 'data:image/png;base64,' + buf.toString('base64');
+// Callout card + where its connector line starts. Callout cards are about 96px tall.
+function co(x, y, w, ic, title, text, t, side = 'right') {
+  const html = callout(x, y, w, ic, title, text, t);
+  const a = side === 'right' ? { x: x + w - 6, y: y + 48 } : side === 'left' ? { x: x + 6, y: y + 48 } : side === 'top' ? { x: x + w / 2, y: y + 6 } : { x: x + w / 2, y: y + 90 };
+  return { html, a };
+}
+const link = (c, p, bend) => [c.a.x, c.a.y, p.x, p.y, bend];
+// Pin: a point just left (or right) of a part of the screen, in the card's padding, so no text is covered.
+const pinL = (D, m, gap = 13) => { const r = D.rect(m); return { x: r.x - gap * (D.sc || 1), y: r.y + r.h / 2 }; };
+const pinR = (D, m, gap = 13) => { const r = D.rect(m); return { x: r.x + r.w + gap * (D.sc || 1), y: r.y + r.h / 2 }; };
+const clip = (r, max, maxH = 9999) => ({ x: r.x, y: r.y, w: r.w, h: Math.min(r.h, max - r.y - 4, maxH) });
+const tap = (p, size = 70) => `<div class="abs" style="left:${p.x - size / 2}px;top:${p.y - size / 2}px;width:${size}px;height:${size}px;z-index:7">
+  <i class="abs" style="inset:0;border-radius:50%;background:rgba(255,255,255,.28);border:3px solid rgba(255,255,255,.95);box-shadow:0 0 0 3px rgba(163,80,107,.55),0 8px 20px rgba(46,31,42,.25)"></i></div>`;
+const head = (x, y, w, kick, title, lead, size = 74, align = 'left') =>
+  `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;text-align:${align};z-index:4">
+    ${kick ? `<div class="kicker" style="margin-bottom:22px"><i></i>${kick}</div>` : ''}
+    <h2 style="font-size:${size}px">${title}</h2>
+    ${lead ? `<p class="lead" style="margin-top:20px">${lead}</p>` : ''}</div>`;
+const pill = (x, y, txt, ic, t = 0, extra = '') =>
+  `<div class="abs chip" style="left:${x}px;top:${y}px;background:#fff;border:1.5px solid ${C.line};box-shadow:0 10px 24px -12px rgba(46,31,42,.25);z-index:6;${extra}"><span style="display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:${K.TINT[t][0]}">${icon(ic, 18, K.TINT[t][1], 2.2)}</span>${txt}</div>`;
+const checkList = (items) => items.map(([t, s]) => `<div style="display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:start;margin-bottom:20px">
+  <span style="width:38px;height:38px;border-radius:50%;background:${C.mint};display:grid;place-items:center">${icon('check', 22, C.mintInk, 2.6)}</span>
+  <div><b style="font-size:23px;display:block;line-height:1.25">${t}</b>${s ? `<span style="font-size:18px;color:${C.muted};line-height:1.35;display:block;margin-top:2px">${s}</span>` : ''}</div></div>`).join('');
 
-// ---- Screenshots of the real app ----------------------------------------------------
-function serve(dir) {
-  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
-  return new Promise((resolve) => {
-    const server = http.createServer((req, res) => {
-      let p = decodeURIComponent(req.url.split('?')[0]);
-      if (p.endsWith('/')) p += 'index.html';
-      const file = path.join(dir, path.normalize(p));
-      if (!file.startsWith(dir)) { res.writeHead(403); return res.end(); }
-      fs.readFile(file, (err, data) => {
-        if (err) { res.writeHead(404); return res.end(); }
-        res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream' });
-        res.end(data);
-      });
-    });
-    server.listen(0, '127.0.0.1', () => resolve(server));
-  });
+// ---- The photos ------------------------------------------------------------------
+const PHOTOS = [
+  ['01-cover', (S) => {
+    const L = laptop(S['laptop-home'], 790, 240, 640, { z: 1 });
+    const P = phone(S['phone-home'], 690, 345, 270, { z: 3 });
+    return logo() +
+      `<div class="abs" style="left:80px;top:150px;width:640px;z-index:4">
+        <div class="kicker"><i></i>Budget planner app</div>
+        <h1 style="font-size:90px;margin-top:26px">Know what’s <em>safe to spend</em>, every day.</h1>
+        <p class="lead" style="margin-top:26px;width:560px">A calm, ADHD-friendly money app for your paycheck, bills, debt and savings. On your phone and your computer.</p>
+      </div>` +
+      pill(80, 760, 'Pay once · no subscription', 'tag', 2) + pill(400, 760, 'Works offline', 'offline', 1) +
+      pill(80, 822, 'No bank login', 'lock', 3) + pill(290, 822, 'Instant download', 'download', 4) +
+      floor(760, 650, 760, 90) + floor(660, 880, 340, 70) + L.html + P.html +
+      badge(1250, 70, 200, 'Try the', 'Free<br>demo', 'before you buy', -10) +
+      sparkle(1210, 300, 34) + sparkle(1460, 330, 22, C.mintInk) + leaf(1380, 760, 130, 18) + coin(615, 905, 64, -14) +
+      strip(80, 965, 1340, [['devices', 'Phone + computer', 'One app on every screen'], ['brain', 'ADHD friendly', 'One clear next step'], ['shield', 'Private', 'Your data stays with you'], ['infinity', 'Yours to keep', 'No monthly fees, ever']]);
+  }],
+
+  ['02-safe-to-spend', (S) => {
+    const P = phone(S['phone-home'], 560, 150, 380, { z: 3 });
+    const c1 = co(80, 470, 400, 'wallet', 'Left until payday', 'Your real safe-to-spend. It updates the moment you add a spend.', 0, 'right');
+    const c2 = co(80, 640, 400, 'clock', 'A daily amount', 'About $139 a day: no more guessing at the checkout.', 1, 'right');
+    const c3 = co(1020, 175, 400, 'plus', 'Add a spend in 2 taps', 'The big button is always right there.', 2, 'left');
+    const c4 = co(1020, 470, 400, 'bills', 'What’s coming up', 'Next bill and next payday, without digging.', 3, 'left');
+    const c5 = co(1020, 800, 400, 'home', 'One tap to everything', 'Spending, Budget, Bills and 9 more tools.', 4, 'left');
+    const add = P.rect('add');
+    return logo() + head(80, 150, 440, 'Home screen', 'Open it. <em>Know</em> in one second.', '', 66) +
+      floor(530, 900, 440, 80) + P.html + ring(add, 5, 26) + c1.html + c2.html + c3.html + c4.html + c5.html +
+      lines(W, H, [link(c1, pinL(P, 'hero'), -0.12), link(c2, pinL(P, 'perday'), 0.12), link(c3, { x: add.x + add.w + 5, y: add.y + add.h / 2 }, 0.15), link(c4, pinR(P, 'next'), -0.12), link(c5, P.pt('nav', 0.9, 0.0), 0.12)]) +
+      `<div class="hand" style="left:84px;top:860px;width:440px;z-index:6">No spreadsheets.<br>No formulas.<br>Just open it.</div>` +
+      leaf(1360, 980, 120, -12) + sparkle(470, 120, 26) + coin(1400, 80, 54, 12) + coin(430, 1000, 60, 8);
+  }],
+
+  ['03-add-a-spend', (S) => {
+    const xs = [140, 585, 1030], y = 300, w = 330;
+    const ps = [phone(S['phone-home'], xs[0], y, w), phone(S['phone-add'], xs[1], y, w), phone(S['phone-added'], xs[2], y, w)];
+    const caps = [['Tap “Add expense”', 'From the home screen, any time.'], ['Type it, pick a category', '$6.40, Groceries. That’s it.'], ['Done. Numbers update', 'Your safe-to-spend drops right away.']];
+    return logo() + head(250, 120, 1000, '', 'Track a spend in <em>three taps</em>.', 'No receipts to file. No math. Your money left updates on its own.', 66, 'center') +
+      ps.map((p, i) => floor(xs[i] - 20, y + p.h - 40, w + 40, 70) + p.html + `<div class="num-badge" style="left:${xs[i] - 24}px;top:${y - 24}px;z-index:8">${i + 1}</div>`).join('') +
+      tap(ps[0].pt('add', 0.62, 0.55)) + tap(ps[1].pt('cats', 0.5, 0.115)) +
+      arrow(480, 560, 100, 60, 'M5 40 C 35 0, 70 0, 95 30 M78 28 L95 30 L96 12') +
+      arrow(925, 560, 100, 60, 'M5 40 C 35 0, 70 0, 95 30 M78 28 L95 30 L96 12') +
+      caps.map(([t, s], i) => `<div class="abs card" style="left:${xs[i] - 10}px;top:1020px;width:${w + 20}px;padding:14px 20px;text-align:center;z-index:6"><b style="font-size:21px;display:block">${t}</b><span style="font-size:16px;color:${C.muted}">${s}</span></div>`).join('') +
+      `<div class="abs" style="left:${ps[2].pt('hero', 1, 0).x - 10}px;top:${ps[2].pt('hero', 1, 0).y - 46}px;z-index:8" ><span class="chip" style="background:${C.mint};color:${C.mintInk}">${icon('check', 16, C.mintInk, 2.6)}Updated</span></div>` +
+      sparkle(1380, 240, 30) + leaf(40, 900, 110, -20);
+  }],
+
+  ['04-twelve-tools', (S) => {
+    const tools = [['home', 'Safe to spend', 'What’s left until payday'], ['receipt', 'Spending tracker', 'Log a spend in seconds'], ['income', 'Paycheck planner', 'Plan every paycheck'],
+      ['budget', 'Monthly budget', 'Envelopes + plan vs real'], ['bills', 'Bill tracker', 'Tick bills off as paid'], ['repeat', 'Subscriptions', 'See the true yearly cost'],
+      ['calendar', 'Money calendar', 'Paydays and due dates'], ['debt', 'Debt payoff', 'Snowball or avalanche'], ['piggy', 'Savings goals', 'Sinking funds with rings'],
+      ['target', 'Life goals', 'Not started → done'], ['chart', 'Reports', 'Month and year in review'], ['palette', 'Themes + backup', 'Colours, dark mode, backups']];
+    const P = phone(S['phone-paycheck'], 1110, 210, 320, { z: 3, rot: 3 });
+    const cw = 310, ch = 168, gx = 20, gy = 18, x0 = 80, y0 = 330;
+    return logo() + head(80, 150, 1000, '', '12 money tools. <em>One calm app.</em>', '', 64) +
+      tools.map(([ic, t, s], i) => {
+        const x = x0 + (i % 3) * (cw + gx), y = y0 + Math.floor(i / 3) * (ch + gy), tt = K.TINT[i % 5];
+        return `<div class="abs card" style="left:${x}px;top:${y}px;width:${cw}px;height:${ch}px;padding:22px 24px;z-index:3">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start"><span style="width:58px;height:58px;border-radius:18px;background:${tt[0]};display:grid;place-items:center">${icon(ic, 30, tt[1], 2)}</span>
+          <span style="font-family:Fraunces,serif;font-size:22px;color:#D9C6C0">${String(i + 1).padStart(2, '0')}</span></div>
+          <b style="display:block;font-size:24px;margin-top:16px">${t}</b><span style="display:block;font-size:17.5px;color:${C.muted};margin-top:4px">${s}</span></div>`;
+      }).join('') +
+      floor(1090, 900, 380, 80) + P.html +
+      `<div class="hand" style="left:1100px;top:1000px;width:360px;text-align:center;z-index:6">all in one place, no tabs to hunt for</div>` +
+      sparkle(1090, 150, 30) + coin(1390, 120, 60, 10);
+  }],
+
+  ['05-bills-calendar', (S) => {
+    const A = phone(S['phone-bills-paid'], 720, 170, 340, { z: 3 });
+    const B = phone(S['phone-calendar'], 1100, 250, 320, { z: 2, rot: 4 });
+    const c1 = co(80, 470, 520, 'check', 'Tick it paid', 'One tap marks a bill paid and your numbers update.', 1, 'right');
+    const c2 = co(80, 600, 520, 'calendar', 'Paydays + bills on one calendar', 'See which week is tight before it arrives.', 3, 'right');
+    const c3 = co(80, 730, 520, 'repeat', 'Subscriptions, added up', 'See what they really cost you in a year.', 2, 'right');
+    const ck = A.rect('check');
+    return logo() + head(80, 140, 600, 'Bill tracker + calendar', 'Never miss a <em>due date</em> again.', 'Every bill, every payday, in one calm list.', 70) +
+      floor(700, 910, 760, 90) + A.html + B.html + ring(ck, 5, 30) + c1.html + c2.html + c3.html +
+      lines(W, H, [link(c1, { x: ck.x - 5, y: ck.y + ck.h / 2 }, -0.15)]) +
+      `<div class="hand" style="left:84px;top:900px;width:560px;z-index:6">Paid bills get a green tick, so you see what’s done at a glance.</div>` +
+      leaf(20, 990, 110, -10) + sparkle(640, 140, 28) + coin(1400, 140, 56);
+  }],
+
+  ['06-monthly-budget', (S) => {
+    const sh = S['laptop-budget'];
+    const L = laptop(sh, 70, 500, 820, { z: 1 });
+    const pr = clip(sh.marks.planCard, 900), en = clip(sh.marks.envCard, 900);
+    const Z1 = zoom(sh, pr, 960, 130, 470, 'chart', 'Plan vs real', 'Bars show where you’re over, at a glance.', 3);
+    const Z2 = zoom(sh, en, 960, 150 + Z1.h + 24, 470, 'wallet', 'Envelopes', 'Give every dollar a job. See what’s left.', 0);
+    const r1 = L.rect(pr), r2 = L.rect(en), r3 = L.rect('tiles'), r4 = L.rect('tileLeft');
+    const tiles = { x: r3.x, y: r3.y, w: r4.x + r4.w - r3.x, h: r3.h };
+    return logo() + head(80, 135, 820, 'Monthly budget', 'A budget that <em>actually adds up</em>.', 'Money in, spent and left at the top. Envelopes, notes, and leftover money that can roll into next month.', 54) +
+      floor(30, 1010, 900, 80) + L.html + ring(r1, 3, 10) + ring(r2, 3, 10) + ring(tiles, 3, 10) + Z1.html + Z2.html +
+      lines(W, H, [[Z1.left.x, Z1.left.y, r1.x + r1.w + 3, r1.y + r1.h / 2, 0.12], [Z2.left.x, Z2.left.y, r2.x + r2.w * 0.7, r2.y + r2.h + 3, -0.2]]) +
+      sparkle(920, 470, 24) + leaf(1400, 1000, 100, 10);
+  }],
+
+  ['07-debt-payoff', (S) => {
+    const sh = S['laptop-debt'];
+    const L = laptop(sh, 70, 500, 820, { z: 1 });
+    const pl = clip(sh.marks.planCard, 900), od = clip(sh.marks.orderCard, 900, 300);
+    const Z1 = zoom(sh, pl, 960, 130, 470, 'repeat', 'Snowball or avalanche', 'Pick a method. See how your total falls.', 3);
+    const Z2 = zoom(sh, od, 960, 150 + Z1.h + 24, 470, 'check', 'A clear payoff order', 'Tap “Paid” each month. Bars fill up.', 1);
+    const r1 = L.rect(pl), r2 = L.rect(od), rf = L.rect('freeTile');
+    return logo() + head(80, 135, 820, 'Debt payoff planner', 'See your <em>debt-free date</em>.', 'Add your cards and loans once. The plan tells you what to pay first, and the month you’ll be free.', 64) +
+      floor(30, 1010, 900, 80) + L.html + ring(r1, 3, 10) + ring(r2, 3, 10) + ring(rf, 4, 12) + Z1.html + Z2.html +
+      `<div class="abs" style="left:${rf.x + rf.w / 2 - 210}px;top:405px;z-index:7"><span class="chip" style="background:${C.rose};color:#fff;font-size:19px;padding:10px 16px;box-shadow:0 12px 26px -10px rgba(126,53,80,.6)">${icon('target', 20, '#fff', 2.2)}Your debt-free month</span></div>` +
+      lines(W, H, [[Z1.left.x, Z1.left.y, r1.x + r1.w + 3, r1.y + r1.h / 2, 0.15], [Z2.left.x, Z2.left.y, r2.x + r2.w + 3, r2.y + r2.h * 0.6, -0.12], [rf.x + rf.w / 2 - 40, 455, rf.x + rf.w / 2, rf.y - 4, -0.25]]) +
+      sparkle(920, 440, 24);
+  }],
+
+  ['08-savings-goals', (S) => {
+    const A = phone(S['phone-savings'], 640, 170, 350, { z: 3 });
+    const B = phone(S['phone-goals'], 1060, 250, 320, { z: 2, rot: 4 });
+    return logo() + head(80, 140, 520, 'Savings + goals', 'Watch your savings <em>grow</em>.', '', 70) +
+      `<div class="abs" style="left:80px;top:410px;width:500px;z-index:4">${checkList([
+        ['Sinking funds with progress rings', 'Holidays, car repairs, a safety net, anything.'],
+        ['Know what to save each payday', 'The app works out the amount for each goal.'],
+        ['Life goals you can tick off', 'Not started → In progress → Done.'],
+        ['Every win counted, quietly', 'No-spend days, bills paid, goals done.']])}</div>` +
+      floor(620, 930, 800, 90) + A.html + B.html +
+      lines(W, H, [[545, 518, pinL(A, 'each').x, pinL(A, 'each').y, -0.25]]) +
+      `<div class="hand" style="left:84px;top:900px;width:480px;z-index:6">Small steps, every payday. They add up.</div>` +
+      coin(520, 980, 70, -10) + coin(470, 1040, 52, 12) + leaf(1380, 90, 110, 8) + sparkle(1010, 140, 28);
+  }],
+
+  ['09-reports', (S) => {
+    const sh = S['laptop-year'];
+    const L = laptop(sh, 70, 500, 820, { z: 1 });
+    const mo = clip(sh.marks.monthCard, 900, 450), wi = clip(sh.marks.winsCard, 900);
+    const Z1 = zoom(sh, mo, 960, 130, 470, 'chart', 'Month by month', 'Money in vs spent, all year.', 1);
+    const Z2 = zoom(sh, wi, 960, 150 + Z1.h + 24, 470, 'sparkle', 'Your quiet wins', 'No-spend days, bills paid, goals reached.', 2);
+    const r1 = L.rect(mo), r2 = L.rect(wi);
+    return logo() + head(80, 135, 820, 'Reports', 'See where your money <em>really goes</em>.', 'Plain-words insights each month, and a full year in review with your totals.', 62) +
+      floor(30, 1010, 900, 80) + L.html + ring(r1, 3, 10) + ring(r2, 3, 10) + Z1.html + Z2.html +
+      lines(W, H, [[Z1.left.x, Z1.left.y, r1.x + r1.w + 3, r1.y + r1.h * 0.4, 0.12], [Z2.left.x, Z2.left.y, r2.x + r2.w + 3, r2.y + r2.h / 2, -0.12]]) +
+      sparkle(920, 470, 24) + leaf(1400, 1000, 100, 10);
+  }],
+
+  ['10-adhd-friendly', (S) => {
+    const P = phone(S['phone-home-next'], 1040, 160, 380, { z: 3 });
+    const pts = [['brain', 'One next step', 'Home always shows the one thing to do now.'], ['tap', 'Two taps to log', 'Fast enough to do it before you forget.'],
+      ['wallet', 'Big, clear numbers', 'Safe-to-spend first. Details only when you want them.'], ['undo', 'Undo, no stress', 'Tapped the wrong thing? Undo it.'],
+      ['palette', 'Calm, not cluttered', 'Soft colours, plain words, no walls of cells.'], ['sparkle', 'Try it with example data', 'Explore first, set up your own when ready.']];
+    const nx = P.rect('next');
+    return logo() + head(80, 150, 960, 'Designed for ADHD brains', 'Simple enough for <em>busy brains</em>.', '', 62) +
+      pts.map(([ic, t, s], i) => {
+        const x = 80 + (i % 2) * 450, y = 330 + Math.floor(i / 2) * 210, tt = K.TINT[i % 5];
+        return `<div class="abs" style="left:${x}px;top:${y}px;width:410px;z-index:4"><span style="width:62px;height:62px;border-radius:20px;background:${tt[0]};display:grid;place-items:center;margin-bottom:14px">${icon(ic, 32, tt[1], 2)}</span><b style="font-size:25px;display:block">${t}</b><span style="font-size:18.5px;color:${C.muted};display:block;margin-top:4px;line-height:1.4">${s}</span></div>`;
+      }).join('') +
+      floor(1010, 960, 440, 80) + P.html + ring(nx, 4, 22) +
+      `<div class="hand" style="left:84px;top:990px;width:860px;z-index:6">Less thinking about money. More quiet wins.</div>` +
+      sparkle(980, 120, 28) + leaf(1380, 990, 110, 14);
+  }],
+
+  ['11-make-it-yours', (S) => {
+    const set = [['phone-lavender', 70, 300, 270, -9, 'Lavender', 3], ['phone-sage', 320, 250, 300, -5, 'Sage', 1], ['phone-home', 590, 210, 330, 0, 'Rose', 0], ['phone-ocean', 890, 250, 300, 5, 'Ocean', 4], ['phone-dark', 1160, 300, 270, 9, 'Dark mode', 2]];
+    const z = [1, 2, 4, 2, 1];
+    return logo() + head(250, 60, 1000, '', 'Make it <em>yours</em>.', 'Five calm colour themes, a dark mode, or pick any colour you like.', 66, 'center') +
+      floor(80, 900, 1340, 110) +
+      set.map(([k, x, y, w, r], i) => phone(S[k], x, y, w, { rot: r, z: z[i], dark: k === 'phone-dark' }).html).join('') +
+      `<div class="abs" style="left:0;right:0;top:1030px;display:flex;justify-content:center;gap:16px;z-index:6">` +
+      set.map(([, , , , , n, t]) => `<span class="chip" style="background:#fff;border:1.5px solid ${C.line};box-shadow:0 10px 24px -12px rgba(46,31,42,.25)"><i style="width:18px;height:18px;border-radius:50%;background:${n === 'Dark mode' ? '#2A1E24' : K.TINT[t][1]}"></i>${n}</span>`).join('') +
+      `<span class="chip" style="background:#fff;border:1.5px dashed ${C.rose};color:${C.roseInk}">${icon('palette', 18, C.roseInk, 2)}Your own colour</span></div>` +
+      sparkle(1300, 150, 30) + sparkle(160, 170, 22, C.mintInk);
+  }],
+
+  ['12-every-device', (S) => {
+    const T = tablet(S['tablet-home'], 80, 370, 620, { z: 1, rot: -2 });
+    const L = laptop(S['laptop-calendar'], 760, 340, 660, { z: 1 });
+    const P = phone(S['phone-home'], 600, 450, 230, { z: 3 });
+    return logo() + head(80, 130, 1340, 'Works everywhere', 'Phone, tablet <em>or computer</em>.', 'iPhone, Android, iPad, Chromebook, Mac, Windows. No app store needed.', 62) +
+      floor(60, 780, 1400, 100) + T.html + L.html + P.html +
+      strip(80, 960, 1340, [['user', 'No account', 'No sign-up, no password'], ['bank', 'No bank login', 'You type what you want'], ['offline', 'Works offline', 'Use it with no signal'], ['shield', 'Private', 'Data stays on your device']]);
+  }],
+
+  ['13-what-you-get', (S) => {
+    const [start, guide1, guide2] = S.pdf;
+    const paper = (src, x, y, w, r, z) => `<img class="abs" src="${src}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);border-radius:10px;box-shadow:0 30px 60px -20px rgba(46,31,42,.40),0 2px 6px rgba(46,31,42,.08);z-index:${z}">`;
+    const P = phone(S['phone-welcome'], 1110, 330, 300, { z: 4 });
+    const steps = [['Download from Etsy', 'Open the START HERE PDF.'], ['Tap the link or scan the QR', 'Your app opens in the browser.'], ['Add it to your home screen', 'Now it opens like any other app.']];
+    return logo() + head(80, 130, 1340, 'Instant download', 'What you get, and <em>how to start</em>.', '', 66) +
+      floor(80, 900, 620, 90) +
+      paper(guide2, 330, 330, 360, 6, 1) + paper(guide1, 230, 320, 360, 2, 2) + paper(start, 80, 300, 380, -4, 3) +
+      `<div class="abs" style="left:80px;top:830px;width:640px;z-index:5">${checkList([
+        ['START HERE guide', 'Your app link + QR code, and 3 easy steps.'],
+        ['Illustrated user guide', 'Every screen explained, plus a short FAQ.'],
+        ['Offline app file', 'A copy that runs with no internet at all.']])}</div>` +
+      steps.map(([t, s], i) => `<div class="abs" style="left:770px;top:${360 + i * 170}px;width:320px;z-index:5"><div class="num-badge" style="position:relative;margin-bottom:12px">${i + 1}</div><b style="font-size:24px;display:block">${t}</b><span style="font-size:18px;color:${C.muted}">${s}</span></div>`).join('') +
+      floor(1090, 960, 340, 70) + P.html +
+      `<div class="hand" style="left:770px;top:880px;width:320px;z-index:6">Ready to use in about two minutes.</div>` +
+      sparkle(1420, 250, 26) + leaf(1390, 960, 110, 12);
+  }],
+
+  ['14-free-demo', (S) => {
+    const P = phone(S['phone-demo'], 1010, 150, 380, { z: 3 });
+    return logo() + `<div class="abs" style="left:80px;top:180px;width:860px;z-index:4">
+        <div class="kicker"><i></i>Free live demo</div>
+        <h1 style="font-size:96px;margin-top:26px">Try it <em>free</em> before you buy.</h1>
+        <p class="lead" style="margin-top:26px;width:760px">Open the demo on your phone or computer, play with the example data, and see if it fits your brain.</p></div>` +
+      `<div class="abs card" style="left:80px;top:620px;width:860px;padding:26px 30px;display:grid;grid-template-columns:74px 1fr;gap:22px;align-items:center;z-index:5">
+        <span style="width:74px;height:74px;border-radius:22px;background:${C.roseSoft};display:grid;place-items:center">${icon('search', 38, C.roseInk, 2)}</span>
+        <div><span style="font-size:18px;color:${C.muted};font-weight:600;letter-spacing:1.5px;text-transform:uppercase">Type this in your browser</span>
+        <b style="display:block;font-size:40px;letter-spacing:-.5px;margin-top:4px;color:${C.roseInk};white-space:nowrap">${DEMO_URL}</b></div></div>` +
+      `<div class="abs" style="left:80px;top:830px;width:860px;display:flex;gap:16px;flex-wrap:wrap;z-index:5">` +
+      [['user', 'No sign-up', 0], ['repeat', '15 free changes', 3], ['lock', 'Nothing is saved', 4]].map(([ic, t, k]) => `<span class="chip" style="background:#fff;border:1.5px solid ${C.line};font-size:19px;padding:12px 18px"><span style="display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:${K.TINT[k][0]}">${icon(ic, 20, K.TINT[k][1], 2.2)}</span>${t}</span>`).join('') + `</div>` +
+      `<div class="hand" style="left:84px;top:950px;width:820px;z-index:6">Like it? The full version keeps your data and has no limits.</div>` +
+      floor(980, 960, 440, 80) + P.html + badge(1300, 830, 170, 'Live', 'Demo', 'free to try', 10) +
+      sparkle(960, 140, 28) + coin(940, 900, 66, -10);
+  }]
+];
+
+// ---- Build ---------------------------------------------------------------------------
+async function demoShot(browser) {
+  const server = await serve(path.join(ROOT, 'app-demo'));
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+  const pg = await ctx.newPage();
+  await pg.goto('http://127.0.0.1:' + server.address().port + '/');
+  await pg.evaluate(() => localStorage.setItem('qwm-money-demo-welcomed', '1'));
+  await pg.reload();
+  await pg.waitForTimeout(500);
+  await pg.evaluate(() => { const t = document.getElementById('toast'); if (t) t.hidden = true; const d = document.querySelector('dialog[open]'); if (d) d.close(); });
+  await pg.waitForTimeout(200);
+  const buf = await pg.screenshot();
+  await ctx.close();
+  server.close();
+  return { src: 'data:image/png;base64,' + buf.toString('base64'), w: 390, h: 800, marks: {} };
 }
 
-async function shots(browser, base) {
-  const out = {};
-  const errors = [];
-  async function device(name, opts, list) {
-    const ctx = await browser.newContext(opts);
-    const page = await ctx.newPage();
-    page.on('pageerror', (e) => errors.push(name + ': ' + e.message));
-    await page.goto(base);
-    await page.click('#welcome [data-action=load-example]');
-    await page.waitForTimeout(300);
-    // Photos show the app as a buyer sees it, without the "example data" bar.
-    await page.evaluate(() => {
-      const k = 'qwm-money-planner-v1';
-      const d = JSON.parse(localStorage.getItem(k));
-      d.isExample = false;
-      localStorage.setItem(k, JSON.stringify(d));
-    });
-    for (const s of list) {
-      if (s.settings) {
-        await page.evaluate((st) => {
-          const k = 'qwm-money-planner-v1';
-          const d = JSON.parse(localStorage.getItem(k));
-          Object.assign(d.settings, st);
-          localStorage.setItem(k, JSON.stringify(d));
-        }, s.settings);
-      }
-      await page.goto(base + '#' + s.route);
-      await page.reload();
-      await page.waitForTimeout(350);
-      if (s.click) { await page.click(s.click); await page.waitForTimeout(350); }
-      if (s.fill) { for (const [sel, v] of s.fill) await page.fill(sel, v); }
-      if (s.scroll) await page.evaluate((y) => window.scrollTo(0, y), s.scroll);
-      await page.evaluate(() => { const t = document.getElementById('toast'); if (t) t.hidden = true; });
-      await page.waitForTimeout(250);
-      out[name + '-' + s.id] = png(await page.screenshot());
-    }
-    await ctx.close();
-  }
-  const phone = { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true };
-  const laptop = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 };
-  await device('phone', phone, [
-    { id: 'home', route: 'home' },
-    { id: 'add', route: 'home', click: 'main [data-action=add-expense]', fill: [['#sheet input[name=amount]', '6.40'], ['#sheet input[name=note]', 'Coffee']] },
-    { id: 'bills', route: 'bills' },
-    { id: 'calendar', route: 'calendar' },
-    { id: 'budget', route: 'budget' },
-    { id: 'debt', route: 'debt' },
-    { id: 'savings', route: 'savings' },
-    { id: 'goals', route: 'goals' },
-    { id: 'reports', route: 'reports' },
-    { id: 'year', route: 'reports', click: 'main [data-action=report-view][data-id=year]' },
-    { id: 'sage', route: 'home', settings: { theme: 'sage' } },
-    { id: 'lavender', route: 'budget', settings: { theme: 'lavender' } },
-    { id: 'dark', route: 'home', settings: { theme: 'rose', dark: true } }
-  ]);
-  await device('laptop', laptop, [
-    { id: 'home', route: 'home' },
-    { id: 'budget', route: 'budget' },
-    { id: 'debt', route: 'debt' },
-    { id: 'year', route: 'reports', click: 'main [data-action=report-view][data-id=year]' },
-    { id: 'calendar', route: 'calendar' }
-  ]);
-  if (errors.length) throw new Error('App errors: ' + errors.join(' | '));
+function pdfPages() {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'qwm-pdf-'));
+  const one = (pdf, pageNo, name) => {
+    execFileSync('pdftoppm', ['-png', '-r', '110', '-f', String(pageNo), '-l', String(pageNo), '-singlefile', path.join(ROOT, 'release', pdf), path.join(tmp, name)]);
+    return 'data:image/png;base64,' + fs.readFileSync(path.join(tmp, name + '.png')).toString('base64');
+  };
+  const out = [one('START-HERE.pdf', 1, 'start'), one('Money-Planner-User-Guide.pdf', 1, 'g1'), one('Money-Planner-User-Guide.pdf', 2, 'g2')];
+  fs.rmSync(tmp, { recursive: true, force: true });
   return out;
 }
 
-// ---- Look ----------------------------------------------------------------------------
-const CSS = `
-@font-face { font-family: Inter; font-weight: 400; src: ${font('inter-latin-400-normal.woff2')}; }
-@font-face { font-family: Inter; font-weight: 600; src: ${font('inter-latin-600-normal.woff2')}; }
-@font-face { font-family: Inter; font-weight: 700; src: ${font('inter-latin-700-normal.woff2')}; }
-@font-face { font-family: Fraunces; font-weight: 600; src: ${font('fraunces-latin-600-normal.woff2')}; }
-@font-face { font-family: Fraunces; font-weight: 600; font-style: italic; src: ${font('fraunces-latin-600-italic.woff2')}; }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 1500px; height: 1125px; overflow: hidden; }
-body { font-family: Inter, sans-serif; color: #2E1F2A; background: #FBF4F2; position: relative; }
-.bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
-.bg i { position: absolute; border-radius: 50%; filter: blur(2px); }
-.scene { position: absolute; inset: 0; z-index: 1; }
-h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -1px; line-height: 1.04; }
-h1 em, h2 em { color: #A3506B; }
-h1 { font-size: 104px; }
-h2 { font-size: 78px; }
-.kicker { font-size: 22px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #7E3550; }
-.lead { font-size: 30px; color: #6B5763; line-height: 1.4; }
-.brand { position: absolute; display: flex; align-items: center; gap: 10px; font-family: Fraunces, serif; font-weight: 600; font-size: 30px; }
-.brand img { width: 44px; height: 44px; }
-.brand em { color: #A3506B; }
-.pills { display: flex; flex-wrap: wrap; gap: 14px; }
-.pill { background: #fff; border: 2px solid #EEE2DE; border-radius: 99px; padding: 14px 24px; font-size: 25px; font-weight: 600; display: flex; align-items: center; gap: 10px; box-shadow: 0 6px 18px rgba(46,31,42,.06); }
-.pill b { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
-.phone { position: absolute; background: #241820; border-radius: 52px; padding: 11px; box-shadow: 0 40px 80px rgba(46,31,42,.22), 0 6px 16px rgba(46,31,42,.12); }
-.phone img { display: block; width: 100%; border-radius: 42px; }
-.laptop { position: absolute; }
-.laptop .lid { background: #241820; border-radius: 26px 26px 0 0; padding: 18px 18px 22px; box-shadow: 0 40px 80px rgba(46,31,42,.18); }
-.laptop .lid img { display: block; width: 100%; border-radius: 6px; }
-.laptop .base { height: 26px; margin: 0 -7%; background: linear-gradient(#E9DDD9, #CDBFBB); border-radius: 0 0 22px 22px; box-shadow: 0 20px 40px rgba(46,31,42,.18); position: relative; }
-.laptop .base::before { content: ''; position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 18%; height: 9px; border-radius: 0 0 12px 12px; background: #BFB0AC; }
-.list { list-style: none; display: grid; gap: 22px; }
-.list li { display: grid; grid-template-columns: 48px 1fr; gap: 18px; align-items: start; font-size: 29px; line-height: 1.35; }
-.list li span { width: 48px; height: 48px; border-radius: 15px; display: grid; place-items: center; font-weight: 700; font-size: 24px; color: #2E1F2A; }
-.list li small { display: block; font-size: 23px; color: #6B5763; margin-top: 2px; }
-.card { background: #fff; border: 2px solid #EEE2DE; border-radius: 30px; box-shadow: 0 14px 34px rgba(46,31,42,.07); }
-.note { position: absolute; background: #fff; border-radius: 22px; padding: 16px 22px; font-size: 24px; font-weight: 600; box-shadow: 0 14px 34px rgba(46,31,42,.12); display: flex; align-items: center; gap: 12px; }
-.note b { width: 16px; height: 16px; border-radius: 50%; display: inline-block; flex: none; }
-`;
-const TINTS = ['#F8E1E3', '#DDF1EA', '#FBF0D6', '#ECE6F6', '#E2EEF5'];
-const bg = (k) => {
-  const sets = [
-    [['#F8DCDC', -160, -200, 760], ['#DDF1EA', 1060, 700, 700]],
-    [['#ECE6F6', 1000, -260, 760], ['#F8DCDC', -220, 760, 640]],
-    [['#DDF1EA', -200, -220, 700], ['#FBF0D6', 1100, 760, 640]],
-    [['#FBF0D6', 1050, -220, 700], ['#E2EEF5', -200, 780, 620]]
-  ][k % 4];
-  return '<div class="bg">' + sets.map(([c, x, y, s]) => `<i style="background:${c};left:${x}px;top:${y}px;width:${s}px;height:${s}px;opacity:.75"></i>`).join('') + '</div>';
-};
-const brand = (x, y) => `<div class="brand" style="left:${x}px;top:${y}px"><img src="${LOGO}" alt=""><span>QuietWins<em>Money</em></span></div>`;
-const phone = (img, x, y, w, extra = '') => `<div class="phone" style="left:${x}px;top:${y}px;width:${w}px;${extra}"><img src="${img}" alt=""></div>`;
-const laptop = (img, x, y, w) => `<div class="laptop" style="left:${x}px;top:${y}px;width:${w}px"><div class="lid"><img src="${img}" alt=""></div><div class="base"></div></div>`;
-const list = (items) => '<ul class="list">' + items.map(([t, s], i) => `<li><span style="background:${TINTS[i % 5]}">${i + 1}</span><div>${t}${s ? '<small>' + s + '</small>' : ''}</div></li>`).join('') + '</ul>';
-const pills = (items) => '<div class="pills">' + items.map(([t, c]) => `<span class="pill"><b style="background:${c}"></b>${t}</span>`).join('') + '</div>';
-const note = (t, c, x, y) => `<div class="note" style="left:${x}px;top:${y}px"><b style="background:${c}"></b>${t}</div>`;
-const page = (body, k) => `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${bg(k)}<div class="scene">${body}</div></body></html>`;
-
-// ---- The 10 photos --------------------------------------------------------------------
-function scenes(S, pdf) {
-  return [
-    ['01-cover', page(`
-      ${brand(90, 70)}
-      <div style="position:absolute;left:90px;top:210px;width:640px">
-        <p class="kicker">Digital budget app</p>
-        <h1 style="margin-top:18px">Budget Planner <em>App</em></h1>
-        <p class="lead" style="margin-top:24px">Paycheck budget, bills, debt payoff and savings, in one calm place.</p>
-        <div style="margin-top:36px">${pills([['Phone + computer', '#A3506B'], ['Works offline', '#076A5A'], ['No subscription', '#6B55A6'], ['Free updates', '#9A5B00']])}</div>
-      </div>
-      ${laptop(S['laptop-home'], 720, 250, 720)}
-      ${phone(S['phone-home'], 1140, 430, 260)}
-    `, 0)],
-
-    ['02-what-you-get', page(`
-      ${brand(90, 70)}
-      <h2 style="position:absolute;left:90px;top:170px">What you <em>get</em></h2>
-      <p class="lead" style="position:absolute;left:90px;top:270px;width:900px">Instant download. Nothing to install. Nothing is shipped.</p>
-      <div style="position:absolute;left:90px;top:380px;right:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px">
-        ${[
-          ['The Money Planner app', 'Opens in your browser on phone and computer. Add it to your home screen.', `<div style="height:330px;display:grid;place-items:center"><div class="phone" style="position:relative;width:146px;padding:7px;border-radius:30px"><img src="${S['phone-home']}" style="border-radius:24px"></div></div>`],
-          ['START HERE guide', 'Your link and a QR code. Open the app in seconds.', `<div style="height:330px;display:grid;place-items:center"><img src="${pdf.start}" style="width:230px;border-radius:10px;box-shadow:0 14px 30px rgba(46,31,42,.16)"></div>`],
-          ['Picture guide', 'Every page explained, plus common questions.', `<div style="height:330px;display:grid;place-items:center"><img src="${pdf.guide}" style="width:230px;border-radius:10px;box-shadow:0 14px 30px rgba(46,31,42,.16)"></div>`],
-          ['Offline computer copy', 'One HTML file. Double-click, and it works with no internet.', `<div style="height:330px;display:grid;place-items:center"><div style="width:200px;height:250px;border-radius:22px;background:#fff;border:2px solid #EEE2DE;box-shadow:0 14px 30px rgba(46,31,42,.12);display:grid;place-items:center;position:relative"><img src="${LOGO}" style="width:90px"><span style="position:absolute;bottom:22px;font-weight:700;font-size:26px;color:#fff;background:#2C6A8A;border-radius:10px;padding:4px 14px">.HTML</span></div></div>`]
-        ].map(([t, s, art]) => `<div class="card" style="padding:26px 24px 30px">${art}<h3 style="font-family:Fraunces,serif;font-size:32px;margin-top:14px">${t}</h3><p style="font-size:22px;color:#6B5763;margin-top:8px;line-height:1.4">${s}</p></div>`).join('')}
-      </div>
-    `, 1)],
-
-    ['03-safe-to-spend', page(`
-      ${brand(90, 70)}
-      <div style="position:absolute;left:90px;top:200px;width:700px">
-        <h2>Know what's <em>left</em> until payday</h2>
-        <div style="margin-top:44px">${list([
-          ['Left until payday, and how much a day', 'Bills and savings already taken out'],
-          ['One next step on Home', 'Pay this bill, or log today. Just one thing.'],
-          ['Add a purchase in seconds', 'Tap +, type the amount, done. Undo is there.']
-        ])}</div>
-      </div>
-      ${phone(S['phone-home'], 880, 120, 300, 'transform:rotate(-3deg)')}
-      ${phone(S['phone-add'], 1160, 260, 270, 'transform:rotate(4deg)')}
-    `, 2)],
-
-    ['04-bills', page(`
-      ${brand(90, 70)}
-      ${phone(S['phone-bills'], 90, 250, 330, 'transform:rotate(-3deg)')}
-      ${phone(S['phone-calendar'], 430, 170, 330, 'transform:rotate(2deg)')}
-      <div style="position:absolute;left:840px;top:290px;width:600px">
-        <h2>Never miss a <em>bill</em></h2>
-        <div style="margin-top:44px">${list([
-          ['Tick a bill when it\'s paid', 'Repeating bills come back on their own'],
-          ['See what\'s coming up', 'Due dates and paydays on one calendar'],
-          ['Know which paycheck pays what', 'Plan the next paychecks ahead']
-        ])}</div>
-      </div>
-    `, 3)],
-
-    ['05-monthly-budget', page(`
-      ${brand(90, 70)}
-      <div style="position:absolute;left:90px;top:180px;width:1320px;text-align:center">
-        <h2>Give every dollar a <em>job</em></h2>
-        <p class="lead" style="margin-top:16px">Envelope budget for each month. Plan it, then see plan vs real at a glance.</p>
-      </div>
-      ${laptop(S['laptop-budget'], 250, 400, 860)}
-      ${phone(S['phone-budget'], 1100, 470, 230)}
-    `, 0)],
-
-    ['06-debt-payoff', page(`
-      ${brand(90, 70)}
-      <div style="position:absolute;left:90px;top:200px;width:640px">
-        <h2 style="font-size:66px">See your <em style="white-space:nowrap">debt-free</em> date</h2>
-        <div style="margin-top:44px">${list([
-          ['Every debt in one place', 'Balance, rate and minimum payment'],
-          ['Snowball or avalanche', 'See which one gets you there sooner'],
-          ['Log each payment', 'Watch the balance go down']
-        ])}</div>
-      </div>
-      ${laptop(S['laptop-debt'], 760, 230, 660)}
-      ${phone(S['phone-debt'], 690, 520, 230)}
-    `, 1)],
-
-    ['07-savings-goals', page(`
-      ${brand(90, 70)}
-      ${phone(S['phone-savings'], 90, 170, 330, 'transform:rotate(-3deg)')}
-      ${phone(S['phone-goals'], 440, 250, 330, 'transform:rotate(3deg)')}
-      <div style="position:absolute;left:850px;top:290px;width:580px">
-        <h2>Save for what <em>matters</em></h2>
-        <div style="margin-top:44px">${list([
-          ['A fund for each thing', 'With how much to set aside each payday'],
-          ['Bigger goals, small steps', 'Tick off steps and watch the progress'],
-          ['Little wins you can see', 'A quiet cheer when you hit a goal']
-        ])}</div>
-      </div>
-    `, 2)],
-
-    ['08-reports', page(`
-      ${brand(90, 70)}
-      <div style="position:absolute;left:90px;top:200px;width:560px">
-        <h2>Your money in <em>plain words</em></h2>
-        <div style="margin-top:44px">${list([
-          ['A short summary each month', 'Where it went, in sentences, not tables'],
-          ['Your whole year at a glance', 'In, out and saved, month by month'],
-          ['Export to a spreadsheet', 'CSV, any time you want it']
-        ])}</div>
-      </div>
-      ${laptop(S['laptop-year'], 700, 220, 720)}
-      ${phone(S['phone-reports'], 1180, 470, 220)}
-    `, 3)],
-
-    ['09-calm-design', page(`
-      ${brand(90, 70)}
-      <div style="position:absolute;left:90px;top:170px;width:1320px;text-align:center">
-        <h2>Calm, <em>ADHD-friendly</em> design</h2>
-        <p class="lead" style="margin-top:16px">Big clear numbers. One next step. No clutter.</p>
-      </div>
-      ${phone(S['phone-sage'], 330, 330, 240, 'transform:rotate(-4deg)')}
-      ${phone(S['phone-home'], 630, 310, 240)}
-      ${phone(S['phone-dark'], 930, 330, 240, 'transform:rotate(4deg)')}
-      <div style="position:absolute;left:0;right:0;top:930px;display:flex;justify-content:center">${pills([['5 colours + your own', '#3F7A5E'], ['Dark mode', '#2E1F2A'], ['PIN lock', '#6B55A6'], ['Private: stays on your device', '#076A5A']])}</div>
-    `, 0)],
-
-    ['10-try-the-demo', page(`
-      ${brand(90, 70)}
-      <div style="position:absolute;left:90px;top:190px;width:760px">
-        <p class="kicker">Try it before you buy</p>
-        <h2 style="margin-top:16px">Play with the <em>free demo</em></h2>
-        <div class="card" style="margin-top:34px;padding:24px 30px;display:inline-block">
-          <p style="font-size:22px;color:#6B5763">Type this in your browser:</p>
-          <p style="font-size:36px;font-weight:700;color:#7E3550;margin-top:6px;white-space:nowrap">${DEMO_URL}</p>
-        </div>
-        <h3 style="font-family:Fraunces,serif;font-size:38px;margin-top:50px">After you buy</h3>
-        <div style="margin-top:22px">${list([
-          ['Download your files from Etsy', 'On etsy.com: You, then Purchases'],
-          ['Open START HERE, tap the button', 'Or scan the QR code with your phone'],
-          ['Add it to your home screen', 'It opens like any other app']
-        ])}</div>
-      </div>
-      ${phone(S['phone-home'], 980, 150, 330, 'transform:rotate(3deg)')}
-    `, 1)]
-  ];
+async function getShots(browser) {
+  const cache = process.env.SHOTS_CACHE;
+  if (cache && fs.existsSync(cache)) return JSON.parse(fs.readFileSync(cache, 'utf8'));
+  const server = await serve(APP_DIR);
+  const S = await capture(browser, 'http://127.0.0.1:' + server.address().port + '/');
+  server.close();
+  S['phone-demo'] = await demoShot(browser);
+  if (cache) fs.writeFileSync(cache, JSON.stringify(S));
+  return S;
 }
 
-(async () => {
-  fs.mkdirSync(OUT, { recursive: true });
-  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'qwm-'));
-  const pdfImg = (name) => {
-    execFileSync('pdftoppm', ['-r', '60', '-f', '1', '-l', '1', '-png', path.join(ROOT, 'release', name), path.join(tmp, name)]);
-    const f = fs.readdirSync(tmp).find((x) => x.startsWith(name) && x.endsWith('.png'));
-    return png(fs.readFileSync(path.join(tmp, f)));
-  };
-  const pdf = { start: pdfImg('START-HERE.pdf'), guide: pdfImg('Money-Planner-User-Guide.pdf') };
-  const server = await serve(APP_DIR);
+module.exports = { getShots };
+
+if (require.main === module) (async () => {
+  const only = process.argv.slice(2);
   const browser = await chromium.launch();
-  try {
-    const S = await shots(browser, 'http://127.0.0.1:' + server.address().port + '/');
-    const ctx = await browser.newContext({ viewport: { width: 1500, height: 1125 }, deviceScaleFactor: 2 });
-    const pg = await ctx.newPage();
-    const only = process.argv[2];
-    for (const [name, html] of scenes(S, pdf)) {
-      if (only && !name.startsWith(only)) continue;
-      await pg.setContent(html, { waitUntil: 'load' });
-      await pg.evaluate(() => document.fonts.ready);
-      const file = path.join(OUT, name + '.jpg');
-      await pg.screenshot({ path: file, type: 'jpeg', quality: 90 });
-      console.log(`Made listing-photos/${name}.jpg (${(fs.statSync(file).size / 1024).toFixed(0)} KB)`);
-    }
-  } finally {
-    await browser.close();
-    server.close();
+  const S = await getShots(browser);
+  S.pdf = pdfPages();
+
+  fs.mkdirSync(OUT, { recursive: true });
+  if (!only.length) for (const f of fs.readdirSync(OUT)) if (f.endsWith('.jpg')) fs.unlinkSync(path.join(OUT, f));
+  const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
+  const pg = await ctx.newPage();
+  for (const [name, make] of PHOTOS) {
+    if (only.length && !only.some((o) => name.startsWith(o))) continue;
+    await pg.setContent(page(W, H, make(S), PHOTOS.findIndex((p) => p[0] === name)));
+    await pg.evaluate(() => document.fonts.ready);
+    await pg.waitForTimeout(150);
+    await pg.screenshot({ path: path.join(OUT, name + '.jpg'), type: 'jpeg', quality: 90 });
+    console.log('  ' + name + '.jpg');
   }
+  await browser.close();
+  console.log('Listing photos written to listing-photos/ (3000 x 2250).');
 })().catch((e) => { console.error(e); process.exit(1); });
