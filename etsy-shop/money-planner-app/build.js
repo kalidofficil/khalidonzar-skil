@@ -21,7 +21,7 @@ const crypto = require('crypto');
 // ---- Settings you may change ------------------------------------------------
 const VERSION = '1.0.0';
 // Your Etsy listing link for the demo banner. Leave '' until the listing is live.
-const ETSY_URL = '';
+const ETSY_URL = 'https://www.etsy.com/shop/QuietWinsMoney';
 // The web address of the FULL app (your Netlify site). The PDFs for buyers link here.
 const APP_URL = 'https://quietwinsmoney.netlify.app';
 // -------------------------------------------------------------------------------
