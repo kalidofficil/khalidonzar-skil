@@ -33,17 +33,7 @@ Each is 3000 x 2250 (4:3), JPG. Etsy takes up to 20 photos. If your form only al
 `listing-videos/social-vertical-video.mp4` (20 s, 1080 x 1920) is for Instagram Reels,
 TikTok and Pinterest. Etsy does not need it.
 
----|---|---|
-| 1 | `01-cover.jpg` | Laptop + phone, "Budget Planner App", phone + computer, offline, no subscription |
-| 2 | `02-what-you-get.jpg` | The app, START HERE guide, picture guide, offline HTML copy |
-| 3 | `03-safe-to-spend.jpg` | Left until payday, one next step, add a purchase |
-| 4 | `04-bills.jpg` | Bills and calendar |
-| 5 | `05-monthly-budget.jpg` | Envelope budget, plan vs real |
-| 6 | `06-debt-payoff.jpg` | Debt-free date, snowball vs avalanche |
-| 7 | `07-savings-goals.jpg` | Savings funds and goals |
-| 8 | `08-reports.jpg` | Month in plain words, year in review |
-| 9 | `09-calm-design.jpg` | Themes, dark mode, PIN, privacy |
-| 10 | `10-try-the-demo.jpg` | Free demo address + 3 steps after you buy |
+Etsy now takes 2 videos: put the Etsy video right after the cover, and the vertical one last.
 
 ---
 
