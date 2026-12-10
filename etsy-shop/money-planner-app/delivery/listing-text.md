@@ -58,61 +58,111 @@ ADHD Budget Planner App: Paycheck, Bills, Debt Payoff & Savings Tracker, Works O
 ## 3. Tags (13, each 20 characters or less)
 
 ```
-budget planner app, adhd budget planner, budget planner, html planner, debt payoff tracker, budget tracker, bill tracker, paycheck budget, expense tracker, budget by paycheck, biweekly budget, spending tracker, financial planner
+budget planner app, adhd budget planner, budget planner, html planner, debt payoff tracker, budget tracker, bill tracker, paycheck budget, expense tracker, adhd digital planner, subscription tracker, spending tracker, financial planner
 ```
+
+eRank, USA, December 2026:
 
 | Tag | Searches/month | Competing listings | Why |
 |---|---|---|---|
 | budget planner | 6,615 | 117,929 | Biggest search for this product |
 | budget tracker | 3,625 | 96,895 | Big, same buyer |
 | debt payoff tracker | 2,206 | 6,874 | Big and easy (KD 25). The app has a full debt page |
+| adhd digital planner | 2,163 | 22,554 | NEW. Big, medium difficulty (KD 51) |
 | expense tracker | 1,955 | 34,739 | Steady |
 | bill tracker | 1,725 | 17,367 | The app has bills + calendar |
 | financial planner | 1,563 | 38,472 | Broad buyer |
+| subscription tracker | 1,017 (3,420 in Nov) | 14,055 | NEW. Rising. Bills can be marked "subscription" and the app shows their yearly cost |
 | spending tracker | 1,016 | 36,802 | Steady |
 | adhd budget planner | 963 (4,330 in Nov) | 11,895 | Rising fast |
 | paycheck budget | 865 | 12,346 | The app is built around paychecks |
 | html planner | 683 (3,720 in Nov) | **288** | Almost no competition, and our offline copy IS an HTML file |
-| budget by paycheck | 612 | 12,346 | Same idea, other words |
-| biweekly budget | 595 | 4,132 | Few competitors |
 | budget planner app | 103 (1,190 in Nov) | 10,015 | Exact product name, rising |
+
+Replaced: "budget by paycheck" (612, same buyers as "paycheck budget") and "biweekly budget" (595).
+Both are still in the description.
 
 ---
 
 ## 4. Description
 
-```
-A calm budget planner app for your phone and computer. See what's left until payday, pay bills on time, pay off debt and save, without spreadsheets or a monthly subscription.
+Search phrases in the description, from eRank:
 
-✦ TRY IT FIRST
-Free demo with example numbers: quietwinsmoney-demo.netlify.app
+| Phrase | Searches/month |
+|---|---|
+| adhd planner | 6,040 |
+| budget planner | 6,615 |
+| budget spreadsheet | 3,779 |
+| budget tracker | 3,625 |
+| debt payoff tracker | 2,206 |
+| adhd digital planner | 2,163 |
+| expense tracker | 1,955 |
+| bill tracker | 1,725 |
+| budget template | 1,653 |
+| financial planner | 1,563 |
+| digital budget planner | 1,325 |
+| monthly budget | 1,207 |
+| debt tracker | 1,040 |
+| subscription tracker | 1,017 |
+| spending tracker | 1,016 |
+| adhd budget planner | 963 |
+| monthly budget planner | 876 |
+| paycheck budget | 865 |
+| savings tracker | 788 |
+| html planner | 683 |
+| budget by paycheck | 612 |
+| biweekly budget | 595 |
+| personal finance | 405 |
+| paycheck budget planner | 237 |
+| bill calendar | 226 |
+| adhd budget planner app | 221 |
+| debt snowball | 218 |
+| sinking funds | 196 (as "sinking funds tracker") |
+| budget planner app | 103 |
+
+```
+ADHD budget planner app for your phone and computer: a paycheck budget, bill tracker, expense tracker, debt payoff tracker and savings tracker in one calm place. Pay once. No subscription. Works offline.
+
+✦ TRY THE FREE DEMO FIRST
+quietwinsmoney-demo.netlify.app
 (Type it in your browser. Links in Etsy descriptions can't be clicked.)
 
-✦ WHAT YOU GET
-• The Money Planner web app: opens in your browser, add it to your home screen like any app
-• START HERE guide (PDF) with your link and a QR code
-• Picture guide (PDF): every page explained, plus common questions
-• Offline computer copy: one HTML file, double-click to open, no internet needed
+✦ WHY IT'S DIFFERENT
+Most budget templates and budget spreadsheets give you lots of empty cells to fill in. This digital budget planner does the maths for you. It shows one clear number: how much is safe to spend until payday.
+It's an HTML planner (a small web app), not a Google Sheets or Excel file. Nothing to set up, no formulas to break. Think of it as a simple financial planner for everyday money.
 
-✦ WHAT'S INSIDE THE APP
-• Home: left until payday, about how much a day, and one next step
-• Spending: every purchase, filter and search
-• Bills: tick when paid, repeating bills come back on their own
-• Paycheck plan: which paycheck covers which bills and savings
-• Monthly budget: envelopes for each category, plan vs real
+✦ 12 TOOLS IN ONE BUDGET TRACKER
+• Home: what's left until payday, about how much per day, and your one next step
+• Expense tracker and spending tracker: add a purchase in a few taps, then search and filter
+• Bill tracker and bill calendar: tick bills as paid. Repeating bills come back by themselves
+• Subscription tracker: mark a bill as a subscription and see what your subscriptions cost in a year
+• Paycheck budget planner: budget by paycheck (weekly, twice a month, monthly, or a biweekly budget) and see which paycheck covers which bills
+• Monthly budget planner: an envelope for each category, planned vs real
 • Calendar: paydays, due dates and your own notes
-• Savings: a fund for each thing, with what to set aside each payday
-• Goals: break big goals into small steps
-• Debt payoff: your debt-free date, snowball vs avalanche
-• Reports: your month in plain words and your year in review
+• Savings tracker and sinking funds: a fund for each thing, with what to set aside each payday
+• Goals: break big money goals into small steps
+• Debt payoff tracker: a debt tracker with your debt-free date, debt snowball vs avalanche side by side
+• Reports: your monthly budget in plain words, plus a year in review
 • Settings: 5 colour themes + your own colour, dark mode, PIN lock, backup, CSV export, fresh start for a new year
 
-✦ MADE TO BE EASY (ADHD-FRIENDLY)
-Big clear numbers. One next step at a time. Add a purchase in seconds. Undo if you tap the wrong thing. Small wins you can see.
+✦ ADHD-FRIENDLY BY DESIGN
+A calm ADHD digital planner for your money, made for busy, easily overwhelmed brains. If a paper ADHD planner never stuck, try this one: it does the maths for you.
+• Big clear numbers, no clutter
+• One next step at a time
+• Undo if you tap the wrong thing
+• Small wins you can see
+Great if you're new to budgeting, too.
+
+✦ WHAT YOU GET (DIGITAL DOWNLOAD)
+• Your Money Planner web app link. It opens in your browser; add it to your home screen like a normal app
+• START HERE guide (PDF) with your link and a QR code
+• Picture user guide (PDF): every page explained, plus common questions
+• Offline HTML file for your computer: double-click to open, no internet needed
 
 ✦ WORKS ON
-iPhone, iPad, Android, Mac, Windows and Chromebook. Use Safari or Chrome.
-No app store. No account. No subscription. Works offline after the first open.
+iPhone, iPad, Android, Mac, Windows and Chromebook (Safari or Chrome).
+No app store. No account. No bank login. No monthly fee.
+Works offline after the first open.
 US dollars and 39 other currencies.
 
 ✦ HOW IT WORKS
@@ -128,7 +178,8 @@ US dollars and 39 other currencies.
 • Each device keeps its own numbers. The backup button moves them to a new phone.
 • Free updates.
 • For personal use. Please don't share or resell the link or files.
-• A planning tool, not financial advice.
+• Made with the help of AI tools, then tested by me.
+• A personal finance planning tool, not financial advice.
 • Because this is a digital item, I can't accept returns. If anything doesn't work, message me and I'll help.
 ```
 
