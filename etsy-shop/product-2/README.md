@@ -41,4 +41,4 @@ Last run (11 Dec 2026): 18,188 formulas, 0 errors in all 4 buyer files (both the
 - Debt plan for snowball, avalanche and own order: payoff month of every debt, total interest and months to debt-free, against a Python simulation.
 - Rollover of leftover money between paychecks.
 
-Not tested here: opening in Google Sheets itself and on a real phone (no Google access from this machine). Check every tab once after uploading (step 4 in `delivery-pdf-text.md`).
+Google Sheets (11 Dec 2026): the Blush example file was converted in Google Drive, exported back, and every formula result compared with LibreOffice. That found 2 formulas Google reads differently (fixed). Not tested: a real phone.
