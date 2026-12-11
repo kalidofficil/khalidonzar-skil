@@ -51,48 +51,57 @@ budget spreadsheet · budget planner · budget tracker · debt payoff tracker ·
 | Launch sale | **45% off for 30 days → $9.89** |
 | Why | The bestseller above sells for about $15 on sale ($25.63 before). Ours has 29 tabs. A launch sale helps the first reviews come in. |
 
-## Description (draft: rewrite it in your own words)
+## Description (12 Dec 2026: keywords from eRank, plain text for Etsy)
 
-**Type it once. See your whole year.**
+```
+Your whole 2027 budget, set up once.
 
-Add your pay, bills, subscriptions, debt payments, savings and transfers one time on the Recurring tab. It can be weekly, every 2 or 4 weeks, twice a month, monthly, every 2, 3 or 6 months, yearly, or just once. Every date of the year fills itself in: the Schedule, the Calendar, your accounts and all 12 months. No copy and paste.
+This budget spreadsheet works in Google Sheets and Excel. You type your bills, paydays and subscriptions one time, and the whole year fills in by itself: every month, the calendar, your accounts and 13 charts. It is a monthly budget planner, bill tracker, expense tracker and debt payoff tracker in one calm file.
 
-**What you get (29 tabs)**
+I made it for people who want to see where their money is going without spending their evenings on it.
 
-- **Dashboard:** what is left to spend this month, your everyday money now, the lowest it gets in the next 30 days, what is coming up, and 6 charts.
-- **Recurring:** set it once, from and to any account.
-- **Schedule:** every planned line in date order, plus one-time changes (a bigger bill, or a skipped month).
-- **Money Log:** one line per spend. 10 seconds.
-- **Calendar:** every bill and payday on its day, with your balance at the end of each day. A day turns pink when money gets low.
-- **This Week:** a weekly budget for each category.
-- **12 monthly tabs:**
-  - planned vs actual
-  - budget by category, with progress bars
-  - every planned line of the month
-  - 4 charts: where the money goes, budget vs spent, your money day by day, spending by category
-  - leftover rolls into the next month
-- **Accounts:** up to 10 accounts. See each one today, at the end of the month, at the end of the year, and at every month end.
-- **Quarter, Year (4 charts) and Year by Category (heat map)**
-- **50-30-20:** 50/30/20, 60/20/20, 70/20/10, or your own split.
-- **Savings Goals:** see whether you are on track for each target date.
-- **Debt Payoff:** snowball, avalanche or your own order, with your debt-free date.
-- **Subscriptions:** every subscription with its monthly and yearly cost. Mark the ones to cancel.
-- **Net Worth:** month by month, mostly automatic.
+HOW IT WORKS (3 STEPS)
+1. Setup: pick your currency, add your accounts and your monthly budget.
+2. Recurring: add everything that repeats, one time. Weekly, every 2 or 4 weeks, twice a month, monthly, every 2, 3 or 6 months, yearly, or just once.
+3. Money Log: when you spend, add one line. About 10 seconds.
+That's it. No copy and paste, no formulas to touch.
 
-**13 charts that build themselves.** Type a number and every chart in the file updates. Nothing to set up.
+WHAT'S INSIDE (29 TABS)
+• Dashboard: what is left to spend this month, your everyday money right now, the lowest it gets in the next 30 days, what is coming up, and 6 charts
+• Recurring + Schedule: set it once. Change one date (a bigger bill, a skipped month) and the rest stays the same
+• Money Log: your spending tracker, one line per spend, with the account it comes from and goes to
+• Calendar: every bill and payday on its day, with your balance at the end of each day. A day turns pink when money gets low
+• This Week: a weekly budget for each category
+• 12 monthly tabs: planned vs actual, budget by category, 4 charts, and leftover money rolls into next month
+• Accounts: up to 10 accounts, today, at month end and at year end
+• Quarter, Year (4 charts) and Year by Category (a heat map of your year)
+• 50-30-20: or 60/20/20, 70/20/10, or your own split
+• Savings Goals: a savings tracker for each goal, so you see if you are on track
+• Debt Payoff: snowball or avalanche, with your debt-free date
+• Subscriptions: a subscription tracker with the monthly and yearly cost of each one. Mark the ones to cancel
+• Net Worth: month by month, mostly automatic
 
-**Made to be calm (ADHD-friendly):**
-- 3 steps on Start Here.
-- Green cells are the only ones you type in.
-- Example numbers, so you never start from a blank page.
+13 CHARTS THAT DRAW THEMSELVES
+Type a number and every chart in the file updates. Nothing to set up.
 
-**Works with:** Google Sheets (free Google account) or Excel 2010 and newer. Two themes: Sage (light) and Night (dark). Each comes with example numbers or blank.
+CALM AND ADHD-FRIENDLY
+I wanted this budget tracker to feel light, not like homework:
+• A Start Here page with 3 steps
+• You only type in the green cells
+• Example numbers inside, so you never start from a blank page
+• No bank login. Your numbers stay in your own file
 
-**You download:** START-HERE.pdf (with your Google Sheets copy links) and 4 .xlsx files.
+WORKS WITH
+Google Sheets (a free Google account is enough) or Excel 2010 and newer. Use it on a computer, tablet or phone. 2 themes: Sage (light) and Night (dark), each with example numbers or blank. Any currency.
 
-Digital download, nothing is shipped. For personal use. This is a budgeting tool, not financial advice.
+WHAT YOU DOWNLOAD
+START-HERE.pdf (with your Google Sheets copy links) + 4 Excel files. Instant download, nothing is shipped.
 
-Designed, planned and tested by me, built with the help of AI tools.
+GOOD TO KNOW
+For personal use. This is a budget template and planning tool, not financial advice. Questions? Send me a message anytime.
+
+The idea, the design and the testing are mine. I used AI tools to help me build it.
+```
 
 ## Files to upload to Etsy (5)
 
