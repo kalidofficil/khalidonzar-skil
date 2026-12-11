@@ -102,10 +102,12 @@ WHO IT'S FOR
 ━━━━━━━━━━━━━━━━━━
 HOW YOU GET IT
 ━━━━━━━━━━━━━━━━━━
-This is a digital download. Nothing is shipped.
-1. After you buy, download the START HERE PDF from your Etsy purchases.
-2. Click the link in the PDF and press "Make a copy". Your own copy opens in your Google Drive.
-3. Prefer Excel? The .xlsx files are in your download too.
+This is a digital download. Nothing is shipped. You get 5 files:
+• START HERE PDF with 4 Google Sheets links (Blush and Cozy Night, each with example numbers or blank)
+• 4 Excel files: the same two themes, with example numbers and blank
+1. After you buy, download the files from your Etsy purchases.
+2. Open the PDF, click a link and press "Make a copy". Your own copy opens in your Google Drive.
+3. Prefer Excel? Open one of the .xlsx files (Excel 2010 or newer).
 You need a free Google account for Google Sheets, or Microsoft Excel. Works on computer, tablet and phone (Google Sheets app).
 
 ━━━━━━━━━━━━━━━━━━
@@ -113,7 +115,7 @@ GOOD TO KNOW
 ━━━━━━━━━━━━━━━━━━
 • Your numbers stay in your own copy. I can't see them.
 • No bank connection, no subscription, no login to a new app.
-• Colors and fonts may look slightly different in Excel, Google Sheets or Numbers.
+• Colors and fonts may look slightly different in Excel and Google Sheets.
 • This is a budgeting tool, not financial advice.
 • If anything doesn't work, message me and I'll help.
 • Designed, planned and tested by me, built with the help of AI tools.
@@ -122,7 +124,7 @@ GOOD TO KNOW
 FAQ
 ━━━━━━━━━━━━━━━━━━
 Is it hard to set up?
-No. Pick your currency and how often you're paid, type your first payday and usual paycheck, then type over the example bills and debts.
+No. Pick your currency and how often you're paid, type your first payday and usual paycheck, then add your bills and debts. Start from the blank copy, or type over the example numbers.
 
 My paycheck changes. Is that OK?
 Yes. Type the real amount in "Different amount?" on the Paychecks tab.

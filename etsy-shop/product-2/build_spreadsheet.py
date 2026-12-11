@@ -40,10 +40,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 ap.add_argument('--theme', choices=['blush', 'night'], default='blush')
 ap.add_argument('--today', help='pretend today is YYYY-MM-DD (mockups and tests only)')
-ap.add_argument('--blank', action='store_true', help='no example data')
+ap.add_argument('--blank', action='store_true', help='no example data (keeps the example pay settings; used by the tests)')
+ap.add_argument('--empty', action='store_true', help='buyer blank copy: no example data, no pay amounts, no budgets')
 ap.add_argument('--out')
 args = ap.parse_args()
-OUT = args.out or os.path.join(HERE, 'Cozy-Paycheck-Budget-2027' + ('-Cozy-Night' if args.theme == 'night' else '') + '.xlsx')
+if args.empty:
+    args.blank = True
+OUT = args.out or os.path.join(HERE, 'Cozy-Paycheck-Budget-2027' + ('-Cozy-Night' if args.theme == 'night' else '')
+                               + ('-Blank' if args.empty else '') + '.xlsx')
 
 # ---- Brand palette (QuietWinsMoney: brand-kit.js) -------------------------------------------
 if args.theme == 'blush':
@@ -324,6 +328,9 @@ NET_ASSETS = [('Everyday checking', 1240), ('High-yield savings', 2150), ('Retir
               ('Car (what it would sell for)', 9500)]
 if args.blank:
     BILLS, JARS, LOG, DEBTS, OTHER_INCOME, NET_ASSETS = [], [], [], [], [], []
+if args.empty:  # keep the category and account names as a gentle start, clear every amount
+    EX_FIRST, EX_PAY = None, None
+    CATEGORIES = [(c[0], c[1], None) for c in CATEGORIES]
 
 
 # =============================================================================
@@ -436,8 +443,11 @@ def bar(part, whole, color_cells=10):
 st = sheet('Start Here', P['rose'], [3, 5, 30, 34, 50], rows=70)
 title(st, 'Cozy Paycheck Budget ' + YEAR_LABEL, 'Complete edition · ADHD-friendly · one paycheck at a time · by QuietWinsMoney')
 band(st, 4, '☕  Start in 3 small steps (about 10 minutes)', P['soft'], P['softInk'])
-note(st, 5, 'Pink cells are yours to type in. Everything else fills itself in. It comes with example numbers '
-            'so you never start from a blank page: just type over them, or clear them.', height=32, color=P['muted'])
+note(st, 5, ('Pink cells are yours to type in. Everything else fills itself in. This is the blank copy: it starts empty, '
+             'with only the category names filled in. Want to see it working first? Open the copy with example numbers.')
+     if args.empty else
+     ('Pink cells are yours to type in. Everything else fills itself in. It comes with example numbers '
+      'so you never start from a blank page: just type over them, or use the blank copy.'), height=32, color=P['muted'])
 steps = [(P['mint'], P['mintInk'], 'Step 1 · Setup',
           'Open Setup. Pick your currency, how often you are paid, your first payday and your usual paycheck. '
           'Add other income, your accounts and your spending categories if you like.'),
@@ -1376,11 +1386,11 @@ pp['N3'] = f'=INDEX(Paychecks!$D${PC0}:$D${PC1},$M$1)'
 pp['N2'].number_format = pp['N3'].number_format = 'yyyy-mm-dd'
 for col in 'LMN':
     pp.column_dimensions[col].hidden = True
-banner(pp, 'E3:H3', f'="Paycheck "&$M$1&" · "&TEXT($N$2,"mmm d")&" – "&TEXT($N$3,"mmm d")&" · "&($N$3-$N$2+1)&" days"', P['lav'], P['lavInk'], size=11.5, height=28)
+banner(pp, 'E3:H3', f'=IF(COUNT(Paychecks!$C${PC0}:$C${PC1})=0,"Add your first payday on Setup to see your paychecks","Paycheck "&$M$1&" · "&TEXT($N$2,"mmm d")&" – "&TEXT($N$3,"mmm d")&" · "&($N$3-$N$2+1)&" days")', P['lav'], P['lavInk'], size=11.5, height=28)
 
 
 def PCI(col):
-    return f'INDEX(Paychecks!${col}${PC0}:${col}${PC1},$M$1)'
+    return f'N(INDEX(Paychecks!${col}${PC0}:${col}${PC1},$M$1))'  # N(): 0 before a payday is set
 
 
 lines = [(5, 'Paycheck', PCI('F'), False), (6, 'Other income', PCI('G'), False), (7, 'Carried in', PCI('H'), False),
@@ -1394,7 +1404,7 @@ for r, lab, v, big in lines:
     pp.row_dimensions[r].height = 24 if big else 21
 for ref in ('C11', 'C13'):
     pp.conditional_formatting.add(ref, FormulaRule(formula=[f'{ref}<0'], fill=fill(P['soft']), font=font(12, bold=True, color=P['rose'])))
-cell(pp, 'B14', f'=IF(C13<0,"A little over. That is OK: the next paycheck can catch it.",IF($N$3<{T},"This one is done. 🌱","Spend it gently: "&{CUR}&TEXT(C13/MAX(1,$N$3-MAX({T},$N$2)+1),"#,##0")&" a day keeps you on track."))',
+cell(pp, 'B14', f'=IF(COUNT(Paychecks!$C${PC0}:$C${PC1})=0,"Start on Setup: add your first payday.",IF(C13<0,"A little over. That is OK: the next paycheck can catch it.",IF($N$3<{T},"This one is done. 🌱","Spend it gently: "&{CUR}&TEXT(C13/MAX(1,$N$3-MAX({T},$N$2)+1),"#,##0")&" a day keeps you on track.")))',
      f=font(10, italic=True, color=P['muted']), bg=P['bg'], al=Alignment(wrap_text=True, vertical='top'), border=False)
 pp.merge_cells('B14:C14')
 pp.row_dimensions[14].height = 32
@@ -1450,7 +1460,7 @@ td['B2'] = f'=TEXT({T},"dddd, mmmm d")'
 td['G1'], td['H1'] = 'idx', f'=MAX(1,COUNTIF({PAYDAYS},"<="&{T}))'
 td['G2'], td['H2'] = 'start', f'=INDEX({PAYDAYS},$H$1)'
 td['G3'], td['H3'] = 'end', f'=INDEX(Paychecks!$D${PC0}:$D${PC1},$H$1)'
-td['G4'], td['H4'] = 'left', f'=INDEX(Paychecks!$N${PC0}:$N${PC1},$H$1)'
+td['G4'], td['H4'] = 'left', f'=N(INDEX(Paychecks!$N${PC0}:$N${PC1},$H$1))'
 td['G5'], td['H5'] = 'count', f'=COUNT({PAYDAYS})'
 td['G6'], td['H6'] = 'before first payday', f'=IF({T}<$H$2,1,0)'
 for r in range(1, 7):
@@ -1458,7 +1468,7 @@ for r in range(1, 7):
 td.column_dimensions['G'].hidden = True
 td.column_dimensions['H'].hidden = True
 td.merge_cells('B4:D4')
-cell(td, 'B4', f'=IF($H$6=1,"Your first paycheck: ","Paycheck "&$H$1&" of "&$H$5&" · ")&TEXT($H$2,"mmm d")&" – "&TEXT($H$3,"mmm d")',
+cell(td, 'B4', f'=IF($H$5=0,"No paydays yet: open Setup to start",IF($H$6=1,"Your first paycheck: ","Paycheck "&$H$1&" of "&$H$5&" · ")&TEXT($H$2,"mmm d")&" – "&TEXT($H$3,"mmm d"))',
      f=font(11, bold=True, color=P['lavInk']), bg=P['lav'], al=CENTER)
 td.row_dimensions[4].height = 26
 td.merge_cells('B6:D6')
@@ -1467,7 +1477,7 @@ td.merge_cells('B7:D7')
 cell(td, 'B7', f'={money_txt("$H$4", "#,##0.00")}', f=Font(name=HEAD, size=40, bold=True, color=P['mintInk']), al=CENTER, border=False)
 td.row_dimensions[7].height = 62
 td.merge_cells('B8:D8')
-cell(td, 'B8', '=IF($H$4<0,"A little over this time. That is OK: look at the next paycheck together.","You are doing fine. Keep going, one spend at a time.")',
+cell(td, 'B8', '=IF($H$5=0,"Start on Setup: add your first payday and your usual paycheck.",IF($H$4<0,"A little over this time. That is OK: look at the next paycheck together.","You are doing fine. Keep going, one spend at a time."))',
      f=font(10, italic=True, color=P['muted']), al=CENTER, border=False)
 td.row_dimensions[8].height = 28
 nb_v, nd_p = f'MIN({BR("V")})', f'MIN({DR("P")})'
@@ -1480,7 +1490,7 @@ due_before = f'SUMIFS({BR("C")},{BR("V")},"<="&$H$3)+IF($H$2>{DEBTFREE},0,SUMIFS
 low = f'MIN(Daily!$I${DY0}:$I${DY1})'
 rows = [
     (10, 'Safe to spend per day', f'=IF($H$4<=0,{CUR}&"0",{CUR}&TEXT($H$4/MAX(1,$H$3-MAX({T},$H$2)+1),"#,##0.00"))', P['mint'], P['mintInk']),
-    (11, f'=IF($H$6=1,"Days until your first payday","Days until next payday")', f'=IF($H$6=1,$H$2-{T},$H$3+1-{T})', P['sky'], P['skyInk']),
+    (11, f'=IF($H$6=1,"Days until your first payday","Days until next payday")', f'=IF($H$5=0,"–",IF($H$6=1,$H$2-{T},$H$3+1-{T}))', P['sky'], P['skyInk']),
     (12, 'Bills & debt still due before payday', f'={CUR}&TEXT({due_before},"#,##0.00")', P['sand'], P['sandInk']),
     (13, 'Next bill', f'=IF(AND(NOT({has_b}),NOT({has_d})),"No bills yet",{next_name}&" · "&TEXT({next_any},"mmm d")&" · "&{CUR}&TEXT({next_amt},"#,##0"))', P['soft'], P['softInk']),
     (14, 'Lowest balance before payday', f'=IF(COUNT(Daily!$I${DY0}:$I${DY1})=0,"–",{money_txt(low)}&" · "&TEXT(INDEX(Daily!$B${DY0}:$B${DY1},MATCH({low},Daily!$I${DY0}:$I${DY1},0)),"mmm d"))', P['lav'], P['lavInk']),

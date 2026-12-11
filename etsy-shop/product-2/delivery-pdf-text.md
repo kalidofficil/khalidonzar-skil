@@ -1,60 +1,49 @@
-# START HERE PDF: Cozy Paycheck Budget 2027
+# Delivery: what the buyer downloads
 
-Text for the one-page PDF buyers download from Etsy. Replace the two links once the Google Sheets copies exist.
+What the top sellers send (checked 11 Dec 2026): almost all send a PDF with a Google Sheets "Make a copy" link plus the Excel file. The best sellers add something extra: a video walkthrough, a blank and an example copy, or a small gift. Our package does the first two (the video once you record it).
 
----
+## The 5 Etsy files (Etsy allows 5)
 
-**Cozy Paycheck Budget 2027**
-*by QuietWinsMoney*
+| File | What it is |
+|---|---|
+| `START-HERE.pdf` | 2-page guide with the 4 Google Sheets links, 3 setup steps, tips (made by `make_start_here.js`) |
+| `Cozy-Paycheck-Budget-2027.xlsx` | Blush, with example numbers |
+| `Cozy-Paycheck-Budget-2027-Blank.xlsx` | Blush, blank (category names kept, no amounts) |
+| `Cozy-Paycheck-Budget-2027-Cozy-Night.xlsx` | Cozy Night, with example numbers |
+| `Cozy-Paycheck-Budget-2027-Cozy-Night-Blank.xlsx` | Cozy Night, blank |
 
-Thank you for your order. Your budget is ready in 3 small steps.
+Upload them as 5 separate files, no zip.
 
-### 1 · Get your copy (Google Sheets)
+## How to make the 4 "Make a copy" links (for you, not the buyer)
 
-Pick a theme and click its link. Google asks you to **Make a copy**. Press it, and your own copy opens in your Google Drive.
+Do this once for each of the 4 .xlsx files.
 
-- 🌸 **Blush (light):** [BLUSH COPY LINK]
-- 🌙 **Cozy Night (dark):** [NIGHT COPY LINK]
-
-You need a free Google account. On a phone, open the link in the Google Sheets app.
-
-**Prefer Excel?** The file `Cozy-Paycheck-Budget-2027.xlsx` is in your Etsy download too. Open it in Excel (2010 or newer) or Apple Numbers.
-
-### 2 · Fill in the Setup tab (10 minutes)
-
-1. Open **Setup**. Pick your currency and how often you are paid.
-2. Type your first payday of 2027 and your usual paycheck.
-3. Open **Bills** and **Debt Payoff** and type over the examples with yours.
-
-The **Start Here** tab walks you through it.
-
-Pink cells are yours to type in. Everything else fills itself in.
-
-### 3 · Each payday, open "Today"
-
-It shows what is left to spend until your next payday. When you buy something, add one line to the **Money Log**.
-
-### Need help?
-
-Message me on Etsy and I'll help.
-
-*Your numbers stay in your own copy. I can't see them. This planner is a budgeting tool, not financial advice.*
-
----
-
-## How to make the two "Make a copy" links (for you, not the buyer)
-
-Do this once for each theme.
-
-1. Open Google Drive (drive.google.com) and drag in `Cozy-Paycheck-Budget-2027.xlsx`.
+1. Open Google Drive (drive.google.com) and drag in the .xlsx file.
 2. Right-click the file → **Open with → Google Sheets**.
 3. In Sheets: **File → Save as Google Sheets**. Use this new copy from now on.
-4. Look at every tab once. Check that Today shows numbers, not errors.
+4. Look at every tab once. Check that Today shows numbers (or the "open Setup to start" message in the blank copy), not errors.
 5. **Share** (top right) → General access → **Anyone with the link** → **Viewer** → Copy link.
 6. In the link, replace everything from `/edit` to the end with `/copy`.
    Example: `https://docs.google.com/spreadsheets/d/ABC123/edit?usp=sharing` → `https://docs.google.com/spreadsheets/d/ABC123/copy`
 7. Open the `/copy` link in a private window to test. You should see a **Make a copy** button.
 
-Repeat with `Cozy-Paycheck-Budget-2027-Cozy-Night.xlsx`. Send me both links and I will put them into the PDF.
+Then send me the 4 links (and the video link if you have one), or paste them into `links.json` and run:
 
-**Etsy digital files:** START-HERE.pdf + Cozy-Paycheck-Budget-2027.xlsx + Cozy-Paycheck-Budget-2027-Cozy-Night.xlsx (3 files, no zip).
+```bash
+node make_start_here.js
+```
+
+Until all 4 links are in, the PDF shows dashed "link goes here" boxes and a DRAFT tag. Do not upload a DRAFT PDF to Etsy.
+
+## The text in START-HERE.pdf
+
+**Page 1 · Start here**
+- Your Cozy Paycheck Budget is ready. Thank you for your order. You are three small steps away from knowing what is safe to spend until payday.
+- **1 · Get your copy in Google Sheets:** two cards (Blush, Cozy Night), each with "With example numbers" and "Blank copy". Google asks you to Make a copy; you need a free Google account; on a phone use the Google Sheets app. Not sure which? Start with example numbers, then make a blank copy for real.
+- **2 · Set it up (about 10 minutes):** Setup tab → Bills and Debt Payoff tabs → each day, open Today and add spends to the Money Log.
+- Prefer Excel? (Excel 2010 or newer) · Keep this PDF · Rather watch? (only if a video link is set)
+
+**Page 2 · Good to know**
+- What is in your download (the 5 files)
+- A paycheck was different? · Leftover money rolls over · Costs with no fixed date · Your currency (12 built in, message for another) · Next year too · An emoji looks like a box? · Your numbers are private · Need a hand? · Your licence
+- This planner is a budgeting tool, not financial, tax or legal advice.

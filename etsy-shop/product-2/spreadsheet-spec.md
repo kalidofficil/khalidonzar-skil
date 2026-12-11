@@ -5,6 +5,7 @@ The real files are `Cozy-Paycheck-Budget-2027.xlsx` (Blush) and `Cozy-Paycheck-B
 **Colour key:** pink cells = the buyer types here. Everything else is a formula.
 **Functions used:** only Excel-2007-era ones (SUMIFS, SUMPRODUCT, INDEX, MATCH, COUNTIF(S), EDATE, EOMONTH, CHOOSE, NPER, SMALL, LARGE, LOOKUP, REPT, TEXT), so it works the same in Google Sheets, Excel 2010+ and LibreOffice. No XLOOKUP, FILTER, SORT or LET.
 **Size:** 16 visible tabs + 2 hidden helper tabs, 17,688 formulas.
+**Blank copies** (`--empty`): no example bills, debts, jars, log, income or assets; first payday, usual paycheck and category budgets are empty; category and account names stay. Until a first payday is typed, Today and Paycheck Plan show "open Setup to start" messages instead of numbers.
 
 ## Tabs
 
