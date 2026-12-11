@@ -263,6 +263,7 @@ def DR(c):
 
 EXTRA_PP = "'Debt Payoff'!$D$7"
 DEBTFREE = "'Debt Payoff'!$D$25"       # debt-free date (= start date when there is no debt)
+EXTRA_ON = "IF(COUNTIF('Debt Payoff'!$C$11:$C$20,\">0\")=0,0,N('Debt Payoff'!$D$7))"  # extra only while there is debt
 DC0, DCN = 8, 301                      # DebtCalc: month 0..300
 DC1 = DC0 + DCN - 1
 DY0, DYN = 8, 366                      # Daily
@@ -635,7 +636,7 @@ for k in range(PCN):
         'G': (f'=IF(C{r}="","",SUM(T{r}:X{r})+{log_sum("Income", f"C{r}", f"D{r}")})', MONEY),
         'H': (f'=IF(C{r}="","",{carry})', MONEY),
         'I': (f'=IF(C{r}="","",{bills_between(f"C{r}", f"D{r}")})', MONEY),
-        'J': (f'=IF(C{r}="","",IF(C{r}>{DEBTFREE},0,{debts_between(f"C{r}", f"D{r}")}+N({EXTRA_PP})))', MONEY),
+        'J': (f'=IF(C{r}="","",IF(C{r}>{DEBTFREE},0,{debts_between(f"C{r}", f"D{r}")}+{EXTRA_ON}))', MONEY),
         'K': (f'=IF(C{r}="","",{JAR_TOTAL})', MONEY),
         'L': (f'=IF(C{r}="","",F{r}+G{r}+H{r}-I{r}-J{r}-K{r})', MONEY),
         'M': (f'=IF(C{r}="","",{log_sum("<>Income", f"C{r}", f"D{r}")})', MONEY),
@@ -737,7 +738,7 @@ title(dp, 'Debt Payoff', 'Type your debts. Pick a method. The plan shows when ea
 TODAY_M = f'MAX(0,(YEAR({T})-YEAR({ASOF}))*12+MONTH({T})-MONTH({ASOF}))'
 banner(dp, 'B4:L4', f'=IF(COUNT(C{D0}:C{D1})=0,"No debts here. 🌿 Lovely.","Debt-free by "&TEXT(D25,"mmmm yyyy")&" · "&D26&" months to go · "&{CUR}&TEXT(D27,"#,##0")&" interest on the way")',
        P['soft'], P['softInk'], size=12, height=30)
-for r, lab, val, fmt in [(6, 'Method', METHODS[0], None), (7, 'Extra toward debt, every paycheck', 50, MONEY)]:
+for r, lab, val, fmt in [(6, 'Method', METHODS[0], None), (7, 'Extra toward debt, every paycheck', None if args.empty else 50, MONEY)]:
     cell(dp, f'B{r}', lab, f=font(11, bold=True))
     cell(dp, f'C{r}', None)
     dp.merge_cells(f'B{r}:C{r}')
@@ -963,7 +964,7 @@ for m in range(12):
         'N': f'=SUMPRODUCT({BR("C")}*{names_b}*{okm})',
         'O': f'=SUMPRODUCT({BR("C")}*{names_b}*{okm}*({BR("H")}="Needs"))',
         'P': f'=SUMPRODUCT({BR("C")}*{names_b}*{okm}*({BR("G")}="Subscriptions"))',
-        'Q': f'=IF({a}>{DEBTFREE},0,SUMPRODUCT(({DR("B")}<>"")*({DR("C")}>0)*{DR("E")})+N({EXTRA_PP})*U{r})',
+        'Q': f'=IF({a}>{DEBTFREE},0,SUMPRODUCT(({DR("B")}<>"")*({DR("C")}>0)*{DR("E")})+{EXTRA_ON}*U{r})',
         'R': f'={JAR_TOTAL}*U{r}',
         'S': f'={log_sum("<>Income", a, b)}',
         'T': f'=SUMPRODUCT({cat_spent(CATS, a, b)}*({CATGRP}="Needs"))',
@@ -1262,7 +1263,7 @@ for i in range(DYN):
     debt_date = f'DATE(YEAR({d}),MONTH({d}),{dayadj(DR("F"), d)})'
     debt_day = f'IF({d}>{DEBTFREE},0,SUMPRODUCT({DR("E")}*({DR("B")}<>"")*({DR("C")}>0)*({DR("F")}>0)*({debt_date}={d})))'
     cell(dy, f'D{r}', f'={bills_day}+{debt_day}', MONEY0, al=RIGHT)
-    cell(dy, f'E{r}', f'=IF({pays}=0,0,{JAR_TOTAL}+IF({d}>{DEBTFREE},0,N({EXTRA_PP})))', MONEY0, al=RIGHT)
+    cell(dy, f'E{r}', f'=IF({pays}=0,0,{JAR_TOTAL}+IF({d}>{DEBTFREE},0,{EXTRA_ON}))', MONEY0, al=RIGHT)
     dy[f'K{r}'] = f'={log_sum("<>Income", d, d)}'
     cell(dy, f'F{r}', f'=IF({d}>{T},{PLAN_DAY},K{r})', MONEY0, al=RIGHT)
     prev = STARTBAL if i == 0 else f'G{r - 1}'
@@ -1429,7 +1430,7 @@ for i in range(6):
     cell(pp, f'F{r}', f'=IFERROR(INDEX({DR("B")},{row}),"")', f=font(10.5))
     cell(pp, f'G{r}', f'=IFERROR(INDEX({DR("E")},{row}),"")', MONEY, al=RIGHT)
     cell(pp, f'H{r}', None, al=CENTER)
-cell(pp, 'E27', f'=IF(N({EXTRA_PP})>0,"+ "&{CUR}&TEXT({EXTRA_PP},"#,##0")&" extra toward your debt plan","")',
+cell(pp, 'E27', f'=IF({EXTRA_ON}>0,"+ "&{CUR}&TEXT({EXTRA_PP},"#,##0")&" extra toward your debt plan","")',
      f=font(9.5, italic=True, color=P['muted']), bg=P['bg'], border=False)
 pp.merge_cells('E27:H27')
 band(pp, 29, 'Budget for this paycheck', P['soft'], P['softInk'], 'B', 'H', 11, 26)
