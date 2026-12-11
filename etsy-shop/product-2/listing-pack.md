@@ -149,6 +149,8 @@ It's designed to be: one main number, soft colors and small wins. It is not a me
 
 ## 10 mockup images (text for each)
 
+Made: `listing-photos/01-cover.jpg` ... `11-real-screenshot.jpg` (3000 x 2250). Rebuild with `node make_listing_photos.js` (it runs `make_shots.py` first if the shots are missing). Upload them in this order; photo 1 is the thumbnail.
+
 | # | Image | Text on the image |
 |---|---|---|
 | 1 | Cover: laptop with Today + phone with Today, cozy blush desk, "16 tabs" and "2 themes" badges | **Cozy Paycheck Budget 2027** · "Know what's left until payday" · Google Sheets + Excel |
