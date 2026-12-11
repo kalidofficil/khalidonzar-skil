@@ -147,23 +147,27 @@ Is it ADHD-friendly?
 It's designed to be: one main number, soft colors and small wins. It is not a medical or treatment tool.
 ```
 
-## 10 mockup images (text for each)
+## Listing photos (14) and videos (2)
 
-Made: `listing-photos/01-cover.jpg` ... `11-real-screenshot.jpg` (3000 x 2250). Rebuild with `node make_listing_photos.js` (it runs `make_shots.py` first if the shots are missing). Upload them in this order; photo 1 is the thumbnail.
+Made by `node make_listing_photos.js` and `node make_listing_videos.js` (both run `make_shots.py` first if `mockup-shots/` is missing). Every screen is a real render of the spreadsheet with its example data. Light and dark slides alternate so the gallery has rhythm; every slide has one big idea that reads at thumbnail size.
 
-| # | Image | Text on the image |
+| # | File | Big idea on the image |
 |---|---|---|
-| 1 | Cover: laptop with Today + phone with Today, cozy blush desk, "16 tabs" and "2 themes" badges | **Cozy Paycheck Budget 2027** · "Know what's left until payday" · Google Sheets + Excel |
-| 2 | Big close-up of the "Left to spend" number on Today | **One number that matters** · "Left to spend until your next payday" |
-| 3 | Paychecks tab, current paycheck highlighted, one "Tight one" row circled | **Budget by paycheck** · "See tight paychecks weeks before they arrive" |
-| 4 | Daily tab with the balance chart and the "Lowest point before payday" strip | **No more surprise overdrafts** · "See your lowest balance before it happens" |
-| 5 | Debt Payoff tab with payoff order and the debt chart | **Your debt-free date** · "Snowball, avalanche or your own order" |
-| 6 | Paycheck Plan + Calendar side by side | **Every bill in the right paycheck** · "Monthly, quarterly and yearly bills" |
-| 7 | Month tab + 50/30/20 tab | **See where it went** · "Budget vs spent · needs, wants and savings" |
-| 8 | Blush and Cozy Night side by side | **2 cozy themes** · "Blush light + Cozy Night dark" |
-| 9 | The 16 tabs as a grid of small screenshots | **What's inside** · 16 tab names with one line each |
-| 10 | 3 steps + what you get: the 5 files and the 4 bonus printables fanned out (use `previews/printable-*.png`) | **Ready in 10 minutes** · "1 Set up your pay · 2 Type your bills · 3 Open Today" · "+ 4 bonus printables" |
+| 1 | `01-cover.jpg` | **Paycheck Budget** · "Know what's safe to spend until every payday" · laptop + phone on a cozy desk · $1,158.27 left · Debt-free Oct 2029 · bonus badge |
+| 2 | `02-today.jpg` (dark) | **Open it. Know what's left.** · the Today tab up close, with handwritten notes |
+| 3 | `03-paychecks.jpg` | **Budget by paycheck, not by month.** · paycheck 1 on track, paycheck 11 a tight one, seen early |
+| 4 | `04-daily.jpg` (dark) | **See the dip before it happens.** · balance chart + lowest point before payday |
+| 5 | `05-debt.jpg` | **See your debt-free date.** · Oct 2029, payoff order, debt chart |
+| 6 | `06-bills.jpg` | **Every bill in the right paycheck.** · Paycheck Plan bills + Calendar |
+| 7 | `07-where-it-went.jpg` (dark) | **See where it went.** · budget vs spent + 50/30/20 |
+| 8 | `08-savings.jpg` | **Big costs stop being surprises.** · Savings Jars |
+| 9 | `09-two-themes.jpg` | **2 cozy themes.** · one laptop, split Blush / Cozy Night |
+| 10 | `10-whats-inside.jpg` (dark) | **16 tabs. All set up.** |
+| 11 | `11-busy-brains.jpg` | **Simple enough for busy brains.** · 6 ADHD-friendly points |
+| 12 | `12-what-you-get.jpg` | **Ready in 10 minutes.** · 5 files + 3 steps |
+| 13 | `13-bonus-printables.jpg` | **4 printables for paper lovers.** |
+| 14 | `14-real-screenshot.jpg` | Plain Today tab, no edits |
 
-Etsy may want one plain, unedited screenshot too: add a straight screenshot of the Today tab as an extra photo.
-
-Video idea (Etsy listing video, 5-15 seconds, no sound needed): scroll from Today → Paychecks → Daily chart → Debt Payoff, then switch Blush → Cozy Night.
+Videos (no sound, H.264):
+- `listing-videos/etsy-listing-video.mp4`: 15 s, 1440 x 1080. Hook "Payday is in 7 days." + the number counting up, then the desk, Paychecks, debt-free date, theme switch, end card.
+- `listing-videos/social-vertical-video.mp4`: 20 s, 1080 x 1920, for Pinterest, Reels and TikTok.

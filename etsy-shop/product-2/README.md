@@ -13,7 +13,8 @@ ADHD-friendly paycheck budget for Google Sheets and Excel, in the shop's brand c
 | `spreadsheet-spec.md` | Every tab, column, colour rule, drop-down and formula |
 | `listing-pack.md` | Etsy title, 13 tags, description, price, mockup and video ideas |
 | `delivery-pdf-text.md` | The 5 Etsy files, how to make the 4 Google "Make a copy" links, the PDF text |
-| `listing-photos/` | The 11 Etsy listing photos, 3000 x 2250 (`node make_listing_photos.js`, shots from `make_shots.py`) |
+| `listing-photos/` | The 14 Etsy listing photos, 3000 x 2250 (`node make_listing_photos.js`, shots from `make_shots.py`) |
+| `listing-videos/` | Etsy video (15 s, 4:3) + vertical video (20 s, 9:16) (`node make_listing_videos.js`) |
 | `previews/` | Renders of every main tab (pretend date 15 Jan 2027) |
 
 ## The 16 tabs

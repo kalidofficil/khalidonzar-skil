@@ -15,7 +15,7 @@ from PIL import Image, ImageChops
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'mockup-shots'))
 RECALC = os.environ.get('RECALC', '/root/.claude/skills/synced/997ced56-f56c-4b04-a437-3d3ac18179e0_828882f5-ec4d-4cad-9284-e7f0fcc896cf/xlsx/scripts/recalc.py')
-DPI = 200
+DPI = int(os.environ.get('DPI', '300'))
 K = DPI / 72.0
 
 # tab -> PDF pages (the order LibreOffice prints them, example data, 15 Jan 2027)

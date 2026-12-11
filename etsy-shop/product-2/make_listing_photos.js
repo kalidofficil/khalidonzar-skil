@@ -131,7 +131,7 @@ const PS = {};
 async function phoneShots(browser) {
   const ctx = await browser.newContext({ viewport: { width: PHONE_W, height: 800 }, deviceScaleFactor: 3 });
   const pg = await ctx.newPage();
-  for (const [key, cut, hgt] of [['b-today', 1040, 790], ['n-today', 1040, 790]]) {
+  for (const [key, cut, hgt] of [['b-today', 1540, 790], ['n-today', 1540, 790]]) {
     const sh = S[key], night = key[0] === 'n', head = 50, foot = 40;
     const view = { x: 0, y: 0, w: cut }, k = PHONE_W / cut, ch = hgt - head - foot;
     const html = `<!doctype html><html><head><style>${fontCss()}*{margin:0;box-sizing:border-box}body{width:${PHONE_W}px;height:${hgt}px;overflow:hidden;font-family:Inter,sans-serif;background:${night ? '#241821' : '#FBF4F2'}}</style></head><body>
@@ -187,185 +187,298 @@ const checkList = (items, size = 23) => items.map(([t, s]) => `<div style="displ
   <span style="width:38px;height:38px;border-radius:50%;background:${C.mint};display:grid;place-items:center">${icon('check', 22, C.mintInk, 2.6)}</span>
   <div><b style="font-size:${size}px;display:block;line-height:1.25">${t}</b>${s ? `<span style="font-size:18px;color:${C.muted};line-height:1.35;display:block;margin-top:2px">${s}</span>` : ''}</div></div>`).join('');
 
+// ---- Design helpers -----------------------------------------------------------------------
+const INK = C.ink, ROSE = C.rose, NIGHT = '#241821';
+const LIGHT_PINK = '#F4B8C9';
+
+// A crop of a tab, from y1 to y2 (shot px). x2 = right edge, or the last word on those rows + pad.
+function box(k, y1, y2, x1 = 0, x2 = null, padR = 46) {
+  if (x2 == null) x2 = Math.max(...S[k].words.filter((w) => w[2] >= y1 && w[2] + w[4] <= y2).map((w) => w[1] + w[3])) + padR;
+  return { x: x1, y: y1, w: Math.min(x2, S[k].w) - x1, h: y2 - y1 };
+}
+
+/*
+ * card(k, r, x, y, w, o): a floating crop of a tab (shot region r) at canvas x, y, width w.
+ *   o.rot, o.z, o.label (small tab name pill above), o.night, o.radius, o.shadow
+ * Returns { html, h, map(rect) } where map turns a shot-px rect into canvas px (ignores rotation).
+ */
+function card(k, r, x, y, w, o = {}) {
+  const sh = S[k], s = w / r.w, h = r.h * s;
+  const bg = o.night || k[0] === 'n' ? NIGHT : '#FBF4F2';
+  const rad = o.radius == null ? 18 : o.radius;
+  const label = o.label ? `<div style="position:absolute;left:14px;top:-46px;z-index:2"><span class="chip" style="background:${o.labelBg || INK};color:#fff;font-size:15px;padding:7px 13px;letter-spacing:.4px;box-shadow:0 8px 18px -8px rgba(46,31,42,.5)">${icon('sheet', 15, '#fff', 2.2)}${o.label}</span></div>` : '';
+  const html = `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${o.z || 3};${o.rot ? `transform:rotate(${o.rot}deg);` : ''}">
+    ${label}<div style="position:absolute;inset:0;border-radius:${rad}px;overflow:hidden;background:url(${sh.src}) no-repeat ${bg};background-size:${sh.w * s}px auto;background-position:-${r.x * s}px -${r.y * s}px;
+      box-shadow:${o.shadow || '0 50px 90px -30px rgba(46,31,42,.45),0 12px 24px -12px rgba(46,31,42,.18)'};outline:${o.border || `5px solid rgba(255,255,255,.95)`};"></div></div>`;
+  const map = (q) => ({ x: x + (q.x - r.x) * s, y: y + (q.y - r.y) * s, w: q.w * s, h: q.h * s });
+  return { html, h, w, s, map };
+}
+
+// A soft highlight over part of a card (canvas rect).
+const glow = (q, col = ROSE, pad = 6, rad = 10, z = 6) => `<div class="abs" style="left:${q.x - pad}px;top:${q.y - pad}px;width:${q.w + 2 * pad}px;height:${q.h + 2 * pad}px;border-radius:${rad}px;border:3.5px solid ${col};box-shadow:0 0 0 7px ${col}2E,0 14px 30px -10px ${col}88;z-index:${z}"></div>`;
+
+// Hand-drawn arrow from (x1, y1) to (x2, y2). bend > 0 curves to the left of the direction.
+function arrow(x1, y1, x2, y2, bend = 0.25, col = C.roseInk, z = 8) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1;
+  const cx = mx - dy * bend, cy = my + dx * bend;
+  const tx = x2 - cx, ty = y2 - cy, L = Math.hypot(tx, ty) || 1, ux = tx / L, uy = ty / L, hl = 20, hw = 0.5;
+  const a1 = [x2 - hl * (ux * Math.cos(hw) - uy * Math.sin(hw)), y2 - hl * (uy * Math.cos(hw) + ux * Math.sin(hw))];
+  const a2 = [x2 - hl * (ux * Math.cos(-hw) - uy * Math.sin(-hw)), y2 - hl * (uy * Math.cos(-hw) + ux * Math.sin(-hw))];
+  return `<svg class="abs" style="left:0;top:0;z-index:${z};overflow:visible" width="${W}" height="${H}"><g fill="none" stroke="${col}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}"/><path d="M${a1[0]} ${a1[1]} L${x2} ${y2} L${a2[0]} ${a2[1]}"/></g></svg>`;
+}
+// Handwritten note.
+const note = (x, y, w, txt, o = {}) => `<div class="hand" style="left:${x}px;top:${y}px;width:${w}px;z-index:9;font-size:${o.size || 38}px;color:${o.col || C.roseInk};text-align:${o.align || 'left'};${o.rot ? `transform:rotate(${o.rot}deg);` : ''}">${txt}</div>`;
+
+// Dark slide background (plum), above the light blobs.
+const dark = () => `<div class="abs" style="inset:0;z-index:0;background:
+    radial-gradient(900px 700px at 8% 0%, rgba(163,80,107,.55), transparent 60%),
+    radial-gradient(800px 700px at 100% 100%, rgba(7,106,90,.35), transparent 60%),
+    radial-gradient(600px 500px at 95% 5%, rgba(107,85,166,.35), transparent 60%), ${NIGHT}"></div>
+  <div class="abs" style="inset:0;z-index:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.3px, transparent 1.5px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%)"></div>`;
+const logoD = (x = 80, y = 62) => `<div class="logo" style="left:${x}px;top:${y}px;z-index:9;color:#fff"><img src="${K.LOGO}" alt=""><span>QuietWins<em style="color:${LIGHT_PINK}">Money</em></span></div>`;
+const kick = (txt, darkBg = false) => `<div class="kicker" style="${darkBg ? 'background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#F7DCE4;box-shadow:none' : ''}"><i></i>${txt}</div>`;
+// Title block. dk = on a dark slide.
+const title = (x, y, w, k, t, lead, size = 72, dk = false, align = 'left') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;z-index:5;text-align:${align}">
+  ${k ? `<div style="margin-bottom:24px">${kick(k, dk)}</div>` : ''}
+  <h2 style="font-size:${size}px;${dk ? 'color:#fff' : ''}">${dk ? t.replace(/<em>/g, `<em style="color:${LIGHT_PINK}">`) : t}</h2>
+  ${lead ? `<p class="lead" style="margin-top:20px;${dk ? 'color:#D8C4CD' : ''}">${lead}</p>` : ''}</div>`;
+// Big stat: label + big number.
+const stat = (x, y, label, big, sub, o = {}) => `<div class="abs" style="left:${x}px;top:${y}px;z-index:${o.z || 7};${o.w ? `width:${o.w}px;` : ''}${o.rot ? `transform:rotate(${o.rot}deg);` : ''}${o.card === false ? '' : `padding:20px 26px;border-radius:24px;${o.dk ? 'background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16)' : 'background:#fff;border:1.5px solid ' + C.line + ';box-shadow:0 30px 60px -24px rgba(46,31,42,.35)'};`}">
+  <span style="display:block;font-size:${o.ls || 15}px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${o.dk ? '#D8C4CD' : C.muted}">${label}</span>
+  <b style="display:block;font-family:Fraunces,serif;font-weight:600;font-size:${o.size || 64}px;line-height:1.05;letter-spacing:-1.5px;color:${o.col || (o.dk ? '#fff' : INK)};white-space:nowrap">${big}</b>
+  ${sub ? `<span style="display:block;font-size:${o.ss || 18}px;color:${o.dk ? '#D8C4CD' : C.muted};margin-top:2px">${sub}</span>` : ''}</div>`;
+const pillRow = (y, items, dk = false) => `<div class="abs" style="left:0;right:0;top:${y}px;display:flex;justify-content:center;gap:14px;z-index:9">` +
+  items.map(([ic, t, k]) => `<span class="chip" style="font-size:19px;padding:11px 18px;${dk ? 'background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);color:#fff' : `background:#fff;border:1.5px solid ${C.line};box-shadow:0 10px 24px -12px rgba(46,31,42,.25)`}"><span style="display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:${TINT[k][0]}">${icon(ic, 19, TINT[k][1], 2.2)}</span>${t}</span>`).join('') + '</div>';
+
+// Named crops (shot px at 300 dpi; see make_shots.py).
+const R = {
+  todayTop: () => box('b-today', 300, 1590, 20, 1530),
+  todayHero: () => box('b-today', 300, 1000, 20, 1530),
+  todayRows: () => box('b-today', 980, 1590, 20, 1530),
+  todayWins: () => box('b-today', 1670, 2290, 20, 1530),
+  payTable: () => box('b-paychecks', 385, 1200, 30, 2841),
+  payBanner: () => box('b-paychecks', 215, 290, 30, 2841),
+  ppSum: () => box('b-paycheck-plan', 590, 1120, 20, 920),
+  ppBills: () => box('b-paycheck-plan', 365, 1110, 925, null, 30),
+  cal: () => box('b-calendar', 210, 1700, 20, 2160),
+  daily: () => box('b-daily', 330, 860, 1840, 2766),
+  dailyLow: () => box('b-daily', 190, 312, 240, 1480),
+  dailyRows: () => box('b-daily', 370, 1330, 30, 1830),
+  debtTable: () => box('b-debt', 620, 1010, 20, null, 40),
+  debtPlan: () => box('b-debt', 1500, 2090, 20, 1140),
+  debtChart: () => box('b-debt', 1500, 2210, 1300, 2786),
+  monthSum: () => box('b-month', 315, 770, 20, null, 40),
+  monthBudget: () => box('b-month', 1150, 1910, 20, 1240),
+  monthDonut: () => box('b-month', 1150, 1910, 1270, null, 30),
+  split: () => box('b-50-30-20', 390, 900, 20, 1830),
+  splitDonut: () => box('b-50-30-20', 985, 1690, 20, 1300),
+  biggest: () => box('b-50-30-20', 250, 1010, 1870, null, 30),
+  jars: () => box('b-jars', 270, 975, 30, 2817)
+};
+
 // ---- The photos ----------------------------------------------------------------------
 const PHOTOS = [
   ['01-cover', () => {
-    const deskY = 790;
-    const L = laptopSheet(S['b-paychecks'], 330, 360, 820, { tab: 'Paychecks', z: 3, view: { x: 0, y: 0, w: 1894 } });
-    const P = phoneSheet('b-today', 1100, 520, 215, { z: 6, rot: 5 });
-    const stat = (x, y, w, ic, k, label, big, sub, rot) => `<div class="abs glass" style="left:${x}px;top:${y}px;width:${w}px;padding:16px 18px;border-radius:22px;transform:rotate(${rot}deg);z-index:7;display:grid;grid-template-columns:50px 1fr;gap:12px;align-items:center">
-      <span style="width:50px;height:50px;border-radius:15px;background:${TINT[k][0]};display:grid;place-items:center">${icon(ic, 26, TINT[k][1], 2.1)}</span>
-      <div><span style="display:block;font-size:13px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:${C.muted}">${label}</span>
-      <b style="display:block;font-family:Fraunces,serif;font-size:31px;line-height:1.1;letter-spacing:-.5px;white-space:nowrap">${big}</b><span style="display:block;font-size:14.5px;color:${C.muted}">${sub}</span></div></div>`;
+    const deskY = 760;
+    const L = laptopSheet(S['b-paycheck-plan'], 320, 430, 800, { tab: 'Paycheck Plan', z: 3, view: { x: 0, y: 0, w: 2040 } });
+    const P = phoneSheet('b-today', 1085, 470, 250, { z: 6, rot: 4 });
     return D.room(W, H, deskY) +
-      `<div class="abs" style="left:0;right:0;top:44px;text-align:center;z-index:5"><span style="display:inline-flex;align-items:center;gap:16px;font-size:17px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:${C.roseInk}">
-        <i style="width:70px;height:1.5px;background:${C.roseInk};opacity:.5"></i><img src="${K.LOGO}" style="width:30px" alt="">QuietWinsMoney<i style="width:70px;height:1.5px;background:${C.roseInk};opacity:.5"></i></span></div>
-      <h1 class="abs" style="left:0;right:0;top:92px;text-align:center;font-size:84px;z-index:5;letter-spacing:-2px">Cozy Paycheck Budget <em>2027</em></h1>
-      <div class="abs script" style="left:0;right:0;top:178px;text-align:center;font-size:104px;line-height:1;color:${C.rose};z-index:5;transform:rotate(-2deg)">know what’s left until payday</div>
-      <svg class="abs" style="left:480px;top:292px;z-index:5" width="560" height="30" viewBox="0 0 560 30"><path d="M6 20 C 160 4, 380 4, 554 14" stroke="${C.rose}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/></svg>` +
-      D.plant(1330, 890, 0.9) +
-      D.contact(250, 890, 1000, 60, 0.38) + L.html +
-      D.contact(1085, 965, 260, 40, 0.4) + P.html +
-      D.mug(150, 970, 0.95) + D.notebooks(20, 1040, 250) +
-      stat(175, 470, 268, 'wallet', 1, 'Left until payday', '$1,158.27', 'about $165 a day', -4) +
-      stat(1080, 350, 262, 'target', 3, 'Debt-free date', 'Oct 2029', '33 months to go', 4) +
-      `<div class="hand" style="left:36px;top:345px;width:290px;transform:rotate(-7deg);z-index:8;font-size:40px">budget by paycheck,<br>not by month ♡</div>` +
-      `<div class="hand" style="left:1290px;top:250px;width:200px;transform:rotate(7deg);z-index:8;font-size:34px;text-align:center">made for<br>busy brains</div>` +
-      badge(1312, 40, 160, 'Bonus', '4 free', 'printables', 10) +
-      `<div class="abs" style="left:0;right:0;top:1050px;display:flex;justify-content:center;gap:14px;z-index:9">` +
-      [['sheet', 'Google Sheets + Excel', 1], ['calendar', '16 tabs, 2 themes', 0], ['tag', 'Pay once, no subscription', 2], ['lock', 'No bank login', 3]].map(([ic, t, k]) => `<span class="chip glass" style="font-size:19px;padding:11px 18px"><span style="display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:${TINT[k][0]}">${icon(ic, 19, TINT[k][1], 2.2)}</span>${t}</span>`).join('') + '</div>';
+      `<div class="abs" style="left:0;right:0;top:40px;text-align:center;z-index:5"><span style="display:inline-flex;align-items:center;gap:14px;font-size:16px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:${C.roseInk}">
+        <i style="width:60px;height:1.5px;background:${C.roseInk};opacity:.5"></i><img src="${K.LOGO}" style="width:28px" alt="">QuietWinsMoney · 2027<i style="width:60px;height:1.5px;background:${C.roseInk};opacity:.5"></i></span></div>
+      <h1 class="abs" style="left:0;right:0;top:80px;text-align:center;font-size:112px;z-index:5;letter-spacing:-3px;line-height:1">Paycheck <em>Budget</em></h1>
+      <div class="abs" style="left:0;right:0;top:204px;text-align:center;z-index:5;font-size:30px;font-weight:600;color:${C.muted};letter-spacing:-.2px">Know what’s safe to spend until <b style="color:${INK}">every</b> payday</div>
+      <div class="abs" style="left:0;right:0;top:262px;display:flex;justify-content:center;gap:12px;z-index:6">
+        <span class="chip" style="background:${INK};color:#fff;font-size:18px;padding:10px 18px">${icon('sheet', 18, '#fff', 2.2)}Google Sheets + Excel</span>
+        <span class="chip" style="background:#fff;border:1.5px solid ${C.line};font-size:18px;padding:10px 18px">Weekly · biweekly · monthly</span></div>` +
+      D.plant(1330, 870, 0.9) + D.contact(200, 880, 1050, 60, 0.38) + L.html +
+      D.contact(1070, 980, 300, 40, 0.42) + P.html +
+      D.mug(130, 965, 0.95) + D.notebooks(10, 1040, 240) +
+      stat(36, 470, 'Left until payday', '$1,158.27', 'safe to spend: $165 a day', { size: 54, rot: -4, col: C.mintInk, z: 8 }) +
+      stat(1110, 330, 'Debt-free', 'Oct 2029', '33 months to go', { size: 46, rot: 4, z: 8 }) +
+      note(40, 680, 270, 'budget by paycheck, not by month ♡', { rot: -6, size: 34 }) +
+      badge(1300, 40, 168, 'Bonus', '4 free', 'printables', 10) +
+      pillRow(1050, [['calendar', '16 tabs, all set up', 0], ['palette', '2 cozy themes', 3], ['brain', 'ADHD-friendly', 1], ['lock', 'No bank login', 2]]);
   }],
 
-  ['02-one-number', () => {
-    const k = 'b-today';
-    const P = phoneSheet(k, 560, 130, 380, { z: 3 });
-    const big = P.rect(area(k, ['$1,158.27'], 6)), per = P.rect(area(k, ['Safe'], 4)), due = P.rect(row(k, 'Bills', 0, 20, 1000, 4)), low = P.rect(area(k, ['Lowest'], 4)), nb = P.rect(area(k, ['Next'], 4));
-    const win = P.rect(row(k, 'Gentle', 0, 20, 1000, 6));
-    const c = [[70, 300, 'wallet', 'Left to spend until payday', 'Updates each time you log a spend.', 1, big, 'l'],
-      [70, 520, 'clock', 'Safe to spend per day', 'A daily amount, so no guessing at the checkout.', 0, per, 'l'],
-      [70, 740, 'alert', 'Lowest balance before payday', 'See a dip before it happens.', 3, low, 'l'],
-      [1030, 360, 'bills', 'Bills still due this paycheck', 'And the next bill, with its date.', 2, due, 'r'],
-      [1030, 640, 'sparkle', 'Gentle wins', 'No-spend days, bills ticked off, jars filling up.', 4, win, 'r']];
-    return logo() + head(1030, 140, 420, '', 'One number <em>that matters</em>.', '', 54) +
-      floor(530, 930, 440, 80) + P.html + ring(big, 6, 14) +
-      c.map(([x, y, ic, t, s, tt]) => callout(x, y, 400, ic, t, s, tt)).join('') +
-      lines(W, H, c.map(([x, y, , , , , r, side]) => side === 'l' ? [x + 394, y + 48, r.x - 8, r.y + r.h / 2, -0.12] : [x + 6, y + 48, r.x + r.w + 8, r.y + r.h / 2, 0.12])) +
-      `<div class="hand" style="left:1035px;top:900px;width:420px;z-index:6">Open the Today tab.<br>That’s your answer.</div>` +
-      sparkle(470, 110, 26) + coin(1390, 990, 60, 12) + leaf(40, 980, 110, -14);
+  ['02-today', () => {
+    const k = 'b-today', r = R.todayTop();
+    const Cd = card(k, r, 700, 210, 720, { z: 4 });
+    const big = Cd.map(area(k, ['$1,158.27'], 14)), per = Cd.map(row(k, 'Safe', 0, 30, 1500, 12)), low = Cd.map(row(k, 'Lowest', 0, 30, 1500, 12));
+    const P = '#F7DCE4';
+    return dark() + logoD() +
+      title(80, 190, 560, 'Today tab', 'Open it.<br><em>Know</em> what’s left.', 'Everything flows into one calm screen.', 76, true) +
+      Cd.html + glow(big, '#8FE0C8', 8, 16) + glow(per, LIGHT_PINK, 4, 8) + glow(low, LIGHT_PINK, 4, 8) +
+      note(860, 56, 560, 'updates every time you log a spend', { col: P, rot: -2, size: 36 }) + arrow(1000, 108, big.x + 120, big.y - 12, 0.2, P) +
+      note(90, 660, 330, 'your daily amount', { col: P, rot: -3, size: 38 }) + arrow(390, 690, per.x - 14, per.y + per.h / 2, -0.2, P) +
+      note(90, 820, 400, 'the dip before payday, seen early', { col: P, rot: -3, size: 38 }) + arrow(470, 860, low.x - 14, low.y + low.h / 2, 0.15, P) +
+      `<div class="abs" style="left:700px;top:${210 + Cd.h + 50}px;width:720px;display:flex;flex-wrap:wrap;gap:12px;z-index:8">` + [['clock', 'Days until payday'], ['bills', 'Bills still due'], ['calendar', 'Next bill'], ['sparkle', 'Gentle wins']].map(([ic, t]) => `<span class="chip" style="background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);color:#fff;font-size:18px;padding:10px 16px">${icon(ic, 18, '#8FE0C8', 2.2)}${t}</span>`).join('') + '</div>' +
+      sparkle(660, 160, 28, LIGHT_PINK) + sparkle(1440, 1040, 22, '#8FE0C8');
   }],
 
   ['03-paychecks', () => {
-    const k = 'b-paychecks';
-    const view = { x: 0, y: 0, w: 1894 };
-    const Wn = sheetWin(S[k], 80, 330, 1340, 760, { tab: 'Paychecks', view, z: 2 });
-    const r1 = row(k, 'On', 0, 0), r11 = row(k, 'Tight', 0, 0);
-    const R1 = Wn.rect(r1), R11 = Wn.rect(r11);
-    const rd = word(k, 'Ready'), tg = word(k, 'Tight');
-    const zr2 = { x: rd.x - 40, y: tg.y - 9, w: S[k].w - rd.x + 40, h: tg.h + 18 };
-    const Z = strip2(S[k], zr2, 760, 780, 640, -1.5);
-    return logo() + head(80, 130, 1000, 'Paychecks tab', 'Budget by <em>paycheck</em>, not by month.', 'All 26 paydays of 2027 in one view: what each one covers and what is left.', 58) +
-      Wn.html + ring(R1, 3, 6) + ring(R11, 3, 6) +
-      callout(1040, 150, 380, 'check', 'This paycheck: on track', 'Spent so far and left, live.', 1) +
-      Z.html + `<div class="abs" style="left:766px;top:730px;z-index:8"><span class="chip" style="background:${C.rose};color:#fff;font-size:18px;padding:9px 15px;box-shadow:0 12px 26px -10px rgba(126,53,80,.6)">${icon('alert', 18, '#fff', 2.2)}Paycheck 11 · May 28: a tight one, spotted months ahead</span></div>` +
-      lines(W, H, [[1230, 246, R1.x + R1.w * 0.9, R1.y - 6, 0.2], [1080, 790 + Z.h, R11.x + R11.w * 0.72, R11.y - 6, 0.1]]) +
-      sparkle(1440, 300, 24);
+    const k = 'b-paychecks', r = R.payTable();
+    const Cd = card(k, r, 70, 420, 1360, { label: 'Paychecks tab', z: 4 });
+    const r1 = Cd.map(row(k, 'On', 0, 30, 2841, 8)), r11 = Cd.map(row(k, 'Tight', 0, 30, 2841, 8));
+    return logo() + title(80, 130, 820, '', 'Budget by <em>paycheck</em>,<br>not by month.', '', 76) +
+      `<p class="lead abs" style="left:900px;top:160px;width:540px;z-index:5">All 26 paydays of 2027 on one page: what each one covers and what is left.</p>` +
+      Cd.html + glow(r1, C.mintInk, 4, 8) + glow(r11, ROSE, 4, 8) +
+      note(1040, 300, 400, 'paycheck 1: on track ✓', { col: C.mintInk, size: 38, rot: -2, align: 'right' }) + arrow(1300, 352, r1.x + r1.w - 90, r1.y - 6, -0.3, C.mintInk) +
+      note(780, 420 + Cd.h + 40, 660, 'paycheck 11 is a tight one: you see it in January, not in June', { size: 38, rot: -2, align: 'right' }) + arrow(1160, 420 + Cd.h + 40, r11.x + r11.w - 150, r11.y + r11.h + 8, 0.3) +
+      stat(80, 420 + Cd.h + 40, 'This year', '$52,425', '26 paychecks coming in', { size: 52, w: 300 }) +
+      pillRow(1045, [['calendar', 'Weekly, every 2 weeks, twice a month or monthly', 0], ['plus', 'Side income + carried-over money', 1]]);
   }],
 
   ['04-daily', () => {
     const k = 'b-daily';
-    const Wn = sheetWin(S[k], 70, 360, 900, 700, { tab: 'Daily', view: { x: 0, y: 0, w: 1844 }, z: 2 });
-    const ov = word(k, 'over'), l1 = word(k, 'Lowest', 0), l2 = word(k, 'Lowest', 1);
-    const chart = { x: ov.x - 260, y: ov.y - 30, w: S[k].w - (ov.x - 260) - 6, h: 330 }; // stops above the month labels
-    const lowAll = { x: 170, y: l1.y - 22, w: 650, h: l2.y + l2.h + 14 - (l1.y - 22) };
-    const Z1 = zoom(S[k], chart, 1000, 300, 440, 'chart', 'Your balance, day by day', 'A whole year, paydays and bills included.', 4);
-    const Z2 = zoom(S[k], lowAll, 1000, 330 + Z1.h, 440, 'alert', 'Lowest point before payday', 'Know your tightest day in advance.', 3);
-    const Rc = Wn.rect(chart), Rl = Wn.rect(lowAll);
-    return logo() + head(80, 130, 900, 'Daily tab', 'See your <em>lowest point</em> before it happens.', '', 50) +
-      Wn.html + ring(Rc, 3, 8) + ring(Rl, 3, 8) + Z1.html + Z2.html +
-      lines(W, H, [[Z1.left.x, Z1.left.y, Rc.x + Rc.w + 4, Rc.y + Rc.h * 0.4, 0.12], [Z2.left.x, Z2.left.y, Rl.x + Rl.w + 4, Rl.y + Rl.h / 2, -0.15]]) +
-      `<div class="hand" style="left:1010px;top:${330 + Z1.h + Z2.h + 40}px;width:440px;z-index:6;font-size:38px;text-align:center">no more surprise overdrafts ♡</div>` +
-      sparkle(980, 140, 26) + leaf(1390, 1000, 100, 10);
+    const C1 = card(k, R.daily(), 560, 170, 870, { label: 'Daily tab', z: 4 });
+    const C2 = card(k, R.dailyLow(), 560, 170 + C1.h + 40, 870, { z: 5, radius: 14 });
+    return dark() + logoD() +
+      title(80, 190, 450, '', 'See the <em>dip</em> before it happens.', 'Your balance for every day of the year, with paydays and bills already in.', 66, true) +
+      C1.html + C2.html +
+      stat(80, 760, 'Lowest before payday', '$1,176', 'on Tue, Jan 19', { dk: true, size: 60, col: '#8FE0C8' }) +
+      note(620, 170 + C1.h + C2.h + 70, 760, 'no more surprise overdrafts ♡', { col: '#F7DCE4', size: 42, align: 'center', rot: -2 }) +
+      sparkle(1450, 120, 24, LIGHT_PINK);
   }],
 
   ['05-debt', () => {
     const k = 'b-debt';
-    const Wn = sheetWin(S[k], 70, 380, 900, 690, { tab: 'Debt Payoff', view: { x: 0, y: 0, w: 1857 }, z: 2 });
-    const yp = word(k, 'Your', 0), yt = word(k, 'Your', 1), im = word(k, '4,750');
-    const plan = { x: 18, y: yp.y - 18, w: 740, h: im.y + im.h + 150 - (yp.y - 18) };
-    const chart = { x: yt.x - 250, y: yt.y - 26, w: S[k].w - (yt.x - 250), h: 480 };
-    const order = area(k, ['Order', 'Gone', ['2029', 2]], 12);
-    const db = word(k, 'Debt-free', 0); const banner = { x: 10, y: db.y - 14, w: 1590, h: db.h + 28 };
-    const Z1 = zoom(S[k], plan, 1000, 300, 440, 'target', 'Your debt-free date', 'Months to go and the interest you’ll pay.', 3);
-    const Z2 = zoom(S[k], chart, 1000, 330 + Z1.h, 440, 'chart', 'Watch the total fall', 'Month by month, until it hits zero.', 1);
-    const Ro = Wn.rect(order), Rb = Wn.rect(banner);
-    return logo() + head(80, 130, 880, 'Debt Payoff tab', 'See your <em>debt-free date</em>.', 'Snowball, avalanche or your own order. Each debt shows the month it’s gone.', 56) +
-      Wn.html + ring(Rb, 3, 8) + ring(Ro, 3, 8) + Z1.html + Z2.html +
-      lines(W, H, [[Z1.left.x, Z1.left.y, Rb.x + Rb.w + 4, Rb.y + Rb.h / 2, 0.15], [Z2.left.x, Z2.left.y, Ro.x + Ro.w + 4, Ro.y + Ro.h / 2, -0.12]]) +
-      sparkle(980, 140, 26);
+    const C1 = card(k, R.debtTable(), 70, 430, 1360, { label: 'Debt Payoff tab', z: 4 });
+    const y2 = 430 + C1.h + 60;
+    const C2 = card(k, R.debtChart(), 640, y2, 800, { z: 5, rot: 1.5 });
+    const gone = C1.map(area(k, ['Order', 'Gone', ['2029', 2]], 14));
+    return logo() + title(80, 130, 820, 'Snowball or avalanche', 'See your <em>debt-free date</em>.', '', 72) +
+      stat(1010, 120, 'Debt-free by', 'Oct 2029', '33 months to go · $2,611 less interest', { size: 88, col: C.roseInk, w: 430 }) +
+      C1.html + glow(gone, ROSE, 4, 10) + C2.html +
+      note(90, y2 + 10, 500, 'each debt shows the month it’s gone', { size: 40, rot: -3 }) + arrow(560, y2 + 60, gone.x + gone.w * 0.4, gone.y + gone.h + 10, 0.3) +
+      note(90, y2 + 200, 500, 'pay the minimums + your extra, and it rolls down to the next debt ✓', { size: 34, rot: -2, col: C.mintInk }) +
+      leaf(20, 1010, 90, -12);
   }],
 
-  ['06-bills-in-paychecks', () => {
-    const a = 'b-paycheck-plan', b = 'b-calendar';
-    const W1 = sheetWin(S[a], 70, 390, 860, 520, { tab: 'Paycheck Plan', view: { x: 0, y: 0, w: 1891 }, z: 3, rot: -1.5 });
-    const W2 = sheetWin(S[b], 600, 560, 830, 520, { tab: 'Calendar', view: { x: 0, y: 0, w: 1893 }, z: 4, rot: 1.5 });
-    return logo() + head(80, 130, 1340, 'Paycheck Plan + Calendar', 'Every bill in the <em>right paycheck</em>.', 'Monthly, quarterly and yearly bills land in the paycheck that pays them.', 60) +
-      W1.html + W2.html +
-      callout(70, 945, 470, 'check', 'Tick bills as paid', 'Each paycheck lists its own bills and debts.', 1) +
-      callout(1050, 400, 390, 'calendar', 'Paydays + due dates', 'One calm month view.', 4) +
-      sparkle(1450, 1040, 24) + leaf(20, 1040, 90, -10);
+  ['06-bills', () => {
+    const C1 = card('b-calendar', R.cal(), 560, 330, 880, { label: 'Calendar tab', z: 3, rot: 1.5 });
+    const C2 = card('b-paycheck-plan', R.ppBills(), 70, 420, 560, { label: 'Paycheck Plan', z: 5, rot: -2 });
+    return logo() + title(80, 130, 1340, '', 'Every bill in the <em>right paycheck</em>.', 'Monthly, every 3 months, every 6 months or yearly. Each bill lands in the paycheck that pays it.', 66) +
+      C1.html + C2.html +
+      note(90, 420 + C2.h + 50, 480, 'tick it when it’s paid ✓', { size: 42, rot: -3, col: C.mintInk }) +
+      note(1040, 1050, 380, 'paydays in mint', { size: 36, rot: -2, col: C.mintInk, align: 'right' }) +
+      sparkle(1450, 300, 24);
   }],
 
   ['07-where-it-went', () => {
-    const a = 'b-month', b = 'b-50-30-20';
-    const W1 = sheetWin(S[a], 70, 390, 820, 540, { tab: 'Month', view: { x: 0, y: 0, w: 1846 }, z: 3, rot: -1.2 });
-    const W2 = sheetWin(S[b], 640, 530, 800, 540, { tab: '50-30-20', view: { x: 0, y: 0, w: 1891 }, z: 4, rot: 1.2 });
-    return logo() + head(80, 130, 1340, 'Month + 50/30/20', 'See where it <em>went</em>.', 'Budget vs spent for every category, plus your needs, wants and savings split.', 60) +
-      W1.html + W2.html +
-      callout(70, 965, 470, 'budget', 'Budget vs spent', 'Little bars show what is left in each category.', 0) +
-      callout(1060, 400, 380, 'chart', '50/30/20, or your own', 'Type your target split.', 3) +
-      sparkle(1450, 1050, 24) + coin(560, 1040, 50, 10);
+    const C1 = card('b-month', R.monthBudget(), 70, 330, 640, { label: 'Month tab', z: 4, rot: -1.5 });
+    const C2 = card('b-50-30-20', R.split(), 650, 300, 780, { label: '50-30-20 tab', z: 5, rot: 1 });
+    const C3 = card('b-50-30-20', R.splitDonut(), 820, 300 + C2.h + 60, 520, { z: 4, rot: 2 });
+    return dark() + logoD() +
+      title(80, 140, 1340, '', 'See where it <em>went</em>.', '', 72, true) +
+      C1.html + C2.html + C3.html +
+      note(90, 330 + C1.h + 50, 600, 'budget vs spent, with little bars', { col: '#F7DCE4', size: 40, rot: -2 }) +
+      note(860, 1050, 460, '50/30/20, or your own split', { col: '#F7DCE4', size: 36, rot: -2, align: 'center' }) +
+      sparkle(1440, 160, 26, LIGHT_PINK);
   }],
 
-  ['08-two-themes', () => {
-    const L1 = laptopSheet(S['b-paychecks'], 60, 330, 640, { tab: 'Paychecks', z: 2 });
-    const L2 = laptopSheet(S['n-paychecks'], 800, 330, 640, { tab: 'Paychecks', z: 2, night: true });
-    return logo() + head(150, 120, 1200, '', '2 cozy <em>themes</em>.', 'Same 16 tabs. Pick light and soft, or dark and easy on the eyes.', 72, 'center') +
-      floor(40, 770, 1420, 120) + L1.html + L2.html +
-      `<div class="abs" style="left:0;right:0;top:900px;display:flex;justify-content:center;gap:16px;z-index:8">
-        <span class="chip" style="background:#fff;border:1.5px solid ${C.line};font-size:21px;padding:12px 20px"><i style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#F8DCDC 50%,#A3506B 50%)"></i>Blush</span>
-        <span class="chip" style="background:#2E1F2A;color:#fff;font-size:21px;padding:12px 20px"><i style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#4A2C3B 50%,#E58FA9 50%)"></i>Cozy Night</span>
-        <span class="chip" style="background:#fff;border:1.5px dashed ${C.rose};color:${C.roseInk};font-size:21px;padding:12px 20px">${icon('sheet', 20, C.roseInk, 2)}Each with an example + a blank copy</span></div>` +
-      sparkle(1300, 150, 30) + sparkle(170, 170, 22, C.mintInk);
+  ['08-savings', () => {
+    const k = 'b-jars';
+    const Cd = card(k, R.jars(), 70, 420, 1360, { label: 'Savings Jars tab', z: 4 });
+    return logo() + title(80, 130, 900, 'Sinking funds', 'Big costs stop being <em>surprises</em>.', 'A little from every paycheck into each jar, with the date it will be ready.', 68) +
+      stat(1060, 150, 'Saved so far', '$510', 'from 1 paycheck', { size: 80, col: C.mintInk, w: 370 }) +
+      Cd.html + note(90, 420 + Cd.h + 50, 900, 'Christmas, car repairs, birthdays, a summer trip… all ready on time ♡', { size: 40, rot: -2 }) +
+      coin(1350, 980, 76, 12) + coin(1290, 1020, 56, -8);
   }],
 
-  ['09-whats-inside', () => {
+  ['09-two-themes', () => {
+    const w = 1080, x = 210, y = 300;
+    const L1 = laptopSheet(S['b-paychecks'], x, y, w, { tab: 'Paychecks', z: 2, view: { x: 0, y: 0, w: 2400 } });
+    const L2 = laptopSheet(S['n-paychecks'], x, y, w, { tab: 'Paychecks', z: 3, night: true, view: { x: 0, y: 0, w: 2400 } });
+    return logo() + title(80, 120, 1340, '', '2 cozy <em>themes</em>.', '', 72, false, 'center') +
+      `<p class="lead abs" style="left:0;right:0;top:206px;text-align:center;z-index:5">Same 16 tabs. Light and soft, or dark and easy on the eyes.</p>` +
+      floor(80, 900, 1340, 120) + L1.html +
+      `<div class="abs" style="left:0;top:0;width:${W}px;height:${H}px;z-index:3;clip-path:polygon(62% 0, 100% 0, 100% 100%, 38% 100%)">${L2.html}</div>` +
+      `<svg class="abs" style="left:0;top:0;z-index:4" width="${W}" height="${H}"><line x1="${0.62 * W - 0.24 * W * (y + 14) / H}" y1="${y + 14}" x2="${0.62 * W - 0.24 * W * (y + 0.6 * w) / H}" y2="${y + 0.6 * w}" stroke="#fff" stroke-width="5"/></svg>` +
+      `<div class="abs" style="left:120px;top:1025px;z-index:8"><span class="chip" style="background:#fff;border:1.5px solid ${C.line};font-size:22px;padding:12px 20px"><i style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#F8DCDC 50%,#A3506B 50%)"></i>Blush</span></div>
+      <div class="abs" style="right:120px;top:1025px;z-index:8"><span class="chip" style="background:${INK};color:#fff;font-size:22px;padding:12px 20px"><i style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#4A2C3B 50%,#E58FA9 50%)"></i>Cozy Night</span></div>` +
+      note(500, 1030, 500, 'each with an example + a blank copy', { size: 34, align: 'center' });
+  }],
+
+  ['10-whats-inside', () => {
     const T = [['b-start', 'Start Here', 'How it works, in plain words'], ['b-setup', 'Setup', 'Your pay, categories, accounts'], ['b-today', 'Today', 'What’s left until payday'], ['b-log', 'Money Log', 'One line per spend'],
-      ['b-paycheck-plan', 'Paycheck Plan', 'One paycheck at a time'], ['b-paychecks', 'Paychecks', 'All 26 paydays of 2027'], ['b-bills', 'Bills', 'Monthly, quarterly, yearly'], ['b-calendar', 'Calendar', 'Paydays and due dates'],
+      ['b-paycheck-plan', 'Paycheck Plan', 'One paycheck at a time'], ['b-paychecks', 'Paychecks', 'All 26 paydays of 2027'], ['b-bills', 'Bills', 'Monthly to yearly bills'], ['b-calendar', 'Calendar', 'Paydays and due dates'],
       ['b-daily', 'Daily', 'Your balance, day by day'], ['b-month', 'Month', 'Budget vs spent'], ['b-50-30-20', '50-30-20', 'Needs, wants, savings'], ['b-jars', 'Savings Jars', 'Sinking funds + goals'],
       ['b-debt', 'Debt Payoff', 'Snowball or avalanche'], ['b-networth', 'Net Worth', 'Month by month'], ['b-subs', 'Subscriptions', 'The true yearly cost'], ['b-year', 'Your Year', 'Every month at a glance']];
-    const cw = 318, chh = 182, gx = 22, gy = 18, x0 = 80, y0 = 290, th = 108;
-    return logo() + head(80, 140, 1340, '', '16 tabs. <em>Everything fills itself in.</em>', '', 62) +
-      `<div class="abs" style="left:1050px;top:62px;z-index:6">${chip('Google Sheets + Excel', 'sheet', 1)}</div>` +
+    const cw = 318, chh = 184, gx = 22, gy = 18, x0 = 80, y0 = 300, th = 108;
+    return dark() + logoD() + title(80, 140, 1000, '', '16 tabs. <em>All set up.</em>', '', 66, true) +
+      `<div class="abs" style="left:1040px;top:160px;z-index:6"><span class="chip" style="background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);color:#fff;font-size:19px;padding:11px 18px">${icon('sheet', 19, '#8FE0C8', 2.2)}18,188 formulas fill it in</span></div>` +
       T.map(([k, n, s], i) => {
         const x = x0 + (i % 4) * (cw + gx), y = y0 + Math.floor(i / 4) * (chh + gy), sh = S[k];
-        const sc = (cw - 20) / Math.min(sh.w, 1400);
-        return `<div class="abs card" style="left:${x}px;top:${y}px;width:${cw}px;height:${chh}px;padding:10px;z-index:3;border-radius:22px">
-          <div style="height:${th}px;border-radius:12px;border:1px solid ${C.line};background:url(${sh.src}) no-repeat #FBF4F2;background-size:${sh.w * sc}px auto;background-position:0 0"></div>
-          <div style="display:flex;align-items:baseline;gap:10px;padding:10px 6px 0"><span style="font-family:Fraunces,serif;font-size:17px;color:#C9B3AC">${String(i + 1).padStart(2, '0')}</span><b style="font-size:20px">${n}</b></div>
-          <span style="display:block;font-size:15.5px;color:${C.muted};padding:2px 6px 0 37px">${s}</span></div>`;
+        const sc = (cw - 20) / Math.min(sh.w, 2100);
+        return `<div class="abs" style="left:${x}px;top:${y}px;width:${cw}px;height:${chh}px;padding:10px;z-index:3;border-radius:22px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.14)">
+          <div style="height:${th}px;border-radius:12px;background:url(${sh.src}) no-repeat #FBF4F2;background-size:${sh.w * sc}px auto;background-position:0 0"></div>
+          <div style="display:flex;align-items:baseline;gap:10px;padding:10px 6px 0;color:#fff"><span style="font-family:Fraunces,serif;font-size:17px;color:${LIGHT_PINK}">${String(i + 1).padStart(2, '0')}</span><b style="font-size:20px">${n}</b></div>
+          <span style="display:block;font-size:15.5px;color:#D8C4CD;padding:2px 6px 0 37px">${s}</span></div>`;
       }).join('');
   }],
 
-  ['10-what-you-get', () => {
+  ['11-busy-brains', () => {
+    const tiles = [['brain', 'One number to check', 'Today shows what’s left. Details only when you want them.', 1],
+      ['edit', 'Pink = you type here', 'Everything else fills itself in. No formulas to touch.', 0],
+      ['sparkle', 'Gentle wins, no guilt', 'No-spend days, bills ticked off, jars filling up.', 3],
+      ['calendar', 'Matches how you’re paid', 'Weekly, every 2 weeks, twice a month or monthly.', 4],
+      ['lock', 'No bank login', 'You type only what you want. Your data stays in your file.', 2],
+      ['check', 'Example + blank copy', 'Look around first. Start fresh when you’re ready.', 1]];
+    const Cd = card('b-today', R.todayHero(), 1000, 330, 430, { z: 4, rot: 3 });
+    return logo() + title(80, 130, 1340, 'ADHD-friendly', 'Simple enough for <em>busy brains</em>.', '', 70) +
+      tiles.map(([ic, t, s, k], i) => {
+        const x = 80 + (i % 2) * 450, y = 330 + Math.floor(i / 2) * 230;
+        return `<div class="abs card" style="left:${x}px;top:${y}px;width:420px;height:206px;padding:24px 26px;z-index:4"><span style="width:56px;height:56px;border-radius:18px;background:${TINT[k][0]};display:grid;place-items:center;margin-bottom:14px">${icon(ic, 30, TINT[k][1], 2)}</span><b style="font-size:24px;display:block">${t}</b><span style="font-size:17.5px;color:${C.muted};display:block;margin-top:4px;line-height:1.38">${s}</span></div>`;
+      }).join('') + Cd.html +
+      note(1010, 330 + Cd.h + 60, 420, 'less thinking about money, more quiet wins ♡', { size: 36, rot: -3, align: 'center' });
+  }],
+
+  ['12-what-you-get', () => {
     const pdf = (n) => {
       const base = path.join(require('os').tmpdir(), 'qwm-start-' + n);
-      execFileSync('pdftoppm', ['-png', '-r', '90', '-f', String(n), '-l', String(n), '-singlefile', path.join(__dirname, 'START-HERE.pdf'), base]);
+      execFileSync('pdftoppm', ['-png', '-r', '110', '-f', String(n), '-l', String(n), '-singlefile', path.join(__dirname, 'START-HERE.pdf'), base]);
       const b = fs.readFileSync(base + '.png'); fs.unlinkSync(base + '.png');
       return 'data:image/png;base64,' + b.toString('base64');
     };
-    const paper = (src, x, y, w, r, z) => `<img class="abs" src="${src}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);border-radius:8px;box-shadow:0 30px 60px -20px rgba(46,31,42,.40),0 2px 6px rgba(46,31,42,.08);z-index:${z}">`;
+    const paper = (src, x, y, w, r, z) => `<img class="abs" src="${src}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);border-radius:8px;box-shadow:0 40px 70px -24px rgba(46,31,42,.45),0 2px 6px rgba(46,31,42,.08);z-index:${z}">`;
     const files = [['file', 'START-HERE.pdf', 'Your 4 Google Sheets links + tips', 0], ['sheet', 'Blush · example numbers', 'Excel file (.xlsx)', 1], ['sheet', 'Blush · blank', 'Excel file (.xlsx)', 1], ['sheet', 'Cozy Night · example numbers', 'Excel file (.xlsx)', 3], ['sheet', 'Cozy Night · blank', 'Excel file (.xlsx)', 3]];
-    const steps = [['Set up your pay', 'Payday and usual paycheck, on Setup.'], ['Type your bills', 'And your debts, if you have any.'], ['Open Today', 'See what’s safe to spend.']];
-    return logo() + head(80, 130, 1340, 'Instant download', 'What you get, <em>ready in 10 minutes</em>.', '', 62) +
-      floor(60, 820, 620, 90) +
-      paper(pdf(6), 360, 350, 300, 9, 1) + paper(pdf(5), 300, 330, 300, 4, 2) + paper(pdf(4), 240, 320, 300, -1, 3) + paper(pdf(3), 180, 320, 300, -6, 4) + paper(pdf(1), 70, 300, 390, -3, 5) +
-      `<div class="abs" style="left:70px;top:880px;width:600px;z-index:6"><span class="chip" style="background:${C.sand};color:${C.sandInk};font-size:20px;padding:11px 18px">${icon('print', 20, C.sandInk, 2.2)}+ 4 bonus printables</span><p style="font-size:18px;color:${C.muted};margin-top:12px;line-height:1.4">No-spend days, bill checklist, paycheck plan and savings jars, ready to print.</p></div>` +
-      `<div class="abs card" style="left:700px;top:300px;width:420px;padding:22px 22px 8px;z-index:5"><b style="display:block;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};margin-bottom:14px">5 files on Etsy</b>` +
+    const steps = [['Set up your pay', 'Payday and usual paycheck.'], ['Type your bills', 'And your debts, if any.'], ['Open Today', 'See what’s safe to spend.']];
+    return logo() + title(80, 130, 1340, 'Instant download', 'Ready in <em>10 minutes</em>.', '', 72) +
+      floor(60, 900, 620, 90) + paper(pdf(1), 80, 320, 430, -3, 5) + paper(pdf(5), 330, 350, 330, 6, 2) +
+      `<div class="abs card" style="left:700px;top:310px;width:420px;padding:22px 22px 8px;z-index:5"><b style="display:block;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:${C.muted};margin-bottom:14px">5 files on Etsy</b>` +
       files.map(([ic, t, s, k]) => `<div style="display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;margin-bottom:14px"><span style="width:46px;height:46px;border-radius:14px;background:${TINT[k][0]};display:grid;place-items:center">${icon(ic, 24, TINT[k][1], 2)}</span><div><b style="display:block;font-size:19px">${t}</b><span style="font-size:15.5px;color:${C.muted}">${s}</span></div></div>`).join('') + `</div>` +
-      steps.map(([t, s], i) => `<div class="abs" style="left:1160px;top:${300 + i * 190}px;width:290px;z-index:5"><div class="num-badge" style="position:relative;margin-bottom:10px">${i + 1}</div><b style="font-size:24px;display:block">${t}</b><span style="font-size:18px;color:${C.muted}">${s}</span></div>`).join('') +
-      `<div class="abs" style="left:700px;top:720px;width:430px;z-index:5">${checkList([['Google Sheets or Excel', 'Use it on a computer, tablet or phone.'], ['No subscription, no bank login', 'You type only what you want.']], 21)}</div>` +
+      steps.map(([t, s], i) => `<div class="abs" style="left:1160px;top:${310 + i * 200}px;width:290px;z-index:5"><div class="num-badge" style="position:relative;margin-bottom:10px">${i + 1}</div><b style="font-size:24px;display:block">${t}</b><span style="font-size:18px;color:${C.muted}">${s}</span></div>`).join('') +
+      `<div class="abs" style="left:700px;top:740px;width:440px;z-index:5">${checkList([['Google Sheets or Excel', 'Computer, tablet or phone.'], ['Pay once', 'No subscription, no bank login.']], 21)}</div>` +
+      note(90, 930, 560, 'click a button in the PDF, your own copy opens ✓', { size: 36, rot: -2 }) +
       sparkle(1440, 220, 24) + leaf(1390, 1010, 100, 12);
   }],
 
-  ['11-real-screenshot', () => {
-    const sh = S['b-today'], w = 640, k = w / 1040, h = 1000;
+  ['13-bonus-printables', () => {
+    const pdf = (n, r = 110) => {
+      const base = path.join(require('os').tmpdir(), 'qwm-print-' + n);
+      execFileSync('pdftoppm', ['-png', '-r', String(r), '-f', String(n), '-l', String(n), '-singlefile', path.join(__dirname, 'START-HERE.pdf'), base]);
+      const b = fs.readFileSync(base + '.png'); fs.unlinkSync(base + '.png');
+      return 'data:image/png;base64,' + b.toString('base64');
+    };
+    const paper = (src, x, y, w, r, z) => `<img class="abs" src="${src}" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg);border-radius:6px;box-shadow:0 40px 70px -24px rgba(46,31,42,.45),0 2px 6px rgba(46,31,42,.08);z-index:${z}">`;
+    const names = [['No-spend days', 3], ['Bill checklist', 4], ['Paycheck plan', 5], ['Savings jars', 6]];
+    return logo() + title(80, 130, 900, 'Free bonus', '4 printables for <em>paper lovers</em>.', 'Inside your START-HERE PDF. Print them at home, as many times as you like.', 66) +
+      floor(60, 960, 1380, 110) +
+      names.map(([n, pg], i) => paper(pdf(pg), 90 + i * 330, 430 + (i % 2) * 30, 320, [-5, 2, -2, 5][i], 3 + i)).join('') +
+      names.map(([n], i) => `<div class="abs" style="left:${90 + i * 330}px;top:${880 + (i % 2) * 30}px;width:320px;text-align:center;z-index:9"><span class="chip" style="background:#fff;border:1.5px solid ${C.line};font-size:18px;padding:9px 16px;box-shadow:0 10px 24px -12px rgba(46,31,42,.3)">${n}</span></div>`).join('') +
+      badge(1250, 120, 180, 'Included', 'Free', 'bonus', 10);
+  }],
+
+  ['14-real-screenshot', () => {
+    const sh = S['b-today'], w = 640, k = w / 1540, h = 1000;
     return `<div class="abs" style="left:${(W - w) / 2}px;top:${(H - h) / 2}px;width:${w}px;height:${h}px;overflow:hidden;border-radius:10px;box-shadow:0 30px 60px -20px rgba(46,31,42,.30);background:#FBF4F2;z-index:3">
       <img src="${sh.src}" style="width:${sh.w * k}px;display:block"></div>`;
   }]
 ];
 
 // ---- Build ---------------------------------------------------------------------------
-(async () => {
+async function main() {
   const only = process.argv.slice(2);
   const browser = await chromium.launch();
   await phoneShots(browser);
@@ -383,4 +496,7 @@ const PHOTOS = [
   }
   await browser.close();
   console.log('Listing photos written to listing-photos/');
-})().catch((e) => { console.error(e); process.exit(1); });
+}
+
+module.exports = { S, R, W, H, K, D, C, TINT, INK, ROSE, LIGHT_PINK, NIGHT, icon, word, area, row, box, card, glow, arrow, note, dark, logoD, kick, title, stat, pillRow, sheetWin, laptopSheet, phoneSheet, phoneShots, badge, logo, leaf, coin, sparkle, floor, page };
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
