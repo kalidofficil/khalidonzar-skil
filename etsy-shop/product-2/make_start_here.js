@@ -11,6 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const printables = require('./printables.js');
 
 const HERE = __dirname;
 const SRC = path.join(HERE, '..', 'money-planner-app', 'src');
@@ -118,7 +119,10 @@ const video = LINKS.video
   ? `<p class="note mint"><b>Rather watch?</b> A short walkthrough of every tab: <a href="${esc(LINKS.video)}">watch the video</a>.</p>`
   : '';
 
-const html = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>
+const PAGES = 6;
+const foot = (n) => `<div class="foot"><span>${SHOP} · Cozy Paycheck Budget 2027</span><span>Page ${n} of ${PAGES}</span></div>`;
+
+const html = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}${printables.CSS}</style></head><body>
 
 <section class="page">
   ${top('Start here')}
@@ -146,10 +150,10 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</st
 
   <div class="row2"${LINKS.video ? ' style="grid-template-columns:1fr 1fr 1fr"' : ''}>
     <p class="note sand"><b>Prefer Excel?</b> The .xlsx files in your Etsy download open in Excel 2010 or newer. No Google account needed.</p>
-    <p class="note sky"><b>Keep this PDF.</b> Your links live here. You can make a fresh copy any time.</p>
+    <p class="note sky"><b>Keep this PDF.</b> Your links live here. Bonus: pages 3 to 6 are printables for paper lovers.</p>
     ${video}
   </div>
-  <div class="foot"><span>${SHOP} · Cozy Paycheck Budget 2027</span><span>Page 1 of 2</span></div>
+  ${foot(1)}
 </section>
 
 <section class="page">
@@ -159,7 +163,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</st
   <div class="card" style="margin:12px 0 14px">
     <h3 style="margin-bottom:6px">What is in your download</h3>
     <table>
-      <tr><td>START-HERE.pdf</td><td>This guide, with your Google Sheets links.</td></tr>
+      <tr><td>START-HERE.pdf</td><td>This guide, with your Google Sheets links. Pages 3 to 6 are 4 bonus printables.</td></tr>
       <tr><td>Cozy-Paycheck-Budget-2027.xlsx</td><td>Blush theme, with example numbers.</td></tr>
       <tr><td>Cozy-Paycheck-Budget-2027-Blank.xlsx</td><td>Blush theme, blank.</td></tr>
       <tr><td>Cozy-Paycheck-Budget-2027-Cozy-Night.xlsx</td><td>Cozy Night theme, with example numbers.</td></tr>
@@ -179,8 +183,9 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</st
     <div class="card info wide"><h3><span class="dot" style="background:#6B5763"></span>Your licence</h3><p>For your own personal use. Please don't share, resell or post the links or the files. Thank you for supporting a small shop.</p></div>
   </div>
   <p class="small muted" style="margin-top:14px">This planner is a budgeting tool to help you organise your own money. It is not financial, tax or legal advice.</p>
-  <div class="foot"><span>${SHOP} · Cozy Paycheck Budget 2027</span><span>Page 2 of 2</span></div>
+  ${foot(2)}
 </section>
+${printables.pages(top, foot)}
 </body></html>`;
 
 (async () => {

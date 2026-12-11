@@ -1,12 +1,12 @@
 # Delivery: what the buyer downloads
 
-What the top sellers send (checked 11 Dec 2026): almost all send a PDF with a Google Sheets "Make a copy" link plus the Excel file. The best sellers add something extra: a video walkthrough, a blank and an example copy, or a small gift. Our package does the first two (the video once you record it).
+What the top sellers send (checked 11 Dec 2026): almost all send a PDF with a Google Sheets "Make a copy" link plus the Excel file. The best sellers add something extra: a video walkthrough, a blank and an example copy, or a small gift. Our package does all three: blank and example copies, 4 bonus printables, and the video once you record it.
 
 ## The 5 Etsy files (Etsy allows 5)
 
 | File | What it is |
 |---|---|
-| `START-HERE.pdf` | 2-page guide with the 4 Google Sheets links, 3 setup steps, tips (made by `make_start_here.js`) |
+| `START-HERE.pdf` | 6 pages: guide with the 4 Google Sheets links, 3 setup steps, tips, then 4 bonus printables (made by `make_start_here.js` + `printables.js`) |
 | `Cozy-Paycheck-Budget-2027.xlsx` | Blush, with example numbers |
 | `Cozy-Paycheck-Budget-2027-Blank.xlsx` | Blush, blank (category names kept, no amounts) |
 | `Cozy-Paycheck-Budget-2027-Cozy-Night.xlsx` | Cozy Night, with example numbers |
@@ -47,3 +47,9 @@ Until all 4 links are in, the PDF shows dashed "link goes here" boxes and a DRAF
 - What is in your download (the 5 files)
 - A paycheck was different? · Leftover money rolls over · Costs with no fixed date · Your currency (12 built in, message for another) · Next year too · An emoji looks like a box? · Your numbers are private · Need a hand? · Your licence
 - This planner is a budgeting tool, not financial, tax or legal advice.
+
+**Pages 3 to 6 · Bonus printables** (white pages, print-friendly)
+- No-spend days: 31 circles to colour, a goal, a reward, money kept
+- Bill checklist: 22 bills × 12 months of tick boxes
+- Paycheck plan: one page per paycheck, bills list, the math down to "safe per day", one small win
+- Savings jars: 6 jars split into 10 parts to colour in

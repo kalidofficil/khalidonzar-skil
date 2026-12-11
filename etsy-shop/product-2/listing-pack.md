@@ -46,7 +46,7 @@ Where they come from (eRank USA, average monthly Etsy searches, pulled 10 Dec 20
 ```
 A calm paycheck budget for 2027 that tells you one thing first: how much you can spend until your next payday.
 
-Made for Google Sheets and Excel. ADHD-friendly by design: one big number, soft colors, gentle wins, and it comes pre-filled with an example so you never stare at a blank page.
+Made for Google Sheets and Excel. ADHD-friendly by design: one big number, soft colors, gentle wins. You get a copy with example numbers to look around, and a blank copy for real.
 
 ━━━━━━━━━━━━━━━━━━
 WHY IT FEELS DIFFERENT
@@ -57,6 +57,7 @@ WHY IT FEELS DIFFERENT
 • A "Today" tab you can read on your phone: left to spend, safe to spend per day, days until payday, next bill.
 • Gentle wins instead of guilt: paychecks finished in the green, no-spend days, bills ticked off, your debt-free date.
 • Two cozy themes included: Blush (light) and Cozy Night (dark).
+• Bonus for paper lovers: 4 printables (no-spend days, bill checklist, paycheck plan, savings jars).
 
 ━━━━━━━━━━━━━━━━━━
 WHAT'S INSIDE (16 TABS)
@@ -104,6 +105,7 @@ HOW YOU GET IT
 ━━━━━━━━━━━━━━━━━━
 This is a digital download. Nothing is shipped. You get 5 files:
 • START HERE PDF with 4 Google Sheets links (Blush and Cozy Night, each with example numbers or blank)
+• BONUS: 4 printables inside the PDF (no-spend days, bill checklist, paycheck plan, savings jars)
 • 4 Excel files: the same two themes, with example numbers and blank
 1. After you buy, download the files from your Etsy purchases.
 2. Open the PDF, click a link and press "Make a copy". Your own copy opens in your Google Drive.
@@ -158,7 +160,7 @@ It's designed to be: one main number, soft colors and small wins. It is not a me
 | 7 | Month tab + 50/30/20 tab | **See where it went** · "Budget vs spent · needs, wants and savings" |
 | 8 | Blush and Cozy Night side by side | **2 cozy themes** · "Blush light + Cozy Night dark" |
 | 9 | The 16 tabs as a grid of small screenshots | **What's inside** · 16 tab names with one line each |
-| 10 | 3 steps + how you get it | **Ready in 10 minutes** · "1 Set up your pay · 2 Type your bills · 3 Open Today" · "Instant download · Make a copy" |
+| 10 | 3 steps + what you get: the 5 files and the 4 bonus printables fanned out (use `previews/printable-*.png`) | **Ready in 10 minutes** · "1 Set up your pay · 2 Type your bills · 3 Open Today" · "+ 4 bonus printables" |
 
 Etsy may want one plain, unedited screenshot too: add a straight screenshot of the Today tab as an extra photo.
 

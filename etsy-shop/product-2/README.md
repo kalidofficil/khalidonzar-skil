@@ -7,7 +7,7 @@ ADHD-friendly paycheck budget for Google Sheets and Excel, in the shop's brand c
 | `Cozy-Paycheck-Budget-2027.xlsx` | Buyer file, Blush (light) theme, with example data |
 | `Cozy-Paycheck-Budget-2027-Cozy-Night.xlsx` | Buyer file, Cozy Night (dark) theme |
 | `Cozy-Paycheck-Budget-2027-Blank.xlsx`, `...-Cozy-Night-Blank.xlsx` | Blank buyer files (`--empty`): category names only, no amounts |
-| `START-HERE.pdf` | Buyer guide with the 4 Google Sheets links. Made by `make_start_here.js` from `links.json` |
+| `START-HERE.pdf` | Buyer guide with the 4 Google Sheets links + 4 bonus printables (pages 3–6). Made by `make_start_here.js` (+ `printables.js`) from `links.json` |
 | `build_spreadsheet.py` | Makes both files. Change things here, then rebuild |
 | `test_spreadsheet.py` | Checks paydays, bills, other income, the debt plan and rollover against plain Python |
 | `spreadsheet-spec.md` | Every tab, column, colour rule, drop-down and formula |
