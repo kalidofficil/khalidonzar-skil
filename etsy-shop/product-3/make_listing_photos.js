@@ -49,9 +49,9 @@ const PHOTOS = [
     const ph = phone(1130, 455, 245, phoneSheet('s-jan', [X.janHeroTile, X.janDonut, X.janLine]), { z: 5, rot: 4 });
     return room(W, H, deskY) +
       `<div class="abs" style="left:0;right:0;top:34px;text-align:center;z-index:5"><span style="display:inline-flex;align-items:center;gap:14px;font-size:16px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:${C.sageInk}">
-        <i style="width:60px;height:1.5px;background:${C.sageInk};opacity:.45"></i><img src="${L.K.LOGO}" style="width:28px" alt="">Annual + Monthly Budget · 2027<i style="width:60px;height:1.5px;background:${C.sageInk};opacity:.45"></i></span></div>
-      <h1 class="abs" style="left:0;right:0;top:72px;text-align:center;font-size:118px;z-index:5;letter-spacing:-3.5px;line-height:1">Set-It-Once <em>Budget</em></h1>
-      <div class="abs" style="left:0;right:0;top:204px;text-align:center;z-index:5;font-size:30px;font-weight:600;color:${C.muted};letter-spacing:-.2px">Type your bills <b style="color:${C.ink}">once</b>. Watch the whole year fill in, with charts.</div>
+        <i style="width:60px;height:1.5px;background:${C.sageInk};opacity:.45"></i><img src="${L.K.LOGO}" style="width:28px" alt="">Annual + Monthly Budget Spreadsheet<i style="width:60px;height:1.5px;background:${C.sageInk};opacity:.45"></i></span></div>
+      <h1 class="abs" style="left:0;right:0;top:78px;text-align:center;font-size:102px;z-index:5;letter-spacing:-3px;line-height:1">The <em>Easy</em> 2027 Budget</h1>
+      <div class="abs" style="left:0;right:0;top:204px;text-align:center;z-index:5;font-size:30px;font-weight:600;color:${C.muted};letter-spacing:-.2px">Type your bills <b style="color:${C.ink}">once</b>. The whole year fills in by itself, with charts.</div>
       <div class="abs" style="left:0;right:0;top:262px;display:flex;justify-content:center;gap:12px;z-index:6">
         <span class="chip" style="background:${C.ink};color:#fff;font-size:18px;padding:10px 18px">${icon('sheet', 18, '#fff', 2.2)}Google Sheets + Excel</span>
         <span class="chip" style="background:#fff;border:1.5px solid ${C.line};font-size:18px;padding:10px 18px">${icon('chart', 18, C.sage, 2.2)}29 tabs · 13 auto charts</span></div>` +
