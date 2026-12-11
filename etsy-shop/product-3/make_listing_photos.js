@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 const L = require('./listing-kit.js');
-const { C, S, R, icon, page, light, dark, room, area, crop, card, sheetWin, laptop, tablet, phone, phoneSheet,
+const { C, S, R, icon, page, light, dark, blush, room, area, crop, card, sheetWin, laptop, tablet, phone, phoneSheet,
   logo, kick, title, stat, chip, pillRow, glow, arrow, note, badge, sparkle, leaf, num, plant, mug, notebooks, contact } = L;
 
 const W = 1500, H = 1125;
@@ -76,18 +76,18 @@ const PHOTOS = [
       arrow(640, 330, 860, 470, -0.3) + sparkle(1420, 110, 26) + leaf(1380, 980, 110, 18, 0.5);
   }],
 
-  // 03 · Dashboard (dark): everything at a glance.
+  // 03 · Dashboard (blush): everything at a glance.
   ['03-dashboard', () => {
     const lt = laptop(560, 175, 880, (sw, sh) => sheetWin('s-dashboard', R(0, 0, 2230, 0), 0, 0, sw, sh, { chromeless: true, tab: 'Dashboard' }).html, { z: 3 });
     const win = sheetWin('s-dashboard', R(0, 0, 2230, 0), lt.screen.x, lt.screen.y, lt.screen.w, lt.screen.h, { chromeless: true });
     const hero = win.map(R(20, 165, 1310, 275)), charts = win.map(R(1372, 168, 836, 1500));
-    return dark() + logo(80, 62, true) +
-      title(80, 190, 440, 'Dashboard tab', 'Your money,<br><em>at a glance</em>.', 'One home screen: what is left, what is coming, and 6 charts.', 66, true) +
-      lt.html + glow(hero, C.glow, 4, 10) + glow({ x: charts.x, y: charts.y, w: charts.w, h: Math.min(charts.h, lt.screen.y + lt.screen.h - charts.y - 6) }, '#E9B85A', 4, 10) +
-      note(80, 640, 420, 'left to spend this month, in big letters', { col: C.glow, rot: -3, size: 36 }) + arrow(440, 630, hero.x - 10, hero.y + hero.h / 2, -0.25, C.glow, 8) +
-      note(1080, 860, 400, 'the charts update every time you type', { col: '#F2D08C', rot: -2, size: 34, align: 'right' }) +
-      pillRow(1000, [['cart', 'Left to spend', 0], ['line', 'Next 60 days', 0], ['bell', 'Coming up', 0], ['target', 'Goals', 0], ['donut', 'Where it goes', 0]], true) +
-      sparkle(520, 150, 26, C.glow) + sparkle(1440, 1050, 20, '#E9B85A');
+    return blush() + logo() +
+      title(80, 190, 440, 'Dashboard tab', 'Your money,<br><em>at a glance</em>.', 'One home screen: what is left, what is coming, and 6 charts.', 66) +
+      lt.html + glow(hero, C.sage, 4, 10) + glow({ x: charts.x, y: charts.y, w: charts.w, h: Math.min(charts.h, lt.screen.y + lt.screen.h - charts.y - 6) }, '#E9B85A', 4, 10) +
+      note(80, 640, 420, 'left to spend this month, in big letters', { col: C.sageInk, rot: -3, size: 36 }) + arrow(440, 630, hero.x - 10, hero.y + hero.h / 2, -0.25, C.sageInk, 8) +
+      note(1080, 860, 400, 'the charts update every time you type', { col: C.goldInk, rot: -2, size: 34, align: 'right' }) +
+      pillRow(1000, [['cart', 'Left to spend', 0], ['line', 'Next 60 days', 3], ['bell', 'Coming up', 1], ['target', 'Goals', 2], ['donut', 'Where it goes', 4]]) +
+      sparkle(520, 150, 26, C.sage) + sparkle(1440, 1050, 20, '#E9B85A');
   }],
 
   // 04 · Month tab: 12 monthly dashboards.
@@ -102,7 +102,7 @@ const PHOTOS = [
       pillRow(1050, [['chart', 'Planned vs actual', 0], ['budget', 'Budget by category', 2], ['calendar', 'Every planned bill', 3], ['roll', 'Leftover rolls over', 1]]);
   }],
 
-  // 05 · Charts showcase (dark): the wow slide.
+  // 05 · Charts showcase (blush): the wow slide.
   ['05-charts', () => {
     const cw = 420, gx = 40, x0 = (W - 3 * cw - 2 * gx) / 2, list = [
       ['s-jan', X.janDonut], ['s-jan', X.janBar], ['s-jan', X.janLine],
@@ -112,10 +112,10 @@ const PHOTOS = [
       const c = card(k, r, x0 + (i % 3) * (cw + gx), 330 + Math.floor(i / 3) * 360, cw, { pad: 6, radius: 14, z: 4, rot: [-1.2, 0.8, -0.6, 0.9, -1, 1.1][i] });
       h += c.html;
     });
-    return dark() + logo(80, 62, true) +
-      title(0, 120, W, '', 'Charts that <em>draw themselves</em>.', 'Type a number. Every chart in the file updates. Nothing to set up.', 70, true, 'center') + h +
+    return blush() + logo() +
+      title(0, 120, W, '', 'Charts that <em>draw themselves</em>.', 'Type a number. Every chart in the file updates. Nothing to set up.', 70, false, 'center') + h +
       badge(1300, 40, 160, 'Included', '13', 'auto charts', 10) +
-      `<div class="abs" style="left:0;right:0;top:1060px;text-align:center;z-index:9;font-size:18px;color:#B9C9BF;font-weight:600;letter-spacing:.3px">Real charts from the file, with its example numbers</div>`;
+      `<div class="abs" style="left:0;right:0;top:1060px;text-align:center;z-index:9;font-size:18px;color:${C.muted};font-weight:600;letter-spacing:.3px">Real charts from the file, with its example numbers</div>`;
   }],
 
   // 06 · Calendar.
@@ -131,16 +131,16 @@ const PHOTOS = [
       pillRow(1050, [['calendar', 'Up to 3 lines a day + “more”', 3], ['repeat', 'Fills in from Recurring', 0]]);
   }],
 
-  // 07 · Everyday money forecast (dark).
+  // 07 · Everyday money forecast (blush).
   ['07-forecast', () => {
     const big = card('s-dashboard', X.dbChart60, 560, 230, 860, { z: 4, pad: 8 });
     const acc = card('s-accounts', X.acc, 80, 640, 640, { label: 'Accounts tab', labelBg: C.skyInk, z: 5, rot: -1.5 });
-    return dark() + logo(80, 62, true) +
-      title(80, 190, 440, 'See ahead', 'See the <em>dip</em> before it happens.', '', 64, true) +
+    return blush() + logo() +
+      title(80, 190, 440, 'See ahead', 'See the <em>dip</em> before it happens.', '', 64) +
       big.html + acc.html +
-      stat(80, 450, 'Lowest in the next 30 days', '$986 · Jan 21', '', { dk: true, size: 46, col: C.glow, icon: 'bell' }) +
-      note(900, 230 + big.h + 24, 520, 'every account: today, end of month, end of year', { col: '#F2D08C', size: 34, rot: -2, align: 'right' }) +
-      sparkle(1430, 160, 24, C.glow);
+      stat(80, 468, 'Lowest in the next 30 days', '$986 · Jan 21', '', { size: 46, col: C.blushInk, icon: 'bell' }) +
+      note(900, 230 + big.h + 24, 520, 'every account: today, end of month, end of year', { col: C.goldInk, size: 34, rot: -2, align: 'right' }) +
+      sparkle(1430, 160, 24, C.sage);
   }],
 
   // 08 · Year.
@@ -214,14 +214,14 @@ const PHOTOS = [
     const h = tabs.map(([k, n, d], i) => {
       const x = x0 + (i % 4) * (cw + gx), y = y0 + Math.floor(i / 4) * (ch + gy);
       const im = crop(k, R(0, 0, S[k].w, S[k].w * 0.42), 8, 8, cw - 16, { z: 1, radius: 8 });
-      return `<div class="abs" style="left:${x}px;top:${y}px;width:${cw}px;height:${ch}px;border-radius:16px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);overflow:hidden;z-index:4">
+      return `<div class="abs" style="left:${x}px;top:${y}px;width:${cw}px;height:${ch}px;border-radius:16px;background:#fff;border:1.5px solid ${C.line};box-shadow:0 24px 50px -26px rgba(46,31,42,.35);overflow:hidden;z-index:4">
         <div style="position:absolute;left:0;top:0;width:${cw}px;height:${ch - 54}px;overflow:hidden">${im.html}</div>
-        <div style="position:absolute;left:14px;right:10px;bottom:9px;color:#fff"><b style="font-size:17px;display:block">${String(i + 1).padStart(2, '0')} · ${n}</b><span style="font-size:13.5px;color:#B9C9BF">${d}</span></div></div>`;
+        <div style="position:absolute;left:14px;right:10px;bottom:9px;color:${C.ink}"><b style="font-size:17px;display:block">${String(i + 1).padStart(2, '0')} · ${n}</b><span style="font-size:13.5px;color:${C.muted}">${d}</span></div></div>`;
     }).join('');
-    return dark() + logo(80, 62, true) +
-      title(80, 120, 900, '', '29 tabs. All <em>connected</em>.', '', 66, true) +
-      `<div class="abs" style="left:1040px;top:140px;z-index:9">${chip('sheet', '40,000+ formulas fill it in', 0, true, 18)}</div>` + h +
-      `<div class="abs" style="left:0;right:0;top:1062px;text-align:center;z-index:9;font-size:18px;color:#B9C9BF;font-weight:600">+ Start Here, Subscriptions, and hidden helper tabs that do the math</div>`;
+    return blush() + logo() +
+      title(80, 120, 900, '', '29 tabs. All <em>connected</em>.', '', 66) +
+      `<div class="abs" style="left:1040px;top:140px;z-index:9">${chip('sheet', '40,000+ formulas fill it in', 0, false, 18)}</div>` + h +
+      `<div class="abs" style="left:0;right:0;top:1062px;text-align:center;z-index:9;font-size:18px;color:${C.muted};font-weight:600">+ Start Here, Subscriptions, and hidden helper tabs that do the math</div>`;
   }],
 
   // 14 · Made for busy brains: features.

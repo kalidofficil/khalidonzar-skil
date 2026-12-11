@@ -21,8 +21,9 @@ for (const [k, m] of Object.entries(META)) S[k] = { key: k, src: path.join(SHOTS
 
 // ---- Colours ---------------------------------------------------------------------------
 const C = {
-  bg: '#F5F4EE', cream: '#FBFAF5', ink: '#1F2A24', muted: '#5F6C64', line: '#E2E5DA',
-  sage: '#4F7A63', sageInk: '#2F5A45', sageSoft: '#E3EEDC', mint: '#DDF1EA', mintInk: '#076A5A',
+  // QuietWinsMoney store colours (brand-kit.js): blush cream, plum ink, rose, soft pastels.
+  bg: '#FBF4F2', cream: '#FFFAF8', ink: '#2E1F2A', muted: '#6B5763', line: '#EEE2DE',
+  sage: '#A3506B', sageInk: '#7E3550', sageSoft: '#F8DCDC', mint: '#DDF1EA', mintInk: '#076A5A',
   gold: '#D99A2B', goldInk: '#8A5300', sand: '#FBF0D6', blush: '#A3506B', blushInk: '#8E3B55', rose: '#F7E0E2',
   lav: '#ECE6F6', lavInk: '#5E4A99', sky: '#E2EEF5', skyInk: '#245F7E',
   night: '#131C17', night2: '#1C2A22', glow: '#9FD8B9', pale: '#CFE3D5'
@@ -76,26 +77,32 @@ const page = (W, H, body) => K.page(W, H, body, 0, CSS3);
 // Backgrounds
 const light = (k = 0) => {
   const B = [
-    [['#D6E8D3', -200, -240, 780], ['#F4E7C9', 1060, 660, 760], ['#DDE9F1', 1000, -280, 560]],
-    [['#E6E0F3', 1000, -260, 760], ['#D6E8D3', -260, 700, 720], ['#F4E7C9', 560, 920, 520]],
-    [['#F4E7C9', -220, -240, 720], ['#D6E8D3', 1080, 700, 720], ['#F3DADE', 940, -300, 480]],
-    [['#DDE9F1', 1040, -240, 720], ['#D6E8D3', -220, 740, 720], ['#F4E7C9', 380, 980, 480]]
+    [['#F8DCDC', -200, -240, 780], ['#FBF0D6', 1060, 660, 760], ['#ECE6F6', 1000, -280, 560]],
+    [['#ECE6F6', 1000, -260, 760], ['#F8DCDC', -260, 700, 720], ['#FBF0D6', 560, 920, 520]],
+    [['#FBF0D6', -220, -240, 720], ['#F8DCDC', 1080, 700, 720], ['#E2EEF5', 940, -300, 480]],
+    [['#E2EEF5', 1040, -240, 720], ['#F8DCDC', -220, 740, 720], ['#FBF0D6', 380, 980, 480]]
   ][k % 4];
   return `<div class="abs" style="inset:0;z-index:0;background:${C.bg}"></div>` +
     B.map(([c, x, y, s]) => `<i class="abs" style="z-index:0;background:${c};left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;filter:blur(70px);opacity:.9"></i>`).join('') +
-    `<div class="abs" style="inset:0;z-index:0;background-image:radial-gradient(rgba(47,90,69,.10) 1.4px, transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0) 65%)"></div>`;
+    `<div class="abs" style="inset:0;z-index:0;background-image:radial-gradient(rgba(126,53,80,.10) 1.4px, transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0) 65%)"></div>`;
 };
 const dark = () => `<div class="abs" style="inset:0;z-index:0;background:
     radial-gradient(900px 700px at 6% 0%, rgba(79,122,99,.55), transparent 60%),
     radial-gradient(800px 700px at 100% 100%, rgba(217,154,43,.22), transparent 60%),
     radial-gradient(600px 500px at 96% 4%, rgba(36,95,126,.35), transparent 60%), ${C.night}"></div>
   <div class="abs" style="inset:0;z-index:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.3px, transparent 1.5px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%)"></div>`;
-// A calm sage room: wall with window light + oak desk.
+const blush = () => `<div class="abs" style="inset:0;z-index:0;background:
+    radial-gradient(900px 720px at 4% 0%, #F6CDD6, transparent 62%),
+    radial-gradient(820px 720px at 100% 100%, #F9E2C2, transparent 60%),
+    radial-gradient(640px 520px at 98% 2%, #E4DAF5, transparent 62%),
+    radial-gradient(700px 600px at 30% 100%, #FADCE3, transparent 60%), #FCEFEF"></div>
+  <div class="abs" style="inset:0;z-index:0;background-image:radial-gradient(rgba(126,53,80,.10) 1.4px, transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%)"></div>`;
+// A calm blush room: wall with window light + oak desk.
 function room(W, H, deskY) {
-  return `<div class="abs" style="inset:0;background:linear-gradient(180deg,#E9EFE4 0%,#E2EADB 50%,#DAE3D2 ${(deskY / H) * 100}%);z-index:0"></div>
+  return `<div class="abs" style="inset:0;background:linear-gradient(180deg,#FBEDEC 0%,#F7E3E3 50%,#F2D9DA ${(deskY / H) * 100}%);z-index:0"></div>
   <div class="abs" style="left:-200px;top:-260px;width:1100px;height:${deskY + 300}px;background:linear-gradient(120deg,rgba(255,253,245,.9),rgba(255,253,245,0) 65%);filter:blur(30px);z-index:0"></div>
   ${[0, 1, 2].map((i) => `<div class="abs" style="left:${160 + i * 210}px;top:-120px;width:130px;height:${deskY + 160}px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));transform:skewX(-24deg);filter:blur(22px);z-index:0"></div>`).join('')}
-  <div class="abs" style="left:0;right:0;top:${deskY - 70}px;height:70px;background:linear-gradient(180deg,rgba(40,70,50,0),rgba(40,70,50,.09));z-index:0"></div>
+  <div class="abs" style="left:0;right:0;top:${deskY - 70}px;height:70px;background:linear-gradient(180deg,rgba(90,40,60,0),rgba(90,40,60,.08));z-index:0"></div>
   <div class="abs" style="left:0;right:0;top:${deskY}px;bottom:0;z-index:0;background:linear-gradient(180deg,#EBD8C2 0%,#E3C9AE 30%,#D8B898 100%)"></div>
   <svg class="abs" style="left:0;top:${deskY}px;z-index:0;opacity:.5;mix-blend-mode:multiply" width="${W}" height="${H - deskY}">
     <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.0025 0.09" numOctaves="3" seed="7"/>
@@ -134,10 +141,10 @@ function card(k, r, x, y, w, o = {}) {
   const pad = o.pad == null ? 10 : o.pad, iw = w - 2 * pad;
   const c = crop(k, r, pad, pad, iw, { z: 1, radius: Math.max(4, (o.radius == null ? 16 : o.radius) - pad) });
   const h = c.h + 2 * pad, night = k[0] === 'n';
-  const label = o.label ? `<div style="position:absolute;left:16px;top:-44px;z-index:2"><span class="chip" style="background:${o.labelBg || C.sageInk};color:#fff;font-size:15px;padding:7px 13px;letter-spacing:.3px;box-shadow:0 8px 18px -8px rgba(20,40,30,.5)">${icon(o.labelIcon || 'sheet', 15, '#fff', 2.2)}${o.label}</span></div>` : '';
+  const label = o.label ? `<div style="position:absolute;left:16px;top:-44px;z-index:2"><span class="chip" style="background:${o.labelBg || C.sageInk};color:#fff;font-size:15px;padding:7px 13px;letter-spacing:.3px;box-shadow:0 8px 18px -8px rgba(46,31,42,.5)">${icon(o.labelIcon || 'sheet', 15, '#fff', 2.2)}${o.label}</span></div>` : '';
   const html = `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${o.z || 3};${o.rot ? `transform:rotate(${o.rot}deg);` : ''}">${label}
     <div style="position:absolute;inset:0;border-radius:${o.radius == null ? 16 : o.radius}px;background:${night ? C.night2 : '#fff'};border:1px solid ${night ? 'rgba(255,255,255,.12)' : C.line};
-      box-shadow:${o.shadow || '0 50px 90px -30px rgba(25,45,35,.42),0 12px 24px -12px rgba(25,45,35,.16)'};overflow:hidden">${c.html}</div></div>`;
+      box-shadow:${o.shadow || '0 50px 90px -30px rgba(46,31,42,.42),0 12px 24px -12px rgba(46,31,42,.16)'};overflow:hidden">${c.html}</div></div>`;
   return { html, h, w, map: (q) => { const m = c.map(q); return { x: m.x + x, y: m.y + y, w: m.w, h: m.h }; } };
 }
 
@@ -152,7 +159,7 @@ function sheetWin(k, view, x, y, w, h, o = {}) {
     ? `<span style="padding:0 ${12 * s}px;height:100%;display:inline-flex;align-items:center;background:#fff;color:${col};font-weight:700;border-bottom:${3 * s}px solid ${col};box-shadow:0 0 0 1px #E3E5DE">${n}</span>`
     : `<span style="padding:0 ${9 * s}px;height:100%;display:inline-flex;align-items:center;color:#66706A;border-bottom:${3 * s}px solid ${col}38">${n}</span>`).join('');
   const html = `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;z-index:${o.z || 2};${o.rot ? `transform:rotate(${o.rot}deg);` : ''}
-      background:#fff;overflow:hidden;font-family:Inter,sans-serif;${o.chromeless ? '' : `border-radius:${14 * s}px;box-shadow:${o.shadow || '0 40px 80px -24px rgba(25,45,35,.42),0 4px 12px rgba(25,45,35,.08)'};border:1px solid #E3E5DE;`}">
+      background:#fff;overflow:hidden;font-family:Inter,sans-serif;${o.chromeless ? '' : `border-radius:${14 * s}px;box-shadow:${o.shadow || '0 40px 80px -24px rgba(46,31,42,.42),0 4px 12px rgba(46,31,42,.08)'};border:1px solid #E3E5DE;`}">
     <div style="height:${tb}px;display:flex;align-items:center;gap:${10 * s}px;padding:0 ${16 * s}px;background:#fff">
       <span style="width:${24 * s}px;height:${24 * s}px;border-radius:${6 * s}px;background:${C.sage};display:grid;place-items:center">${icon('sheet', 16 * s, '#fff', 2.2)}</span>
       <b style="font-size:${17 * s}px;font-weight:600;color:${C.ink};white-space:nowrap">Set-It-Once Budget 2027</b>
@@ -230,11 +237,11 @@ const title = (x, y, w, k, t, lead, size = 72, dk = false, align = 'left') => `<
   <h2 style="font-size:${size}px;${dk ? 'color:#fff' : ''}">${dk ? t.replace(/<em>/g, `<em style="color:${C.glow}">`) : t}</h2>
   ${lead ? `<p class="lead" style="margin-top:18px;${dk ? 'color:#B9C9BF' : ''}">${lead}</p>` : ''}</div>`;
 const stat = (x, y, label, big, sub, o = {}) => `<div class="abs" style="left:${x}px;top:${y}px;z-index:${o.z || 7};${o.w ? `width:${o.w}px;` : ''}${o.rot ? `transform:rotate(${o.rot}deg);` : ''}padding:18px 24px;border-radius:22px;
-  ${o.dk ? 'background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16)' : `background:#fff;border:1.5px solid ${C.line};box-shadow:0 30px 60px -24px rgba(25,45,35,.35)`}">
+  ${o.dk ? 'background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16)' : `background:#fff;border:1.5px solid ${C.line};box-shadow:0 30px 60px -24px rgba(46,31,42,.35)`}">
   <span style="display:flex;align-items:center;gap:8px;font-size:${o.ls || 14}px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${o.dk ? '#B9C9BF' : C.muted}">${o.icon ? icon(o.icon, 17, o.col || C.sage, 2.2) : ''}${label}</span>
   <b style="display:block;font-family:Fraunces,serif;font-weight:600;font-size:${o.size || 60}px;line-height:1.05;letter-spacing:-1.5px;color:${o.col || (o.dk ? '#fff' : C.ink)};white-space:nowrap;margin-top:4px">${big}</b>
   ${sub ? `<span style="display:block;font-size:${o.ss || 17}px;color:${o.dk ? '#B9C9BF' : C.muted};margin-top:3px">${sub}</span>` : ''}</div>`;
-const chip = (ic, t, k = 0, dk = false, size = 19) => `<span class="chip" style="font-size:${size}px;padding:11px 18px;${dk ? 'background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);color:#fff' : `background:#fff;border:1.5px solid ${C.line};box-shadow:0 10px 24px -12px rgba(25,45,35,.25)`}"><span style="display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:${dk ? 'rgba(255,255,255,.1)' : TINT[k][0]}">${icon(ic, 19, dk ? C.glow : TINT[k][1], 2.2)}</span>${t}</span>`;
+const chip = (ic, t, k = 0, dk = false, size = 19) => `<span class="chip" style="font-size:${size}px;padding:11px 18px;${dk ? 'background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);color:#fff' : `background:#fff;border:1.5px solid ${C.line};box-shadow:0 10px 24px -12px rgba(46,31,42,.25)`}"><span style="display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:${dk ? 'rgba(255,255,255,.1)' : TINT[k][0]}">${icon(ic, 19, dk ? C.glow : TINT[k][1], 2.2)}</span>${t}</span>`;
 const pillRow = (y, items, dk = false, W = 1500) => `<div class="abs" style="left:0;width:${W}px;top:${y}px;display:flex;justify-content:center;flex-wrap:wrap;gap:14px;z-index:9">` + items.map(([ic, t, k]) => chip(ic, t, k, dk)).join('') + '</div>';
 // Soft highlight ring over a canvas rect.
 const glow = (q, col = C.gold, pad = 6, rad = 12, z = 6) => `<div class="abs" style="left:${q.x - pad}px;top:${q.y - pad}px;width:${q.w + 2 * pad}px;height:${q.h + 2 * pad}px;border-radius:${rad}px;border:3.5px solid ${col};box-shadow:0 0 0 7px ${col}30,0 14px 30px -10px ${col}88;z-index:${z}"></div>`;
@@ -252,8 +259,8 @@ const note = (x, y, w, txt, o = {}) => `<div class="hand" style="left:${x}px;top
 const badge = (x, y, size, top, big, bottom, rot = -8) => K.badge(x, y, size, top, big, bottom, rot);
 const sparkle = (x, y, s, col = C.gold) => K.sparkle(x, y, s, col).replace('z-index:0', 'z-index:6');
 const leaf = (x, y, s, rot, op = 0.9) => K.leaf(x, y, s, rot, C.sage, op);
-const num = (x, y, n, col = C.sage) => `<div class="abs" style="left:${x}px;top:${y}px;width:54px;height:54px;border-radius:50%;background:${col};color:#fff;font-family:Fraunces,serif;font-size:28px;display:grid;place-items:center;box-shadow:0 10px 24px rgba(47,90,69,.35);border:4px solid #fff;z-index:9">${n}</div>`;
+const num = (x, y, n, col = C.sage) => `<div class="abs" style="left:${x}px;top:${y}px;width:54px;height:54px;border-radius:50%;background:${col};color:#fff;font-family:Fraunces,serif;font-size:28px;display:grid;place-items:center;box-shadow:0 10px 24px rgba(126,53,80,.35);border:4px solid #fff;z-index:9">${n}</div>`;
 const plant = D.plant, mug = D.mug, notebooks = D.notebooks, contact = D.contact;
 
-module.exports = { C, TINT, S, R, K, D, icon, page, light, dark, room, word, area, crop, card, sheetWin, laptop, tablet, phone, phoneSheet,
+module.exports = { C, TINT, S, R, K, D, icon, page, light, dark, blush, room, word, area, crop, card, sheetWin, laptop, tablet, phone, phoneSheet,
   logo, kick, title, stat, chip, pillRow, glow, arrow, note, badge, sparkle, leaf, num, plant, mug, notebooks, contact };
