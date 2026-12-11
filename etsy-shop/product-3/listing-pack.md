@@ -38,7 +38,7 @@ Add your pay, bills, subscriptions, debt payments, savings and transfers one tim
 
 **What you get (29 tabs)**
 
-- **Dashboard:** what is left to spend this month, your everyday money now, the lowest it gets in the next 30 days, and what is coming up.
+- **Dashboard:** what is left to spend this month, your everyday money now, the lowest it gets in the next 30 days, what is coming up, and 6 charts.
 - **Recurring:** set it once, from and to any account.
 - **Schedule:** every planned line in date order, plus one-time changes (a bigger bill, or a skipped month).
 - **Money Log:** one line per spend. 10 seconds.
@@ -48,15 +48,17 @@ Add your pay, bills, subscriptions, debt payments, savings and transfers one tim
   - planned vs actual
   - budget by category, with progress bars
   - every planned line of the month
-  - a chart
+  - 4 charts: where the money goes, budget vs spent, your money day by day, spending by category
   - leftover rolls into the next month
 - **Accounts:** up to 10 accounts. See each one today, at the end of the month, at the end of the year, and at every month end.
-- **Quarter, Year and Year by Category (heat map)**
+- **Quarter, Year (4 charts) and Year by Category (heat map)**
 - **50-30-20:** 50/30/20, 60/20/20, 70/20/10, or your own split.
 - **Savings Goals:** see whether you are on track for each target date.
 - **Debt Payoff:** snowball, avalanche or your own order, with your debt-free date.
 - **Subscriptions:** every subscription with its monthly and yearly cost. Mark the ones to cancel.
 - **Net Worth:** month by month, mostly automatic.
+
+**13 charts that build themselves.** Type a number and every chart in the file updates. Nothing to set up.
 
 **Made to be calm (ADHD-friendly):**
 - 3 steps on Start Here.
