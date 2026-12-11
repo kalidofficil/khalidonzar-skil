@@ -250,6 +250,7 @@ def LGR(c):
 
 
 LG_D, LG_A, LG_T, LG_C = LGR('B'), LGR('C'), LGR('D'), LGR('E')
+LG_N = LGR('I')                         # hidden: Needs/Wants of the row's category (no array formulas, for Google Sheets)
 J0, JN = 8, 12                         # Savings jars
 J1 = J0 + JN - 1
 JAR_TOTAL = f"'Savings Jars'!$E${J1 + 2}"
@@ -925,6 +926,8 @@ for k in range(LGN):
     cell(lg, f'G{r}', s[5] if s else None, f=font(10, color=P['muted']), bg=P['input'])
     cell(lg, f'H{r}', f'=IF(B{r}="","",IF(COUNTIF({PAYDAYS},"<="&B{r})=0,"before #1",COUNTIF({PAYDAYS},"<="&B{r})))',
          f=font(10, color=P['muted']), al=CENTER)
+    lg[f'I{r}'] = f'=IF(E{r}="","",IFERROR(INDEX({CATGRP},MATCH(E{r},{CATS},0)),""))'
+lg.column_dimensions['I'].hidden = True
 dv_list(lg, '"Spend,Income"', f'D{LG0}:D{LG1}', 'Leave blank for a spend.')
 dv_list(lg, f'={CATS}', f'E{LG0}:E{LG1}', 'Pick a category (rename them on Setup). For income you can type anything.', strict=False)
 dv_list(lg, f'={ACCS}', f'F{LG0}:F{LG1}')
@@ -967,7 +970,7 @@ for m in range(12):
         'Q': f'=IF({a}>{DEBTFREE},0,SUMPRODUCT(({DR("B")}<>"")*({DR("C")}>0)*{DR("E")})+{EXTRA_ON}*U{r})',
         'R': f'={JAR_TOTAL}*U{r}',
         'S': f'={log_sum("<>Income", a, b)}',
-        'T': f'=SUMPRODUCT({cat_spent(CATS, a, b)}*({CATGRP}="Needs"))',
+        'T': f'=SUMIFS({LG_A},{LG_T},"<>Income",{LG_N},"Needs",{LG_D},">="&{a},{LG_D},"<="&{b})',
         'U': f'=COUNTIFS({PAYDAYS},">="&{a},{PAYDAYS},"<="&{b})',
         'V': f'=SUMPRODUCT({names_b}*{okm})',
         'W': f'=SUMPRODUCT({names_b}*{okm}*({col_m}="✓"))',
@@ -1360,7 +1363,10 @@ for m in range(12):
     cell(nw, f'{col}{RN + 1}', None if m == 0 else f'=IF(OR({col}{RN}="",{prevc}{RN}=""),"",{col}{RN}-{prevc}{RN})', MONEY0,
          f=font(10, color=P['muted']), al=RIGHT)
 nw.conditional_formatting.add(f'C{RN}:N{RN + 1}', FormulaRule(formula=[f'AND(ISNUMBER(C{RN}),C{RN}<0)'], font=font(11, bold=True, color=P['rose'])))
-banner(nw, 'B4:N4', f'=IF(COUNT(C{RN}:N{RN})=0,"Type this month\'s numbers to see your net worth.","Net worth now: "&{money_txt(f'LOOKUP(2,1/(C{RN}:N{RN}<>""),C{RN}:N{RN})')})',
+LAST_NW = '0'
+for c_nw in 'CDEFGHIJKLMN':  # last month with a number, without array tricks (Google Sheets needs this)
+    LAST_NW = f'IF(ISNUMBER({c_nw}{RN}),{c_nw}{RN},{LAST_NW})'
+banner(nw, 'B4:N4', f'=IF(COUNT(C{RN}:N{RN})=0,"Type this month\'s numbers to see your net worth.","Net worth now: "&{money_txt(LAST_NW)})',
        P['mint'], P['mintInk'], size=12, height=30)
 nlc = LineChart()
 style_chart(nlc, 'Net worth, month by month')

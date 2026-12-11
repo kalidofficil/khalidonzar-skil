@@ -34,7 +34,7 @@ python3 build_spreadsheet.py --blank --today 2027-06-15 --out base.xlsx
 RECALC=/path/to/recalc.py python3 test_spreadsheet.py base.xlsx
 ```
 
-Last run (11 Dec 2026): 17,688 formulas, 0 errors in all 4 buyer files (both themes, example and blank) and in the preview files. `test_spreadsheet.py`: 0 failures.
+Last run (11 Dec 2026): 18,188 formulas, 0 errors in all 4 buyer files (both themes, example and blank) and in the preview files. `test_spreadsheet.py`: 0 failures.
 
 - 7 pay-frequency cases (weekly, every 2 weeks from two start dates, twice a month from the 15th and the 31st, monthly from the 1st and the 31st), with bills monthly on the 1st/15th/16th/29th/30th/31st, every 3 months, every 6 months and yearly (including 29 Feb), and the Year tab's bills per month.
 - 5 other-income sources: per paycheck (26 paychecks), per month and per day (366 days).
