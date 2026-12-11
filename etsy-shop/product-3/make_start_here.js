@@ -84,6 +84,9 @@ section.block { margin-top: 22px; }
 .dot { width: 10px; height: 10px; border-radius: 99px; display: inline-block; flex: none; }
 .wide { grid-column: 1 / -1; }
 table { width: 100%; border-collapse: collapse; font-size: 12.3px; }
+.links td:first-child { white-space: nowrap; width: 150px; }
+.links a { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6px; color: #2F5A45; white-space: nowrap; text-decoration: underline; }
+.links td:first-child { width: 140px; }
 td { padding: 7px 10px; border-top: 1px solid #E9EBE2; vertical-align: top; }
 tr:first-child td { border-top: 0; }
 td:first-child { font-weight: 600; white-space: nowrap; }
@@ -135,7 +138,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</st
       ${theme('Night', 'dark, easy on the eyes', ['#161E1A', '#2C4236', '#8FCBAA', '#8FE0C8', '#F2C77A'], 'night_example', 'night_blank')}
     </div>
     <p class="hint">Click a button and Google asks you to <b>Make a copy</b>. Press it, and your own copy opens in your Google Drive. You need a free Google account. On a phone, open the link in the Google Sheets app.
-    <br><b>Not sure which?</b> Start with example numbers to look around, then make a blank copy for real (or just type over the examples).</p>
+    <br><b>The buttons don't click?</b> Every link is also written out on page 2.<br><b>Not sure which?</b> Start with example numbers to look around, then make a blank copy for real (or just type over the examples).</p>
   </section>
 
   <section class="block">
@@ -160,13 +163,12 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</st
   <h2 style="font-size:24px">A few things that <em>help</em></h2>
 
   <div class="card" style="margin:12px 0 14px">
-    <h3 style="margin-bottom:6px">What is in your download</h3>
-    <table>
-      <tr><td>START-HERE.pdf</td><td>This guide, with your Google Sheets links.</td></tr>
-      <tr><td>Set-It-Once-Budget-2027.xlsx</td><td>Sage theme, with example numbers.</td></tr>
-      <tr><td>Set-It-Once-Budget-2027-Blank.xlsx</td><td>Sage theme, blank.</td></tr>
-      <tr><td>Set-It-Once-Budget-2027-Night.xlsx</td><td>Night theme, with example numbers.</td></tr>
-      <tr><td>Set-It-Once-Budget-2027-Night-Blank.xlsx</td><td>Night theme, blank.</td></tr>
+    <h3 style="margin-bottom:4px">The buttons don't click? Copy a link into your browser</h3>
+    <table class="links">
+      <tr><td>Sage · example numbers</td><td><a href="${esc(LINKS.sage_example)}">${esc(LINKS.sage_example)}</a></td></tr>
+      <tr><td>Sage · blank</td><td><a href="${esc(LINKS.sage_blank)}">${esc(LINKS.sage_blank)}</a></td></tr>
+      <tr><td>Night · example numbers</td><td><a href="${esc(LINKS.night_example)}">${esc(LINKS.night_example)}</a></td></tr>
+      <tr><td>Night · blank</td><td><a href="${esc(LINKS.night_blank)}">${esc(LINKS.night_blank)}</a></td></tr>
     </table>
   </div>
 
