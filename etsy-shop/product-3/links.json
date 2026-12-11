@@ -1,8 +1,8 @@
 {
   "_note": "Paste the Google Sheets /copy links here, then run: node make_start_here.js. Leave video empty if there is no video yet.",
-  "sage_example": "",
-  "sage_blank": "",
-  "night_example": "",
-  "night_blank": "",
+  "sage_example": "https://docs.google.com/spreadsheets/d/1nQ6ZVEF3v_mIpJXDmftx_TsAPHOyjlmTYsZ6ZWpUgHA/copy",
+  "sage_blank": "https://docs.google.com/spreadsheets/d/1x7o7CiYxTEOujYSIcMLLEQ8_HTv6HIoGrGQziTF5XDI/copy",
+  "night_example": "https://docs.google.com/spreadsheets/d/1umQjCj7uzxI5M-Tg58PHxiz06q6-X3lQIRWkw_FlWn4/copy",
+  "night_blank": "https://docs.google.com/spreadsheets/d/1zuWBV2lVEszIB1Ndpg8s6rjMncdOQN4xNh9C_GXdMus/copy",
   "video": ""
 }

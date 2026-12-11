@@ -65,3 +65,7 @@ Last run (11 Dec 2026):
   - account balances
   - everyday money
   - goals and debt
+
+## Google Sheets
+
+11 Dec 2026: the 4 buyer files were uploaded to Google Drive and converted to Google Sheets. Each is shared as "anyone with the link can view", and START-HERE.pdf links to their `/copy` pages (see `links.json`). On the Sage example, the Dashboard, the Jan tab, the Year tab and the chart helpers on ChartData were read back from Google Sheets. They match LibreOffice for the same date, with no errors.
