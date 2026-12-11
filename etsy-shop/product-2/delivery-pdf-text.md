@@ -20,17 +20,19 @@ You need a free Google account. On a phone, open the link in the Google Sheets a
 
 **Prefer Excel?** The file `Cozy-Paycheck-Budget-2027.xlsx` is in your Etsy download too. Open it in Excel (2010 or newer) or Apple Numbers.
 
-### 2 · Fill in the Start Here tab (5 minutes)
+### 2 · Fill in the Setup tab (10 minutes)
 
-1. Pick your currency and how often you are paid.
+1. Open **Setup**. Pick your currency and how often you are paid.
 2. Type your first payday of 2027 and your usual paycheck.
-3. Open **Bills** and type over the example bills with yours.
+3. Open **Bills** and **Debt Payoff** and type over the examples with yours.
+
+The **Start Here** tab walks you through it.
 
 Pink cells are yours to type in. Everything else fills itself in.
 
 ### 3 · Each payday, open "Today"
 
-It shows what is left to spend until your next payday. When you buy something, add one line on **Spending**.
+It shows what is left to spend until your next payday. When you buy something, add one line to the **Money Log**.
 
 ### Need help?
 
