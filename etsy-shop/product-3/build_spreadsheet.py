@@ -48,6 +48,7 @@ ap.add_argument('--blank', action='store_true', help='no example data at all (te
 ap.add_argument('--empty', action='store_true', help='buyer blank copy: category and account names only, no amounts')
 ap.add_argument('--out')
 ap.add_argument('--shots', action='store_true', help='one printed page per tab (for listing photos)')
+ap.add_argument('--extra-log', action='store_true', help='one more Money Log line on 15 Jan 2027 (the "after" shots in the videos)')
 args = ap.parse_args()
 if args.empty:
     args.blank = True
@@ -450,6 +451,8 @@ LOG = [  # date, what, type, category, amount, from, to
     (D_(2027, 1, 14), 'Lunch out', 'Expense', '🍔 Eating out', 14.90, None, None),
     (D_(2027, 1, 14), 'Cash from the ATM', 'Transfer', None, 60.00, 'Everyday checking', 'Cash'),
 ]
+if args.extra_log:
+    LOG.append((D_(2027, 1, 15), 'Weekly shop', 'Expense', '🛒 Groceries', 86.40, None, None))
 OTHER_ASSETS = [('Car (what it would sell for)', 9800), ('Retirement account', 8600)]
 OTHER_DEBTS = []
 if args.blank:

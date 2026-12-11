@@ -37,7 +37,7 @@ Hidden tabs: Lists, Engine, Days, DebtCalc and ChartData.
 Every screen in the photos and videos is a real render of the spreadsheet with its example data, charts included. The devices, the generic spreadsheet window (no app logo or branding), the desk and the notes are drawn in CSS with the shop's fonts. No AI images.
 
 - Photos: cover, set it once, dashboard, month tabs, charts, calendar, 60-day forecast, year, debt payoff, savings + net worth, money leaks (50-30-20 + subscriptions), the 2 themes, all 29 tabs, ADHD-friendly features, and what you get.
-- Videos: headlines come in word by word, numbers count up, and the charts draw themselves. A cover in the chart's own colour slides off the plot or sweeps round the doughnut, with a soft scan line.
+- Videos: a tablet on a university library table (drawn in CSS). It swoops up off the table, then someone types one spend into the Money Log ("Weekly shop", $86.40) and the Dashboard updates: left to spend $710 → $623, everyday money $1,522 → $1,435. Those numbers are real: `make_shots.py` also builds the file with `--extra-log` (that one extra line), recalculates it and shoots the Dashboard, Money Log, Jan and Calendar again as `a-*.png`. Headlines come in word by word, and the charts draw themselves (a cover in the chart's own colour slides off the plot or sweeps round the doughnut).
 
 ```bash
 python3 make_shots.py                 # needs LibreOffice + pdftoppm
