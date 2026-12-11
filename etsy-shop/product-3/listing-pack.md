@@ -1,0 +1,78 @@
+# Etsy listing pack: Set-It-Once Budget 2027 (annual + monthly, 29 tabs)
+
+Rewrite the description in your own words before you publish. Keep the facts the same.
+Add the AI line at the end: "Designed, planned and tested by me, built with the help of AI tools."
+
+## Why this product (research, 11 Dec 2026)
+
+- Idea from a bestselling "Ultimate Annual & Monthly Budget" spreadsheet (583 reviews, 4.7 stars, 28 tabs). Only the idea and the demand are used. The design, the words and the formulas are our own.
+- eRank (US): "monthly budget spreadsheet" 1,166 searches a month, 11,659 competing listings, KD 50. "budget spreadsheet" 3,779 searches, KD 39. "budget spreadsheet excel" 703 searches.
+- It does not compete with product 2. Product 2 plans **by paycheck**. Product 3 plans **by calendar month and the whole year**.
+- What buyers complained about in that listing's reviews, and what we do instead:
+  - "Variable expenses have no from/to account." Every line here, the Money Log included, has a From and a To account.
+  - "Overwhelming, US-focused." There are 3 steps, a Start Here tab, green input cells, and 12 currencies (or type your own).
+
+## Title (135 characters, main keyword first)
+
+```
+Monthly Budget Spreadsheet 2027, Annual Budget Planner for Google Sheets & Excel, Set It Once Bill Calendar, Debt Payoff, ADHD-friendly
+```
+
+## 13 tags (each 20 characters or fewer)
+
+monthly budget · budget spreadsheet · annual budget · google sheets budget · budget planner 2027 · budget template · excel budget · adhd budget planner · bill tracker · debt payoff tracker · sinking funds · budget calendar · yearly budget
+
+## Price
+
+| | |
+|---|---|
+| Listed price | **$17.99** |
+| Launch sale | **45% off for 30 days → $9.89** |
+| Why | The bestseller above sells for about $15 on sale ($25.63 before). Ours has 29 tabs. A launch sale helps the first reviews come in. |
+
+## Description (draft: rewrite it in your own words)
+
+**Type it once. See your whole year.**
+
+Add your pay, bills, subscriptions, debt payments, savings and transfers one time on the Recurring tab. It can be weekly, every 2 or 4 weeks, twice a month, monthly, every 2, 3 or 6 months, yearly, or just once. Every date of the year fills itself in: the Schedule, the Calendar, your accounts and all 12 months. No copy and paste.
+
+**What you get (29 tabs)**
+
+- **Dashboard:** what is left to spend this month, your everyday money now, the lowest it gets in the next 30 days, and what is coming up.
+- **Recurring:** set it once, from and to any account.
+- **Schedule:** every planned line in date order, plus one-time changes (a bigger bill, or a skipped month).
+- **Money Log:** one line per spend. 10 seconds.
+- **Calendar:** every bill and payday on its day, with your balance at the end of each day. A day turns pink when money gets low.
+- **This Week:** a weekly budget for each category.
+- **12 monthly tabs:**
+  - planned vs actual
+  - budget by category, with progress bars
+  - every planned line of the month
+  - a chart
+  - leftover rolls into the next month
+- **Accounts:** up to 10 accounts. See each one today, at the end of the month, at the end of the year, and at every month end.
+- **Quarter, Year and Year by Category (heat map)**
+- **50-30-20:** 50/30/20, 60/20/20, 70/20/10, or your own split.
+- **Savings Goals:** see whether you are on track for each target date.
+- **Debt Payoff:** snowball, avalanche or your own order, with your debt-free date.
+- **Subscriptions:** every subscription with its monthly and yearly cost. Mark the ones to cancel.
+- **Net Worth:** month by month, mostly automatic.
+
+**Made to be calm (ADHD-friendly):**
+- 3 steps on Start Here.
+- Green cells are the only ones you type in.
+- Example numbers, so you never start from a blank page.
+
+**Works with:** Google Sheets (free Google account) or Excel 2010 and newer. Two themes: Sage (light) and Night (dark). Each comes with example numbers or blank.
+
+**You download:** START-HERE.pdf (with your Google Sheets copy links) and 4 .xlsx files.
+
+Digital download, nothing is shipped. For personal use. This is a budgeting tool, not financial advice.
+
+Designed, planned and tested by me, built with the help of AI tools.
+
+## Files to upload to Etsy (5)
+
+START-HERE.pdf · Set-It-Once-Budget-2027.xlsx · Set-It-Once-Budget-2027-Blank.xlsx · Set-It-Once-Budget-2027-Night.xlsx · Set-It-Once-Budget-2027-Night-Blank.xlsx
+
+START-HERE.pdf says DRAFT until the 4 Google Sheets /copy links are in `links.json`. After that, run `node make_start_here.js`.
