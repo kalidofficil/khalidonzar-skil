@@ -22,7 +22,19 @@ import os
 
 from openpyxl import Workbook
 from openpyxl.chart import BarChart, DoughnutChart, LineChart, Reference
+from openpyxl.chart.axis import ChartLines
+from openpyxl.chart.label import DataLabelList
 from openpyxl.chart.series import DataPoint
+from openpyxl.chart.shapes import GraphicalProperties
+from openpyxl.chart.text import RichText, Text
+from openpyxl.chart.title import Title
+from openpyxl.drawing.colors import ColorChoice
+from openpyxl.drawing.line import LineProperties
+from openpyxl.drawing.spreadsheet_drawing import AnchorMarker, OneCellAnchor
+from openpyxl.drawing.text import CharacterProperties, Font as DFont, Paragraph, ParagraphProperties, RegularTextRun
+from openpyxl.drawing.xdr import XDRPositiveSize2D
+from openpyxl.utils.cell import coordinate_to_tuple
+from openpyxl.utils.units import cm_to_EMU
 from openpyxl.formatting.rule import ColorScaleRule, FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as L
@@ -47,14 +59,16 @@ if args.theme == 'sage':
     P = dict(bg='F5F4EE', card='FFFFFF', ink='1F2A24', muted='5F6C64', brand='4F7A63', brandInk='2F5A45',
              input='E3EEDC', line='E4E6DC', mint='DDF1EA', mintInk='076A5A', sand='FBF0D6', sandInk='8A5300',
              lav='ECE6F6', lavInk='5E4A99', sky='E2EEF5', skyInk='245F7E', rose='F7E0E2', roseInk='A33B4E',
-             head='24382E', headInk='F5F4EE', soft='E8F0E3', softInk='2F5A45', title='2F5A45', accent='2F5A45')
+             head='24382E', headInk='F5F4EE', soft='E8F0E3', softInk='2F5A45', title='2F5A45', accent='2F5A45',
+             mintH='C5E6D9', lavH='DCD2F0', sandH='F5E0AE', skyH='CBE1EE', roseH='F0CDD1', softH='D3E3CB', lbl='FFFFFF', ghost='C9DDBF')
     CHART = ['4F7A63', 'D99A2B', '245F7E', 'A3506B', '8FB89C', '5E4A99', 'E3B76B', '7FB3CC', 'C98FA3',
              '2F5A45', 'B8C9A3', '9C8BD0', '6B7A70', 'E8A87C', '4D9C8A', 'C4A35A']
 else:  # Night: deep forest green, soft mint
     P = dict(bg='161E1A', card='1F2A24', ink='EEF3EE', muted='A9B8AE', brand='8FCBAA', brandInk='B7E3C9',
              input='2C4236', line='2E3B33', mint='1D463C', mintInk='8FE0C8', sand='45381C', sandInk='F2C77A',
              lav='352E4A', lavInk='C9B8F2', sky='1D3846', skyInk='9CCFE8', rose='4A2A33', roseInk='F4A3B4',
-             head='4F7A63', headInk='FFFFFF', soft='26372E', softInk='B7E3C9', title='8FCBAA', accent='EEF3EE')
+             head='4F7A63', headInk='FFFFFF', soft='26372E', softInk='B7E3C9', title='8FCBAA', accent='EEF3EE',
+             mintH='27594C', lavH='463C63', sandH='5A4824', skyH='26495C', roseH='5E3642', softH='30473A', lbl='161E1A', ghost='4F7A63')
     CHART = ['8FCBAA', 'F2C77A', '9CCFE8', 'F4A3B4', '5FA884', 'C9B8F2', 'D9A55A', '6FA8C8', 'D98FA6',
              'B7E3C9', '8BA37A', '9F8BD9', 'A9B8AE', 'E8A87C', '4D9C8A', 'C4A35A']
 HEAD, BODY = 'Georgia', 'Arial'
@@ -109,11 +123,19 @@ def title(ws, text, sub, col='B'):
     ws.row_dimensions[2].height = 20
 
 
-def header_row(ws, row, c1, labels, color=None, height=30):
+TAB_HEAD = {'Setup': 'soft', 'Recurring': 'sand', 'Schedule': 'sky', 'Money Log': 'rose', 'Accounts': 'sky',
+            'Calendar': 'sky', 'This Week': 'mint', 'Quarter': 'lav', 'Year by Category': 'soft', '50-30-20': 'lav',
+            'Savings Goals': 'mint', 'Debt Payoff': 'rose', 'Subscriptions': 'lav', 'Net Worth': 'mint'}
+
+
+def header_row(ws, row, c1, labels, color=None, height=30, ink=None):
+    """Column headers in the tab's own pastel colour (like colour-coded tables)."""
+    if color is None and ws.title in TAB_HEAD:
+        color, ink = P[TAB_HEAD[ws.title] + 'H'], ink or P[TAB_HEAD[ws.title] + 'Ink']
     for i, lab in enumerate(labels):
         c = ws.cell(row, c1 + i, lab)
         c.fill = fill(color or P['head'])
-        c.font = font(10, bold=True, color=P['headInk'])
+        c.font = font(10, bold=True, color=ink or P['headInk'])
         c.alignment = CENTER
         c.border = BOX
     ws.row_dimensions[row].height = height
@@ -183,16 +205,84 @@ def dv_date(ws, ref):
     dv.add(ref)
 
 
+def _cp(size, color, bold=False, face=BODY):
+    return CharacterProperties(sz=int(size * 100), b=bold, solidFill=ColorChoice(srgbClr=color),
+                               latin=DFont(typeface=face))
+
+
+def txpr(size=9, color=None, bold=False, face=BODY):
+    cp = _cp(size, color or P['muted'], bold, face)
+    return RichText(p=[Paragraph(pPr=ParagraphProperties(defRPr=cp), endParaRPr=cp)])
+
+
+def chart_title(text, size=12):
+    cp = _cp(size, P['title'], True, HEAD)
+    para = Paragraph(pPr=ParagraphProperties(defRPr=cp), r=[RegularTextRun(rPr=cp, t=text)])
+    return Title(tx=Text(rich=RichText(p=[para])), overlay=False)
+
+
 def style_chart(ch, title_text):
-    ch.title = title_text
+    """Every chart gets the same calm look: card background, Georgia title, soft gridlines."""
+    ch.title = chart_title(title_text)
     ch.roundedCorners = False
+    ch.graphical_properties = GraphicalProperties(solidFill=P['card'], ln=LineProperties(solidFill=P['line']))
+    ch.plot_area.graphicalProperties = GraphicalProperties(noFill=True)
     if ch.legend is not None:
         ch.legend.overlay = False
-    ch.title.overlay = False
+        ch.legend.txPr = txpr(9, P['ink'])
     if not isinstance(ch, DoughnutChart):
         ch.x_axis.delete = False
         ch.y_axis.delete = False
-        ch.y_axis.majorGridlines = None
+        ch.x_axis.txPr = txpr(9)
+        ch.y_axis.txPr = txpr(9)
+        ch.x_axis.graphicalProperties = GraphicalProperties(ln=LineProperties(solidFill=P['line']))
+        ch.y_axis.graphicalProperties = GraphicalProperties(ln=LineProperties(noFill=True))
+        ch.y_axis.majorGridlines = ChartLines(spPr=GraphicalProperties(ln=LineProperties(solidFill=P['line'])))
+
+
+def donut(ch, hole=58):
+    """Doughnut look: percent labels on the slices, legend on the right."""
+    ch.holeSize = hole
+    ch.dataLabels = DataLabelList()
+    ch.dataLabels.showPercent = True
+    for a in ('showVal', 'showCatName', 'showSerName', 'showLegendKey', 'showLeaderLines'):
+        setattr(ch.dataLabels, a, False)
+    ch.dataLabels.txPr = txpr(8.5, P['lbl'], True)
+    ch.legend.position = 'r'
+
+
+def place(ws, ch, cell_ref, dx_cm=0.0, dy_cm=0.0):
+    """Put a chart at a cell plus an offset in cm, so charts line up on a grid. The offset is
+    turned into the right column/row + remainder, which Excel, Sheets and LibreOffice all read."""
+    row, col = coordinate_to_tuple(cell_ref)
+    dx, dy = cm_to_EMU(dx_cm), cm_to_EMU(dy_cm)
+    while True:  # columns: width in characters -> pixels -> EMU
+        w = ws.column_dimensions[L(col)].width or 8.43
+        wpx = int(w * 7 + 5) * 9525
+        if dx < wpx:
+            break
+        dx -= wpx
+        col += 1
+    while True:  # rows: height in points -> EMU
+        h = (ws.row_dimensions[row].height or 15) * 12700
+        if dy < h:
+            break
+        dy -= h
+        row += 1
+    a = OneCellAnchor()
+    a._from = AnchorMarker(col=col - 1, colOff=int(dx), row=row - 1, rowOff=int(dy))
+    a.ext = XDRPositiveSize2D(cm_to_EMU(ch.width), cm_to_EMU(ch.height))
+    ch.anchor = a
+    ws.add_chart(ch)
+
+
+def line_look(series, color, width=2.25, dash=None, smooth=True):
+    series.graphicalProperties.line.solidFill = color
+    series.graphicalProperties.line.width = int(width * 12700)
+    if dash:
+        series.graphicalProperties.line.dashStyle = dash
+    series.smooth = smooth
+    series.marker.symbol = 'none'
 
 
 def color_points(series, colors):
@@ -847,7 +937,7 @@ banner(ca, 'E3:H3', f'="In "&{money_txt(flow("Income", s="$X$2", e="$X$6", sched
        P['sky'], P['skyInk'], size=10.5, height=26)
 for i in range(7):
     c = ca.cell(5, 2 + i, f'=TEXT($X$3+{i},"dddd")')
-    c.fill, c.font, c.alignment, c.border = fill(P['head']), font(10, bold=True, color=P['headInk']), CENTER, BOX
+    c.fill, c.font, c.alignment, c.border = fill(P['skyH']), font(10, bold=True, color=P['skyInk']), CENTER, BOX
 ca.row_dimensions[5].height = 24
 SC_D, SC_I, SC_T, SC_A = SC['D'], SC['I'], SC['T'], SC['A']
 
@@ -963,21 +1053,96 @@ tw.add_chart(bc, f'H{TW0 + 26}')
 # =============================================================================
 # Tabs: Jan ... Dec  (one dashboard per month)
 # =============================================================================
-MC0 = 11                    # first category row on a month tab
+MS = 18                     # rows 10-26 hold the "At a glance" charts; the tables start below them
+MC0 = 11 + MS               # first category row on a month tab
 MC1 = MC0 + CATN - 1
-ML0, MLN = 24, 30           # planned list
+ML0, MLN = 24 + MS, 30      # planned list
+M_ROWS = {k: v + MS for k, v in dict(carry=11, income=12, bills=13, subs=14, spending=15, savings=16, debt=17, left=18).items()}
 # month-tab cells other tabs read
-M_LEFT_SPEND, M_LEFTP, M_LEFTA = '$E$15', '$C$18', '$D$18'
-M_ROWS = dict(carry=11, income=12, bills=13, subs=14, spending=15, savings=16, debt=17, left=18)
+M_LEFT_SPEND, M_LEFTP, M_LEFTA = f'$E${M_ROWS["spending"]}', f'$C${M_ROWS["left"]}', f'$D${M_ROWS["left"]}'
+
+
+def mrow(name):
+    return M_ROWS[name]
+
+
+# Hidden ChartData tab: small tables the charts read (charts in Excel skip hidden columns, so the
+# helpers live on their own hidden tab instead).
+cd = wb.create_sheet('ChartData')
+CDW = 13                    # columns per month block
+
+
+def cdc(m, j):
+    """Column number on ChartData for month m, helper column j."""
+    return 1 + m * CDW + j
+
+
+TYPE_LABELS = ['Bills', 'Subscriptions', 'Spending', 'Savings', 'Debt payments', 'Left over']
+
+
+def month_chart_data(m):
+    t = q(MTABS[m])
+    R = M_ROWS
+
+    def C(j):
+        return L(cdc(m, j))
+    # 1) money by type (actual for a finished month, else the plan or more)
+    cd[f'{C(0)}1'], cd[f'{C(1)}1'] = 'Type', 'Amount'
+    for i, key in enumerate(['bills', 'subs', 'spending', 'savings', 'debt']):
+        r_ = R[key]
+        cd[f'{C(0)}{2 + i}'] = TYPE_LABELS[i]
+        cd[f'{C(1)}{2 + i}'] = f'=IF({t}$Z$4=2,N({t}$D${r_}),MAX(N({t}$C${r_}),N({t}$D${r_})))'
+    cd[f'{C(0)}7'] = TYPE_LABELS[5]
+    cd[f'{C(1)}7'] = (f'=MAX(0,N({t}$C${R["carry"]})+MAX(N({t}$C${R["income"]}),N({t}$D${R["income"]}))'
+                      f'-SUM({C(1)}2:{C(1)}6))')
+    # 2) top 8 spending categories, budget vs spent
+    keys = f'${C(2)}$2:${C(2)}${1 + CATN}'
+    keys2 = f'${C(6)}$2:${C(6)}${1 + CATN}'
+    G_, H_, I_ = (f'{t}${c}${MC0}:${c}${MC1}' for c in 'GHI')
+    for k in range(CATN):
+        r_ = MC0 + k
+        cd[f'{C(2)}{2 + k}'] = (f'=IF(AND({t}$G${r_}<>"",{t}$Y${r_}="Spending"),'
+                                f'MAX(N({t}$H${r_}),N({t}$I${r_}))+ROW()/1000000,-1)')
+        cd[f'{C(6)}{2 + k}'] = f'=IF(AND({t}$G${r_}<>"",N({t}$I${r_})>0),N({t}$I${r_})+ROW()/1000000,-1)'
+    cd[f'{C(3)}1'], cd[f'{C(4)}1'], cd[f'{C(5)}1'] = 'Category', 'Budget', 'Spent'
+    for n in range(1, 9):
+        r_ = 1 + n
+        big = f'LARGE({keys},{n})'
+        pos = f'MATCH({big},{keys},0)'
+        cd[f'{C(3)}{r_}'] = f'=IF({big}<0.5,"",INDEX({G_},{pos}))'
+        cd[f'{C(4)}{r_}'] = f'=IF({C(3)}{r_}="","",N(INDEX({H_},{pos})))'
+        cd[f'{C(5)}{r_}'] = f'=IF({C(3)}{r_}="","",N(INDEX({I_},{pos})))'
+    # 3) top 6 categories by what was spent + everything else
+    cd[f'{C(7)}1'], cd[f'{C(8)}1'] = 'Category', 'Spent'
+    for n in range(1, 7):
+        r_ = 1 + n
+        big = f'LARGE({keys2},{n})'
+        cd[f'{C(7)}{r_}'] = f'=IF({big}<0,"",INDEX({G_},MATCH({big},{keys2},0)))'
+        cd[f'{C(8)}{r_}'] = f'=IF({C(7)}{r_}="","",N(INDEX({I_},MATCH({big},{keys2},0))))'
+    cd[f'{C(7)}8'] = 'Everything else'
+    cd[f'{C(8)}8'] = f'=IF(SUM({C(8)}2:{C(8)}7)=0,"",MAX(0,SUM({I_})-SUM({C(8)}2:{C(8)}7)))'
+    # 4) everyday money each day of the month (+ the low-money alert line)
+    cd[f'{C(9)}1'], cd[f'{C(10)}1'], cd[f'{C(11)}1'] = 'Day', 'Everyday money', 'Low-money alert'
+    for i in range(31):
+        r_ = 2 + i
+        cd[f'{C(9)}{r_}'] = f'=IF({t}$Z$2+{i}>{t}$Z$3,"",{i + 1})'
+        cd[f'{C(10)}{r_}'] = '=' + bal_on(f'MIN({t}$Z$2+{i},{t}$Z$3)')
+        cd[f'{C(11)}{r_}'] = f'=N({WARN})'
+
+
+def tile_bar(part, whole, n=14):
+    return f'IF(N({whole})<=0,REPT("▯",{n}),{bar(f"MAX(0,{part})", whole, n)})'
 
 
 def build_month(m):
     name = MTABS[m]
-    ws = sheet(name, CHART[m % len(CHART)], [2, 25, 13, 13, 13, 2, 24, 12, 12, 12, 16, 2], rows=80, cols=28)
+    R = M_ROWS
+    ws = sheet(name, CHART[m % len(CHART)], [2, 25, 13, 13, 13, 2, 24, 12, 12, 12, 16, 2], rows=90, cols=28)
+    ws.sheet_view.zoomScale = 100
     ws['B1'] = f'="{MONTHS[m]} "&{YR}'
     ws['B1'].font = Font(name=HEAD, size=24, bold=True, color=P['title'])
     ws.row_dimensions[1].height = 40
-    ws['B2'] = 'Planned vs actual, budget by category, and every planned line of the month.'
+    ws['B2'] = 'Your month at a glance: planned vs actual, budget by category, and every planned line.'
     ws['B2'].font = font(11, color=P['muted'], italic=True)
     ws['Z1'], ws['Z2'], ws['Z3'] = m + 1, f'=DATE({YR},{m + 1},1)', '=EOMONTH(Z2,0)'
     ws['Z4'] = f'=IF(Z3<{T},2,IF(Z2>{T},0,1))'                         # 0 coming, 1 now, 2 done
@@ -988,59 +1153,112 @@ def build_month(m):
         ws[c_].number_format = 'yyyy-mm-dd'
     ws.column_dimensions['Z'].hidden = True
     s, e = '$Z$2', '$Z$3'
+    inc, spend, left_r = R['income'], R['spending'], R['left']
     # ---- banner
-    left = f'$E${M_ROWS["spending"]}'
+    left = f'$E${spend}'
     banner(ws, 'B4:K4',
            f'=IF($Z$4=1,"Left to spend in {MONTHS[m]}: "&{money_txt(left)}&" · "&$Z$5&" days to go · about "&{money_txt(f"MAX(0,{left})/MAX(1,$Z$5)")}&" a day",'
-           f'IF($Z$4=2,IF(D18>=0,"{MONTHS[m]} finished "&{money_txt("D18")}&" ahead 🌱","{MONTHS[m]} finished "&{money_txt("-D18")}&" over. That is OK: next month is a fresh start."),'
-           f'"Coming up: "&{money_txt("C12")}&" planned in · "&{money_txt("C18")}&" left over if it goes to plan"))',
+           f'IF($Z$4=2,IF(D{left_r}>=0,"{MONTHS[m]} finished "&{money_txt(f"D{left_r}")}&" ahead 🌱","{MONTHS[m]} finished "&{money_txt(f"-D{left_r}")}&" over. That is OK: next month is a fresh start."),'
+           f'"Coming up: "&{money_txt(f"C{inc}")}&" planned in · "&{money_txt(f"C{left_r}")}&" left over if it goes to plan"))',
            P['mint'], P['mintInk'], size=12, height=32)
-    # ---- tiles
-    tiles = [('B', 'C', 'LEFT TO SPEND', f'={money_txt(left)}', f'="of "&{money_txt(f"C{M_ROWS["spending"]}")}&" spending budget"'),
-             ('D', 'E', 'MONEY IN', f'={money_txt("D12")}', f'="of "&{money_txt("C12")}&" planned"'),
-             ('G', 'H', 'STILL TO PAY', f'={money_txt("MAX(0,E13)+MAX(0,E14)+MAX(0,E17)")}', '="bills, subscriptions and debt"'),
-             ('I', 'K', 'SAVED', f'={money_txt("D16")}', f'="of "&{money_txt("C16")}&" planned"')]
-    for c1, c2, lab, v, sub in tiles:
-        for rr, val, f_, h in [(6, lab, font(9, bold=True, color=P['muted']), 18),
-                               (7, v, Font(name=HEAD, size=22, bold=True, color=P['brandInk']), 36),
-                               (8, sub, font(9, color=P['muted'], italic=True), 18)]:
+    # ---- KPI tiles: label, big number, progress bar, small print
+    owed = f'(C{R["bills"]}+C{R["subs"]}+C{R["debt"]})'
+    still = f'(MAX(0,E{R["bills"]})+MAX(0,E{R["subs"]})+MAX(0,E{R["debt"]}))'
+    tiles = [('B', 'C', '🛒  LEFT TO SPEND', f'={money_txt(left)}', tile_bar(left, f'C{spend}'),
+              f'="of "&{money_txt(f"C{spend}")}&" spending budget"', P['mint'], P['mintInk']),
+             ('D', 'E', '💰  MONEY IN', f'={money_txt(f"D{inc}")}', tile_bar(f'D{inc}', f'C{inc}', 11),
+              f'="of "&{money_txt(f"C{inc}")}&" planned"', P['sky'], P['skyInk']),
+             ('G', 'H', '🧾  STILL TO PAY', f'={money_txt(still)}', tile_bar(f'{owed}-{still}', owed),
+              f'=IF({owed}=0,"bills, subscriptions and debt",TEXT(({owed}-{still})/{owed},"0%")&" of bills and debt paid")', P['sand'], P['sandInk']),
+             ('I', 'K', '🌱  SAVED', f'={money_txt(f"D{R["savings"]}")}', tile_bar(f'D{R["savings"]}', f'C{R["savings"]}'),
+              f'="of "&{money_txt(f"C{R["savings"]}")}&" planned"', P['lav'], P['lavInk'])]
+    for c1, c2, lab, v, bar_, sub, bg, ink in tiles:
+        for rr, val, f_, h in [(6, lab, font(9, bold=True, color=ink), 22),
+                               (7, v, Font(name=HEAD, size=24, bold=True, color=ink), 38),
+                               (8, '=' + bar_, font(10, color=ink), 17),
+                               (9, sub, font(9, color=P['muted'], italic=True), 19)]:
             ws.merge_cells(f'{c1}{rr}:{c2}{rr}')
-            cell(ws, f'{c1}{rr}', val, None, f=f_, bg=P['card'], al=CENTER, border=False)
+            cell(ws, f'{c1}{rr}', val, None, f=f_, bg=bg, al=CENTER, border=False)
             ws.row_dimensions[rr].height = h
-    ws.conditional_formatting.add('B7', FormulaRule(formula=['LEFT(B7,1)="-"'], font=Font(name=HEAD, size=22, bold=True, color=P['roseInk'])))
+    ws.conditional_formatting.add('B7', FormulaRule(formula=['LEFT(B7,1)="-"'], font=Font(name=HEAD, size=24, bold=True, color=P['roseInk'])))
+    ws.row_dimensions[10].height = 10
+    # ---- at a glance: three charts in a row
+    band(ws, 11, '📊  At a glance', P['sky'], P['skyInk'], 'B', 'K', 12, 26)
+    for r in range(12, 26):
+        ws.row_dimensions[r].height = 15
+    ws.row_dimensions[26].height = 12
+    tw, th = 8.9, 7.1
+    c0 = cdc(m, 0)
+    d1 = DoughnutChart()
+    style_chart(d1, f'Where {MONTHS[m]} goes')
+    d1.add_data(Reference(cd, min_col=c0 + 1, min_row=2, max_row=7), titles_from_data=False)
+    d1.set_categories(Reference(cd, min_col=c0, min_row=2, max_row=7))
+    donut(d1)
+    color_points(d1.series[0], [CHART[0], CHART[5], CHART[1], CHART[4], CHART[3], P['line']])
+    d1.height, d1.width = th, tw
+    place(ws, d1, 'B12', 0, 0.1)
+    b1 = BarChart()
+    b1.type = 'bar'
+    style_chart(b1, 'Budget vs spent')
+    b1.add_data(Reference(cd, min_col=c0 + 4, max_col=c0 + 5, min_row=1, max_row=7), titles_from_data=True)
+    b1.set_categories(Reference(cd, min_col=c0 + 3, min_row=2, max_row=7))
+    b1.x_axis.tickLblSkip = 1
+    b1.y_axis.crosses = 'max'
+    color_series(b1.series[0], P['ghost'])
+    color_series(b1.series[1], P['brand'])
+    b1.x_axis.scaling.orientation = 'maxMin'
+    b1.y_axis.number_format = '#,##0'
+    b1.gapWidth, b1.overlap = 60, -10
+    b1.legend.position = 'b'
+    b1.height, b1.width = th, tw
+    place(ws, b1, 'B12', tw + 0.47, 0.1)
+    l1 = LineChart()
+    style_chart(l1, 'Everyday money, day by day')
+    l1.add_data(Reference(cd, min_col=c0 + 10, max_col=c0 + 11, min_row=1, max_row=32), titles_from_data=True)
+    l1.set_categories(Reference(cd, min_col=c0 + 9, min_row=2, max_row=32))
+    line_look(l1.series[0], P['skyInk'], 2.5)
+    line_look(l1.series[1], P['roseInk'], 1.25, dash='dash', smooth=False)
+    l1.y_axis.number_format = '#,##0'
+    l1.x_axis.tickLblSkip = 5
+    l1.legend.position = 'b'
+    l1.height, l1.width = th, tw
+    place(ws, l1, 'B12', 2 * (tw + 0.47), 0.1)
     # ---- money summary
-    band(ws, 9, 'Money summary', P['soft'], P['softInk'], 'B', 'E', 12, 26)
-    header_row(ws, 10, 2, ['', 'Planned', 'Actual', 'Still to go'], height=24)
+    T0 = R['carry'] - 2
+    band(ws, T0, '💵  Money summary', P['soft'], P['softInk'], 'B', 'E', 12, 26)
+    header_row(ws, T0 + 1, 2, ['', 'Planned', 'Actual', 'Still to go'], color=P['softH'], ink=P['softInk'], height=24)
     prev = f"N({q(MTABS[m - 1])}{M_LEFTA})" if m else '0'
     carry = f'=IF(AND({ROLL}="Yes",{m}>0,$Z$2<={T}),{prev},0)'
-    srows = [(11, 'Carried in', carry, carry),
-             (12, '💰 Income', f'={flow("Income", s=s, e=e, log=False)}', f'={flow("Income", s=s, e=e, actual=True)}'),
-             (13, '🧾 Bills', f'=SUMIFS($H${MC0}:$H${MC1},$Y${MC0}:$Y${MC1},"Bills")', f'=SUMIFS($I${MC0}:$I${MC1},$Y${MC0}:$Y${MC1},"Bills")'),
-             (14, '📺 Subscriptions', f'=SUMIFS($H${MC0}:$H${MC1},$Y${MC0}:$Y${MC1},"Subscriptions")', f'=SUMIFS($I${MC0}:$I${MC1},$Y${MC0}:$Y${MC1},"Subscriptions")'),
-             (15, '🛒 Spending', f'=SUMIFS($H${MC0}:$H${MC1},$Y${MC0}:$Y${MC1},"Spending")', f'=SUMIFS($I${MC0}:$I${MC1},$Y${MC0}:$Y${MC1},"Spending")'),
-             (16, '🌱 Savings', f'={flow("Savings", s=s, e=e, log=False)}', f'={flow("Savings", s=s, e=e, actual=True)}'),
-             (17, '💳 Debt payments', f'={flow("Debt payment", s=s, e=e, log=False)}', f'={flow("Debt payment", s=s, e=e, actual=True)}')]
+    kinds_sum = lambda col, kind: f'=SUMIFS(${col}${MC0}:${col}${MC1},$Y${MC0}:$Y${MC1},"{kind}")'
+    srows = [(R['carry'], 'Carried in', carry, carry),
+             (inc, '💰 Income', f'={flow("Income", s=s, e=e, log=False)}', f'={flow("Income", s=s, e=e, actual=True)}'),
+             (R['bills'], '🧾 Bills', kinds_sum('H', 'Bills'), kinds_sum('I', 'Bills')),
+             (R['subs'], '📺 Subscriptions', kinds_sum('H', 'Subscriptions'), kinds_sum('I', 'Subscriptions')),
+             (spend, '🛒 Spending', kinds_sum('H', 'Spending'), kinds_sum('I', 'Spending')),
+             (R['savings'], '🌱 Savings', f'={flow("Savings", s=s, e=e, log=False)}', f'={flow("Savings", s=s, e=e, actual=True)}'),
+             (R['debt'], '💳 Debt payments', f'={flow("Debt payment", s=s, e=e, log=False)}', f'={flow("Debt payment", s=s, e=e, actual=True)}')]
     for r, lab, p_, a_ in srows:
-        cell(ws, f'B{r}', lab, f=font(10.5, bold=r in (12,)))
+        cell(ws, f'B{r}', lab, f=font(10.5, bold=r == inc))
         cell(ws, f'C{r}', p_, MONEY, al=RIGHT)
         cell(ws, f'D{r}', a_, MONEY, al=RIGHT)
-        cell(ws, f'E{r}', None if r == 11 else f'=C{r}-D{r}', MONEY, f=font(10.5, bold=True), al=RIGHT)
+        cell(ws, f'E{r}', None if r == R['carry'] else f'=C{r}-D{r}', MONEY, f=font(10.5, bold=True), al=RIGHT)
         ws.row_dimensions[r].height = 21
-    cell(ws, 'B18', 'Left over', f=Font(name=HEAD, size=12, bold=True, color=P['mintInk']), bg=P['mint'])
-    cell(ws, 'C18', '=C11+C12-SUM(C13:C17)', MONEY, f=font(11.5, bold=True, color=P['mintInk']), bg=P['mint'], al=RIGHT)
-    cell(ws, 'D18', '=D11+D12-SUM(D13:D17)', MONEY, f=font(11.5, bold=True, color=P['mintInk']), bg=P['mint'], al=RIGHT)
-    cell(ws, 'E18', '', bg=P['mint'])
-    ws.row_dimensions[18].height = 26
-    for ref in ('C18', 'D18'):
+    cell(ws, f'B{left_r}', 'Left over', f=Font(name=HEAD, size=12, bold=True, color=P['mintInk']), bg=P['mint'])
+    for col in 'CD':
+        cell(ws, f'{col}{left_r}', f'={col}{R["carry"]}+{col}{inc}-SUM({col}{R["bills"]}:{col}{R["debt"]})', MONEY,
+             f=font(11.5, bold=True, color=P['mintInk']), bg=P['mint'], al=RIGHT)
+    cell(ws, f'E{left_r}', '', bg=P['mint'])
+    ws.row_dimensions[left_r].height = 26
+    for ref in (f'C{left_r}', f'D{left_r}'):
         ws.conditional_formatting.add(ref, FormulaRule(formula=[f'{ref}<0'], fill=fill(P['rose']), font=font(11.5, bold=True, color=P['roseInk'])))
-    ws.conditional_formatting.add('E13:E17', FormulaRule(formula=['E13<0'], font=font(10.5, bold=True, color=P['roseInk'])))
-    ws.merge_cells('B19:E20')
-    cell(ws, 'B19', f'=IF(C18>0.5,"💡 "&{money_txt("C18")}&" of the planned money has no job yet. Add it to a savings goal or a debt?",'
-         f'IF(C18<-0.5,"💗 The plan spends "&{money_txt("-C18")}&" more than comes in. Trim a budget or move a bill.","✓ Every dollar has a job."))',
+    ws.conditional_formatting.add(f'E{R["bills"]}:E{R["debt"]}', FormulaRule(formula=[f'E{R["bills"]}<0'], font=font(10.5, bold=True, color=P['roseInk'])))
+    ws.merge_cells(f'B{left_r + 1}:E{left_r + 2}')
+    cell(ws, f'B{left_r + 1}', f'=IF(C{left_r}>0.5,"💡 "&{money_txt(f"C{left_r}")}&" of the planned money has no job yet. Add it to a savings goal or a debt?",'
+         f'IF(C{left_r}<-0.5,"💗 The plan spends "&{money_txt(f"-C{left_r}")}&" more than comes in. Trim a budget or move a bill.","✓ Every dollar has a job."))',
          f=font(10, italic=True, color=P['muted']), bg=P['bg'], al=TOPL, border=False)
     # ---- budget by category
-    band(ws, 9, 'Budget by category', P['lav'], P['lavInk'], 'G', 'K', 12, 26)
-    header_row(ws, 10, 7, ['Category', 'Budget', 'Spent', 'Left', ''], height=24)
+    band(ws, T0, '🗂️  Budget by category', P['lav'], P['lavInk'], 'G', 'K', 12, 26)
+    header_row(ws, T0 + 1, 7, ['Category', 'Budget', 'Spent', 'Left', 'Used'], color=P['lavH'], ink=P['lavInk'], height=24)
     for k in range(CATN):
         r = MC0 + k
         c_ = f'G{r}'
@@ -1051,18 +1269,19 @@ def build_month(m):
         cell(ws, f'I{r}', f'=IF(G{r}="","",{flow("Expense", cat=c_, s=s, e=e, actual=True)})', MONEY, al=RIGHT)
         cell(ws, f'J{r}', f'=IF(G{r}="","",H{r}-I{r})', MONEY, f=font(10, bold=True), al=RIGHT)
         cell(ws, f'K{r}', f'=IF(OR(G{r}="",N(H{r})=0),"",{bar(f"I{r}", f"H{r}", 8)})', f=font(9, color=P['brand']))
-        ws.row_dimensions[r].height = 19 if r > 20 else ws.row_dimensions[r].height
+        if r > left_r + 2:
+            ws.row_dimensions[r].height = 19
     ws.column_dimensions['Y'].hidden = True
-    cell(ws, f'G{MC1 + 1}', 'Total', f=font(10.5, bold=True), bg=P['lav'])
+    cell(ws, f'G{MC1 + 1}', 'Total', f=font(10.5, bold=True, color=P['lavInk']), bg=P['lavH'])
     for col in 'HIJ':
-        cell(ws, f'{col}{MC1 + 1}', f'=SUM({col}{MC0}:{col}{MC1})', MONEY0, f=font(10.5, bold=True), bg=P['lav'], al=RIGHT)
-    cell(ws, f'K{MC1 + 1}', '', bg=P['lav'])
+        cell(ws, f'{col}{MC1 + 1}', f'=SUM({col}{MC0}:{col}{MC1})', MONEY0, f=font(10.5, bold=True, color=P['lavInk']), bg=P['lavH'], al=RIGHT)
+    cell(ws, f'K{MC1 + 1}', '', bg=P['lavH'])
     ws.conditional_formatting.add(f'J{MC0}:J{MC1}', FormulaRule(formula=[f'AND(ISNUMBER(J{MC0}),J{MC0}<0)'], font=font(10, bold=True, color=P['roseInk'])))
     ws.conditional_formatting.add(f'K{MC0}:K{MC1}', FormulaRule(formula=[f'AND(ISNUMBER(J{MC0}),J{MC0}<0)'], font=font(9, color=P['roseInk'])))
     ws.conditional_formatting.add(f'G{MC0}:K{MC1}', FormulaRule(formula=[f'$G{MC0}=""'], fill=fill(P['bg']), border=Border()))
     # ---- planned list
-    band(ws, ML0 - 2, 'Planned this month', P['sand'], P['sandInk'], 'B', 'E', 12, 26)
-    header_row(ws, ML0 - 1, 2, ['Day · item', 'Amount', 'Status', ''], height=22)
+    band(ws, ML0 - 2, '📌  Planned this month', P['sand'], P['sandInk'], 'B', 'E', 12, 26)
+    header_row(ws, ML0 - 1, 2, ['Day · item', 'Amount', 'Status', ''], color=P['sandH'], ink=P['sandInk'], height=22)
     ws.merge_cells(f'D{ML0 - 1}:E{ML0 - 1}')
     for i in range(MLN):
         r = ML0 + i
@@ -1076,20 +1295,21 @@ def build_month(m):
     ws.conditional_formatting.add(f'B{ML0}:E{ML0 + MLN - 1}', FormulaRule(formula=[f'$B{ML0}=""'], fill=fill(P['bg']), border=Border()))
     ws.merge_cells(f'B{ML0 + MLN}:E{ML0 + MLN}')
     cell(ws, f'B{ML0 + MLN}', f'=IF($Z$8>{MLN},"+ "&($Z$8-{MLN})&" more on the Schedule tab","")', f=font(9.5, italic=True, color=P['muted']), bg=P['bg'], border=False)
-    # ---- charts
+    # ---- spent by category doughnut, under the category table
     dn = DoughnutChart()
-    style_chart(dn, 'Where it went')
-    dn.add_data(Reference(ws, min_col=9, min_row=MC0, max_row=MC1), titles_from_data=False)
-    dn.set_categories(Reference(ws, min_col=7, min_row=MC0, max_row=MC1))
-    dn.holeSize = 55
-    color_points(dn.series[0], (CHART * 2)[:CATN])
-    dn.height, dn.width = 8.5, 12.5
-    ws.add_chart(dn, f'G{MC1 + 3}')
+    style_chart(dn, 'Spent by category')
+    dn.add_data(Reference(cd, min_col=c0 + 8, min_row=2, max_row=8), titles_from_data=False)
+    dn.set_categories(Reference(cd, min_col=c0 + 7, min_row=2, max_row=8))
+    donut(dn)
+    color_points(dn.series[0], CHART[:6] + [P['line']])
+    dn.height, dn.width = 8.5, 14.6
+    place(ws, dn, f'G{MC1 + 3}', 0, 0)
     ws.freeze_panes = 'A5'
     return ws
 
 
 for m in range(12):
+    month_chart_data(m)
     build_month(m)
 
 # =============================================================================
@@ -1360,7 +1580,7 @@ qt.column_dimensions['X'].hidden = True
 header_row(qt, 6, 2, ['', '', '', '', 'Quarter', 'Planned', 'Still to go'], height=24)
 for j in range(3):
     qt.cell(6, 3 + j, f'=INDEX(Lists!$I$2:$I$13,{QM[j]})')
-qrows = [('💰 Income', 12), ('🧾 Bills', 13), ('📺 Subscriptions', 14), ('🛒 Spending', 15), ('🌱 Savings', 16), ('💳 Debt payments', 17)]
+qrows = [('💰 Income', 12 + MS), ('🧾 Bills', 13 + MS), ('📺 Subscriptions', 14 + MS), ('🛒 Spending', 15 + MS), ('🌱 Savings', 16 + MS), ('💳 Debt payments', 17 + MS)]
 for i, (lab, mr) in enumerate(qrows):
     r = 7 + i
     cell(qt, f'B{r}', lab, f=font(10.5))
@@ -1409,12 +1629,12 @@ yr = sheet('Year', P['brand'], [2, 13, 13, 12, 13, 12, 12, 13, 13, 13, 15, 10], 
 title(yr, 'Year', 'Your whole year: actual for months gone, the plan (or more, if you went over) for months to come.')
 YR0 = 8
 header_row(yr, YR0 - 1, 2, ['Month', 'Income', 'Bills', 'Subscriptions', 'Spending', 'Savings', 'Debt payments', 'Money out',
-                            'Left over', 'Everyday money at month end', 'Status'], height=36)
+                            'Left over', 'Everyday money at month end', 'Status'], color=P['softH'], ink=P['softInk'], height=36)
 for m in range(12):
     r = YR0 + m
     t_ = q(MTABS[m])
     cell(yr, f'B{r}', MONTHS[m], f=font(10.5, bold=True))
-    for col, mr in zip('CDEFGH', [12, 13, 14, 15, 16, 17]):
+    for col, mr in zip('CDEFGH', [r_ + MS for r_ in (12, 13, 14, 15, 16, 17)]):
         cell(yr, f'{col}{r}', f'=IF({t_}$Z$4=2,{t_}$D${mr},MAX({t_}$C${mr},{t_}$D${mr}))', MONEY0, al=RIGHT)
     cell(yr, f'I{r}', f'=SUM(D{r}:H{r})', MONEY0, f=font(10.5, bold=True), al=RIGHT)
     cell(yr, f'J{r}', f'=C{r}-I{r}', MONEY0, f=font(10.5, bold=True, color=P['mintInk']), al=RIGHT)
@@ -1440,8 +1660,10 @@ yb.set_categories(Reference(yr, min_col=2, min_row=YR0, max_row=YT - 1))
 color_series(yb.series[0], P['mintInk'])
 color_series(yb.series[1], CHART[1])
 yb.y_axis.number_format = '#,##0'
-yb.height, yb.width = 8, 16
-yr.add_chart(yb, f'B{YT + 2}')
+yb.gapWidth, yb.overlap = 60, -5
+yb.legend.position = 'b'
+yb.height, yb.width = 8, 13.3
+place(yr, yb, f'B{YT + 2}', 0, 0)
 yl = LineChart()
 style_chart(yl, 'Everyday money, day by day')
 yl.add_data(Reference(dy, min_col=4, min_row=DY0, max_row=DY1), titles_from_data=False)
@@ -1451,8 +1673,9 @@ color_series(yl.series[0], P['skyInk'])
 yl.x_axis.number_format = 'mmm'
 yl.x_axis.tickLblSkip = 31
 yl.y_axis.number_format = '#,##0'
-yl.height, yl.width = 8, 16
-yr.add_chart(yl, f'B{YT + 19}')
+line_look(yl.series[0], P['skyInk'], 1.75, smooth=False)
+yl.height, yl.width = 8, 13.3
+place(yr, yl, f'B{YT + 19}', 0, 0)
 
 # =============================================================================
 # Tab: Year by Category
@@ -1539,7 +1762,7 @@ for i, (lab, v, lc_) in enumerate(groups):
     cell(ft, f'H{r}', f'=IF($X$7=0,"",IF(G{r}>=0,{msg_ok},{msg_bad}))', f=font(10), al=LEFT)
     cell(ft, f'I{r}', [.5, .3, .2][i], '0%', bg=P['input'], al=CENTER)
     ft.row_dimensions[r].height = 26
-cell(ft, 'I7', 'My own %', f=font(9.5, bold=True, color=P['headInk']), bg=P['head'], al=CENTER)
+cell(ft, 'I7', 'My own %', f=font(9.5, bold=True, color=P['lavInk']), bg=P['lavH'], al=CENTER)
 ft.column_dimensions['I'].width = 11
 cell(ft, 'B11', 'Not budgeted yet', f=font(10, color=P['muted']))
 cell(ft, 'C11', '=MAX(0,$X$7-SUM(C8:C10))', MONEY0, f=font(10, color=P['muted']), al=RIGHT)
@@ -1559,15 +1782,21 @@ ft.add_chart(fd, 'B15')
 # =============================================================================
 # Tab: Dashboard (home)
 # =============================================================================
-db = sheet('Dashboard', P['brand'], [2, 30, 17, 3, 30, 17], rows=46, cols=10)
+db = sheet('Dashboard', P['brand'], [2, 30, 17, 3, 30, 17, 3] + [9] * 7, rows=60, cols=18)
+db.sheet_view.zoomScale = 100
 title(db, 'Dashboard', '')
 db['B2'] = f'=TEXT({T},"dddd, mmmm d, yyyy")'
 for rr, v, f_, h in [(4, '="LEFT TO SPEND IN "&UPPER(INDEX(Lists!$I$2:$I$13,' + CURM + '))', font(10, bold=True, color=P['muted']), 20),
                      (5, f'={money_txt(mref(CURM, M_LEFT_SPEND))}', Font(name=HEAD, size=40, bold=True, color=P['brandInk']), 62),
-                     (6, f'="of your "&{money_txt(mref(CURM, "$C$15"))}&" spending budget · "&{mref(CURM, "$Z$5")}&" days to go"', font(10, italic=True, color=P['muted']), 22)]:
+                     (6, f'="of your "&{money_txt(mref(CURM, f"$C${M_ROWS['spending']}"))}&" spending budget · "&{mref(CURM, "$Z$5")}&" days to go"', font(10, italic=True, color=P['muted']), 22)]:
     db.merge_cells(f'B{rr}:F{rr}')
-    cell(db, f'B{rr}', v, None, f=f_, bg=P['card'], al=CENTER, border=False)
+    f_.color = P['mintInk'] if rr != 6 else P['muted']
+    cell(db, f'B{rr}', v, None, f=f_, bg=P['mint'], al=CENTER, border=False)
     db.row_dimensions[rr].height = h
+db.merge_cells('B7:F7')
+cell(db, 'B7', '=' + tile_bar(mref(CURM, M_LEFT_SPEND), mref(CURM, f"$C${M_ROWS['spending']}"), 28), None,
+     f=font(13, color=P['mintInk']), bg=P['mint'], al=Alignment(horizontal='center', vertical='top'), border=False)
+db.row_dimensions[7].height = 26
 db.conditional_formatting.add('B5', FormulaRule(formula=['LEFT(B5,1)="-"'], font=Font(name=HEAD, size=40, bold=True, color=P['roseInk'])))
 low30 = f'MIN(Days!$F${DY0}:$F${DY1})'
 GSUM_C = f"SUM('Savings Goals'!$C${SG0}:$C${SG1})"
@@ -1577,48 +1806,193 @@ cards = [
     (8, 'B', 'Everyday money now', f'={money_txt(bal_on(T))}', P['sky'], P['skyInk']),
     (9, 'B', 'Lowest in the next 30 days', f'=IF(COUNT(Days!$F${DY0}:$F${DY1})=0,"–",{money_txt(low30)}&" · "&TEXT(INDEX(Days!$A${DY0}:$A${DY1},MATCH({low30},Days!$F${DY0}:$F${DY1},0)),"mmm d"))', P['sky'], P['skyInk']),
     (10, 'B', 'Going out in the next 7 days', f'={money_txt(out7)}', P['sand'], P['sandInk']),
-    (11, 'B', 'Money in this month', f'={money_txt(mref(CURM, "$D$12"))}&" of "&{money_txt(mref(CURM, "$C$12"))}', P['mint'], P['mintInk']),
+    (11, 'B', 'Money in this month', f'={money_txt(mref(CURM, f"$D${M_ROWS['income']}"))}&" of "&{money_txt(mref(CURM, f"$C${M_ROWS['income']}"))}', P['mint'], P['mintInk']),
     (8, 'E', 'Net worth', f'=IF(ISNUMBER({NW_NOW}),{money_txt(NW_NOW)},"–")', P['mint'], P['mintInk']),
     (9, 'E', 'Debt-free date', f'=IF(COUNT({DR("C")})=0,"No debt 🎉",TEXT({DEBTFREE},"mmmm yyyy"))', P['rose'], P['roseInk']),
     (10, 'E', 'Saved toward your goals', '=IF(' + GSUM_C + '=0,"–",TEXT(' + GSUM_F + '/' + GSUM_C + ',"0%")&" · "&' + money_txt(GSUM_F) + ')', P['lav'], P['lavInk']),
     (11, 'E', 'Subscriptions a month', f"={money_txt(f'SUM(Subscriptions!$F${SB0}:$F${SB0 + SBN - 1})')}", P['lav'], P['lavInk']),
 ]
 for r, c1, lab, v, bg, ink in cards:
+    r += 1
     c2 = L(ord(c1) - 64 + 1)
     cell(db, f'{c1}{r}', lab, f=font(10.5, bold=True))
     cell(db, f'{c2}{r}', v, f=font(12, bold=True, color=ink), bg=bg, al=CENTER)
     db.row_dimensions[r].height = 30
-db.conditional_formatting.add('C8', FormulaRule(formula=[f'N({bal_on(T)})<N({WARN})'.replace(f'{SU}!', f'{SU}!')], fill=fill(P['rose'])))
-band(db, 13, '⏭  Coming up', P['sand'], P['sandInk'], 'B', 'C', 12, 26)
-db['H1'] = f'=COUNTIF({SC_D},"<"&{T})+1'
-db.column_dimensions['H'].hidden = True
+db.conditional_formatting.add('C9', FormulaRule(formula=[f'N({bal_on(T)})<N({WARN})'], fill=fill(P['rose'])))
+band(db, 14, '⏭  Coming up', P['sand'], P['sandInk'], 'B', 'C', 12, 26)
+db['Z1'] = f'=COUNTIF({SC_D},"<"&{T})+1'
+db.column_dimensions['Z'].hidden = True
 for i in range(10):
-    r = 14 + i
-    pos = f'$H$1+{i}'
+    r = 15 + i
+    pos = f'$Z$1+{i}'
     cell(db, f'B{r}', f'=IFERROR(IF(INDEX({SC_D},{pos})="","",TEXT(INDEX({SC_D},{pos}),"ddd d")&"  "&{type_icon(f"INDEX({SC_T},{pos})")}&INDEX({SC_I},{pos})),"")', f=font(10), al=LEFT1)
     cell(db, f'C{r}', f'=IFERROR(IF(INDEX({SC_D},{pos})="","",INDEX({SC_A},{pos})),"")', MONEY0, f=font(10.5, bold=True), al=RIGHT)
-band(db, 13, '📅  This month so far', P['soft'], P['softInk'], 'E', 'F', 12, 26)
+    db.row_dimensions[r].height = 19
+band(db, 14, '📅  This month so far', P['soft'], P['softInk'], 'E', 'F', 12, 26)
+CR_, IRC_, IRD_ = f'$C${M_ROWS["carry"]}', f'$C${M_ROWS["income"]}', f'$D${M_ROWS["income"]}'
 for i, (lab, mr) in enumerate([('💰 Income', 12), ('🧾 Bills', 13), ('📺 Subscriptions', 14), ('🛒 Spending', 15),
                                ('🌱 Savings', 16), ('💳 Debt payments', 17), ('Left at month end', 18)]):
-    r = 14 + i
-    cell(db, f'E{r}', lab, f=font(10.5, bold=mr == 18), bg=P['mint'] if mr == 18 else P['card'])
-    v_ = (f'={money_txt(mref(CURM, f"$D${mr}"))}&" / "&{money_txt(mref(CURM, f"$C${mr}"))}' if mr != 18 else
-          '="about "&' + money_txt(f'{mref(CURM, "$C$11")}+MAX({mref(CURM, "$C$12")},{mref(CURM, "$D$12")})-'
-                                   + '-'.join(f'MAX({mref(CURM, f"$C${x}")},{mref(CURM, f"$D${x}")})' for x in range(13, 18))))
-    cell(db, f'F{r}', v_, f=font(10.5, bold=mr == 18),
-         bg=P['mint'] if mr == 18 else P['card'], al=RIGHT)
-cell(db, 'E21', 'actual / planned · left at month end = if the rest goes to plan', f=font(9, italic=True, color=P['muted']), bg=P['bg'], border=False)
-band(db, 25, '🌱  Savings goals', P['mint'], P['mintInk'], 'B', 'F', 12, 26)
+    r = 15 + i
+    mr += MS
+    last = mr == M_ROWS['left']
+    cell(db, f'E{r}', lab, f=font(10.5, bold=last), bg=P['mint'] if last else P['card'])
+    v_ = (f'={money_txt(mref(CURM, f"$D${mr}"))}&" / "&{money_txt(mref(CURM, f"$C${mr}"))}' if not last else
+          '="about "&' + money_txt(f'{mref(CURM, CR_)}+MAX({mref(CURM, IRC_)},{mref(CURM, IRD_)})-'
+                                   + '-'.join(f'MAX({mref(CURM, f"$C${x + MS}")},{mref(CURM, f"$D${x + MS}")})' for x in range(13, 18))))
+    cell(db, f'F{r}', v_, f=font(10.5, bold=last, color=P['mintInk'] if last else P['ink']),
+         bg=P['mint'] if last else P['card'], al=RIGHT)
+db.merge_cells('E22:F23')
+cell(db, 'E22', 'actual / planned · left at month end = if the rest goes to plan', f=font(9, italic=True, color=P['muted']), bg=P['bg'], al=TOPL, border=False)
+band(db, 26, '🌱  Savings goals', P['mint'], P['mintInk'], 'B', 'F', 12, 26)
 for i in range(4):
-    r = 26 + i
+    r = 27 + i
     g = f"'Savings Goals'!"
     cell(db, f'B{r}', f'=IF({g}$B${SG0 + i}="","",{g}$B${SG0 + i})', f=font(10.5, bold=True))
     db.merge_cells(f'C{r}:E{r}')
     cell(db, f'C{r}', f'=IF(B{r}="","",{g}$H${SG0 + i}&"  "&TEXT(N({g}$G${SG0 + i}),"0%"))', f=font(11, color=P['mintInk']))
     cell(db, f'F{r}', f'=IF(B{r}="","",{money_txt(f"N({g}$F${SG0 + i})")}&" of "&{money_txt(f"N({g}$C${SG0 + i})")})', f=font(10), al=RIGHT)
     db.row_dimensions[r].height = 22
-note(db, 31, 'Daily habit: add what you spend to the Money Log. Everything else (bills, pay, savings) fills in from Recurring.',
+note(db, 32, 'Daily habit: add what you spend to the Money Log. Everything else (bills, pay, savings) fills in from Recurring.',
      'B', 'F', color=P['muted'], italic=True, height=30, size=10)
+
+# ---- chart data for the Dashboard and Year (hidden ChartData tab)
+DBC = 12 * CDW + 2
+
+
+def DC(j):
+    return L(DBC + j)
+
+
+cd[f'{DC(0)}1'], cd[f'{DC(1)}1'], cd[f'{DC(2)}1'] = 'Month', 'Money in', 'Money out'
+for m in range(12):
+    cd[f'{DC(0)}{2 + m}'] = MTABS[m]
+    cd[f'{DC(1)}{2 + m}'] = f'=N(Year!$C${YR0 + m})'
+    cd[f'{DC(2)}{2 + m}'] = f'=N(Year!$I${YR0 + m})'
+cd[f'{DC(3)}1'], cd[f'{DC(4)}1'], cd[f'{DC(5)}1'] = 'Day', 'Everyday money', 'Low-money alert'
+for i in range(60):
+    cd[f'{DC(3)}{2 + i}'] = f'={T}+{i}'
+    cd[f'{DC(3)}{2 + i}'].number_format = 'mmm d'
+    cd[f'{DC(4)}{2 + i}'] = '=' + bal_on(f'{T}+{i}')
+    cd[f'{DC(5)}{2 + i}'] = f'=N({WARN})'
+cd[f'{DC(6)}1'], cd[f'{DC(7)}1'] = 'Type', 'This month'
+for i in range(6):
+    cd[f'{DC(6)}{2 + i}'] = TYPE_LABELS[i]
+    cd[f'{DC(7)}{2 + i}'] = f'=CHOOSE({CURM},' + ','.join(f'{L(cdc(m, 1))}{2 + i}' for m in range(12)) + ')'
+YKEYS = f'${DC(8)}$2:${DC(8)}${1 + CATN}'
+for k in range(CATN):
+    cd[f'{DC(8)}{2 + k}'] = f"=IF(N('Year by Category'!$O${YC0 + k})>0,'Year by Category'!$O${YC0 + k}+ROW()/1000000,-1)"
+cd[f'{DC(9)}1'], cd[f'{DC(10)}1'] = 'Category', 'Spent this year'
+for n in range(1, 7):
+    big = f'LARGE({YKEYS},{n})'
+    cd[f'{DC(9)}{1 + n}'] = f"=IF({big}<0,\"\",INDEX('Year by Category'!$B${YC0}:$B${YC0 + CATN - 1},MATCH({big},{YKEYS},0)))"
+    cd[f'{DC(10)}{1 + n}'] = f"=IF({DC(9)}{1 + n}=\"\",\"\",N(INDEX('Year by Category'!$O${YC0}:$O${YC0 + CATN - 1},MATCH({big},{YKEYS},0))))"
+cd[f'{DC(9)}8'] = 'Everything else'
+cd[f'{DC(10)}8'] = f"=IF(SUM({DC(10)}2:{DC(10)}7)=0,\"\",MAX(0,'Year by Category'!$O${YCT}-SUM({DC(10)}2:{DC(10)}7)))"
+cd[f'{DC(11)}1'], cd[f'{DC(12)}1'], cd[f'{DC(13)}1'] = 'Goal', 'Target', 'Saved so far'
+for i in range(6):
+    g = f"'Savings Goals'!"
+    cd[f'{DC(11)}{2 + i}'] = f'={g}$B${SG0 + i}&""'
+    cd[f'{DC(12)}{2 + i}'] = f'=IF({DC(11)}{2 + i}="","",N({g}$C${SG0 + i}))'
+    cd[f'{DC(13)}{2 + i}'] = f'=IF({DC(11)}{2 + i}="","",N({g}$F${SG0 + i}))'
+
+
+cd[f'{DC(14)}1'], cd[f'{DC(15)}1'] = 'Date', 'Everyday money'
+for i in range(366):
+    cd[f'{DC(14)}{2 + i}'] = f'=MIN({YS}+{i},{YE})'
+    cd[f'{DC(14)}{2 + i}'].number_format = 'mmm'
+    cd[f'{DC(15)}{2 + i}'] = '=' + bal_on(f'MIN({YS}+{i},{YE})')
+yl.series[0].val.numRef.f = f"'ChartData'!${DC(15)}$2:${DC(15)}$367"
+yl.series[0].cat.numRef.f = f"'ChartData'!${DC(14)}$2:${DC(14)}$367"
+yb.set_categories(Reference(cd, min_col=DBC, min_row=2, max_row=13))
+
+
+def chart_in_out(title_text, w, h):
+    ch = BarChart()
+    style_chart(ch, title_text)
+    ch.add_data(Reference(cd, min_col=DBC + 1, max_col=DBC + 2, min_row=1, max_row=13), titles_from_data=True)
+    ch.set_categories(Reference(cd, min_col=DBC, min_row=2, max_row=13))
+    color_series(ch.series[0], P['brand'])
+    color_series(ch.series[1], CHART[1])
+    ch.y_axis.number_format = '#,##0'
+    ch.gapWidth, ch.overlap = 60, -5
+    ch.legend.position = 'b'
+    ch.height, ch.width = h, w
+    return ch
+
+
+def chart_year_cats(title_text, w, h):
+    ch = DoughnutChart()
+    style_chart(ch, title_text)
+    ch.add_data(Reference(cd, min_col=DBC + 10, min_row=2, max_row=8), titles_from_data=False)
+    ch.set_categories(Reference(cd, min_col=DBC + 9, min_row=2, max_row=8))
+    donut(ch)
+    color_points(ch.series[0], CHART[:6] + [P['line']])
+    ch.height, ch.width = h, w
+    return ch
+
+
+# ---- right-hand chart panel
+PW, PH = 12.4, 6.95
+ch1 = chart_in_out('Money in vs out, month by month', PW, PH)
+place(db, ch1, 'H4', 0.15, 0)
+ch2 = LineChart()
+style_chart(ch2, 'Everyday money, the next 60 days')
+ch2.add_data(Reference(cd, min_col=DBC + 4, max_col=DBC + 5, min_row=1, max_row=61), titles_from_data=True)
+ch2.set_categories(Reference(cd, min_col=DBC + 3, min_row=2, max_row=61))
+line_look(ch2.series[0], P['skyInk'], 2.5)
+line_look(ch2.series[1], P['roseInk'], 1.25, dash='dash', smooth=False)
+ch2.x_axis.number_format = 'mmm d'
+ch2.x_axis.tickLblSkip = 10
+ch2.y_axis.number_format = '#,##0'
+ch2.legend.position = 'b'
+ch2.height, ch2.width = PH, PW
+place(db, ch2, 'H4', 0.15, PH + 0.35)
+ch3 = DoughnutChart()
+style_chart(ch3, 'This month: where the money goes')
+ch3.add_data(Reference(cd, min_col=DBC + 7, min_row=2, max_row=7), titles_from_data=False)
+ch3.set_categories(Reference(cd, min_col=DBC + 6, min_row=2, max_row=7))
+donut(ch3)
+color_points(ch3.series[0], [CHART[0], CHART[5], CHART[1], CHART[4], CHART[3], P['line']])
+ch3.height, ch3.width = PH, PW
+place(db, ch3, 'H4', 0.15, 2 * (PH + 0.35))
+# ---- Year tab: two more charts beside the first two
+ys = BarChart()
+ys.grouping, ys.overlap = 'stacked', 100
+style_chart(ys, 'Where the money went, month by month')
+ys.add_data(Reference(yr, min_col=4, max_col=8, min_row=YR0 - 1, max_row=YT - 1), titles_from_data=True)
+ys.set_categories(Reference(cd, min_col=DBC, min_row=2, max_row=13))
+for i, c_ in enumerate([CHART[0], CHART[5], CHART[1], CHART[4], CHART[3]]):
+    color_series(ys.series[i], c_)
+ys.y_axis.number_format = '#,##0'
+ys.gapWidth = 50
+ys.legend.position = 'b'
+ys.height, ys.width = 8, 13.3
+place(yr, ys, f'B{YT + 2}', 13.8, 0)
+place(yr, chart_year_cats('Your year by category', 13.3, 8), f'B{YT + 19}', 13.8, 0)
+# ---- bottom row: the year at a glance
+band(db, 34, '📊  Your year at a glance', P['sky'], P['skyInk'], 'B', 'N', 12, 26)
+BW, BH = 10.35, 7.4
+place(db, chart_year_cats('Spending by category, this year', BW, BH), 'B35', 0, 0.2)
+gb = BarChart()
+style_chart(gb, 'Savings goals: saved vs target')
+gb.add_data(Reference(cd, min_col=DBC + 12, max_col=DBC + 13, min_row=1, max_row=7), titles_from_data=True)
+gb.set_categories(Reference(cd, min_col=DBC + 11, min_row=2, max_row=7))
+color_series(gb.series[0], P['ghost'])
+color_series(gb.series[1], P['mintInk'])
+gb.y_axis.number_format = '#,##0'
+gb.gapWidth, gb.overlap = 60, -5
+gb.legend.position = 'b'
+gb.height, gb.width = BH, BW
+place(db, gb, 'B35', BW + 0.45, 0.2)
+nb = LineChart()
+style_chart(nb, 'Net worth, month by month')
+nb.add_data(Reference(nw, min_col=4, max_col=15, min_row=NR, max_row=NR), from_rows=True, titles_from_data=False)
+nb.set_categories(Reference(nw, min_col=4, max_col=15, min_row=6, max_row=6))
+line_look(nb.series[0], P['mintInk'], 2.5)
+nb.legend = None
+nb.y_axis.number_format = '#,##0'
+nb.height, nb.width = BH, BW
+place(db, nb, 'B35', 2 * (BW + 0.45), 0.2)
 
 # =============================================================================
 # Tab: Start Here
@@ -1644,17 +2018,17 @@ for bg, ink, head, text in steps:
     r += 3
 band(st, 17, '🗺️  Your 29 tabs', P['soft'], P['softInk'])
 TABS = [
-    ('🌿 Every day', [('Dashboard', 'Left to spend this month, everyday money now, the lowest it gets in the next 30 days, what is coming up.'),
+    ('🌿 Every day', [('Dashboard', 'Left to spend this month, everyday money now and in the next 60 days, what is coming up, and 6 charts of your year.'),
                      ('Money Log', 'One line per spend or extra income. 10 seconds.'),
                      ('This Week', 'Your weekly budget per category, the week\'s bills, and day-by-day spending.'),
                      ('Calendar', 'Every bill and payday on its day, with your everyday money at the end of each day.')]),
     ('🧾 Set it up', [('Setup', 'Currency, accounts, income types, categories and monthly budgets.'),
                      ('Recurring', 'Set it once: everything that repeats, weekly to yearly, from and to any account.'),
                      ('Schedule', 'Every planned line of the year in date order, plus one-time changes (a bigger bill, a skipped month).')]),
-    ('📅 Months', [('Jan … Dec', '12 monthly dashboards: planned vs actual, budget by category with progress bars, every planned line, charts. Leftover can roll into the next month.')]),
+    ('📅 Months', [('Jan … Dec', '12 monthly dashboards: colour KPI blocks, 4 charts, planned vs actual, budget by category with progress bars, every planned line. Leftover can roll into the next month.')]),
     ('📊 See the big picture', [('Accounts', 'Every account today, at the end of this month and of the year, and each month-end balance.'),
                                ('Quarter', 'Three months side by side, with budget vs spent per category.'),
-                               ('Year', 'The whole year with charts, including your everyday money day by day.'),
+                               ('Year', 'The whole year with 4 charts: in vs out, where the money went, everyday money day by day, the year by category.'),
                                ('Year by Category', 'What each category cost, month by month, as a heat map.'),
                                ('50-30-20', 'Needs, wants and savings vs your target split (50/30/20, 60/20/20, 70/20/10 or your own).')]),
     ('🎯 Goals', [('Savings Goals', 'Up to 12 goals with target dates: saved so far, a month needed, on track or not.'),
@@ -1685,12 +2059,13 @@ for i, t_ in enumerate(tips):
 # ---- Tab order ------------------------------------------------------------------------------
 order = (['Start Here', 'Dashboard', 'Setup', 'Recurring', 'Schedule', 'Money Log', 'Accounts', 'Calendar', 'This Week']
          + MTABS + ['Quarter', 'Year', 'Year by Category', '50-30-20', 'Savings Goals', 'Debt Payoff', 'Subscriptions',
-                    'Net Worth', 'Lists', 'Engine', 'Days', 'DebtCalc'])
+                    'Net Worth', 'Lists', 'Engine', 'Days', 'DebtCalc', 'ChartData'])
 assert sorted(order) == sorted(ws.title for ws in wb.worksheets), set(ws.title for ws in wb.worksheets) ^ set(order)
 wb._sheets = [wb[n] for n in order]
+cd.sheet_state = 'hidden'
 wb.active = 0
 for ws in wb.worksheets:
-    ws.page_setup.orientation = 'portrait' if ws.title in ('Dashboard', 'Start Here', 'Setup') else 'landscape'
+    ws.page_setup.orientation = 'portrait' if ws.title in ('Start Here', 'Setup') else 'landscape'
     ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
     ws.sheet_view.tabSelected = ws.title == 'Start Here'

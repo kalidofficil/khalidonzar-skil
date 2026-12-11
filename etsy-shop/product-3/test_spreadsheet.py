@@ -163,6 +163,7 @@ def actual(typ, cat, s, e):
                and (not l[6] or l[0] <= TODAY))
 
 
+MS = 18  # month tabs: rows the charts strip pushes the tables down (MS in build_spreadsheet.py)
 cats = {}
 for r in range(37, 61):
     c = v['Setup'][f'C{r}'].value
@@ -173,11 +174,21 @@ for mi, t in enumerate(['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Dec'])
     s, e = D(2027, m, 1), eom(2027, m)
     ws = v[t]
     for k, c in cats.items():
-        check(f'{t} spent {c}', ws[f'I{11 + k}'].value, actual('Expense', c, s, e))
-    check(f'{t} income actual', ws['D12'].value, actual('Income', None, s, e))
-    check(f'{t} income planned', ws['C12'].value, sum(l[5] for l in lines if l[6] and l[1] == 'Income' and s <= l[0] <= e))
-    check(f'{t} savings actual', ws['D16'].value, actual('Savings', None, s, e))
-    check(f'{t} debt actual', ws['D17'].value, actual('Debt payment', None, s, e))
+        check(f'{t} spent {c}', ws[f'I{11 + MS + k}'].value, actual('Expense', c, s, e))
+    check(f'{t} income actual', ws[f'D{12 + MS}'].value, actual('Income', None, s, e))
+    check(f'{t} income planned', ws[f'C{12 + MS}'].value, sum(l[5] for l in lines if l[6] and l[1] == 'Income' and s <= l[0] <= e))
+    check(f'{t} savings actual', ws[f'D{16 + MS}'].value, actual('Savings', None, s, e))
+    check(f'{t} debt actual', ws[f'D{17 + MS}'].value, actual('Debt payment', None, s, e))
+
+# ---- chart helpers (hidden ChartData tab): a finished month's chart shows what was actually spent
+cdv = v['ChartData']
+for mi, t in enumerate(['Jan', 'Feb', 'Mar']):
+    c0 = 1 + mi * 13
+    for i, r in enumerate([13, 14, 15, 16, 17]):
+        check(f'{t} chart type {i}', cdv.cell(2 + i, c0 + 1).value or 0, v[t][f'D{r + MS}'].value or 0)
+    spent = sorted((v[t][f'I{11 + MS + k}'].value or 0 for k in cats), reverse=True)
+    top = [cdv.cell(2 + n, c0 + 8).value for n in range(6)]
+    check(f'{t} chart top spent', sum(x for x in top if isinstance(x, (int, float))), sum(x for x in spent[:6] if x > 0))
 
 # ---- accounts and everyday money ------------------------------------------------------------------
 def bal(acc, upto):

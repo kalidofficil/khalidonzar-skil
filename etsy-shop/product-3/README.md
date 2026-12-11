@@ -17,7 +17,15 @@ You type each thing that repeats **once** on Recurring. The hidden Engine tab wo
 
 Start Here · Dashboard · Setup · Recurring · Schedule · Money Log · Accounts · Calendar · This Week · Jan … Dec · Quarter · Year · Year by Category · 50-30-20 · Savings Goals · Debt Payoff · Subscriptions · Net Worth
 
-Hidden tabs: Lists, Engine, Days and DebtCalc.
+Hidden tabs: Lists, Engine, Days, DebtCalc and ChartData.
+
+## Charts and design
+
+- **Month tabs:** 4 colour KPI blocks with progress bars (left to spend, money in, still to pay, saved), then an "At a glance" row of 3 charts (where the month's money goes, budget vs spent for the top spending categories, everyday money day by day with the low-money line), and a "Spent by category" doughnut under the category table.
+- **Dashboard:** a big "left to spend" block with a progress bar, 8 colour cards, and 6 charts: money in vs out by month, everyday money for the next 60 days, this month by type, spending by category this year, savings goals saved vs target, and net worth.
+- **Year:** money in vs out, a stacked "where the money went" chart, everyday money day by day, and the year by category.
+- Charts read small helper tables on the hidden **ChartData** tab (top categories are picked with `LARGE` + `INDEX/MATCH`). Excel leaves out data in hidden columns, so the helpers live on their own hidden tab.
+- Each tab has its own pastel table headers. Both themes style the charts (card background, Georgia titles, soft gridlines), so Night charts are dark too.
 
 ## How the math works
 
