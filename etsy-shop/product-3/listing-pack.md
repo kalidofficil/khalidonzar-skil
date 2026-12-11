@@ -12,15 +12,36 @@ Add the AI line at the end: "Designed, planned and tested by me, built with the 
   - "Variable expenses have no from/to account." Every line here, the Money Log included, has a From and a To account.
   - "Overwhelming, US-focused." There are 3 steps, a Start Here tab, green input cells, and 12 currencies (or type your own).
 
-## Title (135 characters, main keyword first)
+## Title (140 characters, eRank research 12 Dec 2026)
 
 ```
-Monthly Budget Spreadsheet 2027, Annual Budget Planner for Google Sheets & Excel, Set It Once Bill Calendar, Debt Payoff, ADHD-friendly
+Budget Spreadsheet 2027, Monthly Budget Planner Google Sheets Excel, Debt Payoff Tracker, Bill Tracker, Expense Tracker, ADHD Budget Planner
 ```
+
+Only keywords with real search volume (eRank, US, average searches a month · keyword difficulty):
+
+| Keyword | Searches | KD | In |
+|---|---|---|---|
+| budget planner | 6,615 | 63 | title + tag |
+| budget spreadsheet | 3,779 | 39 | title (first) + tag |
+| budget tracker | 3,625 | 71 | tag |
+| debt payoff tracker | 2,206 | 25 | title + tag |
+| expense tracker | 1,955 | 62 | title + tag |
+| bill tracker | 1,725 | 50 | title + tag |
+| budget template | 1,653 | 88 | tag |
+| financial planner | 1,563 | 70 | tag |
+| monthly budget | 1,207 | 77 | title + tag |
+| subscription tracker | 1,017 | 15 | tag (rising: 3,420 in Nov 2026) |
+| spending tracker | 1,016 | 54 | tag |
+| google sheets budget | 1,002 | 64 | title + tag |
+| adhd budget planner | 963 | 20 | title + tag (rising: 4,330 in Nov 2026) |
+
+"2027" has no history yet (new year), but most first-page listings use it and it will be searched in Dec and Jan.
+Dropped from the old tags for low search: annual budget (204), budget calendar (<20), sinking funds (21), yearly budget (<20), budget planner 2027 (no data).
 
 ## 13 tags (each 20 characters or fewer)
 
-monthly budget · budget spreadsheet · annual budget · google sheets budget · budget planner 2027 · budget template · excel budget · adhd budget planner · bill tracker · debt payoff tracker · sinking funds · budget calendar · yearly budget
+budget spreadsheet · budget planner · budget tracker · debt payoff tracker · expense tracker · bill tracker · budget template · monthly budget · subscription tracker · spending tracker · google sheets budget · adhd budget planner · financial planner
 
 ## Price
 
