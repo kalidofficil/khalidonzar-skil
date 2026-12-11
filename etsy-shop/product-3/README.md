@@ -12,6 +12,11 @@ You type each thing that repeats **once** on Recurring. The hidden Engine tab wo
 | `build_spreadsheet.py` | Builds every file |
 | `test_spreadsheet.py` | Types tricky recurring and log lines into a blank copy, recalculates it, and checks the results against plain Python |
 | `listing-pack.md` | Research, title, 13 tags, price, a description draft, and the files to upload |
+| `listing-photos/` | The 15 Etsy listing photos (3000 × 2250 JPG) |
+| `listing-videos/` | The Etsy listing video (15 s, 4:3) and a vertical social video (20 s, 9:16) |
+| `make_shots.py` | Builds both themes with example data (today = 15 Jan 2027), prints every tab and saves sharp PNGs + word boxes in `mockup-shots/` |
+| `listing-kit.js` | The sage design kit for the photos and videos: backgrounds, devices, spreadsheet window, cards, notes, chips |
+| `make_listing_photos.js` / `make_listing_videos.js` | Draw the photos and the videos from the real tab shots |
 
 ## Tabs
 
@@ -26,6 +31,19 @@ Hidden tabs: Lists, Engine, Days, DebtCalc and ChartData.
 - **Year:** money in vs out, a stacked "where the money went" chart, everyday money day by day, and the year by category.
 - Charts read small helper tables on the hidden **ChartData** tab (top categories are picked with `LARGE` + `INDEX/MATCH`). Excel leaves out data in hidden columns, so the helpers live on their own hidden tab.
 - Each tab has its own pastel table headers. Both themes style the charts (card background, Georgia titles, soft gridlines), so Night charts are dark too.
+
+## Listing photos and videos
+
+Every screen in the photos and videos is a real render of the spreadsheet with its example data, charts included. The devices, the generic spreadsheet window (no app logo or branding), the desk and the notes are drawn in CSS with the shop's fonts. No AI images.
+
+- Photos: cover, set it once, dashboard, month tabs, charts, calendar, 60-day forecast, year, debt payoff, savings + net worth, money leaks (50-30-20 + subscriptions), the 2 themes, all 29 tabs, ADHD-friendly features, and what you get.
+- Videos: headlines come in word by word, numbers count up, and the charts draw themselves. A cover in the chart's own colour slides off the plot or sweeps round the doughnut, with a soft scan line.
+
+```bash
+python3 make_shots.py                 # needs LibreOffice + pdftoppm
+node make_listing_photos.js           # or: node make_listing_photos.js 03 08
+node make_listing_videos.js           # or: node make_listing_videos.js etsy --stills 1,5,8
+```
 
 ## How the math works
 

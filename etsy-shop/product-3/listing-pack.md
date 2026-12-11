@@ -75,4 +75,19 @@ Designed, planned and tested by me, built with the help of AI tools.
 
 START-HERE.pdf · Set-It-Once-Budget-2027.xlsx · Set-It-Once-Budget-2027-Blank.xlsx · Set-It-Once-Budget-2027-Night.xlsx · Set-It-Once-Budget-2027-Night-Blank.xlsx
 
-START-HERE.pdf says DRAFT until the 4 Google Sheets /copy links are in `links.json`. After that, run `node make_start_here.js`.
+The 4 Google Sheets /copy links are in `links.json`, and START-HERE.pdf is built from them (`node make_start_here.js`).
+
+## Photos and video for the listing
+
+Upload the photos in this order (Etsy takes up to 20). Photo 1 is the thumbnail in search.
+
+1. `01-cover.jpg`: the desk scene, the main promise
+2. `03-dashboard.jpg`: the home screen
+3. `05-charts.jpg`: the 13 auto charts
+4. `02-set-it-once.jpg`: how it works
+5. `04-month.jpg` · 6. `06-calendar.jpg` · 7. `07-forecast.jpg` · 8. `08-year.jpg`
+9. `09-debt.jpg` · 10. `10-savings.jpg` · 11. `11-leaks.jpg` · 12. `14-busy-brains.jpg`
+13. `12-themes.jpg` · 14. `13-whats-inside.jpg` · 15. `15-what-you-get.jpg`
+
+Video: `listing-videos/etsy-listing-video.mp4` (15 s, no sound). Etsy plays it in the listing and in search, so add it.
+For Pinterest, Reels or TikTok: `listing-videos/social-vertical-video.mp4` (20 s, 9:16). Add your own music in the app.

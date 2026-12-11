@@ -47,6 +47,7 @@ ap.add_argument('--today', help='pretend today is YYYY-MM-DD (mockups and tests 
 ap.add_argument('--blank', action='store_true', help='no example data at all (tests)')
 ap.add_argument('--empty', action='store_true', help='buyer blank copy: category and account names only, no amounts')
 ap.add_argument('--out')
+ap.add_argument('--shots', action='store_true', help='one printed page per tab (for listing photos)')
 args = ap.parse_args()
 if args.empty:
     args.blank = True
@@ -985,8 +986,9 @@ for i, (lab, v, fmt) in enumerate(side_rows):
     cell(ca, f'K{r}', f'={v}', fmt, f=font(10.5, bold=True), al=RIGHT)
     ca.row_dimensions[r].height = max(ca.row_dimensions[r].height or 15, 18)
 ca.conditional_formatting.add('K12', FormulaRule(formula=['AND(ISNUMBER(K12),K12<$X$5)'], font=font(10.5, bold=True, color=P['roseInk'])))
-note(ca, 15, 'Pink day = your everyday money dips below the amount on Setup. Move a bill or a savings date to smooth it out.',
-     'J', 'K', color=P['muted'], height=60, size=9.5)
+ca.merge_cells('J15:K18')
+cell(ca, 'J15', 'Pink day = your everyday money dips below the amount on Setup. Move a bill or a savings date to smooth it out.',
+     f=font(9.5, color=P['muted']), al=TOPL, border=False)
 
 # =============================================================================
 # Tab: This Week
@@ -2069,5 +2071,11 @@ for ws in wb.worksheets:
     ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, 0
     ws.sheet_view.tabSelected = ws.title == 'Start Here'
+    if args.shots:  # one page per tab, only the part worth showing
+        ws.page_setup.fitToHeight = 1
+        ws.page_margins.left = ws.page_margins.right = ws.page_margins.top = ws.page_margins.bottom = 0.2
+        area = {'Recurring': 'A1:O34', 'Schedule': 'A1:P40', 'Money Log': 'A1:J28', **{t: 'A1:L39' for t in MTABS}}.get(ws.title)
+        if area:
+            ws.print_area = area
 wb.save(OUT)
 print('wrote', OUT)
