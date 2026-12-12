@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QuietWins Money</title>
+<meta name="description" content="ADHD-friendly budget app: safe to spend until payday, bills, debt payoff and savings. Private and offline.">
+<meta name="theme-color" content="#F7F4EE">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/screens.css">
+</head>
+<body>
+<div class="app" id="app">
+  <nav class="rail" id="rail" aria-label="Main"></nav>
+  <main class="page" id="view" tabindex="-1"><div class="boot" aria-busy="true"></div></main>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+<div id="fab-root"></div>
+<div id="banner-root"></div>
+<div id="sheet-root"></div>
+<div id="toast-root" aria-live="polite"></div>
+<noscript><p style="padding:24px">This app needs JavaScript turned on.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

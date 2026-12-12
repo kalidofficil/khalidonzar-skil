@@ -1,5 +1,6 @@
 /* Reset, type and layout. Mobile first; laptop gets a side rail and two columns. */
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0; min-height: 100dvh;

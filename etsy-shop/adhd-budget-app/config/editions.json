@@ -1,0 +1,14 @@
+{
+  "appName": "QuietWins Money",
+  "subtitle": "ADHD Budget Planner",
+  "links": {
+    "full": "",
+    "lite": "",
+    "shop": "https://quietwinsmoney.etsy.com"
+  },
+  "editions": {
+    "full": { "label": "Full", "storage": "auto" },
+    "lite": { "label": "Lite", "storage": "auto" },
+    "demo": { "label": "Demo", "storage": "memory" }
+  }
+}
