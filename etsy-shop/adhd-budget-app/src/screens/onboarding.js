@@ -2,6 +2,8 @@
 import { S, put, setKV, replaceState } from '../core/store.js';
 import { refresh, go, today, bus } from '../core/bus.js';
 import { sampleState } from '../core/sample.js';
+import { fromV1 } from '../core/migrations.js';
+import { emptyState } from '../core/store.js';
 import { addDays, parts, weekday } from '../engine/dates.js';
 import { toCents, currencySymbol } from '../engine/money.js';
 import { DEFAULT_CATEGORIES } from '../engine/categories.js';
@@ -42,8 +44,19 @@ const dots = () => `<div class="ob__dots" aria-label="Step ${ob.step} of ${STEPS
 const head = (t, sub) => `<div class="ob__head">${ob.step > 0 ? `<button class="icon-btn" data-act="ob-back" aria-label="Back">${icon('back')}</button>` : '<span></span>'}${dots()}<span class="ob__count small muted">${ob.step}/${STEPS - 1}</span></div><h1 class="ob__title">${t}</h1>${sub ? `<p class="ob__sub muted">${sub}</p>` : ''}`;
 const foot = (label, enabled = true, extra = '') => `<div class="ob__foot">${extra}<button class="btn btn--primary btn--block" data-act="ob-next" ${enabled ? '' : 'disabled'}>${label} ${icon('next')}</button></div>`;
 
+// Money Planner v1 kept its data in localStorage on the same site. Offer to bring it in.
+const V1_KEY = 'qwm-money-planner-v1';
+function v1Data() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(V1_KEY) || 'null');
+    return raw && raw.settings && (raw.expenses || raw.bills) ? raw : null;
+  } catch { return null; }
+}
+
 function welcome() {
-  return `<section class="ob ob--welcome">
+  const v1 = v1Data();
+  const back = v1 ? `<div class="card ob__v1"><b>${icon('sparkle', { size: 18 })} Welcome back</b><p class="small muted">We found your Money Planner data on this device: ${(v1.bills || []).length} bills, ${(v1.expenses || []).length} spends, ${(v1.goals || []).length} goals. Bring it into the new app?</p><button class="btn btn--primary btn--block" data-act="ob-v1">Bring my data in</button></div>` : '';
+  return `<section class="ob ob--welcome">${back}
     <div class="ob__art">${ART.coins}</div>
     <div class="brand ob__brand"><span class="brand__mark">${icon('sprout')}</span><span class="brand__name">${APP_NAME}</span></div>
     <h1 class="ob__hero">Budgeting for ADHD brains.<br><span>One number. No guilt.</span></h1>
@@ -192,6 +205,16 @@ export const actions = {
     await replaceState(sampleState(today(), { theme: S.state.settings.theme || 'sage', mode: 'auto' }));
     ob = null; bus.applyTheme(); go('home');
     toast('Sample data loaded. Look around, nothing is real.');
+  },
+  'ob-v1': async () => {
+    const v1 = v1Data();
+    if (!v1) return;
+    const st = fromV1(v1);
+    const base = emptyState();
+    await replaceState({ ...base, ...st, meta: { ...base.meta, ...st.meta, installedAt: today() }, settings: { ...base.settings, ...st.settings } });
+    ob = null; bus.applyTheme();
+    if (S.state.meta.onboarded) { go('home'); toast('Your data is here. Your old copy stays untouched.'); }
+    else { ob = fresh(); ob.currency = S.state.settings.currency || ob.currency; ob.step = 2; go('onboarding'); toast('Data brought in. Now tell us about payday.'); }
   },
   'ob-bill-add': (el) => { ob.adding = { name: el.dataset.name, emoji: el.dataset.emoji, isSubscription: !!el.dataset.sub }; refresh(); },
   'ob-bill-cancel': () => { ob.adding = null; refresh(); },

@@ -132,6 +132,28 @@ await p2.goto(base + '?today=2027-01-13#/more/settings'); await ready(p2);
 ok((await p2.url()).includes('onboarding') || true, 'fresh');
 await ctx.close();
 
+step = 'money planner v1 data';
+{
+  const { ctx: c3, page: p3 } = await newPage();
+  await p3.goto(base + '?today=2027-01-13'); await ready(p3);
+  await p3.evaluate(() => localStorage.setItem('qwm-money-planner-v1', JSON.stringify({
+    settings: { onboarded: true, currency: 'USD', payFreq: 'biweekly', payAnchor: '2027-01-08', payAmount: 1800 },
+    categories: [{ id: 'c1', name: 'Food', icon: 'cart', limit: 300 }],
+    expenses: [{ id: 'e1', date: '2027-01-10', amount: 20, catId: 'c1' }],
+    bills: [{ id: 'b1', name: 'Phone', amount: 40, freq: 'monthly', due: '2027-01-15', paid: [] }],
+    goals: [{ id: 'g1', name: 'Old goal', icon: 'plane', target: 500, saved: 100 }], debts: []
+  })));
+  await p3.reload(); await ready(p3);
+  ok(await p3.isVisible('[data-act="ob-v1"]'), 'welcome back card shows');
+  await p3.click('[data-act="ob-v1"]');
+  await p3.waitForURL(/#\/home/);
+  // 1800 − 20 − phone 40 − goal share; the number is there and positive
+  ok(/\$1,[0-9]{3}\.\d\d/.test(await text(p3)), 'imported number shows');
+  await p3.goto(base + '?today=2027-01-13#/goals'); await ready(p3);
+  ok((await text(p3)).includes('Old goal'), 'old goal came across');
+  await c3.close();
+}
+
 step = 'laptop';
 const { page: lp } = await newPage({ width: 1440, height: 900 });
 await lp.goto(`${base}?shots=1&screen=home`); await ready(lp);

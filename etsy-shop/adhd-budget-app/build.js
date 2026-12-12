@@ -2,10 +2,12 @@
 //   dist/full, dist/lite, dist/demo        static PWA folders (host on any static host)
 //   dist/offline/quietwins-money-offline.html   one file that opens from disk, no server
 //   dist/angles/<angle>-full, -demo        listing angle builds (default theme / start screen)
+//   release/                               zips for Netlify Drop and the offline file for buyers (full build only)
 // Usage: node build.js            (all)
 //        node build.js full demo  (only these; "offline" and "angles" are names too)
 import { readFile, writeFile, mkdir, rm, readdir, copyFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { dirname, join, relative, posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -181,5 +183,19 @@ if (on('angles')) {
     for (const ed of angle.editions || ['full', 'demo']) await buildFolder(`angles/${name}-${ed}`, ed, angle);
   }
 }
+// ---------- release (only on a full build) ----------
+if (!want.size) {
+  const REL = join(ROOT, 'release');
+  await rm(REL, { recursive: true, force: true });
+  await mkdir(REL, { recursive: true });
+  for (const ed of Object.keys(CONF.editions)) {
+    const zip = join(REL, `QuietWins-Money-${ed}.zip`);
+    execFileSync('zip', ['-q', '-r', '-X', zip, '.'], { cwd: join(DIST, ed) });
+    console.log(`  release/${relative(REL, zip).padEnd(36)} ${kb((await stat(zip)).size)}`);
+  }
+  await copyFile(join(DIST, 'offline/quietwins-money-offline.html'), join(REL, 'QuietWins-Money-Offline.html'));
+  await writeFile(join(REL, 'VERSION.txt'), VERSION + '\n');
+}
+
 if (over) { console.error(`Code is over the ${kb(BUDGET)} budget.`); process.exit(1); }
 console.log('Done.');
