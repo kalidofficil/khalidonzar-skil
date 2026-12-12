@@ -11,38 +11,51 @@ Keep the AI line at the end.
    - the small drawings (plants, cat, vase) show on the Shelves tab
 3. If a cover or a drawing is missing, send me a screenshot before you publish.
 
-## Title (139 characters, eRank research 12 Dec 2026)
+## Title (137 characters, eRank research 12 Dec 2026)
 
 ```
-Book Tracker Spreadsheet, Reading Journal Google Sheets Excel, Digital Bookshelf, Reading Tracker, Reading Log, Book Lover Gift for Readers
+Book Tracker Spreadsheet, Book Tracker Google Sheets & Excel, Reading Tracker Spreadsheet, Reading Log, Digital Reading Journal, TBR 2027
 ```
 
-Keywords used, from eRank (US). Searches are the average per month. KD is keyword difficulty.
+Shorter backup title (80 characters), if Etsy flags the long one:
 
-| Keyword | Searches | KD | In |
-|---|---|---|---|
-| book tracker spreadsheet | 794 | **16** | title (first) |
-| book tracker google sheets | 278 | 36 | title |
-| reading journal | 2,518 | 62 | title + tag |
-| book tracker | 1,906 | 68 | title + tag |
-| reading tracker | 1,713 | 61 | title + tag |
-| book journal | 1,617 | 100 | tag |
-| reading log | 1,168 | 59 | title + tag |
-| book lover gift | 6,938 | 94 | title + tag |
-| book review journal | 887 | 63 | tag |
-| booktok | 914 | 100 | tag |
-| book log | 205 | 100 | tag (about 1,200 a month from Nov to Jan) |
-| bookish gift | 211 | 100 | tag (3,740 in Nov 2025) |
-| gift for readers | 198 | 100 | tag (1,690 in Dec 2025) |
-| digital book tracker | 105 | 100 | tag |
-| reading planner | 113 | 100 | tag (1,260 in Dec 2025) |
+```
+Book Tracker Spreadsheet, Reading Tracker Google Sheets, Digital Reading Journal
+```
 
-"book tracker spreadsheet" has good searches and only 1,689 competing listings, so it goes first in the title.
-The gift tags are seasonal. Swap them in February for: book reading tracker (134), reading spreadsheet (54), bookshelf tracker (46).
+Why this order: on eRank's top listings for "book tracker", most of the first 30 are wooden signs and printables, so a new digital listing will not rank there fast. The quick wins are the spreadsheet phrases with low difficulty, and they go first, written exactly as buyers type them.
+
+Keywords from eRank (US). Searches are the average per month. KD is keyword difficulty (lower is easier).
+
+| Keyword | Searches | KD | Competing listings | In |
+|---|---|---|---|---|
+| book tracker spreadsheet | 794 | **16** | 1,689 | title (first) |
+| reading tracker spreadsheet | 207 | **24** | 616 | title |
+| reading log google sheets | 103 | **20** | 257 | title (Reading Log + Google Sheets) |
+| book tracker google sheets | 278 | 36 | 1,442 | title |
+| google sheets book tracker | 106 | 55 | 1,327 | title (same words) |
+| book tracker sheets | 129 | 76 | 4,308 | tag |
+| reading tracker journal | 222 | 93 | 15,871 | title (same words) |
+| book tracker journal | 208 | 100 | 20,658 | tag |
+| book tracker | 1,906 | 68 | | title + tag |
+| reading tracker | 1,713 | 61 | | title + tag |
+| reading journal | 2,518 | 62 | | title + tag |
+| reading log | 1,168 | 59 | | title + tag |
+| digital book tracker | 105 | 100 | | tag |
+| book lover gift | 6,938 | 94 | | tag (seasonal) |
+| bookish gift | 211 | 100 | | tag (3,740 in Nov 2025) |
+| gift for readers | 198 | 100 | | tag (1,690 in Dec 2025) |
+| book review journal | 887 | 63 | | tag |
+| booktok | 914 | 100 | | tag |
+
+Dropped from the old tags: book journal (KD 100, 53,000+ listings, mostly physical), book log, reading planner.
+Tags can hold 20 characters at most, so "book tracker spreadsheet" lives in the title, and Etsy also matches tags combined (book tracker + reading spreadsheet).
 
 ## 13 tags (each 20 characters or fewer)
 
-reading journal · book tracker · reading tracker · book journal · reading log · book lover gift · book review journal · booktok · book log · bookish gift · gift for readers · digital book tracker · reading planner
+book tracker sheets · book tracker journal · reading tracker · book tracker · reading journal · reading log · digital book tracker · reading spreadsheet · book lover gift · bookish gift · gift for readers · booktok · book review journal
+
+In February, when gift searches drop, swap the 3 gift tags for: book reading tracker (134), bookshelf tracker, tbr tracker.
 
 ## Price
 
