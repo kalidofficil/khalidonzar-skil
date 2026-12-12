@@ -1,0 +1,10 @@
+{
+  "name": "quietwins-money",
+  "private": true,
+  "type": "module",
+  "description": "ADHD Budget Planner App: safe to spend until payday, paycheck budget, bill tracker, debt payoff and savings. Offline, private, no account.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node build.js"
+  }
+}

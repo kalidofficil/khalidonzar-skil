@@ -1,13 +1,13 @@
 # PLAN: ADHD Budget Planner App (working name: **QuietWins Money**)
 
-Status: plan for review. Decisions marked **[decided]** were made by default and can be changed. Items marked **[needs you]** are open.
+Status: approved direction (13 Dec 2026). The user asked to rebuild the old Money Planner app with new colours and new features, using this brief, the competitor data and the Product Research PDF. Decisions marked **[decided]** can still be changed.
 
 ## 0. Decisions
 
 | # | Decision | Choice |
 |---|---|---|
-| D1 | App name | **[needs you]** Proposed: **QuietWins Money**, subtitle "ADHD Budget Planner". It matches the shop and the brand mark, and grows into "QuietWins Life" later. |
-| D2 | Relation to the live Money Planner ($17.99) | **[needs you]** Proposed: the new Full replaces it as v2 on the same listing, at the same price. It can import a v1 backup file, so current buyers keep their data. The old app stays online until v2 ships. |
+| D1 | App name | **[decided, working name]** Set in `config/editions.json`, so it can change in one place. **QuietWins Money**, subtitle "ADHD Budget Planner". It matches the shop and the brand mark, and grows into "QuietWins Life" later. |
+| D2 | Relation to the live Money Planner ($17.99) | **[decided]** The user asked for a rebuild of the old app. The new Full replaces it as v2 on the same listing, at the same price. It can import a v1 backup file, so current buyers keep their data. The old app stays online until v2 ships. |
 | D3 | Where the code lives | **[decided]** A new folder `etsy-shop/adhd-budget-app/`. The v1 code is not changed. |
 | D4 | Routing | **[decided]** A hash router (`#/home`, `#/plan`...). It works on static hosting and in the single-file edition. |
 | D5 | UI font | **[decided]** **Nunito** (rounded, SIL OFL, from npm `@fontsource/nunito`, latin only, 400/600/800). **Atkinson Hyperlegible** is the Easy-read option. Both are bundled locally. Numbers use tabular figures. |
@@ -15,6 +15,9 @@ Status: plan for review. Decisions marked **[decided]** were made by default and
 | D7 | Leftover at the end of a pay period | **[decided]** A friendly wrap-up card offers "Carry it over" (rollover into the next safe-to-spend), "Move to a pot", or "Let it go". The default if ignored is carry over. |
 | D8 | Overspent categories | **[decided]** Categories are optional sub-limits **inside** safe-to-spend, not separate money. Safe-to-spend stays the one master number. |
 | D9 | Sync between devices | **[decided]** No server sync, ever. Moving devices uses a backup file. Say this in the listing. |
+| D11 | Listing angles from one build (Product Research PDF) | **[decided]** `build.js` can make "angle" builds: a default theme per colourway listing (pastel / neutral / dark low-stim) and a start screen per listing (for example a "Debt Payoff Tracker App" that opens on Debt). Each looks genuinely different in photos. |
+| D12 | Timing | **[decided]** The "adhd budget planner" keyword is rising fast and January is the peak. Build Full + Demo first, Lite right after. |
+| D13 | Negative safe-to-spend fixes | **[decided]** The two easy ways are (1) move money from a savings pot and (2) save a little less this paycheck, or pause extra debt this paycheck. "Lower a category" does not change the master number, because categories live inside safe-to-spend, so it is not offered. |
 | D10 | Lite and Demo upsell links | **[needs you later]** The Full listing URL and the Lite listing URL go in `config/editions.json`. The app works with them empty. |
 
 ## 1. Information architecture
