@@ -6,10 +6,10 @@
  *
  * Output: listing-videos/etsy-listing-video.mp4  15 s, 1440 x 1080 (4:3).
  *
- * The story, filmed "POV": a girl curled up in bed in the evening, the tablet on her lap. Her left
- * hand holds it, her right finger scrolls the bookshelves, taps to the Cover Gallery, lets the TBR
- * jar pick her next read and checks her Dashboard. Every screen is a real render of the spreadsheet
- * (mockup-shots/). The room, the hands and the tablet are drawn in CSS and SVG. No AI images.
+ * The story, filmed "POV": the tablet on a lap in a cozy bedroom in the evening. A stylus scrolls
+ * the bookshelves, taps to the Cover Gallery, lets the TBR jar pick the next read and opens the
+ * Dashboard. Every screen is a real render of the spreadsheet
+ * (mockup-shots/). The room, the stylus and the tablet are drawn in CSS and SVG. No AI images.
  */
 'use strict';
 const fs = require('fs');
@@ -163,61 +163,28 @@ function bedroom(F) {
     <div class="abs" style="inset:0;z-index:0;background:radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(25,14,18,.55))"></div>`;
 }
 
-// ---- Her hands (SVG) ------------------------------------------------------------------------
-const SKIN = (id) => `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7D7C2"/><stop offset=".55" stop-color="#EEC2A6"/><stop offset="1" stop-color="#DDA68A"/></linearGradient>`;
-const NAIL = (id) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7A3B8"/><stop offset="1" stop-color="#C66F8C"/></linearGradient>`;
-const KNIT = (id) => `<pattern id="${id}" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#C7B3E6"/><rect x="0" width="5" height="14" fill="#B9A2DE"/></pattern>`;
-const LINE = 'stroke="#C98F76" stroke-width="2" stroke-linejoin="round"';
+// ---- The stylus (SVG) ------------------------------------------------------------------------
 
-// Right hand pointing up, the back of the hand seen from above. Fingertip at (118, 10). 260 x 600 units.
-const FT = { x: 118, y: 10 };
+// A stylus pen, tip at (30, 6), held from the bottom right. 60 x 720 units.
+const FT = { x: 30, y: 6 };
 function pointHand() {
-  return `<svg width="260" height="600" viewBox="0 0 260 600" style="overflow:visible">
-    <defs>${SKIN('skR')}${NAIL('nlR')}${KNIT('knR')}
-      <filter id="shR" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+  return `<svg width="60" height="720" viewBox="0 0 60 720" style="overflow:visible">
+    <defs><linearGradient id="pb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9A2DE"/><stop offset=".35" stop-color="#E4D9F6"/><stop offset=".6" stop-color="#C9B6E8"/><stop offset="1" stop-color="#9C82CC"/></linearGradient>
+      <linearGradient id="pt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D9D3DD"/><stop offset=".4" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BDB4C4"/></linearGradient>
+      <linearGradient id="pr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C98F8F"/><stop offset=".4" stop-color="#F6D3C8"/><stop offset="1" stop-color="#B07474"/></linearGradient>
+      <filter id="ps" x="-200%" y="-20%" width="500%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>
     <!-- soft shadow on the glass -->
-    <path d="M110 40 L150 260 L250 300 L250 600 L120 600 L96 280 Z" fill="rgba(40,20,30,.28)" filter="url(#shR)" transform="translate(26 30)"/>
-    <!-- back of the hand + wrist -->
-    <path d="M90 246 C120 238 200 246 238 266 C252 320 246 380 230 420 C218 452 206 470 200 600 L104 600 C102 500 92 460 84 410 C76 360 78 296 90 246 Z" fill="url(#skR)" ${LINE}/>
-    <!-- tendons -->
-    <path d="M120 300 C126 340 128 380 130 420 M150 296 C156 336 160 376 162 414 M178 300 C184 336 188 370 190 404" stroke="#DFA88D" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>
-    <!-- curled fingers: middle, ring, little -->
-    <rect x="138" y="232" width="44" height="96" rx="21" fill="url(#skR)" ${LINE}/>
-    <rect x="176" y="248" width="40" height="88" rx="19" fill="url(#skR)" ${LINE}/>
-    <rect x="208" y="268" width="34" height="76" rx="16" fill="url(#skR)" ${LINE}/>
-    <path d="M146 250 q14 -6 28 0 M184 264 q12 -5 24 0 M214 284 q10 -4 20 0" stroke="#D29A80" stroke-width="2.5" fill="none" opacity=".7"/>
-    <!-- index finger -->
-    <path d="M97 46 C97 12 106 6 118 6 C130 6 139 12 139 46 L143 262 C130 270 106 270 92 262 Z" fill="url(#skR)" ${LINE}/>
-    <path d="M102 128 q16 6 32 0 M100 194 q18 7 36 0" stroke="#D29A80" stroke-width="2.5" fill="none" opacity=".75"/>
-    <path d="M104 46 C104 20 110 14 118 14 C126 14 132 20 132 46 L131 66 C123 71 113 71 105 66 Z" fill="url(#nlR)"/>
-    <path d="M110 24 C112 19 116 18 120 18" stroke="rgba(255,255,255,.7)" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <!-- thumb, tucked along the side -->
-    <path d="M96 352 C70 344 56 312 56 282 C56 262 70 254 82 260 C94 266 96 290 104 306 C110 318 116 326 118 336 Z" fill="url(#skR)" ${LINE}/>
-    <path d="M60 280 C60 266 68 262 76 266 C82 270 82 282 78 290 C72 294 62 292 60 280 Z" fill="url(#nlR)" opacity=".95"/>
-    <!-- cardigan sleeve -->
-    <path d="M78 470 C120 456 196 456 236 470 L250 600 L64 600 Z" fill="url(#knR)"/>
-    <path d="M78 470 C120 456 196 456 236 470 L238 492 C196 478 120 478 76 492 Z" fill="#D6C6EF"/>
-    <path d="M70 470 C120 452 196 452 240 468" stroke="rgba(80,60,120,.25)" stroke-width="4" fill="none"/></svg>`;
-}
-
-// Left hand holding the tablet's left edge: thumb on the bezel. The edge is at x = 200 units. 300 x 560.
-function holdHand() {
-  return `<svg width="300" height="560" viewBox="0 0 300 560" style="overflow:visible">
-    <defs>${SKIN('skL')}${NAIL('nlL')}${KNIT('knL')}
-      <filter id="shL" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter></defs>
-    <path d="M206 300 C230 292 256 290 270 300 C276 312 266 326 250 334 C236 342 222 350 210 356 Z" fill="rgba(30,15,20,.35)" filter="url(#shL)" transform="translate(8 14)"/>
-    <!-- side of the hand, gripping the edge -->
-    <path d="M206 212 C170 206 132 232 120 286 C110 336 114 392 98 446 L66 560 L196 560 C194 500 198 446 206 400 Z" fill="url(#skL)" ${LINE}/>
-    <path d="M206 212 C214 214 218 226 210 236" fill="none" ${LINE}/>
-    <path d="M150 300 C146 330 146 360 140 392" stroke="#DFA88D" stroke-width="5" fill="none" stroke-linecap="round" opacity=".4"/>
-    <!-- thumb on the bezel -->
-    <path d="M178 312 C196 296 226 286 250 288 C268 290 274 306 264 320 C252 334 226 340 206 354 C194 362 180 356 176 340 Z" fill="url(#skL)" ${LINE}/>
-    <path d="M236 292 C248 288 262 290 266 300 C268 310 262 318 250 320 C240 318 234 304 236 292 Z" fill="url(#nlL)"/>
-    <path d="M244 295 C250 293 256 293 260 296" stroke="rgba(255,255,255,.7)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-    <path d="M196 312 q-6 18 2 34" stroke="#D29A80" stroke-width="2.5" fill="none" opacity=".7"/>
-    <!-- sleeve -->
-    <path d="M20 452 C80 430 160 432 222 462 L236 560 L0 560 L0 470 Z" fill="url(#knL)"/>
-    <path d="M20 452 C80 430 160 432 222 462 L224 486 C162 456 82 456 18 478 Z" fill="#D6C6EF"/></svg>`;
+    <path d="M30 20 L48 720 L22 720 Z" fill="rgba(40,20,30,.32)" filter="url(#ps)" transform="translate(30 26)"/>
+    <!-- tip -->
+    <path d="M27 8 Q30 2 33 8 L44 70 L16 70 Z" fill="url(#pt)" stroke="rgba(90,70,100,.35)" stroke-width="1.5"/>
+    <!-- rose gold ring -->
+    <rect x="13" y="68" width="34" height="16" rx="3" fill="url(#pr)"/>
+    <!-- body -->
+    <rect x="13" y="82" width="34" height="630" rx="10" fill="url(#pb)" stroke="rgba(80,60,120,.25)" stroke-width="1.5"/>
+    <rect x="20" y="100" width="5" height="590" rx="2.5" fill="rgba(255,255,255,.45)"/>
+    <!-- clip and end cap -->
+    <rect x="44" y="520" width="8" height="150" rx="4" fill="url(#pr)"/>
+    <rect x="13" y="690" width="34" height="30" rx="12" fill="url(#pr)"/></svg>`;
 }
 
 // ---- The tablet and its screens ----------------------------------------------------------
@@ -284,18 +251,17 @@ function film() {
   ];
   const keys = [], taps = [];
   pts.forEach(([t, x, y, a], i) => {
-    const r = -24 + (x - 900) / 60;
+    const r = -32 + (x - 900) / 50;
     keys.push([t, { x: x - home.x, y: y - home.y, r, s: 1, e: i ? 'inout' : 'lin' }]);
     if (a === 'tap') { keys.push([t + 0.08, { s: 0.95, e: 'out' }], [t + 0.22, { s: 1, e: 'out' }]); taps.push(F.tap(x, y, t + 0.06)); }
     if (a === 'land') { keys.push([t + 0.08, { s: 0.96, e: 'out' }]); taps.push(F.tap(x, y, t + 0.04)); }
     if (pts[i - 1] && pts[i - 1][3] === 'land') keys.push([t + 0.12, { s: 1, e: 'out' }]);
   });
-  const hs = 1.25, hid = F.id('h');
+  const hs = 1.15, hid = F.id('h');
   F.key(hid, keys);
-  const finger = `<div id="${hid}" class="abs" style="left:${home.x - FT.x * hs}px;top:${home.y - FT.y * hs}px;width:${260 * hs}px;height:${600 * hs}px;
+  const finger = `<div id="${hid}" class="abs" style="left:${home.x - FT.x * hs}px;top:${home.y - FT.y * hs}px;width:${60 * hs}px;height:${720 * hs}px;
       transform-origin:${FT.x * hs}px ${FT.y * hs}px;z-index:40">
     <div style="transform:scale(${hs});transform-origin:0 0">${pointHand()}</div></div>`;
-  const hold = `<div class="abs" style="left:${230 - 200 * 1.15 + 34}px;top:${560 - 300 * 1.15 + 150}px;z-index:35;transform:scale(1.15);transform-origin:0 0">${holdHand()}</div>`;
 
   // Headlines, one per beat.
   const hl = (text, t0, t1) => F.layer(F.words(text, t0, `left:40px;right:40px;top:58px;text-align:center;font-family:Fraunces,serif;font-weight:600;font-size:64px;color:#fff;letter-spacing:-1.6px;line-height:1.05;text-shadow:0 4px 30px rgba(20,8,14,.6)`),
@@ -317,7 +283,7 @@ function film() {
     F.pop(glow(kpi, ROSE, 5, 14, 8), T.dash + 0.45, `${(kpi.x + kpi.w / 2) / W * 100}% ${(kpi.y + kpi.h / 2) / H * 100}%`, { from: 1.15, z: 8, out: 11.1 }) +
     // screen glare
     `<div class="abs" style="left:${scr.x}px;top:${scr.y}px;width:${scr.w}px;height:${scr.h}px;border-radius:16px;z-index:12;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.16),rgba(255,255,255,0) 28%,rgba(255,255,255,0) 70%,rgba(255,255,255,.05))"></div>` +
-    taps.join('') + hold + finger,
+    taps.join('') + finger,
     sway, '50% 70%', 3);
 
   // End card.

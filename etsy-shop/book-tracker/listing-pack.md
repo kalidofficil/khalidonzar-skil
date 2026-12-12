@@ -125,4 +125,4 @@ Upload the photos in this order. Photo 1 is the thumbnail in search.
 10. `09-night.jpg`: the Night theme
 11. `11-how.jpg`: how it works and what you download
 
-Video: `listing-videos/etsy-listing-video.mp4` (15 seconds, no sound, 1440 × 1080). A POV clip: her hands on a tablet in a cozy bedroom, scrolling the shelves, tapping to the gallery, the TBR jar and the dashboard. Every screen is the real spreadsheet. Etsy shows the video in search, so add it. Rebuild it with `node make_listing_video.js`.
+Video: `listing-videos/etsy-listing-video.mp4` (15 seconds, no sound, 1440 × 1080). A POV clip: a stylus on a tablet in a cozy bedroom, scrolling the shelves, tapping to the gallery, the TBR jar and the dashboard. Every screen is the real spreadsheet. Etsy shows the video in search, so add it. Rebuild it with `node make_listing_video.js`.
