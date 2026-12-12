@@ -1,0 +1,278 @@
+[
+ {
+  "title": "A Study in Scarlet",
+  "author": "Arthur Conan Doyle",
+  "genre": "Mystery",
+  "trope": "Detective duo"
+ },
+ {
+  "title": "The Sign of Four",
+  "author": "Arthur Conan Doyle",
+  "genre": "Mystery",
+  "trope": "Detective duo"
+ },
+ {
+  "title": "Treasure Island",
+  "author": "Robert Louis Stevenson",
+  "genre": "Adventure",
+  "trope": "Quest"
+ },
+ {
+  "title": "The Wonderful Wizard of Oz",
+  "author": "L. Frank Baum",
+  "genre": "Fantasy",
+  "trope": "Quest"
+ },
+ {
+  "title": "Peter Pan",
+  "author": "J. M. Barrie",
+  "genre": "Children's",
+  "trope": "Found family"
+ },
+ {
+  "title": "A Christmas Carol",
+  "author": "Charles Dickens",
+  "genre": "Classic",
+  "trope": "Second chance"
+ },
+ {
+  "title": "Pride and Prejudice",
+  "author": "Jane Austen",
+  "genre": "Romance",
+  "trope": "Enemies to lovers"
+ },
+ {
+  "title": "Jane Eyre",
+  "author": "Charlotte Bront\u00eb",
+  "genre": "Gothic",
+  "trope": "Forbidden love"
+ },
+ {
+  "title": "Frankenstein",
+  "author": "Mary Shelley",
+  "genre": "Horror",
+  "trope": "Morally grey"
+ },
+ {
+  "title": "Emma",
+  "author": "Jane Austen",
+  "genre": "Romance",
+  "trope": "Friends to lovers"
+ },
+ {
+  "title": "The Adventures of Sherlock Holmes",
+  "author": "Arthur Conan Doyle",
+  "genre": "Mystery",
+  "trope": "Detective duo"
+ },
+ {
+  "title": "Dracula",
+  "author": "Bram Stoker",
+  "genre": "Gothic",
+  "trope": "Vampires"
+ },
+ {
+  "title": "Persuasion",
+  "author": "Jane Austen",
+  "genre": "Romance",
+  "trope": "Second chance"
+ },
+ {
+  "title": "Moby-Dick",
+  "author": "Herman Melville",
+  "genre": "Classic",
+  "trope": "Quest"
+ },
+ {
+  "title": "The Count of Monte Cristo",
+  "author": "Alexandre Dumas",
+  "genre": "Adventure",
+  "trope": "Revenge"
+ },
+ {
+  "title": "Wuthering Heights",
+  "author": "Emily Bront\u00eb",
+  "genre": "Gothic",
+  "trope": "Forbidden love"
+ },
+ {
+  "title": "North and South",
+  "author": "Elizabeth Gaskell",
+  "genre": "Romance",
+  "trope": "Enemies to lovers"
+ },
+ {
+  "title": "Sense and Sensibility",
+  "author": "Jane Austen",
+  "genre": "Romance",
+  "trope": "Love triangle"
+ },
+ {
+  "title": "The Picture of Dorian Gray",
+  "author": "Oscar Wilde",
+  "genre": "Gothic",
+  "trope": "Morally grey"
+ },
+ {
+  "title": "Little Women",
+  "author": "Louisa May Alcott",
+  "genre": "Classic",
+  "trope": "Sisters"
+ },
+ {
+  "title": "Northanger Abbey",
+  "author": "Jane Austen",
+  "genre": "Romance",
+  "trope": "Haunted house"
+ },
+ {
+  "title": "Great Expectations",
+  "author": "Charles Dickens",
+  "genre": "Classic",
+  "trope": "Coming of age"
+ },
+ {
+  "title": "Anna Karenina",
+  "author": "Leo Tolstoy",
+  "genre": "Literary Fiction",
+  "trope": "Forbidden love"
+ },
+ {
+  "title": "Mansfield Park",
+  "author": "Jane Austen",
+  "genre": "Romance",
+  "trope": "Slow burn"
+ },
+ {
+  "title": "The Secret Garden",
+  "author": "Frances Hodgson Burnett",
+  "genre": "Children's",
+  "trope": "Found family"
+ },
+ {
+  "title": "Alice's Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "genre": "Fantasy",
+  "trope": "Quest"
+ },
+ {
+  "title": "The Strange Case of Dr Jekyll and Mr Hyde",
+  "author": "Robert Louis Stevenson",
+  "genre": "Horror",
+  "trope": "Secret identity"
+ },
+ {
+  "title": "Middlemarch",
+  "author": "George Eliot",
+  "genre": "Literary Fiction",
+  "trope": "Slow burn"
+ },
+ {
+  "title": "Les Mis\u00e9rables",
+  "author": "Victor Hugo",
+  "genre": "Historical Fiction",
+  "trope": "Second chance"
+ },
+ {
+  "title": "The Woman in White",
+  "author": "Wilkie Collins",
+  "genre": "Mystery",
+  "trope": "Secret identity"
+ },
+ {
+  "title": "The Time Machine",
+  "author": "H. G. Wells",
+  "genre": "Sci-Fi",
+  "trope": "Time travel"
+ },
+ {
+  "title": "Anne of Green Gables",
+  "author": "L. M. Montgomery",
+  "genre": "Children's",
+  "trope": "Coming of age"
+ },
+ {
+  "title": "Anne of Avonlea",
+  "author": "L. M. Montgomery",
+  "genre": "Children's",
+  "trope": "Small town"
+ },
+ {
+  "title": "Anne of the Island",
+  "author": "L. M. Montgomery",
+  "genre": "Children's",
+  "trope": "Friends to lovers"
+ },
+ {
+  "title": "The Hound of the Baskervilles",
+  "author": "Arthur Conan Doyle",
+  "genre": "Mystery",
+  "trope": "Detective duo"
+ },
+ {
+  "title": "Little Men",
+  "author": "Louisa May Alcott",
+  "genre": "Children's",
+  "trope": "Found family"
+ },
+ {
+  "title": "The Phantom of the Opera",
+  "author": "Gaston Leroux",
+  "genre": "Gothic",
+  "trope": "Forbidden love"
+ },
+ {
+  "title": "The Age of Innocence",
+  "author": "Edith Wharton",
+  "genre": "Romance",
+  "trope": "Forbidden love"
+ },
+ {
+  "title": "A Room with a View",
+  "author": "E. M. Forster",
+  "genre": "Romance",
+  "trope": "Slow burn"
+ },
+ {
+  "title": "The Scarlet Pimpernel",
+  "author": "Baroness Orczy",
+  "genre": "Adventure",
+  "trope": "Secret identity"
+ },
+ {
+  "title": "The Three Musketeers",
+  "author": "Alexandre Dumas",
+  "genre": "Adventure",
+  "trope": "Found family"
+ },
+ {
+  "title": "Villette",
+  "author": "Charlotte Bront\u00eb",
+  "genre": "Gothic",
+  "trope": "Slow burn"
+ },
+ {
+  "title": "Pride and Prejudice (Illustrated Edition)",
+  "author": "Jane Austen",
+  "genre": "Romance",
+  "trope": "Enemies to lovers"
+ },
+ {
+  "title": "The Wind in the Willows",
+  "author": "Kenneth Grahame",
+  "genre": "Children's",
+  "trope": "Found family"
+ },
+ {
+  "title": "Emma (Clothbound)",
+  "author": "Jane Austen",
+  "genre": "Romance",
+  "trope": "Friends to lovers"
+ },
+ {
+  "title": "Persuasion (Collector's Edition)",
+  "author": "Jane Austen",
+  "genre": "Romance",
+  "trope": "Second chance"
+ }
+]
