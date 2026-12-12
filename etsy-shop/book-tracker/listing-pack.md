@@ -11,17 +11,13 @@ Keep the AI line at the end.
    - the small drawings (plants, cat, vase) show on the Shelves tab
 3. If a cover or a drawing is missing, send me a screenshot before you publish.
 
-## Title (137 characters, eRank research 12 Dec 2026)
+## Title (101 characters, 14 words, no repeated word, eRank research 12 Dec 2026)
 
 ```
-Book Tracker Spreadsheet, Book Tracker Google Sheets & Excel, Reading Tracker Spreadsheet, Reading Log, Digital Reading Journal, TBR 2027
+Book Tracker Spreadsheet, Google Sheets Excel, Digital Reading Log & Journal, TBR 2027, Bookworm Gift
 ```
 
-Shorter backup title (80 characters), if Etsy flags the long one:
-
-```
-Book Tracker Spreadsheet, Reading Tracker Google Sheets, Digital Reading Journal
-```
+Etsy's title tips ask for 14 words or fewer and no repeated words, so the title keeps each important word once. Etsy reads the title and the tags together, so the phrases with repeated words (reading tracker, book tracker journal, reading spreadsheet) live in the tags.
 
 Why this order: on eRank's top listings for "book tracker", most of the first 30 are wooden signs and printables, so a new digital listing will not rank there fast. The quick wins are the spreadsheet phrases with low difficulty, and they go first, written exactly as buyers type them.
 
