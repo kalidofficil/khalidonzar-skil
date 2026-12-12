@@ -117,7 +117,7 @@ The files are in the `buyer/` folder, and START-HERE.pdf is in this folder. The 
 ## Listing settings (in Etsy's order)
 
 - Type: **Digital files**
-- Who made it: **I did** · What is it: **A finished product** · When was it made: **Made to order** is not right here, pick **2020 – 2026**
+- Who made it: **I did** · What is it: **A finished product** · When was it made: **2020 – 2026** (the newest range Etsy offers)
 - Category: type "planner" in the category box and pick **Paper & Party Supplies → Paper → Calendars & Planners**. If Etsy suggests a "Planners & Journals" category, that is fine too.
 - Attributes, if Etsy shows them: Occasion **Christmas** or Holiday **Christmas** (helps the gift searches now), Can be personalized **No**.
 - Renewal: **Automatic**
