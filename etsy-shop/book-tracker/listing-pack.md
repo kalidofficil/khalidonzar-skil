@@ -105,7 +105,7 @@ GOOD TO KNOW
 • The example books are public-domain classics with illustrated covers.
 • For personal use. Questions? Send me a message anytime.
 
-The idea, the design and the testing are mine. I used AI tools to help me build it.
+This tracker was built with the help of AI tools. I planned it, styled it and tested every tab myself.
 ```
 
 ## Files to upload to Etsy (5)
