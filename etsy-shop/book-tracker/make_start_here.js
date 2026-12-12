@@ -134,11 +134,11 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</st
   <section class="block">
     <h2><span class="n">1</span>Get your copy in Google Sheets</h2>
     <div class="themes">
-      ${theme('Blush', 'light and soft', ['#FBF4F2', '#F3DCE0', '#A3506B', '#C9B6E8', '#F3D08E'], 'blush_example', 'blush_blank')}
-      ${theme('Night', 'dark, for reading in bed', ['#211A24', '#2D2431', '#F2A7BC', '#24424E', '#F5CF8A'], 'night_example', 'night_blank')}
+      ${theme('Blush', 'light and soft', ['#FBF4F2', '#F3DCE0', '#A3506B', '#ECE4F8', '#6F4FA0'], 'blush_example', 'blush_blank')}
+      ${theme('Night', 'dark, for reading in bed', ['#1E1928', '#2B2340', '#F2A7BC', '#B9A6EE', '#F5CF8A'], 'night_example', 'night_blank')}
     </div>
     <p class="hint">Click a button and Google asks you to <b>Make a copy</b>. Press it, and your own copy opens in your Google Drive. You need a free Google account. Best on a computer; on a phone, open the link in the Google Sheets app.
-    <br><b>The buttons don't click?</b> Every link is also written out on page 2.<br><b>Not sure which?</b> Start with the example books to look around, then make a blank copy for your own books.</p>
+    <br><b>The buttons don't click?</b> Every link is also written out on page 2.<br><b>Too big or too small on your screen?</b> In Google Sheets use View &rarr; Zoom.<br><b>Not sure which?</b> Start with the example books to look around, then make a blank copy for your own books.</p>
   </section>
 
   <section class="block">

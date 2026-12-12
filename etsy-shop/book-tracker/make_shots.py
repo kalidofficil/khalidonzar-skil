@@ -29,7 +29,7 @@ K = DPI / 72.0
 TABS = [('start', 'My'), ('dashboard', 'My'), ('library', 'Library'), ('shelves', 'Bookshelves'), ('gallery', 'Cover'),
         ('bookpage', 'Book'), ('series', 'Series'), ('tbr', 'TBR'), ('habit', 'Reading'), ('challenge', 'Reading'),
         ('calendar', 'Reading'), ('wrapped', 'Your'), ('setup', 'Setup')]
-THEMES = {'blush': dict(bg=(0xFB, 0xF4, 0xF2), cover=(0xF3, 0xDC, 0xE0)), 'night': dict(bg=(0x21, 0x1A, 0x24), cover=(0x3A, 0x2D, 0x3E))}
+THEMES = {'blush': dict(bg=(0xFB, 0xF4, 0xF2), cover=(0xE2, 0xD2, 0xF4)), 'night': dict(bg=(0x1E, 0x19, 0x28), cover=(0x43, 0x34, 0x5A))}
 
 
 def run(*a):
@@ -61,6 +61,7 @@ def cover_box(im, x0, y0, x1, y1, col):
 
 def paste_cover(im, box, cov, bg):
     x0, y0, x1, y1 = box
+    bg = im.getpixel((max(0, x0 - 3), (y0 + y1) // 2))      # the colour around the cell (page or shelf wall)
     ImageDraw.Draw(im).rectangle([x0, y0, x1 - 1, y1 - 1], fill=bg)
     w, h = x1 - x0, y1 - y0
     s = min(w / cov.width, h / cov.height)

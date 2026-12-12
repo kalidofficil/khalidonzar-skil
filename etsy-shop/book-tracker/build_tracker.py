@@ -56,21 +56,22 @@ TODAY = dt.date.fromisoformat(args.today) if args.today else None
 # ---- Palette (QuietWinsMoney: blush, rose, plum; no dark green) --------------------------------
 if args.theme == 'blush':
     P = dict(bg='FBF4F2', card='FFFFFF', ink='2E1F2A', muted='7A6470', line='EEDFDB', brand='A3506B', brandInk='7E3550',
-             title='7E3550', input='FFFFFF', auto='F8EEEC', head='7E3550', headInk='FFFFFF',
+             title='7E3550', input='FFFFFF', auto='F8EEEC', head='6F4FA0', headInk='FFFFFF',
              rose='F8DCDC', roseInk='8E3B55', mint='DDF1EA', mintInk='076A5A', sand='FBF0D6', sandInk='8A5300',
-             lav='ECE6F6', lavInk='5E4A99', sky='E2EEF5', skyInk='245F7E', peach='FCE6DC', peachInk='9A4A2A',
-             wall='F4E7E4', wood='C99C86', woodDark='A97C67', cover='F3DCE0', coverInk='7E3550', lbl='FFFFFF', bar='A3506B',
-             grey='C9B9BE', today='F9C9D4')
-    CHART = ['C76B8A', 'E8A0B4', '9C86CF', '7FB3CC', '6FC0A8', 'E3B76B', 'F2A58A', 'B58DB6']
+             lav='ECE4F8', lavInk='5B3F96', sky='E2EEF5', skyInk='245F7E', peach='FCE6DC', peachInk='9A4A2A',
+             plum='7A5BB0', wall='F1E8F7', wood='C9A08A', woodDark='A57D69', woodLight='DDBCA6', cover='E2D2F4',
+             coverInk='5B3F96', lbl='FFFFFF', bar='A3506B', grey='C9B9BE', today='F9C9D4')
+    CHART = ['C76B8A', '9C7FD6', 'E8A0B4', '7FB3CC', 'C9B6E8', 'E3B76B', 'F2A58A', 'B58DB6']
 else:
-    P = dict(bg='211A24', card='2D2431', ink='F7EDF1', muted='C3AFBB', line='3F3343', brand='F2A7BC', brandInk='F7C6D3',
-             title='F2A7BC', input='2D2431', auto='272029', head='F2A7BC', headInk='211A24',
-             rose='4A2A38', roseInk='F7B3C6', mint='24424E', mintInk='A6E3EC', sand='4A3B22', sandInk='F5CF8A',
-             lav='3A3052', lavInk='CDBEF5', sky='22394A', skyInk='A6D3EC', peach='4A3029', peachInk='F7BFA6',
-             wall='2A2130', wood='5A4350', woodDark='443240', cover='3A2D3E', coverInk='F7C6D3', lbl='211A24', bar='F2A7BC',
-             grey='5A4C5E', today='6B3A4E')
-    CHART = ['F2A7BC', 'C76B8A', 'B9A6EE', '8FC5E0', '86D6BE', 'F2CB7E', 'F4B59C', 'D7A9D6']
-SPINES = ['E8A0B4', 'C9B6E8', 'A9CBE0', 'A8D8C6', 'F3D08E', 'F4B9A0', 'C99BC9', 'F6C6D0']
+    P = dict(bg='1E1928', card='2A2337', ink='F5EEF6', muted='C0B1C9', line='3D3350', brand='F2A7BC', brandInk='F7C6D3',
+             title='F2A7BC', input='2A2337', auto='241E30', head='B9A6EE', headInk='1E1928',
+             rose='4A2A3E', roseInk='F7B3C6', mint='24424E', mintInk='A6E3EC', sand='4A3B22', sandInk='F5CF8A',
+             lav='3A3058', lavInk='D3C4FA', sky='22394A', skyInk='A6D3EC', peach='4A3029', peachInk='F7BFA6',
+             plum='B9A6EE', wall='2B2340', wood='5E4656', woodDark='45323F', woodLight='76596B', cover='43345A',
+             coverInk='D3C4FA', lbl='1E1928', bar='F2A7BC', grey='5A4C5E', today='6B3A4E')
+    CHART = ['F2A7BC', 'B9A6EE', 'C76B8A', '8FC5E0', 'D7A9D6', 'F2CB7E', 'F4B59C', '9C86CF']
+SPINES = ['E8A0B4', 'C9B6E8', 'A9CBE0', 'A8D8C6', 'F3D08E', 'F4B9A0', 'B79BDC', 'F6C6D0']
+SPINE_DARK = ['C76B8A', '9C7FD6', '7FA8C4', '7DB8A2', 'D9AE5E', 'D98F72', '8E6CC0', 'D99AAE']   # headband / stripes
 SPINE_INK = '3A2834'
 HEAD, BODY = 'Georgia', 'Arial'
 
@@ -102,10 +103,14 @@ def q(name):
     return f"'{name}'" if any(ch in name for ch in " &-'") else name
 
 
+TABN = [0]
+
+
 def sheet(name, tab, widths, rows=60, cols=None, zoom=100):
     ws = wb.worksheets[0] if wb.worksheets[0].title == 'Sheet' else wb.create_sheet(name)
     ws.title = name
-    ws.sheet_properties.tabColor = tab
+    TABN[0] += 1
+    ws.sheet_properties.tabColor = tab if tab != P['brand'] else (P['brand'] if TABN[0] % 2 else P['plum'])
     ws.sheet_view.showGridLines = False
     ws.sheet_view.zoomScale = zoom
     for i, w in enumerate(widths, start=1):
@@ -154,9 +159,16 @@ def title(ws, text, sub, col='B', size=26):
     ws.row_dimensions[2].height = 20
 
 
+BANDS = {}
+
+
 def band(ws, row, text, c1, c2, bg=None, ink=None, size=13, height=28):
+    """Section heading strip. Without a colour, strips take turns: rose, then lavender."""
+    if bg is None:
+        n = BANDS[ws.title] = BANDS.get(ws.title, -1) + 1
+        bg, ink = (P['rose'], P['brandInk']) if n % 2 == 0 else (P['lav'], P['lavInk'])
     put(ws, f'{c1}{row}', text, Font(name=HEAD, size=size, bold=True, italic=True, color=ink or P['brandInk']),
-        bg or P['rose'], Alignment(vertical='center', indent=1), merge=f'{c2}{row}')
+        bg, Alignment(vertical='center', indent=1), merge=f'{c2}{row}')
     ws.row_dimensions[row].height = height
 
 
@@ -326,7 +338,7 @@ def peppers(x):
 
 # Engine columns (hidden tab, rows R0..R1 line up with the Library)
 EN = {}
-for i, k in enumerate(['has', 'fyear', 'status', 'dash', 'gal', 'sh1', 'sh2', 'sh3', 'sh4', 'readidx', 'jar', 'wish',
+for i, k in enumerate(['has', 'fyear', 'status', 'dash', 'gal', 'sh0', 'sh1', 'sh2', 'sh3', 'sh4', 'readidx', 'jar', 'wish',
                        'lastfin', 'ser', 'serkey', 'wrap', 'wrapcov', 'days', 'tbridx', 'fast', 'long', 'short', 'wfav',
                        'dfav', 'dauth', 'wauth', 'wspice', 'rate', 'dpages', 'dhours', 'wpages', 'whours', 'dmonth',
                        'wmonth', 'color', 'height', 'quoteidx']):
@@ -402,7 +414,7 @@ WY = "'Year in Books'!$P$2"
 # =================================================================================================
 # Start Here
 # =================================================================================================
-st = sheet('Start Here', P['brand'], [3, 9.5, 92, 3], rows=48)
+st = sheet('Start Here', P['brand'], [3, 9.5, 128, 3], rows=48)
 put(st, 'B1', '=' + LIBNAME, Font(name=HEAD, size=30, italic=True, bold=True, color=P['title']), al=Alignment(vertical='bottom'), merge='C1')
 st.row_dimensions[1].height = 50
 put(st, 'B2', 'Your book tracker, reading journal and digital bookshelf in one file.  Type each book once: everything else fills in by itself.',
@@ -575,12 +587,14 @@ for k, c in EN.items():
 GAL = "Gallery!"
 SH = 'Shelves!'
 JAR = q('TBR & Wishlist') + '!'
-SHELF_ROWS = [6, 22, 38, 54]     # top row of each shelf block on the Shelves tab
+DISPLAY_TOP = 6                       # face-out cover shelf (shelf 0)
+SHELF_ROWS = [17, 33, 49, 65]         # spine shelves 1-4: label row of each block on the Shelves tab
+SHELF_TOPS = [DISPLAY_TOP] + SHELF_ROWS
 
 
 def shelf_key(i, r):
-    top = SHELF_ROWS[i]
-    show, gen = f'{SH}$O${top}', f'{SH}$X${top}'
+    top = SHELF_TOPS[i]
+    show, gen = f'{SH}$S${top}', f'{SH}$AF${top}'
     lb = lambda k: f'Library!{LC[k]}{r}'
     cond = (f'CHOOSE(IFERROR(MATCH({show},{LST["show"]},0),9),AND(C{r}="Read",B{r}&""={SY}&""),C{r}="Read",{lb("fav")}="Yes",'
             f'{EN["rate"]}{r}>=5,C{r}="Reading",C{r}="TBR",C{r}="Wishlist",C{r}="DNF",TRUE)')
@@ -602,7 +616,7 @@ for r in range(R0, R1 + 1):
         'status': f'={lb("status")}&""',
         'dash': f'=IF(AND(C{r}="Read",OR({DY}&""="All",B{r}&""={DY}&"")),1,0)',
         'gal': gal,
-        'sh1': shelf_key(0, r), 'sh2': shelf_key(1, r), 'sh3': shelf_key(2, r), 'sh4': shelf_key(3, r),
+        'sh0': shelf_key(0, r), 'sh1': shelf_key(1, r), 'sh2': shelf_key(2, r), 'sh3': shelf_key(3, r), 'sh4': shelf_key(4, r),
         'readidx': f'=IF(C{r}="Reading",COUNTIF(C${R0}:C{r},"Reading"),"")',
         'jar': (f'=IF(AND(C{r}="TBR",OR({JAR}$C$5="Any",{JAR}$C$5="",{lb("genre")}={JAR}$C$5),'
                 f'OR(N({JAR}$C$6)=0,N({lb("pages")})<=N({JAR}$C$6))),MAX({EN["jar"]}${R0 - 1}:{EN["jar"]}{r - 1})+1,"")'),
@@ -630,7 +644,7 @@ for r in range(R0, R1 + 1):
         'dmonth': f'=IF(D{r}=1,MONTH({lb("finish")}),"")',
         'wmonth': f'=IF({E("wrap")}=1,MONTH({lb("finish")}),"")',
         'color': f'=IF({lb("genre")}="",7,MOD(IFERROR(MATCH({lb("genre")},{GEN},0)-1,7),8))',
-        'height': f'=6+MOD(ROW()*7,3)',
+        'height': f'=7+MOD(ROW()*7,3)',
         'quoteidx': f'=IF({lb("quote")}="","",COUNTIF(Library!${LC["quote"]}${R0}:{LC["quote"]}{r},"?*"))',
     }
     for k, v in row.items():
@@ -817,63 +831,121 @@ put(db, 'K64', f'=IF($S$60="","","— "&{ix("title", "$S$60")}&", "&{ix("author"
 # =================================================================================================
 # Shelves
 # =================================================================================================
-SW = [2, 2] + [7] + [2.9] * 14 + [7] + [2.9] * 14 + [7] + [2]
-shv = sheet('Shelves', P['brand'], SW, rows=72)
+# A real bookcase: wooden frame, a face-out display shelf of covers on top, then four spine shelves.
+# Columns: A hidden (levels) | B margin | C wood | D decor | E..X 20 slots | Y decor | Z..AS 20 slots | AT decor | AU wood | AV
+SW = [2, 1.5, 2.4, 10] + [2.9] * 20 + [10] + [2.9] * 20 + [10, 2.4, 2]
+shv = sheet('Shelves', P['brand'], SW, rows=84)
 shv.column_dimensions['A'].hidden = True
 title(shv, 'Bookshelves', 'Your books on the shelf. Pick what each shelf shows: they fill and sort themselves. Spine colors follow the genre.')
-DECOR = [('🪴', '🕯️', '🐈'), ('📚', '🌙', '🪴'), ('☕', '🌷', '📖'), ('🕯️', '🪴', '🧸')]
-DEFAULT = [('Read this year', 'All', 'Read this year'), ('Favorites ♥', 'All', 'Favorites'), ('TBR', 'All', 'To be read'),
-           ('All read', 'Romance', 'Romance shelf')]
-slot_cols = [L(4 + i) for i in range(14)] + [L(19 + i) for i in range(14)]
-for s, top in enumerate(SHELF_ROWS):
+SLOTS = [L(5 + i) for i in range(20)] + [L(26 + i) for i in range(20)]
+DECOR_COLS = ['D', 'Y', 'AT']
+DECOR_SET = [('vase', 'frame', 'plant'), ('trailing', 'candle', 'cat'), ('stack', 'jar', 'teddy'), ('mug', 'globe', 'plant'),
+             ('lamp', 'vase', 'stack')]
+DECOR_IMG = []        # (sheet, col, first row, last row, image name): placed at the very end, once sizes are final
+CASE_TOP, CASE_BOT = 4, 81
+for r in range(CASE_TOP, CASE_BOT + 1):
+    for c in range(CI('D'), CI('AT') + 1):
+        shv.cell(r, c).fill = fill(P['wall'])
+    for col in ('C', 'AU'):
+        shv[f'{col}{r}'].fill = fill(P['wood'])
+for c in range(CI('C'), CI('AU') + 1):
+    shv.cell(CASE_TOP, c).fill = fill(P['woodLight'])
+    shv.cell(CASE_TOP + 1, c).fill = fill(P['wood'])
+    shv.cell(CASE_BOT, c).fill = fill(P['woodDark'])
+shv.row_dimensions[3].height = 8
+shv.row_dimensions[CASE_TOP].height = 6
+shv.row_dimensions[CASE_TOP + 1].height = 12
+shv.row_dimensions[CASE_BOT].height = 16
+
+DEFAULT = [('Read this year', 'All', 'On display'), ('All read', 'All', 'My read shelf'), ('Favorites ♥', 'All', 'Favorites'),
+           ('TBR', 'All', 'To be read'), ('All read', 'Romance', 'Romance shelf')]
+
+
+def shelf_head(top, s, cap):
     show, gen, name = DEFAULT[s]
-    put(shv, f'C{top}', name, Font(name=HEAD, size=14, bold=True, italic=True, color=P['brandInk']), al=Alignment(vertical='center'), merge=f'L{top}')
-    put(shv, f'M{top}', 'Shows', font(9, True, P['muted']), al=Alignment(horizontal='right', vertical='center'), merge=f'N{top}')
-    put(shv, f'O{top}', show, font(10, True, P['brandInk']), P['card'], CENTER, merge=f'T{top}', border=True)
-    put(shv, f'U{top}', 'Genre', font(9, True, P['muted']), al=Alignment(horizontal='right', vertical='center'), merge=f'W{top}')
-    put(shv, f'X{top}', gen, font(10, True, P['brandInk']), P['card'], CENTER, merge=f'AB{top}', border=True)
-    dv_list(shv, LST['show'], f'O{top}')
-    dv_list(shv, LST['shelfg'], f'X{top}')
-    key = f'sh{s + 1}'
-    put(shv, f'AC{top}', f'=COUNT({er(key)})&" books"&IF(COUNT({er(key)})>28," (first 28)","")', font(9, color=P['muted'], italic=True),
-        al=Alignment(horizontal='right', vertical='center'), merge=f'AG{top}')
-    shv.row_dimensions[top].height = 26
+    wall = P['wall']
+    put(shv, f'E{top}', name, Font(name=HEAD, size=14, bold=True, italic=True, color=P['brandInk'] if s % 2 == 0 else P['lavInk']),
+        wall, Alignment(vertical='center'), merge=f'O{top}')
+    put(shv, f'P{top}', 'Shows', font(9, True, P['muted']), wall, Alignment(horizontal='right', vertical='center'), merge=f'R{top}')
+    put(shv, f'S{top}', show, font(10, True, P['brandInk']), P['card'], CENTER, merge=f'AB{top}', border=True)
+    put(shv, f'AC{top}', 'Genre', font(9, True, P['muted']), wall, Alignment(horizontal='right', vertical='center'), merge=f'AE{top}')
+    put(shv, f'AF{top}', gen, font(10, True, P['lavInk']), P['card'], CENTER, merge=f'AL{top}', border=True)
+    dv_list(shv, LST['show'], f'S{top}')
+    dv_list(shv, LST['shelfg'], f'AF{top}')
+    key = f'sh{s}'
+    put(shv, f'AM{top}', f'=COUNT({er(key)})&" books"&IF(COUNT({er(key)})>{cap}," (first {cap})","")', font(9, color=P['muted'], italic=True),
+        wall, Alignment(horizontal='right', vertical='center'), merge=f'AS{top}')
+    shv.row_dimensions[top].height = 30
+
+
+def plank(r):
+    for c in range(CI('C'), CI('AU') + 1):
+        shv.cell(r, c).fill = fill(P['woodLight'])
+        shv.cell(r + 1, c).fill = fill(P['wood'])
+        shv.cell(r + 2, c).fill = fill(P['woodDark'])
+    shv.row_dimensions[r].height = 4
+    shv.row_dimensions[r + 1].height = 8
+    shv.row_dimensions[r + 2].height = 4
+
+
+def decor(s, r1, r2):
+    for d, col in enumerate(DECOR_COLS):
+        shv.merge_cells(f'{col}{r1}:{col}{r2}')
+        DECOR_IMG.append((shv, col, r1, r2, DECOR_SET[s][d]))
+
+
+# Shelf 0: face-out covers, 6 on each side (3 slots wide each, a slot of air at both ends)
+t = DISPLAY_TOP
+shelf_head(t, 0, 12)
+hide_row(shv, t + 1)
+groups = [SLOTS[1 + 3 * g: 4 + 3 * g] for g in range(6)] + [SLOTS[21 + 3 * g: 24 + 3 * g] for g in range(6)]
+gap = Side(style='thick', color=P['wall'])
+for g, cols in enumerate(groups):
+    a, z = cols[0], cols[-1]
+    shv[f'{a}{t + 1}'] = pos_small('sh0', g + 1)
+    ref, mref = f'{a}{t + 2}', f'{z}{t + 7}'
+    put(shv, ref, cover(f'{a}{t + 1}'), Font(name=HEAD, size=8, italic=True, bold=True, color=P['coverInk']), P['wall'],
+        Alignment(horizontal='center', vertical='center', wrap_text=True), merge=mref)
+    for row in shv[f'{ref}:{mref}']:
+        for x in row:
+            x.border = Border(left=gap, right=gap, top=gap)
+    cf(shv, f'{ref}:{mref}', f'LEN({ref})>0', P['cover'])
+for r in range(t + 2, t + 8):
+    shv.row_dimensions[r].height = 15
+decor(0, t + 2, t + 7)
+plank(t + 8)
+
+# Shelves 1-4: spines. Levels (column A) 9..1 from the top; colour and height come from the Engine.
+for s, top in enumerate(SHELF_ROWS, start=1):
+    shelf_head(top, s, 40)
     hp, hc, hh = top + 1, top + 2, top + 3
     for r in (hp, hc, hh):
         hide_row(shv, r)
-    b0 = top + 4                 # level 8 row
-    for k, col in enumerate(slot_cols):
+    b0 = top + 4                         # level 9 row
+    key = f'sh{s}'
+    for k, col in enumerate(SLOTS):
         shv[f'{col}{hp}'] = pos_small(key, k + 1)
         shv[f'{col}{hc}'] = f'=IF({col}{hp}="","",INDEX({er("color")},{col}{hp}))'
         shv[f'{col}{hh}'] = f'=IF({col}{hp}="","",INDEX({er("height")},{col}{hp}))'
-        shv.merge_cells(f'{col}{b0 + 2}:{col}{b0 + 7}')
-        c = shv[f'{col}{b0 + 2}']
-        c.value = f'=IF({col}{hp}="","",LEFT({ix("title", f"{col}{hp}")},26))'
-        c.font = Font(name=HEAD, size=7.5, bold=True, color=SPINE_INK)
-        c.alignment = Alignment(horizontal='center', vertical='center', text_rotation=90, wrap_text=False, shrink_to_fit=True)
-    for r in range(b0, b0 + 8):
-        shv[f'A{r}'] = 8 - (r - b0)
-        shv.row_dimensions[r].height = 13 if r < b0 + 2 else 15
-        for col in slot_cols:
-            shv[f'{col}{r}'].fill = fill(P['wall'])
+        shv.merge_cells(f'{col}{b0 + 3}:{col}{b0 + 8}')
+        c = shv[f'{col}{b0 + 3}']
+        t_ = ix('title', f'{col}{hp}')
+        c.value = f'=IF({col}{hp}="","",IF(LEN({t_})>20,LEFT({t_},19)&"…",{t_}))'
+        c.font = Font(name=HEAD, size=8, bold=True, color=SPINE_INK)
+        c.alignment = Alignment(horizontal='center', vertical='center', text_rotation=90, wrap_text=False)
+    for r in range(b0, b0 + 9):
+        shv[f'A{r}'] = 9 - (r - b0)
+        shv.row_dimensions[r].height = 11 if r < b0 + 3 else 18
+        for col in SLOTS:
             shv[f'{col}{r}'].border = Border(left=Side(style='thin', color=P['wall']), right=Side(style='thin', color=P['wall']))
-    for d, col in enumerate(('C', 'R', 'AG')):
-        shv.merge_cells(f'{col}{b0}:{col}{b0 + 7}')
-        c = shv[f'{col}{b0}']
-        c.value = DECOR[s][d]
-        c.font = Font(name=BODY, size=30)
-        c.alignment = Alignment(horizontal='center', vertical='bottom')
-        c.fill = fill(P['wall'])
-    area = f'C{b0}:AG{b0 + 7}'
+    area = f'E{b0}:AS{b0 + 8}'
+    for ci, colr in enumerate(SPINE_DARK):          # headband on top of each book (first rule that matches wins)
+        cf(shv, area, f'AND(E${hp}<>"",E${hc}={ci},$A{b0}=E${hh})', colr)
     for ci, colr in enumerate(SPINES):
-        cf(shv, area, f'AND(C${hp}<>"",C${hc}={ci},$A{b0}<=C${hh})', colr)
-    plank = b0 + 8
-    for c in range(3, 34):
-        shv.cell(plank, c).fill = fill(P['wood'])
-        shv.cell(plank + 1, c).fill = fill(P['woodDark'])
-    shv.row_dimensions[plank].height = 9
-    shv.row_dimensions[plank + 1].height = 4
-    shv.row_dimensions[plank + 2].height = 10
+        cf(shv, area, f'AND(E${hp}<>"",E${hc}={ci},$A{b0}<=E${hh})', colr)
+    decor(s, b0, b0 + 8)
+    plank(b0 + 9)
+shv.freeze_panes = None
 
 # =================================================================================================
 # Gallery
@@ -1124,7 +1196,7 @@ PROMPTS = ['A book with a pink cover', 'A classic you always meant to read', 'A 
            'A reread of an old favorite', 'A book set somewhere you want to visit', 'A book from your TBR for over a year',
            'A book with a dragon, ghost or witch', 'A book published the year you were born', 'A book in one sitting',
            'A book that made you cry', 'Your pick: anything you like']
-chg = sheet('Challenge', P['brand'], [2.5, 5, 40, 32, 9.5, 14, 2.5], rows=34)
+chg = sheet('Challenge', P['brand'], [2.5, 5, 56, 46, 9.5, 16, 2.5], rows=34)
 title(chg, '="Reading Challenge "&' + SY, '24 prompts for the year. Pick a book for each one: it ticks itself when you finish it.')
 done = f'COUNTIF(F6:F29,"✓ Done")'
 put(chg, 'B4', f'={done}&" of 24 done   "&REPT("▰",ROUND({done}/24*24,0))&REPT("▱",24-ROUND({done}/24*24,0))', font(12, True, P['bar']), al=Alignment(vertical='center'), merge='F4')
@@ -1149,7 +1221,7 @@ cf(chg, 'F6:F29', 'F6="✓ Done"', P['mint'], P['mintInk'], True)
 # =================================================================================================
 # Calendar
 # =================================================================================================
-cal = sheet('Calendar', P['brand'], [2.5] + [17] * 7 + [2.5], rows=40)
+cal = sheet('Calendar', P['brand'], [2.5] + [21] * 7 + [2.5], rows=40)
 title(cal, 'Reading Calendar', 'The books you finish appear on their day, with starts, library returns and new releases.')
 put(cal, 'B4', 'Month', font(9.5, True, P['muted']), al=Alignment(horizontal='right', vertical='center'))
 put(cal, 'C4', MONTHS[(TODAY.month - 1) if TODAY else 9], font(12, True, P['brandInk']), P['rose'], CENTER, border=True)
@@ -1358,7 +1430,73 @@ for ws in wb.worksheets:
     ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, (1 if args.shots else 0)
     ws.print_options.horizontalCentered = True
     ws.page_margins.left = ws.page_margins.right = ws.page_margins.top = ws.page_margins.bottom = 0.3
-AREAS = {'Start Here': 'A1:D40', 'Setup': 'A1:M33', 'Library': f'A1:{LC["review"]}24', 'Dashboard': 'A1:R66', 'Shelves': 'B1:AH70',
+# ---- Fill the screen ----------------------------------------------------------------------------
+# Google Sheets ignores a file's zoom, so each visible tab is scaled up (column widths, row heights,
+# font sizes, charts) until it is about as wide as a laptop screen.
+from copy import copy
+
+from openpyxl.cell.cell import MergedCell
+from openpyxl.drawing.image import Image as XLImage
+
+TARGET_PX, KMAX, EMU = 1760, 1.45, 9525
+
+
+def col_px(ws, col):
+    return 7 * (ws.column_dimensions[col].width or 8.43) + 5
+
+
+def row_px(ws, r):
+    return (ws.row_dimensions[r].height or 15) * 4 / 3
+
+
+for i, n in enumerate(ORDER[:13]):
+    ws = wb[n]
+    ws.sheet_properties.tabColor = P['brand'] if i % 2 == 0 else P['plum']
+    last = 1
+    for row in ws.iter_rows():
+        for c in row:
+            if c.value is not None and not ws.column_dimensions[c.column_letter].hidden:
+                last = max(last, c.column)
+    for m in ws.merged_cells.ranges:
+        last = max(last, m.max_col)
+    px = sum(col_px(ws, L(c)) for c in range(1, last + 2) if not ws.column_dimensions[L(c)].hidden)
+    k = 1.15 if n == 'Library' else min(KMAX, max(1.0, TARGET_PX / px))
+    for c in range(1, ws.max_column + 2):
+        d = ws.column_dimensions[L(c)]
+        d.width = round((d.width or 8.43) * k, 2)
+    for r in range(1, ws.max_row + 1):
+        d = ws.row_dimensions[r]
+        d.height = round((d.height or 15) * k, 1)
+    for row in ws.iter_rows():
+        for c in row:
+            if not isinstance(c, MergedCell) and c.font is not None and c.font.sz:
+                f = copy(c.font)
+                f.sz = round(c.font.sz * k, 1)
+                c.font = f
+    for ch in ws._charts:
+        ch.anchor.ext.width = int(ch.anchor.ext.width * k)
+        ch.anchor.ext.height = int(ch.anchor.ext.height * k)
+
+# Shelf decorations: our own drawings, standing on the plank, centred in their slot
+for ws, col, r1, r2, name in DECOR_IMG:
+    bw = col_px(ws, col)
+    bh = sum(row_px(ws, r) for r in range(r1, r2 + 1))
+    h = bh * 0.92
+    w = h * 0.8
+    if w > bw * 0.94:
+        w = bw * 0.94
+        h = w / 0.8
+    off, rr = bh - h - 1, r1
+    while off > row_px(ws, rr) and rr < r2:
+        off -= row_px(ws, rr)
+        rr += 1
+    img = XLImage(os.path.join(HERE, 'decor', name + '.png'))
+    img.width, img.height = int(w), int(h)
+    img.anchor = OneCellAnchor(_from=AnchorMarker(col=CI(col) - 1, colOff=int((bw - w) / 2 * EMU), row=rr - 1, rowOff=int(off * EMU)),
+                               ext=XDRPositiveSize2D(int(w * EMU), int(h * EMU)))
+    ws.add_image(img)
+
+AREAS = {'Start Here': 'A1:D40', 'Setup': 'A1:M33', 'Library': f'A1:{LC["review"]}24', 'Dashboard': 'A1:R66', 'Shelves': 'B1:AV81',
          'Gallery': 'A1:R27', 'Book Page': 'A1:M33', 'Series': 'A1:M22', 'TBR & Wishlist': 'A1:R34', 'Reading Habit': 'A1:AL23',
          'Challenge': 'A1:G29', 'Calendar': 'A1:I30', 'Year in Books': 'A1:R40'}
 if args.shots:
