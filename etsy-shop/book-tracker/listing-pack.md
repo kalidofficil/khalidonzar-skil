@@ -64,9 +64,9 @@ In February, when gift searches drop, swap the 3 gift tags for: book reading tra
 ## Description (plain text for Etsy)
 
 ```
-Your books, on real shelves.
+Book Tracker Spreadsheet for Google Sheets and Excel: your books, on real shelves.
 
-This book tracker spreadsheet works in Google Sheets and Excel. You add a book once in the Library, and everything else fills in by itself: your bookshelves, a cover gallery, reading stats, a calendar and your year in books. It is a reading journal, reading log and digital bookshelf in one cozy file.
+Add a book once in the Library and everything else fills in by itself: your bookshelves, a cover gallery, reading stats, a TBR jar, a calendar and your year in books. It is a reading tracker, reading log and digital reading journal in one cozy file.
 
 I made it for readers who want to see their year in books without spending their evenings on admin.
 
@@ -114,11 +114,19 @@ START-HERE.pdf · Cozy-Library-Book-Tracker.xlsx · Cozy-Library-Book-Tracker-Bl
 
 The files are in the `buyer/` folder, and START-HERE.pdf is in this folder. The 4 Google Sheets /copy links are in `links.json`.
 
-## Listing settings
+## Listing settings (in Etsy's order)
 
-- About this listing: **I did** · **A finished product** · **Made to order: no** · Digital.
-- Category: Books, Movies & Music → Books → Planners & Journals (or Paper & Party Supplies → Paper → Calendars & Planners, if the first one is not offered).
+- Type: **Digital files**
+- Who made it: **I did** · What is it: **A finished product** · When was it made: **Made to order** is not right here, pick **2020 – 2026**
+- Category: type "planner" in the category box and pick **Paper & Party Supplies → Paper → Calendars & Planners**. If Etsy suggests a "Planners & Journals" category, that is fine too.
+- Attributes, if Etsy shows them: Occasion **Christmas** or Holiday **Christmas** (helps the gift searches now), Can be personalized **No**.
+- Renewal: **Automatic**
+- Price **$14.99** · Quantity **999** · SKU: leave empty
+- Personalization: **off**
+- Digital files: the 5 files below
+- Shop section: **Book Trackers** (create it)
 - Turn on the AI disclosure if Etsy asks ("made with the help of AI tools").
+- After publishing: Marketing → Sales and discounts → **40% off for 30 days** (shows $8.99).
 
 ## Photos and video
 
