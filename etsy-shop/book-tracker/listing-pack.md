@@ -113,16 +113,20 @@ The files are in the `buyer/` folder, and START-HERE.pdf is in this folder. The 
 
 ## Photos and video
 
-Upload the photos in this order. Photo 1 is the thumbnail in search.
+Upload the photos in this order (14 photos). Photo 1 is the thumbnail in search.
+Style: purple "luxe" (deep purple and lavender, Cormorant Garamond + script titles), based on what the top 20 listings for "book tracker spreadsheet" do well (big readable title, devices, tab-count badge, feature bar). Nothing copied.
 
-1. `01-cover.jpg`: all devices, the main promise
+1. `01-cover.jpg`: deep purple cover, "Cozy Library Book Tracker", 3 devices, 13 tabs badge
 2. `02-shelves.jpg`: the bookcase
 3. `04-gallery.jpg`: the cover gallery
-4. `03-dashboard.jpg`: stats and charts
-5. `10-inside.jpg`: all 12 tabs
-6. `06-tbr.jpg`: TBR jar and wishlist
-7. `05-book-series.jpg` · 8. `07-habit-challenge.jpg` · 9. `08-year.jpg`
-10. `09-night.jpg`: the Night theme
-11. `11-how.jpg`: how it works and what you download
+4. `13-features.jpg`: why readers love it (8 features)
+5. `03-dashboard.jpg`: stats and charts
+6. `10-inside.jpg`: all 12 tabs
+7. `06-tbr.jpg`: TBR jar and wishlist
+8. `12-library.jpg`: one row per book
+9. `05-book-series.jpg` · 10. `07-habit-challenge.jpg` · 11. `08-year.jpg`
+12. `09-night.jpg`: the Night theme
+13. `14-devices.jpg`: computer, tablet, phone
+14. `11-how.jpg`: how it works and what you download
 
 Video: `listing-videos/etsy-listing-video.mp4` (15 seconds, no sound, 1440 × 1080). A POV clip: a stylus on a tablet in a cozy bedroom, scrolling the shelves, tapping to the gallery, the TBR jar and the dashboard. Every screen is the real spreadsheet. Etsy shows the video in search, so add it. Rebuild it with `node make_listing_video.js`.

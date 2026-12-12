@@ -18,14 +18,38 @@ const { chromium } = require('playwright');
 
 process.env.SHOTS = path.join(__dirname, 'mockup-shots');
 const L = require('../product-3/listing-kit.js');
-const { C, S, R, page, crop, card, laptop, tablet, phone, logo, kick, stat, glow, arrow, note, badge, sparkle } = L;
+const { C, S, R, page, crop, card, laptop, tablet, phone, logo, kick, stat, glow, arrow, badge, sparkle } = L;
 const { D } = require('./make_decor.js');
 
 const W = 1500, H = 1125;
 const OUT = path.join(__dirname, 'listing-photos');
-const PL = '#6F4FA0', PLsoft = '#ECE4F8', PLink = '#5B3F96', ROSE = '#A3506B', ROSEink = '#7E3550', ROSEsoft = '#F8DCDC';
+const PL = '#6F4FA0', PLsoft = '#ECE4F8', PLink = '#4E2F86', ROSE = '#9A4FB5', ROSEink = '#6E3590', ROSEsoft = '#F1E3F8';
+const INK = '#2A1745', ORCHID = '#A35BC2', LILAC = '#C9B6E8', GOLDL = '#E9C77E';
 const NIGHT = '#1E1928';
 C.night2 = '#2A2337';   // card mat for night shots (the kit's default is green)
+
+// Purple luxe type: Cormorant Garamond (SIL OFL, fonts/) for headings and notes, the kit's Allura script for accents.
+const b64f = (f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(__dirname, 'fonts', f)).toString('base64')}) format('woff2')`;
+const LUXE = `<style>
+@font-face { font-family: Corm; font-weight: 500; src: ${b64f('cormorant-garamond-latin-500-normal.woff2')}; }
+@font-face { font-family: Corm; font-weight: 600; src: ${b64f('cormorant-garamond-latin-600-normal.woff2')}; }
+@font-face { font-family: Corm; font-weight: 700; src: ${b64f('cormorant-garamond-latin-700-normal.woff2')}; }
+@font-face { font-family: Corm; font-weight: 500; font-style: italic; src: ${b64f('cormorant-garamond-latin-500-italic.woff2')}; }
+@font-face { font-family: Corm; font-weight: 600; font-style: italic; src: ${b64f('cormorant-garamond-latin-600-italic.woff2')}; }
+h1, h2, h3 { font-family: Corm, Georgia, serif; font-weight: 600; letter-spacing: -.4px; line-height: .98; color: ${INK}; }
+h1 em, h2 em, h3 em { font-family: Script, cursive; font-style: normal; font-weight: 400; letter-spacing: 0; font-size: 1.28em; line-height: .7; padding: 0 .05em 0 .02em; }
+.hand { font-family: Corm, serif; font-style: italic; font-weight: 600; line-height: 1.08; }
+.lead { color: #5A4870; font-size: 25px; }
+.logo { font-family: Corm, serif; font-weight: 700; font-size: 31px; color: ${INK}; }
+.logo em { color: ${PL}; font-style: italic; }
+.badge { background: radial-gradient(circle at 30% 25%, #A68AE0, ${PL} 55%, #43286F); box-shadow: 0 22px 40px -12px rgba(67,40,111,.6); }
+.badge strong { font-family: Corm, serif; font-weight: 700; font-size: 50px; }
+.kicker { color: ${PLink}; border-color: #E6DAF5; }
+.kicker i { background: ${PL}; box-shadow: 0 0 0 5px ${PLsoft}; }
+body { color: ${INK}; }
+</style>`;
+const pageL = (body) => page(W, H, body).replace('</head>', LUXE + '</head>');
+const note = (x, y, w, txt, o = {}) => L.note(x, y, w, txt, { ...o, size: (o.size || 38) * 1.14 });
 
 // Fraction of a shot -> shot px (shots can be rendered at any DPI).
 const F = (k, fx, fy, fw, fh) => R(S[k].w * fx, S[k].h * fy, S[k].w * fw, S[k].h * fh);
@@ -57,17 +81,17 @@ const pills = (y, items, w = W) => `<div class="abs" style="left:0;width:${w}px;
   items.map(([i, t, k]) => chipP(i, t, k ? PL : ROSEink, k ? PLsoft : ROSEsoft)).join('') + '</div>';
 const head = (x, y, w, kicker, t, lead, size = 68, align = 'left', dk = false) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;z-index:5;text-align:${align}">
   ${kicker ? `<div style="margin-bottom:20px">${kick(kicker)}</div>` : ''}
-  <h2 style="font-size:${size}px;${dk ? 'color:#fff' : ''}">${t.replace(/<em>/g, `<em style="color:${dk ? '#F2A7BC' : ROSE}">`).replace(/<i>/g, `<em style="color:${dk ? '#B9A6EE' : PL}">`).replace(/<\/i>/g, '</em>')}</h2>
+  <h2 style="font-size:${size * 1.12}px;${dk ? 'color:#fff' : ''}">${t.replace(/<em>/g, `<em style="color:${dk ? '#D9C4FF' : PL}">`).replace(/<i>/g, `<em style="font-family:Corm,serif;font-style:italic;font-size:1em;line-height:inherit;padding:0;color:${dk ? '#F2A7BC' : ORCHID}">`).replace(/<\/i>/g, '</em>')}</h2>
   ${lead ? `<p class="lead" style="margin-top:16px;${dk ? 'color:#C9BCD6' : ''}">${lead}</p>` : ''}</div>`;
 
 // Soft pink + lavender background.
 const soft = (k = 0) => {
-  const B = [[['#F8DCDC', -200, -240, 780], ['#E9DEF8', 1060, 620, 760], ['#FBF0D6', 1000, -300, 520]],
-    [['#E9DEF8', -240, -260, 760], ['#F8DCDC', 1040, 680, 760], ['#FCE6DC', 600, 940, 520]],
-    [['#FBE3E8', 1000, -260, 760], ['#E9DEF8', -260, 700, 760], ['#FBF0D6', 420, 980, 460]]][k % 3];
-  return `<div class="abs" style="inset:0;z-index:0;background:#FBF4F2"></div>` +
+  const B = [[['#DCCBF5', -200, -240, 780], ['#E7DAF8', 1060, 620, 760], ['#F6E6F3', 1000, -300, 520]],
+    [['#E2D3F7', -240, -260, 760], ['#D9C6F3', 1040, 680, 760], ['#F4E4F2', 600, 940, 520]],
+    [['#E9DCF9', 1000, -260, 760], ['#D6C2F2', -260, 700, 760], ['#F7EAF2', 420, 980, 460]]][k % 3];
+  return `<div class="abs" style="inset:0;z-index:0;background:linear-gradient(160deg,#F8F3FD,#F3ECFB 60%,#F7F0F8)"></div>` +
     B.map(([c, x, y, s]) => `<i class="abs" style="z-index:0;background:${c};left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;filter:blur(70px);opacity:.95"></i>`).join('') +
-    `<div class="abs" style="inset:0;z-index:0;background-image:radial-gradient(rgba(111,79,160,.10) 1.4px, transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,0) 65%)"></div>`;
+    `<div class="abs" style="inset:0;z-index:0;background-image:radial-gradient(rgba(111,79,160,.13) 1.4px, transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.8),rgba(0,0,0,0) 65%)"></div>`;
 };
 const nightBg = () => `<div class="abs" style="inset:0;z-index:0;background:
     radial-gradient(900px 700px at 6% 0%, rgba(111,79,160,.55), transparent 60%),
@@ -141,23 +165,35 @@ const phoneStack = (k, rs, tab) => (sw, sh) => {
 // ---- The photos ----------------------------------------------------------------------
 const PHOTOS = [
   ['01-cover', () => {
-    const deskY = 800;
+    // Deep purple "luxe" cover: the thumbnail people see in search.
     const shv = R(0, 225, S['b-shelves'].w, 1700);
-    const lt = laptop(360, 380, 800, (sw, sh) => win('b-shelves', R(shv.x, shv.y, shv.w, 0), sw, sh, 'Shelves'), { z: 3 });
-    const tb = tablet(30, 520, 390, (sw, sh) => crop('b-gallery', F('b-gallery', 0, 0.05, 1, 0.6), 0, 0, sw).html, { z: 2, rot: -4 });
-    const ph = phone(1150, 440, 240, phoneStack('b-dashboard', [F('b-dashboard', 0, 0.03, 1, 0.1), F('b-dashboard', 0, 0.665, 1, 0.115), F('b-dashboard', 0, 0.255, 0.54, 0.16)], 'Dashboard'), { z: 5, rot: 4 });
-    return room(deskY) +
-      wallShelf(40, 250, 300, 9, 1, [['plant', 255, 100]]) + wallShelf(1170, 250, 300, 8, 3, [['candle', 40, 80], ['cat', 245, 96]]) +
-      `<div class="abs" style="left:0;right:0;top:34px;text-align:center;z-index:5"><span style="display:inline-flex;align-items:center;gap:14px;font-size:16px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:${PLink}">
-        <i style="width:60px;height:1.5px;background:${PLink};opacity:.45"></i>Book Tracker · Reading Journal · Digital Bookshelf<i style="width:60px;height:1.5px;background:${PLink};opacity:.45"></i></span></div>
-      <h1 class="abs" style="left:0;right:0;top:76px;text-align:center;font-size:98px;z-index:5;letter-spacing:-3px;line-height:1">The <em style="color:${ROSE}">Cozy Library</em> <em style="color:${PL}">Book Tracker</em></h1>
-      <div class="abs" style="left:0;right:0;top:198px;text-align:center;z-index:5;font-size:29px;font-weight:600;color:${C.muted}">Type each book <b style="color:${C.ink}">once</b>. Your shelves, covers and stats fill in by themselves.</div>
-      <div class="abs" style="left:0;right:0;top:256px;display:flex;justify-content:center;gap:12px;z-index:6">
-        <span class="chip" style="background:${C.ink};color:#fff;font-size:18px;padding:10px 18px">${ic('sheet', 18, '#fff', 2.2)}Google Sheets + Excel</span>
-        <span class="chip" style="background:#fff;border:1.5px solid #EADFEA;font-size:18px;padding:10px 18px">${ic('shelf', 18, PL, 2.2)}12 tabs · digital bookshelf</span></div>` +
-      contact(220, 905, 1030, 60, 0.36) + lt.html + tb.html + contact(1110, 1000, 330, 40, 0.4) + ph.html +
-      deco('mug', 1430, 1010, 120, 6) + deco('stack', 110, 1095, 150, 6) +
-      pills(1050, [['shelf', 'Auto bookshelves', 0], ['grid', 'Cover gallery', 1], ['chart', 'Reading stats', 0], ['moon', 'Blush + Night themes', 1]]);
+    const lt = laptop(345, 445, 810, (sw, sh) => win('b-shelves', R(shv.x, shv.y, shv.w, 0), sw, sh, 'Shelves'), { z: 4 });
+    const tb = tablet(28, 600, 380, (sw, sh) => crop('b-gallery', F('b-gallery', 0, 0.05, 1, 0.6), 0, 0, sw).html, { z: 3, rot: -5 });
+    const ph = phone(1135, 520, 235, phoneStack('b-dashboard', [F('b-dashboard', 0, 0.03, 1, 0.1), F('b-dashboard', 0, 0.665, 1, 0.115), F('b-dashboard', 0, 0.255, 0.54, 0.16)], 'Dashboard'), { z: 5, rot: 5 });
+    const star = (x, y, r, o) => `<i class="abs" style="left:${x}px;top:${y}px;width:${r}px;height:${r}px;border-radius:50%;background:#fff;opacity:${o};box-shadow:0 0 ${r * 3}px rgba(255,255,255,.8);z-index:1"></i>`;
+    let stars = '';
+    for (let n = 0; n < 46; n++) { const a = (n * 97) % 1500, b = (n * 53 + (n % 7) * 61) % 430; stars += star(a, b, 1.5 + (n % 3), 0.25 + (n % 4) * 0.15); }
+    const feat = ['Google Sheets + Excel', 'Covers from ISBN', 'Blush + Night themes', 'Instant download'];
+    return `<div class="abs" style="inset:0;z-index:0;background:
+        radial-gradient(900px 520px at 50% 78%, rgba(160,120,230,.55), transparent 70%),
+        radial-gradient(700px 500px at 8% 0%, rgba(242,167,188,.28), transparent 70%),
+        radial-gradient(800px 600px at 100% 10%, rgba(120,80,200,.45), transparent 70%),
+        linear-gradient(180deg,#1C1030 0%,#2C1A4E 45%,#3B2468 100%)"></div>` + stars +
+      `<div class="abs" style="left:260px;top:880px;width:980px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(201,182,232,.55),rgba(201,182,232,0));filter:blur(10px);z-index:1"></div>
+      <div class="abs" style="left:0;right:0;top:40px;text-align:center;z-index:6"><span style="display:inline-flex;align-items:center;gap:16px;font-size:15px;font-weight:700;letter-spacing:6px;text-transform:uppercase;color:${LILAC}">
+        <i style="width:70px;height:1px;background:linear-gradient(90deg,transparent,${GOLDL})"></i>Book Tracker · Reading Journal · Digital Bookshelf<i style="width:70px;height:1px;background:linear-gradient(90deg,${GOLDL},transparent)"></i></span></div>
+      <div class="abs" style="left:0;right:0;top:56px;text-align:center;z-index:6;font-family:Script,cursive;font-size:168px;line-height:1.05;
+        background:linear-gradient(100deg,#F6D9FF 10%,#D9C4FF 45%,#F6B8CB 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(190,150,255,.45))">Cozy Library</div>
+      <div class="abs" style="left:0;right:0;top:236px;text-align:center;z-index:6;font-family:Corm,serif;font-weight:600;font-size:66px;letter-spacing:22px;color:#fff;padding-left:22px;text-shadow:0 4px 30px rgba(20,8,40,.6)">BOOK TRACKER</div>
+      <div class="abs" style="left:0;right:0;top:326px;text-align:center;z-index:6;font-family:Corm,serif;font-style:italic;font-weight:500;font-size:33px;color:#E6DAF7">Type each book once. Your shelves, covers and stats fill in by themselves.</div>
+      <div class="badge" style="left:1185px;top:330px;width:150px;height:150px;z-index:8;transform:rotate(8deg);background:radial-gradient(circle at 30% 25%,#F6E3B0,${GOLDL} 55%,#B98B3A);color:#3B2468">
+        <div><small style="color:#3B2468">Includes</small><strong style="color:#3B2468">13</strong><small style="color:#3B2468">tabs</small></div></div>` +
+      tb.html + lt.html + ph.html +
+      deco('candle', 1430, 1030, 110, 6) + deco('stack', 90, 1060, 130, 6) +
+      sparkle(270, 300, 30, GOLDL) + sparkle(1250, 140, 24, '#F6B8CB') + sparkle(1080, 470, 18, '#D9C4FF') + sparkle(410, 520, 20, GOLDL) +
+      `<div class="abs" style="left:0;right:0;top:1052px;display:flex;justify-content:center;z-index:9">
+        <div style="display:flex;align-items:center;gap:22px;padding:14px 34px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:19px;font-weight:600;color:#fff;letter-spacing:.3px">
+          ${feat.map((t) => `<span>${t}</span>`).join(`<i style="color:${GOLDL};font-style:normal">✦</i>`)}</div></div>`;
   }],
 
   ['02-shelves', () => {
@@ -295,6 +331,50 @@ const PHOTOS = [
         <div style="font-size:17px;color:${PLink};line-height:1.45;margin-top:4px">Google Sheets (free Google account) or Excel. Covers show in Google Sheets and Excel for Microsoft 365.</div></div>` +
       pills(1000, [['download', 'Instant download', 0], ['lock', 'Your data stays yours', 1], ['heart', 'Made for book lovers', 0], ['star', 'No subscription', 1]]) +
       wallShelf(900, 800, 520, 14, 5, [['teddy', 430, 100]]);
+  }],
+  ['12-library', () => {
+    const r = R(0, 150, 2620, 1750);
+    const cd = card('b-library', r, 420, 230, 1040, { z: 4, pad: 8, label: 'Library tab', labelBg: PL });
+    const rate = cd.map(R(1950, 190, 330, 1690)), auto = cd.map(R(2330, 190, 280, 1690));
+    return soft(1) + logo() +
+      head(80, 210, 320, '', 'One row per book. <em>That\'s it.</em>', '', 60) +
+      cd.html + glow(rate, PL, 4, 10) + glow(auto, GOLDL, 4, 10) +
+      note(70, 560, 330, 'half stars and spice peppers, drawn for you', { rot: -3, size: 33, col: PLink }) +
+      note(70, 800, 330, 'grey columns fill themselves: progress, days to read, status', { rot: -3, size: 33, col: ROSEink }) +
+      pills(1035, [['barcode', 'Add the ISBN for the cover', 1], ['book', 'Physical, ebook, Kindle, audio', 0], ['heart', 'Favorites + quotes', 1]]);
+  }],
+
+  ['13-features', () => {
+    const F8 = [['shelf', 'Real bookshelves', 'Covers face out, spines colored by genre'], ['barcode', 'Covers from the ISBN', 'Type it once, the cover appears'],
+      ['grid', 'Cover gallery', 'Filter and sort your books 6 ways'], ['jar', 'TBR jar', 'Can\'t choose? It picks your next read'],
+      ['series', 'Series tracker', 'What is next in every series'], ['flame', 'Reading habit', 'Pages per day, streaks, color map'],
+      ['trophy', '24-prompt challenge', 'Ticks itself when you finish'], ['star', 'Year in Books', 'Your reading year, wrapped']];
+    const tiles = F8.map(([i, t, d]) => `<div style="min-height:292px;padding:30px 26px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)">
+        <span style="display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,#A68AE0,#6F4FA0);box-shadow:0 10px 24px -8px rgba(166,138,224,.7)">${ic(i, 28, '#fff', 2)}</span>
+        <div style="margin-top:22px;font-family:Corm,serif;font-weight:700;font-size:34px;color:#fff;line-height:1.05">${t}</div>
+        <div style="margin-top:10px;font-size:20px;line-height:1.42;color:#D8CCEB">${d}</div></div>`).join('');
+    return `<div class="abs" style="inset:0;z-index:0;background:radial-gradient(900px 600px at 50% 0%, rgba(160,120,230,.45), transparent 70%),radial-gradient(700px 500px at 100% 100%, rgba(242,167,188,.18), transparent 70%),linear-gradient(180deg,#1C1030,#2C1A4E 60%,#352058)"></div>` +
+      logo(80, 62, true) +
+      `<h2 class="abs" style="left:0;right:0;top:120px;text-align:center;font-size:84px;color:#fff;z-index:5">Why readers <em style="color:#F6B8CB">love</em> it</h2>
+      <div class="abs" style="left:0;right:0;top:250px;text-align:center;z-index:5;font-family:Corm,serif;font-style:italic;font-size:31px;color:#E6DAF7">Everything a book lover tracks, in one calm file.</div>
+      <div class="abs" style="left:90px;right:90px;top:352px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px;z-index:5">${tiles}</div>
+      <div class="abs" style="left:0;right:0;top:1000px;text-align:center;z-index:5;font-size:19px;font-weight:700;letter-spacing:4px;color:${GOLDL}">GOOGLE SHEETS + EXCEL ✦ BLUSH + NIGHT THEMES ✦ INSTANT DOWNLOAD</div>` +
+      sparkle(200, 160, 26, GOLDL) + sparkle(1290, 200, 22, '#F6B8CB');
+  }],
+
+  ['14-devices', () => {
+    const deskY = 760;
+    const lt = laptop(420, 360, 700, (sw, sh) => win('b-gallery', F('b-gallery', 0, 0.04, 1, 0), sw, sh, 'Gallery'), { z: 3 });
+    const tb = tablet(70, 560, 400, (sw, sh) => win('b-shelves', R(0, 225, S['b-shelves'].w, 0), sw, sh, 'Shelves'), { z: 4, rot: -3 });
+    const ph = phone(1130, 440, 245, phoneStack('b-gallery', [F('b-gallery', 0, 0.075, 0.5, 0.21), F('b-gallery', 0.5, 0.075, 0.5, 0.21), F('b-gallery', 0, 0.29, 0.5, 0.21)], 'Gallery'), { z: 5, rot: 4 });
+    const cap = (x, y, t) => `<div class="abs" style="left:${x}px;top:${y}px;z-index:7;font-family:Corm,serif;font-style:italic;font-weight:600;font-size:30px;color:${PLink}">${t}</div>`;
+    return room(deskY) + logo() +
+      `<h2 class="abs" style="left:0;right:0;top:120px;text-align:center;font-size:80px;z-index:5">Read it <em style="color:${PL}">anywhere</em>.</h2>
+      <div class="abs" style="left:0;right:0;top:232px;text-align:center;z-index:5;font-size:23px;color:#5A4870">Computer, tablet or phone: one file, always in sync in Google Sheets.</div>` +
+      contact(400, deskY + 120, 760, 50, 0.34) + lt.html + contact(60, deskY + 150, 420, 40, 0.3) + tb.html + contact(1110, deskY + 200, 300, 40, 0.34) + ph.html +
+      cap(220, 905, 'tablet') + cap(715, 925, 'computer') + cap(1215, 990, 'phone') +
+      deco('plant', 1445, 770, 120, 2) + deco('mug', 640, 1080, 110, 6) +
+      pills(1030, [['sheet', 'Free Google Sheets app', 1], ['download', 'Or open it in Excel', 0], ['lock', 'No account to make with us', 1]]);
   }]
 ];
 
@@ -306,7 +386,7 @@ const PHOTOS = [
   const tmp = path.join(__dirname, 'mockup-shots', '_photo.html');
   for (const [name, fn] of PHOTOS) {
     if (only.length && !only.some((o) => name.startsWith(o))) continue;
-    fs.writeFileSync(tmp, page(W, H, fn()));
+    fs.writeFileSync(tmp, pageL(fn()));
     await pg.goto('file://' + tmp);
     await pg.evaluate(() => document.fonts.ready);
     await pg.waitForTimeout(150);
