@@ -103,7 +103,8 @@ const PINS = [
       leaf(860, 1250, 110, 18, 0.5) + cta('Savings goals tracker inside');
   }],
 
-  // Wed · value: $1,000 savings challenge (printable look) -> Set-It-Once
+  // Wed · value: $1,000 savings challenge, the "viral" version: huge number readable as a
+  // thumbnail, a save cue, a half-coloured grid (shows how it works + feels satisfying), progress bar.
   ['05-1000-savings-challenge', () => {
     const amounts = [];
     [[10, 10], [20, 10], [25, 10], [45, 10]].forEach(([v, n]) => { for (let i = 0; i < n; i++) amounts.push(v); });
@@ -111,13 +112,23 @@ const PINS = [
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     for (let i = amounts.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [amounts[i], amounts[j]] = [amounts[j], amounts[i]]; }
     const col = { 10: TINT[3], 20: TINT[2], 25: TINT[1], 45: TINT[0] };
-    return light(0) + brand() + h1(108, '<em>$1,000</em><br>savings challenge', 92) + script(318, 'for 2027', 92) +
-      sub(420, 'Color a box each time you save. 40 boxes = $1,000.', 26) +
-      box(70, 490, 860, null, `<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px">${amounts.map((a) =>
-        `<div style="height:76px;border-radius:18px;border:3px solid ${col[a][1]}55;background:${col[a][0]}55;display:grid;place-items:center;font-family:Fraunces,serif;font-size:32px;color:${col[a][1]}">$${a}</div>`).join('')}</div>`, { pad: 28 }) +
-      `<div class="abs" style="left:70px;right:70px;top:1262px;display:flex;justify-content:center;gap:26px;font-size:21px;color:${C.muted};z-index:9">
-        <span>Saved: <b style="color:${C.ink}">$______</b></span><span>Started: <b style="color:${C.ink}">____ / ____</b></span></div>` +
-      sparkle(870, 330, 34) + sparkle(110, 300, 22) + cta('Save the pin · track goals in the budget');
+    const fill = { 10: '#5E9CBF', 20: '#8C76C4', 25: '#D9A54A', 45: '#C8718C' }; // softer brand tints for coloured boxes
+    const done = new Set([0, 3, 6, 8, 11, 13, 17, 20, 22, 27, 31]); // boxes already coloured in the example
+    const saved = amounts.reduce((t, a, i) => t + (done.has(i) ? a : 0), 0), pct = Math.round(saved / 10);
+    const cell = (a, i) => done.has(i)
+      ? `<div style="height:62px;border-radius:16px;background:${fill[a]};display:flex;align-items:center;justify-content:center;gap:6px;font-family:Fraunces,serif;font-size:29px;color:#fff;box-shadow:0 8px 16px -8px ${fill[a]}">${icon('check', 22, '#fff', 3)}$${a}</div>`
+      : `<div style="height:62px;border-radius:16px;border:3px dashed ${col[a][1]}66;background:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-size:29px;color:${col[a][1]}">$${a}</div>`;
+    return blush() + brand(44) +
+      `<div class="abs" style="left:0;right:0;top:96px;text-align:center;z-index:9"><span style="display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#fff;background:${C.ink};padding:10px 20px;border-radius:99px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>Save this for January</span></div>` +
+      `<div class="abs" style="left:0;right:0;top:146px;text-align:center;font-family:Fraunces,serif;font-weight:600;font-style:italic;font-size:210px;line-height:1;letter-spacing:-6px;color:${C.sage};z-index:8;text-shadow:0 18px 40px rgba(126,53,80,.18)">$1,000</div>` +
+      h1(360, 'Savings Challenge', 88) +
+      script(448, 'in 2027', 88, -4) +
+      box(60, 560, 880, null, `<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px">${amounts.map(cell).join('')}</div>`, { pad: 26 }) +
+      `<div class="hand" style="left:650px;top:500px;width:330px;font-size:34px;transform:rotate(4deg);z-index:12">color one every payday!</div>` +
+      box(60, 1222, 880, null, `<div style="display:flex;justify-content:space-between;align-items:baseline;font-size:22px"><b>Saved so far: <span style="color:${C.mintInk}">${money(saved)}</span></b><span style="color:${C.muted}">${pct}% there · 40 boxes = $1,000</span></div>
+        <div style="height:18px;border-radius:9px;background:${C.line};margin-top:12px;overflow:hidden"><i style="display:block;height:100%;width:${pct}%;border-radius:9px;background:linear-gradient(90deg,${C.sage},#D27A95)"></i></div>`, { pad: 22 }) +
+      sparkle(890, 190, 34) + sparkle(90, 240, 24) + cta('Track your savings in the 2027 budget', 1394);
   }],
 
   // Wed · product: 13 charts

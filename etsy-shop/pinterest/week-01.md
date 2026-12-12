@@ -4,6 +4,19 @@ Pictures: `week-01/01-...jpg` to `14-...jpg` (2000 x 3000, 2:3). Made by `make_w
 2 pins a day. Schedule them all at once with **Publish at a later date** when you create each pin.
 Best time: evenings in the US (8–11 pm New York time).
 
+## Viral checklist (check every pin before posting)
+
+1. **Readable as a thumbnail:** the headline still reads when the pin is 236 px wide (phone feed). 3–6 big words.
+2. **One specific promise or number:** "$1,000", "12 subscriptions", "4 steps". Not "budget tips".
+3. **Worth saving:** a checklist, a challenge, a how-to or a real example people come back to. Saves are the strongest signal.
+4. **A save cue:** "Save this for January", "Save for later".
+5. **Search words on the image:** the same keyword as the title (Pinterest reads the text in the picture).
+6. **Seasonal timing:** post 4–6 weeks before people need it (January content in December).
+7. **Shows the result:** a half-filled tracker, real numbers, a real screenshot. Not an empty template.
+8. **Title + description + alt text + board** all use the main keyword. Pin it first to the most relevant board.
+9. **The link matches the promise:** a savings pin goes to the listing with savings goals.
+10. **Fresh image every time.** Same topic again later = new design, not a repin.
+
 ## Links
 
 | Name | Link |
@@ -31,11 +44,11 @@ You already have the first 3. Add each board description, because Pinterest read
 
 ### Mon Dec 14
 
-**01-subscriptions-to-check.jpg**
-- Board: Bill and Subscription Tracker · Link: **P3**
-- Title: 12 Subscriptions to Check Before January (Subscription Tracker Checklist)
-- Description: Streaming, music, cloud storage, apps, gym, delivery passes and free trials that turned paid. Go down the list, then cancel, pause or keep each one. Three forgotten $11.99 apps cost about $431 a year. Track every subscription, bill and payday in one budget spreadsheet for Google Sheets and Excel.
-- Alt text: A checklist of 12 subscriptions to check, such as streaming TV, music, cloud storage and free trials.
+**05-1000-savings-challenge.jpg** ⭐ post this one first
+- Board: Saving Money Tips · Link: **P3**
+- Title: $1,000 Savings Challenge 2027: Color a Box Every Payday
+- Description: Save this pin for January! 40 boxes of $10, $20, $25 and $45 add up to $1,000. Color one box every payday and watch it fill up. An easy money saving challenge for beginners, couples and busy brains. Want it to add up by itself? Track savings goals and sinking funds in a 2027 budget spreadsheet for Google Sheets and Excel.
+- Alt text: A $1,000 savings challenge chart with 40 boxes, 11 already colored in, and a progress bar showing $280 saved.
 
 **02-set-it-once-budget.jpg**
 - Board: Budget Spreadsheet Ideas · Link: **P3**
@@ -59,11 +72,11 @@ You already have the first 3. Add each board description, because Pinterest read
 
 ### Wed Dec 16
 
-**05-1000-savings-challenge.jpg**
-- Board: Saving Money Tips · Link: **P3**
-- Title: $1,000 Savings Challenge for 2027: 40 Boxes to Color In
-- Description: Save the pin and color a box every time you save. 40 boxes of $10, $20, $25 and $45 add up to $1,000. A simple money saving challenge for the new year. Want it to add up for you? Track savings goals and sinking funds in a 2027 budget spreadsheet.
-- Alt text: A savings challenge chart with 40 boxes of $10, $20, $25 and $45 that add up to $1,000.
+**01-subscriptions-to-check.jpg**
+- Board: Bill and Subscription Tracker · Link: **P3**
+- Title: 12 Subscriptions to Check Before January (Subscription Tracker Checklist)
+- Description: Streaming, music, cloud storage, apps, gym, delivery passes and free trials that turned paid. Go down the list, then cancel, pause or keep each one. Three forgotten $11.99 apps cost about $431 a year. Track every subscription, bill and payday in one budget spreadsheet for Google Sheets and Excel.
+- Alt text: A checklist of 12 subscriptions to check, such as streaming TV, music, cloud storage and free trials.
 
 **06-charts-draw-themselves.jpg**
 - Board: Budget Spreadsheet Ideas · Link: **P3**
