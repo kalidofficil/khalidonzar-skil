@@ -5,6 +5,10 @@
   "description": "ADHD Budget Planner App: safe to spend until payday, paycheck budget, bill tracker, debt payoff and savings. Offline, private, no account.",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "build": "node build.js"
-  }
+    "build": "node build.js",
+    "e2e": "node tests/e2e.js",
+    "contrast": "node scripts/contrast.js",
+    "editions": "node build.js && node tests/editions.js"
+  },
+  "version": "2.0.0"
 }

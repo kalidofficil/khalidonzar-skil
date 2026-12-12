@@ -1,5 +1,5 @@
 // App entry: storage, theme, router, one delegated event handler for every screen.
-import { EDITION, APP_NAME, ANGLE } from './config.js';
+import { EDITION, APP_NAME, ANGLE, LINKS, VERSION } from './config.js';
 import { openStorage } from './core/db.js';
 import { S, loadState, replaceState, setKV, emptyState } from './core/store.js';
 import { sampleState } from './core/sample.js';
@@ -77,7 +77,7 @@ export const refresh = () => render({ keepScroll: true });
 
 function renderBanner() {
   const root = document.getElementById('banner-root');
-  if (DEMO && !SHOTS) root.innerHTML = `<div class="demo-banner">${icon('info', { size: 16 })} Demo · changes are not saved</div>`;
+  if (DEMO && !SHOTS) root.innerHTML = `<div class="demo-banner">${icon('info', { size: 16 })} Demo · changes are not saved${LINKS.full ? ` · <a href="${LINKS.full}" target="_blank" rel="noopener">Get the app</a>` : ''}</div>`;
 }
 
 // ---------- events: one handler for the whole app ----------
@@ -125,7 +125,7 @@ async function boot() {
   const db = await openStorage(DEMO ? 'memory' : (q.get('storage') || undefined));
   await loadState(db);
   if (DEMO || SHOTS || q.has('sample')) {
-    const st = sampleState(today(), { theme: q.get('theme') || ANGLE.theme || 'sage', mode: q.get('mode') || 'light' });
+    const st = sampleState(today(), { theme: q.get('theme') || ANGLE.theme || 'sage', mode: q.get('mode') || ANGLE.mode || 'light' });
     await replaceState(st);
   } else if (!S.state.meta.installedAt) {
     const st = emptyState();
@@ -142,7 +142,8 @@ async function boot() {
   else if (!location.hash && ANGLE.start && S.state.meta.onboarded) location.replace('#/' + ANGLE.start);
   render({ keepScroll: false });
   document.documentElement.dataset.ready = '1';
-  if ('serviceWorker' in navigator && location.protocol === 'https:' && !DEMO) navigator.serviceWorker.register('sw.js').catch(() => {});
+  const secure = location.protocol === 'https:' || location.hostname === 'localhost';
+  if ('serviceWorker' in navigator && secure && VERSION !== 'dev' && !DEMO && !SHOTS) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
 boot().catch((err) => {

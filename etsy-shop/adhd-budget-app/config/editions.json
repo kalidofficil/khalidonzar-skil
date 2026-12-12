@@ -10,5 +10,11 @@
     "full": { "label": "Full", "storage": "auto" },
     "lite": { "label": "Lite", "storage": "auto" },
     "demo": { "label": "Demo", "storage": "memory" }
+  },
+  "angles": {
+    "pastel": { "theme": "lavender", "mode": "light" },
+    "neutral": { "theme": "sage", "mode": "light" },
+    "dark": { "theme": "midnight", "mode": "dark" },
+    "debt": { "theme": "peach", "mode": "light", "start": "goals/debt" }
   }
 }
