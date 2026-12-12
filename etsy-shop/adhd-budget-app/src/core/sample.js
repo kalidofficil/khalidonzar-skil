@@ -35,7 +35,7 @@ export function sampleState(day, settings = {}) {
   ];
 
   st.categories = [
-    { id: 'groceries', name: 'Groceries', emoji: '🛒', budget: 18000, per: 'period', rollover: true, order: 0, createdAt: d(-75) },
+    { id: 'groceries', name: 'Groceries', emoji: '🛒', budget: 18000, per: 'period', rollover: false, order: 0, createdAt: d(-75) },
     { id: 'eating-out', name: 'Eating out', emoji: '🍜', budget: 6000, per: 'period', rollover: false, order: 1, createdAt: d(-75) },
     { id: 'coffee', name: 'Coffee', emoji: '☕', budget: 2500, per: 'period', rollover: false, order: 2, createdAt: d(-75) },
     { id: 'transport', name: 'Transport', emoji: '⛽', budget: 7000, per: 'period', rollover: false, order: 3, createdAt: d(-75) },

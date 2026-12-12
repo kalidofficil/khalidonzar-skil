@@ -81,3 +81,18 @@ export function seg(name, options, value) {
 }
 
 export function emojiOf(text, fallback = '✨') { return esc(text || fallback); }
+
+/** Sub-navigation chips inside a tab (e.g. Paychecks · Bills · Subscriptions). */
+export const subnav = (items, active) => `<nav class="tabs" aria-label="Section">${items.map(([to, label]) => `<a class="chip${to === active ? ' is-on' : ''}" href="#/${to}" ${to === active ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
+
+export const EMOJIS = ['🏠', '📱', '🛜', '💡', '💧', '🔥', '🚗', '🚙', '⛽', '🛡️', '🏥', '💊', '🎬', '🎧', '🎮', '📺', '🏋️', '☁️', '🧘', '📚', '🧸', '🐶', '🐱', '💳', '🎓', '🧾', '🛒', '🍜', '☕', '🎈', '🛍️', '✨', '🌴', '🎄', '🎁', '🛟', '🌱', '💍', '🏖️', '🚲'];
+export const emojiPicker = (name, value) => `<div class="emoji-pick" role="radiogroup" aria-label="Icon">${EMOJIS.map((e) => `<label><input type="radio" name="${name}" value="${e}" ${e === value ? 'checked' : ''}><span>${e}</span></label>`).join('')}</div>`;
+export const toggleRow = (name, label, sub, checked) => `<label class="spread toggle-row"><span><b>${esc(label)}</b>${sub ? `<br><span class="small muted">${esc(sub)}</span>` : ''}</span><span class="toggle"><input type="checkbox" name="${name}" ${checked ? 'checked' : ''}><span></span></span></label>`;
+export const moneyField = (name, label, cents, hint = '', opts = '') => {
+  const v = cents != null && cents !== '' ? (cents / 100).toFixed(2) : '';
+  return `<label class="field"><span class="label">${esc(label)}</span><div class="money-input"><span>${esc(currencyLabel())}</span><input class="input" name="${name}" inputmode="decimal" autocomplete="off" placeholder="0.00" value="${v}" ${opts}></div>${hint ? `<span class="hint">${esc(hint)}</span>` : ''}</label>`;
+};
+function currencyLabel() {
+  const st = S.state && S.state.settings;
+  try { return new Intl.NumberFormat((st && st.locale) || 'en-US', { style: 'currency', currency: (st && st.currency) || 'USD' }).formatToParts(0).find((p) => p.type === 'currency').value; } catch { return '$'; }
+}

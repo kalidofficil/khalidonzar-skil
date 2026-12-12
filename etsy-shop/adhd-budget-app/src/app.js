@@ -133,6 +133,7 @@ async function boot() {
     st.settings = { ...st.settings, ...S.state.settings, theme: ANGLE.theme || S.state.settings.theme, mode: ANGLE.mode || S.state.settings.mode };
     await replaceState(st);
   }
+  S.shots = SHOTS;
   const lastOpen = S.state.meta.lastOpenAt;
   S.awayDays = lastOpen ? Math.max(0, daysBetween(lastOpen, today()) - 1) : 0;
   if (!SHOTS && !DEMO) await setKV('meta', { ...S.state.meta, lastOpenAt: today() });
