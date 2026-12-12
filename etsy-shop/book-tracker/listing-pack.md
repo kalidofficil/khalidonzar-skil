@@ -1,0 +1,128 @@
+# Etsy listing pack: Cozy Library Book Tracker (Google Sheets + Excel, 13 tabs)
+
+Rewrite the description in your own words before you publish. Keep the facts the same.
+Keep the AI line at the end.
+
+## Before you publish (check once, 5 minutes)
+
+1. Open each of the 4 /copy links from START-HERE.pdf in an incognito window. Each one should offer "Make a copy".
+2. In your copy, click **Allow access** at the top. Then check:
+   - the covers show on the Library, Gallery and Shelves tabs
+   - the small drawings (plants, cat, vase) show on the Shelves tab
+3. If a cover or a drawing is missing, send me a screenshot before you publish.
+
+## Title (139 characters, eRank research 12 Dec 2026)
+
+```
+Book Tracker Spreadsheet, Reading Journal Google Sheets Excel, Digital Bookshelf, Reading Tracker, Reading Log, Book Lover Gift for Readers
+```
+
+Keywords used, from eRank (US). Searches are the average per month. KD is keyword difficulty.
+
+| Keyword | Searches | KD | In |
+|---|---|---|---|
+| book tracker spreadsheet | 794 | **16** | title (first) |
+| book tracker google sheets | 278 | 36 | title |
+| reading journal | 2,518 | 62 | title + tag |
+| book tracker | 1,906 | 68 | title + tag |
+| reading tracker | 1,713 | 61 | title + tag |
+| book journal | 1,617 | 100 | tag |
+| reading log | 1,168 | 59 | title + tag |
+| book lover gift | 6,938 | 94 | title + tag |
+| book review journal | 887 | 63 | tag |
+| booktok | 914 | 100 | tag |
+| book log | 205 | 100 | tag (about 1,200 a month from Nov to Jan) |
+| bookish gift | 211 | 100 | tag (3,740 in Nov 2025) |
+| gift for readers | 198 | 100 | tag (1,690 in Dec 2025) |
+| digital book tracker | 105 | 100 | tag |
+| reading planner | 113 | 100 | tag (1,260 in Dec 2025) |
+
+"book tracker spreadsheet" has good searches and only 1,689 competing listings, so it goes first in the title.
+The gift tags are seasonal. Swap them in February for: book reading tracker (134), reading spreadsheet (54), bookshelf tracker (46).
+
+## 13 tags (each 20 characters or fewer)
+
+reading journal · book tracker · reading tracker · book journal · reading log · book lover gift · book review journal · booktok · book log · bookish gift · gift for readers · digital book tracker · reading planner
+
+## Price
+
+| | |
+|---|---|
+| Listed price | **$14.99** |
+| Launch sale | **40% off for 30 days → $8.99** |
+| Why | The top competitors sell for $9.88 to $15.39. Theirs have 9 tabs; ours has 13, with real bookshelves and a cover gallery. A launch sale under $9.88 helps the first reviews come in. |
+
+## Description (plain text for Etsy)
+
+```
+Your books, on real shelves.
+
+This book tracker spreadsheet works in Google Sheets and Excel. You add a book once in the Library, and everything else fills in by itself: your bookshelves, a cover gallery, reading stats, a calendar and your year in books. It is a reading journal, reading log and digital bookshelf in one cozy file.
+
+I made it for readers who want to see their year in books without spending their evenings on admin.
+
+HOW IT WORKS (3 STEPS)
+1. Setup: your year, your reading goal and your daily pages.
+2. Library: one row per book. Title and author, then add what you like: genre, format, dates, rating, spice, quote, review. Type the ISBN and the real cover appears.
+3. Enjoy the view. Every other tab updates as you type.
+No formulas to touch.
+
+WHAT'S INSIDE (13 TABS)
+• Start Here: the 3 steps on one page
+• Dashboard: books, pages, audiobook hours, average rating and your goal, what you are reading now, and charts that draw themselves
+• Library: your book log, with half-star ratings, spice peppers, favorites and progress
+• Bookshelves: a real bookcase. Covers face out on the display shelf, and spines are colored by genre. Each shelf has a dropdown to pick what it shows (read this year, favorites, TBR, any genre)
+• Cover Gallery: all your covers, with filters and 6 ways to sort
+• Book Page: pick a title to see the big cover, the details, your quote and your review
+• Series Tracker: progress for each series and what to read next
+• TBR Jar + Wishlist: can't choose? Pick a mood and a page limit and the jar picks your next read. The wishlist shows prices and release countdowns
+• Reading Habit: pages per day, a color map and your streaks
+• Reading Challenge: 24 prompts that tick themselves when you finish a book
+• Reading Calendar: the covers of the books you finished, on the day you finished them
+• Year in Books: your year wrapped: favorite, longest, fastest and spiciest read, and every cover
+• Setup: your own genres, tropes and formats
+
+TWO THEMES
+Blush (light, pink and lavender) and Night (dark, easy on the eyes). Each one comes with example books or blank.
+
+WORKS WITH
+Google Sheets (a free Google account is enough) or Excel. Covers show in Google Sheets and Excel for Microsoft 365; older Excel shows a title card instead. Computer, tablet or phone. Physical books, ebooks, Kindle and audiobooks.
+
+WHAT YOU DOWNLOAD
+START-HERE.pdf (with your Google Sheets copy links) + 4 Excel files. Instant download, nothing is shipped.
+
+GOOD TO KNOW
+• Covers come from the free Open Library database by ISBN. In Google Sheets, click "Allow access" once so they can load. You can also paste your own cover link.
+• The example books are public-domain classics with illustrated covers.
+• For personal use. Questions? Send me a message anytime.
+
+The idea, the design and the testing are mine. I used AI tools to help me build it.
+```
+
+## Files to upload to Etsy (5)
+
+START-HERE.pdf · Cozy-Library-Book-Tracker.xlsx · Cozy-Library-Book-Tracker-Blank.xlsx · Cozy-Library-Book-Tracker-Night.xlsx · Cozy-Library-Book-Tracker-Night-Blank.xlsx
+
+The files are in the `buyer/` folder, and START-HERE.pdf is in this folder. The 4 Google Sheets /copy links are in `links.json`.
+
+## Listing settings
+
+- About this listing: **I did** · **A finished product** · **Made to order: no** · Digital.
+- Category: Books, Movies & Music → Books → Planners & Journals (or Paper & Party Supplies → Paper → Calendars & Planners, if the first one is not offered).
+- Turn on the AI disclosure if Etsy asks ("made with the help of AI tools").
+
+## Photos and video
+
+Upload the photos in this order. Photo 1 is the thumbnail in search.
+
+1. `01-cover.jpg`: all devices, the main promise
+2. `02-shelves.jpg`: the bookcase
+3. `04-gallery.jpg`: the cover gallery
+4. `03-dashboard.jpg`: stats and charts
+5. `10-inside.jpg`: all 12 tabs
+6. `06-tbr.jpg`: TBR jar and wishlist
+7. `05-book-series.jpg` · 8. `07-habit-challenge.jpg` · 9. `08-year.jpg`
+10. `09-night.jpg`: the Night theme
+11. `11-how.jpg`: how it works and what you download
+
+Video: `listing-videos/etsy-listing-video.mp4` (15 seconds, no sound, 1440 × 1080). Etsy shows it in search, so add it.

@@ -11,7 +11,6 @@ const path = require('path');
 const { chromium } = require('playwright');
 
 const OUT = path.join(__dirname, 'decor');
-fs.mkdirSync(OUT, { recursive: true });
 
 const leaf = '#8DBF9F', leaf2 = '#6FA98A', leaf3 = '#B5D9BF';
 const pink = '#E8A0B4', rose = '#C76B8A', plum = '#8E6CC0', lav = '#C9B6E8', cream = '#FBF1E4', gold = '#E3B76B', peach = '#F4B9A0';
@@ -147,7 +146,10 @@ const D = {
     <ellipse cx="120" cy="286" rx="44" ry="12" fill="${rose}"/>`,
 };
 
-(async () => {
+module.exports = { D };
+
+if (require.main === module) (async () => {
+  fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 240, height: 300 }, deviceScaleFactor: 1 });
   for (const [name, body] of Object.entries(D)) {
