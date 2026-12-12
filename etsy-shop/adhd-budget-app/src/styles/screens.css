@@ -300,3 +300,7 @@ a.chip { text-decoration: none; }
 .feature-icon svg { width: 32px; height: 32px; }
 .md-steps .row__title { white-space: normal; }
 .donut-legend span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+#view:focus { outline: none; }
+.app > .page { width: 100%; }
+@media (min-width: 900px) { .page:not(.page--cols):not(.page--bare) { max-width: 860px; } }
