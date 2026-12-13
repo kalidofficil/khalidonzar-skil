@@ -52,7 +52,7 @@ export function render({ st, day }) {
   </section>
   <section class="card stack-sm"><div class="card__title">Start over</div>
     <button class="btn btn--danger-soft" data-act="clear-all">${icon('trash')} Clear all data on this device</button></section>
-  <p class="small muted" style="text-align:center">${esc(APP_NAME)} · ${EDITION} · ${esc(VERSION)}<br>No account, no tracking, no ads. Made with care for busy brains.</p>`;
+  <p class="small muted" style="text-align:center">${esc(APP_NAME)} · ${EDITION === 'full' ? 'Full' : EDITION === 'lite' ? 'Lite' : 'Demo'}${VERSION === 'dev' ? '' : ` · v${esc(VERSION.split('-')[0])}`}<br>No account, no tracking, no ads. Made with care for busy brains.</p>`;
 }
 
 function icsFile() {
