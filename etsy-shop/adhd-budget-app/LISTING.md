@@ -72,10 +72,10 @@ adhd budget planner, budget planner app, adhd planner, budget planner, budget tr
 
 ## 3. Description
 
-The first 2 lines are what Google and Etsy show, so they repeat the title keywords (ADHD budget planner app, paycheck budget, bill tracker, debt payoff tracker, subscription tracker) and the 3 reasons to buy.
+Keywords checked on eRank (December 2026, US). The first 2 lines are what Google and Etsy show, so they hold the title keywords plus "paycheck budget planner" (237 a month, **1,290 in November**) and "digital planner" (19,188 a month). New in the text: "adhd gift" (**1,290 in November**, gift season), "budget binder" (1,109), "weekly budget" (1,114), "monthly budget" (1,207), "no-spend days".
 
 ```
-ADHD budget planner app for phone and laptop: a paycheck budget, bill tracker, debt payoff tracker and subscription tracker in one calm place. Open it and see one number: what's safe to spend until payday. Pay once, works offline, no bank login.
+ADHD budget planner app for phone and laptop: a paycheck budget planner, bill tracker, debt payoff tracker, subscription tracker and expense tracker in one calm digital planner. Open it and see one number: what's safe to spend until payday. Pay once, works offline, no bank login.
 
 ✦ TRY THE FREE DEMO FIRST
 quietwinsmoney-demo.netlify.app
@@ -83,23 +83,23 @@ quietwinsmoney-demo.netlify.app
 Click around with sample numbers. No sign up, nothing to install.
 
 ✦ PERFECT IF YOU…
-• Have started (and quit) budget spreadsheets before
+• Have started (and quit) a budget spreadsheet or budget binder before
 • Get paid weekly, biweekly or on an irregular schedule
 • Forget bills until the late fee shows up
-• Have subscriptions you keep meaning to cancel
+• Pay for subscriptions you keep meaning to cancel
 • Want to pay off debt but can't see the finish line
 • Just want to know: "Can I buy this right now?"
 
 ✦ WHY IT'S DIFFERENT
-Budget templates and budget spreadsheets give you empty cells and formulas. This ADHD planner does the maths for you, remembers the dates, and never judges. Bills, savings and debt are already taken out, so the number you see is the number you can spend. Everything else is one tap away.
+A budget spreadsheet gives you empty cells and formulas. This ADHD planner does the maths for you, remembers the dates and never judges. Bills, savings and debt are already taken out, so the number you see is the number you can spend.
 
 Spreadsheet: formulas, tiny cells on a phone, an evening of setup.
 This app: one number, big calm screens, ready in about 2 minutes.
 
 ✦ WHAT'S INSIDE (16 TOOLS, ONE CALM APP)
 • Safe to spend: until payday and per day, with a days-to-payday ring
-• Quick log: add a spend in 3 taps, with undo. A simple expense tracker and spending tracker
-• Paycheck budget: see which paycheck pays which bill. Weekly, biweekly, twice a month, monthly or irregular pay
+• Quick log: add a spend in 3 taps, with undo. A simple spending tracker
+• Paycheck budget: see which paycheck pays which bill. Works as a weekly budget, biweekly budget, twice-a-month or monthly budget, and for irregular pay
 • Bill tracker + bill calendar: due dates and paydays on one calendar. Tap to mark paid
 • Subscription tracker: Keep or Cancel each one, and see the yearly cost
 • Categories: monthly budgets with rollover, and "Cover it" when one runs over
@@ -109,6 +109,7 @@ This app: one number, big calm screens, ready in about 2 minutes.
 • Insights: this paycheck vs last, and your month in review
 • ADHD tax tracker: late fees, forgotten subscriptions, rush shipping. See it, shrink it
 • Reward jar: coins for small wins, then treat yourself
+• Daily check-in with no-spend days
 • 10-minute money date: 4 small steps with a timer, once a week
 • Bill reminders: add them to your phone's own calendar
 • CSV import and export, from your bank's file
@@ -124,6 +125,9 @@ Made for brains that hate budgeting. No shame, no red alerts.
 
 ✦ MAKE IT YOURS
 4 cozy colour themes (Sage, Peach, Lavender, Midnight), each in light and dark. Every theme passes the WCAG AA contrast check, so the text is easy to read.
+
+✦ A THOUGHTFUL ADHD GIFT
+Know someone who finds budgeting hard? It's an instant download, so it makes a last-minute gift. Buy it as a gift, then send them the START HERE file.
 
 ✦ WHAT YOU GET (DIGITAL DOWNLOAD)
 • START HERE (PDF) with your app link and a QR code
