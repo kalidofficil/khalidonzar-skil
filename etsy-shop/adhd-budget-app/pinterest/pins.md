@@ -170,6 +170,7 @@ Made by `node delivery/make-premium-pins.js`, in the same warm look. Post these 
 - **Title:** Subscription Tracker: Find the Subscriptions You Forgot About
 - **Description:**
   > Gym, streaming, music, apps... See what your subscriptions really cost a month and a year, then tap Keep or Cancel for each one. Part of a calm ADHD-friendly budget planner app for phone and laptop. Pay once, no subscription, no bank login. #subscriptiontracker #adhdbudget #budgetplanner #moneysavingtips #budgettracker
+- **Tagged topics:** Budgeting, Subscription Tracker, Budget Planner, Money Saving Tips, Personal Finance, Saving Money, Budget Tracker, Frugal Living, Finance Tips, ADHD
 - **Alt text:** A phone showing a subscription tracker: $58.47 a month, $701.64 a year, with Keep and Cancel buttons for gym, streaming and music.
 
 ## Pin 17: `pin-17-adhd-friendly-gift.jpg`
@@ -178,6 +179,7 @@ Made by `node delivery/make-premium-pins.js`, in the same warm look. Post these 
 - **Title:** ADHD-Friendly Gift Idea: A Calm Budget Planner App, Instant Download
 - **Description:**
   > A last-minute gift for someone who finds budgeting hard. A calm budget planner app for phone and laptop: one safe-to-spend number, bill tracker, savings and debt payoff. Instant download, so you can send them the app link in minutes. Pay once, no subscription for them. #adhdgifts #giftideas #lastminutegifts #adhdbudget #budgetplanner
+- **Tagged topics:** Gift Ideas, Last Minute Gifts, Christmas Gift Ideas, Gifts For Her, ADHD, Budget Planner, Budgeting, Digital Planner, Personal Finance, Stocking Stuffers
 - **Alt text:** A laptop and a phone showing a budget app, with a gift tag that says Instant download, on a dark brown background.
 
 ## Video pins
