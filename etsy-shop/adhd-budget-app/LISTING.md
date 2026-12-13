@@ -19,10 +19,21 @@ Keyword data comes from eRank, USA, pulled on 2026-12-13. Searches are eRank's m
 
 ## 1. Title
 
-It is 109 of 140 characters. "ADHD Budget Planner App" stays first because it is the exact search that is rising.
+It is 124 of 140 characters. Checked on eRank (December 2026, US):
+
+- "ADHD Budget Planner App" stays first. "adhd budget planner" has 963 searches a month, **4,330 in November**, difficulty 20. All 15 top-ranked listings start with it.
+- "Debt Payoff Tracker" is now written in full: 2,206 searches a month, difficulty 25. The old title broke it up ("Debt Payoff & Savings").
+- "Subscription Tracker" is new: 1,017 searches a month, **3,420 in November**, difficulty 15, and only 1,986 competing listings. The app has one.
+- "Pay Once" replaces "No Subscription", so the title doesn't say "subscription" twice in two different meanings. "No subscription" stays in the description, the photos and the cover.
 
 ```
-ADHD Budget Planner App: Paycheck Budget, Bill Tracker, Debt Payoff & Savings, Works Offline, No Subscription
+ADHD Budget Planner App | Paycheck Budget, Bill Tracker, Debt Payoff Tracker, Subscription Tracker | Works Offline, Pay Once
+```
+
+Spare (128 characters), if you want "spending tracker" in the title instead:
+
+```
+ADHD Budget Planner App: Paycheck Budget, Bill Tracker, Debt Payoff Tracker, Spending Tracker & Savings, Works Offline, Pay Once
 ```
 
 ---
