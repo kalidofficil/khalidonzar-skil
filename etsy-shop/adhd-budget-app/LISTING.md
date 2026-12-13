@@ -174,8 +174,9 @@ Delete the 15 v1 photos, then upload the 20 files in `listing-photos/`, starting
 If your form allows only 10 photos, use: 01, 02, 03, 04, 05, 07, 10, 12, 15, 20.
 
 **Videos:**
-- `listing-videos/etsy-listing-video.mp4` goes in the Video box. It is 15 s, 1440 x 1080, with no sound.
-- If Etsy offers a second video slot, add `listing-videos/social-vertical-video.mp4` (22 s, 9:16).
+- `listing-videos/etsy-video-premium.mp4` goes in the Video box. It is 15 s, 1440 x 1080, with no sound. Warm cream and espresso look, the real app scrolling, and a quick log typed live.
+- Post `listing-videos/social-vertical-premium.mp4` (22 s, 9:16) on Pinterest, TikTok and Reels.
+- The first versions, `etsy-listing-video.mp4` and `social-vertical-video.mp4`, stay as spares (sage look).
 
 **Alt text** (Etsy asks for it under each photo): use the "What it shows" column, starting with "ADHD budget planner app:". For example: "ADHD budget planner app: home screen showing $310.64 safe to spend until payday".
 
@@ -241,7 +242,7 @@ If anything doesn't work, send me a message here and tell me your device. I'll h
 ## 9. After launch: the first 2 weeks
 
 - Pin one Pinterest pin a day (`pinterest/pins.md`).
-- Post the vertical video on TikTok or Reels, with the shop name in your bio.
+- Post the premium vertical video on TikTok or Reels, with the shop name in your bio.
 - After 7 days, check eRank: views per tag, and whether any tag gets nothing.
   - Swap a dead tag for "digital budget planner" (1,325 searches) or "savings tracker" (788).
 - Don't edit the title more than once in those 2 weeks. Etsy needs time to re-rank.

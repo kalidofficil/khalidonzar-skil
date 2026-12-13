@@ -171,7 +171,7 @@ export function laptop(shot, x, y, w, o = {}) {
   <div class="abs" style="left:${x}px;top:${y}px;width:${w}px;height:${lidH}px;border-radius:${w * 0.022}px ${w * 0.022}px ${w * 0.006}px ${w * 0.006}px;z-index:${z};
     background:#0F1013;box-shadow:0 0 0 1.5px #3A3D43 inset,0 40px 70px -40px rgba(20,28,24,.55)">
     <i class="abs" style="left:${w / 2 - 4}px;top:${top / 2 - 4}px;width:8px;height:8px;border-radius:50%;background:#26292E;box-shadow:0 0 0 2px #1A1C20"></i>
-    <img class="abs" src="${shot.src}" style="left:${bez}px;top:${top}px;width:${sw}px;height:${sh}px;border-radius:3px">
+    ${o.screen ? `<div class="abs" style="left:${bez}px;top:${top}px;width:${sw}px;height:${sh}px;border-radius:3px;overflow:hidden"><img src="${shot.src}" style="display:block;width:${sw}px;height:${sh}px">${o.screen({ sw, sh, sc })}</div>` : `<img class="abs" src="${shot.src}" style="left:${bez}px;top:${top}px;width:${sw}px;height:${sh}px;border-radius:3px">`}
     <i class="abs" style="left:${bez}px;top:${top}px;width:${sw}px;height:${sh}px;background:linear-gradient(120deg,rgba(255,255,255,.08),transparent 40%);pointer-events:none"></i>
   </div>
   <div class="abs" style="left:${x - w * 0.07}px;top:${y + lidH}px;width:${w * 1.14}px;height:${baseH}px;z-index:${z};

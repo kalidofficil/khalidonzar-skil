@@ -36,7 +36,8 @@ async function start() {
 export async function stop() { if (browser) await browser.close(); if (server) server.close(); browser = server = null; }
 
 /**
- * shot({ screen, theme, mode, size, dsf, step, scroll, full, height, settings, rects })
+ * shot({ screen, theme, mode, size, dsf, step, scroll, full, height, settings, rects, css })
+ *  css: extra CSS added to the page (e.g. hide the tab bar for a full-page scroll shot)
  *  scroll: CSS selector to scroll to the top of the view (or a number of px)
  *  settings: extra settings for screenshot mode, e.g. { lowStim: true, easyRead: true }
  *  rects: { name: selector } → returns their boxes in CSS px, relative to the shot
@@ -61,6 +62,7 @@ export async function shot(o) {
     : `http://localhost:${port}/index.html?shots=1&theme=${spec.theme}&mode=${spec.mode}&screen=${spec.screen}`;
   await page.goto(url);
   await page.waitForSelector('html[data-ready]', { state: 'attached', timeout: 15000 });
+  if (spec.css) await page.addStyleTag({ content: spec.css });
   if (spec.settings) {
     await page.evaluate(async (s) => {
       const root = document.documentElement;
