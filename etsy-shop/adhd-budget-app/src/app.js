@@ -65,6 +65,7 @@ export function render({ keepScroll = true } = {}) {
   document.getElementById('fab-root').innerHTML = hideNav || screen.noFab ? '' : `<button class="fab" data-act="quick-log" aria-label="Log a spend">${icon('plus')}<span>Spent</span></button>`;
   document.getElementById('tabbar').hidden = hideNav;
   document.getElementById('rail').innerHTML = hideNav ? '' : navHtml(tab, true);
+  document.getElementById('rail').hidden = hideNav;
   document.getElementById('app').classList.toggle('app--bare', hideNav);
   document.title = `${screen.title ? screen.title + ' · ' : ''}${APP_NAME}`;
   if (screen.after) screen.after(view, c);

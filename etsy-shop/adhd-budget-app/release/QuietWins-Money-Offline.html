@@ -488,6 +488,7 @@ select.input { appearance: none; background-image: linear-gradient(45deg, transp
 .boot { min-height: 60dvh; }
 .page--bare { max-width: 520px; padding-bottom: var(--s8); }
 .app--bare { display: block; }
+.app--bare .rail { display: none; }
 .fab {
   position: fixed; right: max(16px, calc(50% - 260px)); bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 31;
   width: auto; height: 56px; padding: 0 var(--s5) 0 var(--s4); margin: 0; border-radius: 999px; display: inline-flex; align-items: center; gap: var(--s2);
@@ -817,7 +818,7 @@ const EDITION = "full";
 const APP_NAME = "QuietWins Money";
 const SUBTITLE = "ADHD Budget Planner";
 const LINKS = {"full":"https://quietwinsmoney.etsy.com","lite":"","shop":"https://quietwinsmoney.etsy.com"};
-const VERSION = "2.0.0-91310409";
+const VERSION = "2.0.0-82c403ff";
 const ANGLE = {"theme":null,"mode":null,"start":null};
 
 return { EDITION, APP_NAME, SUBTITLE, LINKS, VERSION, ANGLE };
@@ -4513,6 +4514,7 @@ function render({ keepScroll = true } = {}) {
   document.getElementById('fab-root').innerHTML = hideNav || screen.noFab ? '' : `<button class="fab" data-act="quick-log" aria-label="Log a spend">${icon('plus')}<span>Spent</span></button>`;
   document.getElementById('tabbar').hidden = hideNav;
   document.getElementById('rail').innerHTML = hideNav ? '' : navHtml(tab, true);
+  document.getElementById('rail').hidden = hideNav;
   document.getElementById('app').classList.toggle('app--bare', hideNav);
   document.title = `${screen.title ? screen.title + ' · ' : ''}${APP_NAME}`;
   if (screen.after) screen.after(view, c);
