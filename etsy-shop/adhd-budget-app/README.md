@@ -141,7 +141,7 @@ Then run `node build.js` again.
 ## Uploading to Netlify Drop
 
 1. Go to https://app.netlify.com/drop.
-2. Drag the **`dist/full` folder** onto the page. Rename the new site to `quietwins-adhd-budget`. The v1 sites stay as they are.
+2. Drag the **`dist/full` folder** onto the page. Rename the new site to `quietwins-budget-app`. The v1 sites stay as they are.
 3. Do the same with `dist/demo`, named `quietwins-adhd-budget-demo`.
 
 You can also unzip `release/QuietWins-Money-full.zip` and drop the unzipped folder.

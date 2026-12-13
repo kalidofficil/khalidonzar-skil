@@ -13,10 +13,10 @@ Make 2 **new** Netlify sites. Don't touch the v1 sites (quietwinsmoney and quiet
 1. Full app:
    - Unzip `release/QuietWins-Money-full.zip`.
    - Go to app.netlify.com/drop and drag the unzipped folder onto the page. Netlify makes a new site with a random name.
-   - Open the new site → Site configuration → Change site name → **quietwins-adhd-budget**.
+   - Open the new site → Site configuration → Change site name → **quietwins-budget-app**.
 2. Demo: do the same with `release/QuietWins-Money-demo.zip`, and name the site **quietwins-adhd-budget-demo**.
 3. Open both on your phone and check that you see "Safe to spend":
-   - quietwins-adhd-budget.netlify.app
+   - quietwins-budget-app.netlify.app
    - quietwins-adhd-budget-demo.netlify.app
 4. If Netlify says a name is taken, don't pick another one alone: the PDFs and photo 20 use these names, so they would need to be made again.
 5. On Etsy: Shop Manager → Listings → **Add a listing**.

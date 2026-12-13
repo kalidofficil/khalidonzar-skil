@@ -40,7 +40,7 @@
     }
   },
   "hosting": {
-    "full": "https://quietwins-adhd-budget.netlify.app",
+    "full": "https://quietwins-budget-app.netlify.app",
     "demo": "https://quietwins-adhd-budget-demo.netlify.app"
   }
 }
