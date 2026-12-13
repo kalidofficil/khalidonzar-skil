@@ -2,19 +2,45 @@
   "appName": "QuietWins Money",
   "subtitle": "ADHD Budget Planner",
   "links": {
-    "full": "",
+    "full": "https://www.etsy.com/listing/4637356268/adhd-budget-planner-app-paycheck-bills",
     "lite": "",
     "shop": "https://quietwinsmoney.etsy.com"
   },
   "editions": {
-    "full": { "label": "Full", "storage": "auto" },
-    "lite": { "label": "Lite", "storage": "auto" },
-    "demo": { "label": "Demo", "storage": "memory" }
+    "full": {
+      "label": "Full",
+      "storage": "auto"
+    },
+    "lite": {
+      "label": "Lite",
+      "storage": "auto"
+    },
+    "demo": {
+      "label": "Demo",
+      "storage": "memory"
+    }
   },
   "angles": {
-    "pastel": { "theme": "lavender", "mode": "light" },
-    "neutral": { "theme": "sage", "mode": "light" },
-    "dark": { "theme": "midnight", "mode": "dark" },
-    "debt": { "theme": "peach", "mode": "light", "start": "goals/debt" }
+    "pastel": {
+      "theme": "lavender",
+      "mode": "light"
+    },
+    "neutral": {
+      "theme": "sage",
+      "mode": "light"
+    },
+    "dark": {
+      "theme": "midnight",
+      "mode": "dark"
+    },
+    "debt": {
+      "theme": "peach",
+      "mode": "light",
+      "start": "goals/debt"
+    }
+  },
+  "hosting": {
+    "full": "https://quietwinsmoney.netlify.app",
+    "demo": "https://quietwinsmoney-demo.netlify.app"
   }
 }

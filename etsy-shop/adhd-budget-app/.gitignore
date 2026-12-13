@@ -3,3 +3,4 @@ screenshots/styleguide/overview.html
 dist/
 delivery/.cache/
 listing-videos/stills/
+node_modules/

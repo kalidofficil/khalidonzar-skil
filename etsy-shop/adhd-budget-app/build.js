@@ -186,8 +186,9 @@ if (on('angles')) {
 // ---------- release (only on a full build) ----------
 if (!want.size) {
   const REL = join(ROOT, 'release');
-  await rm(REL, { recursive: true, force: true });
+  // Only replace what this script makes: the buyer PDFs from delivery/make-pdfs.js stay.
   await mkdir(REL, { recursive: true });
+  for (const f of await readdir(REL)) if (/\.(zip|html)$|^VERSION\.txt$/.test(f)) await rm(join(REL, f), { force: true });
   for (const ed of Object.keys(CONF.editions)) {
     const zip = join(REL, `QuietWins-Money-${ed}.zip`);
     execFileSync('zip', ['-q', '-r', '-X', zip, '.'], { cwd: join(DIST, ed) });

@@ -13,7 +13,7 @@ Keyword data comes from eRank, USA, pulled on 2026-12-13. Searches are eRank's m
    - v1 buyers keep the same link. They get "Bring my data in" on the welcome screen.
 2. Upload `release/QuietWins-Money-demo.zip` to **quietwinsmoney-demo.netlify.app** the same way.
 3. Open both links on your phone. Check that they show v2: green/peach colours and "Safe to spend".
-4. Replace the digital files (section 5).
+4. Replace the digital files (section 5). They are ready in `release/`.
 
 ---
 
@@ -183,13 +183,19 @@ If your form allows only 10 photos, use: 01, 02, 03, 04, 05, 07, 10, 12, 15, 20.
 
 ## 5. Digital files (replace the v1 files)
 
-| File | Where it comes from |
-|---|---|
-| `START-HERE.pdf` | Has the app link and a QR code. **Still to make** (next step) |
-| `QuietWins-Money-Guide.pdf` | The getting-started guide with pictures. **Still to make** |
-| `QuietWins-Money-Offline.html` | `release/QuietWins-Money-Offline.html` |
+Delete the 3 v1 files, then upload these 3 from `release/`:
 
-Etsy allows 5 files, 20 MB each.
+| File | What it is |
+|---|---|
+| `START-HERE.pdf` | 2 pages: an "Open my app" button, the link, a QR code, 3 steps and "good to know" |
+| `QuietWins-Money-Guide.pdf` | 10 pages: every part of the app with real screens and short notes, plus the FAQ |
+| `QuietWins-Money-Offline.html` | The whole app in one file for a computer, no internet needed |
+
+The PDFs take the app link from `hosting.full` in `config/editions.json`. To remake them:
+
+```bash
+node delivery/make-pdfs.js
+```
 
 ---
 

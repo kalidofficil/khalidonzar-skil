@@ -39,7 +39,7 @@ This is the new version of the Money Planner app sold in the QuietWinsMoney Etsy
 | `src/styles/` | `tokens.css` (themes), `base.css`, `components.css`, `screens.css` |
 | `config/editions.json` | App name, Etsy links, editions and listing angles |
 | `dist/` | Made by `node build.js`. Not in git. |
-| `release/` | Made by `node build.js`: the 3 zips for Netlify Drop and `QuietWins-Money-Offline.html` for buyers |
+| `release/` | Made by `node build.js`: the 3 zips for Netlify Drop and `QuietWins-Money-Offline.html` for buyers. Made by `node delivery/make-pdfs.js`: `START-HERE.pdf` and `QuietWins-Money-Guide.pdf` |
 | `scripts/` | Dev server, screenshots, contrast check, icon maker |
 | `tests/` | Unit tests, the browser test and the editions test |
 | `delivery/` | Listing photos, videos and pins, made from real screenshots: `make-photos.js`, `make-videos.js` (needs ffmpeg), `make-pins.js`, plus `brand.js`, `shots.js` and `motion.js` |
@@ -108,6 +108,12 @@ node delivery/make-videos.js
 node delivery/make-pins.js
 ```
 
+The buyer PDFs (link, QR code and guide):
+
+```bash
+node delivery/make-pdfs.js
+```
+
 Screenshots are cached in `delivery/.cache/`. Delete that folder after changing the app.
 
 ## Listing angles
@@ -123,9 +129,10 @@ Screenshots are cached in `delivery/.cache/`. Delete that folder after changing 
 
 ## Settings to fill in later
 
-In `config/editions.json`, add:
-- `links.full`: the Full listing URL. The Demo banner and the Lite unlock cards then link to it.
-- `links.lite`: the Lite listing URL.
+In `config/editions.json`:
+- `links.full`: the Full listing URL on Etsy. The Demo banner and the Lite unlock cards link to it. It is already set to listing 4637356268.
+- `links.lite`: the Lite listing URL. Leave it empty until a Lite listing exists. Until then, Lite unlock cards show "In the Full app" with no link.
+- `hosting.full` and `hosting.demo`: where the apps are hosted. Only the buyer PDFs use them, through `delivery/make-pdfs.js`. They are never put into the app code, so the Demo can't reveal the Full app's address.
 
 Then run `node build.js` again.
 

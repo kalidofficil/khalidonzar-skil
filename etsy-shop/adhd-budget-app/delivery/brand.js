@@ -67,7 +67,7 @@ export function icon(name, size = 26, color = 'currentColor', sw = 1.9) {
   return svg.replace(/<svg[^>]*?(viewBox="[^"]*")[^>]*>/, (m, vb) => `<svg ${vb} width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" style="display:block;color:${color}">`);
 }
 
-const FONTS = `
+export const FONTS = `
 @font-face { font-family: Nunito; font-weight: 400; src: ${woff(SRC + 'fonts/nunito-latin-400-normal.woff2')}; }
 @font-face { font-family: Nunito; font-weight: 600; src: ${woff(SRC + 'fonts/nunito-latin-600-normal.woff2')}; }
 @font-face { font-family: Nunito; font-weight: 700; src: ${woff(SRC + 'fonts/nunito-latin-700-normal.woff2')}; }
@@ -75,7 +75,7 @@ const FONTS = `
 @font-face { font-family: Fraunces; font-weight: 600; src: ${woff(SRC + 'fonts/fraunces-latin-600-normal.woff2')}; }
 @font-face { font-family: Hand; font-weight: 600; src: ${woff(HERE + 'fonts/caveat-600.woff2')}; }`;
 
-const BASE = (w, h) => `
+export const BASE = (w, h) => `
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: ${w}px; height: ${h}px; overflow: hidden; }
 body { font-family: Nunito, sans-serif; color: ${C.ink}; background: ${C.cream}; position: relative; -webkit-font-smoothing: antialiased; }
