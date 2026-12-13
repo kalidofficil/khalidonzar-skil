@@ -108,8 +108,7 @@ This app: one number, big calm screens, ready in about 2 minutes.
 • Park it: a 48-hour pause for impulse buys, and a "saved by waiting" total
 • Insights: this paycheck vs last, and your month in review
 • ADHD tax tracker: late fees, forgotten subscriptions, rush shipping. See it, shrink it
-• Reward jar: coins for small wins, then treat yourself
-• Daily check-in with no-spend days
+• Reward jar + daily check-in: coins for small wins and no-spend days, then treat yourself
 • 10-minute money date: 4 small steps with a timer, once a week
 • Bill reminders: add them to your phone's own calendar
 • CSV import and export, from your bank's file
