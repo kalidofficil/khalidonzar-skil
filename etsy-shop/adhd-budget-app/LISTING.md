@@ -1,0 +1,241 @@
+# Etsy listing: ADHD Budget Planner App v2 (ready to copy)
+
+Use this on the **same listing** as v1: `etsy.com/listing/4637356268`. Edit the listing; don't make a new one. That way it keeps its views, favourites and age.
+
+Keyword data comes from eRank, USA, pulled on 2026-12-13. Searches are eRank's monthly estimates. Change any words you like, but keep the facts the same.
+
+---
+
+## 0. Before you press Publish
+
+1. Upload `release/QuietWins-Money-full.zip` to **quietwinsmoney.netlify.app**:
+   - In Netlify, open the site, go to Deploys, and drag the zip in.
+   - v1 buyers keep the same link. They get "Bring my data in" on the welcome screen.
+2. Upload `release/QuietWins-Money-demo.zip` to **quietwinsmoney-demo.netlify.app** the same way.
+3. Open both links on your phone. Check that they show v2: green/peach colours and "Safe to spend".
+4. Replace the digital files (section 5).
+
+---
+
+## 1. Title
+
+It is 109 of 140 characters. "ADHD Budget Planner App" stays first because it is the exact search that is rising.
+
+```
+ADHD Budget Planner App: Paycheck Budget, Bill Tracker, Debt Payoff & Savings, Works Offline, No Subscription
+```
+
+---
+
+## 2. Tags (13, each 20 characters or less)
+
+```
+adhd budget planner, budget planner app, adhd planner, budget planner, budget tracker, debt payoff tracker, adhd digital planner, expense tracker, bill tracker, subscription tracker, spending tracker, paycheck budget, html planner
+```
+
+| Tag | Searches/month | Competing listings | Difficulty (0–100) | Why |
+|---|---|---|---|---|
+| adhd budget planner | 963 (**4,330 in Nov**) | 2,466 | 20 | Our exact product. Rising fast: from about 10 in June to 4,330 in November |
+| budget planner app | 103 (1,190 in Nov) | 10,372 | high | The exact product name. It just started rising |
+| adhd planner | **6,040** | 36,504 | 39 | **NEW.** Big search with medium difficulty. It replaces "financial planner" |
+| budget planner | 6,615 | 117,929 | 63 | The biggest search for this kind of product |
+| budget tracker | 3,625 (6,720 in Nov) | 96,895 | 71 | Big search, same buyer |
+| debt payoff tracker | 2,206 | 6,874 | **25** | Big and easy. The app has a full debt page |
+| adhd digital planner | 2,163 | 22,554 | 51 | Big, medium difficulty |
+| expense tracker | 1,955 | 34,739 | 62 | Steady |
+| bill tracker | 1,725 | 17,367 | 50 | The app has bills and a bill calendar |
+| subscription tracker | 1,017 (3,420 in Nov) | **1,986** | **15** | Rising, with little competition. The app has Keep / Cancel for subscriptions |
+| spending tracker | 1,016 | 12,190 | 54 | Steady |
+| paycheck budget | 865 | 12,346 | 58 | The app is built around paychecks |
+| html planner | 683 (3,720 in Nov) | **288** | **1** | Almost no competition, and the offline copy IS an HTML file |
+
+**Taken out:** "financial planner". Its searches fell to almost nothing in November, and it is hard to rank for (difficulty 70).
+
+**Checked, but not used as tags:**
+- **"budget spreadsheet"** (3,779 searches): the app is not a spreadsheet, so this tag would bring the wrong buyers. It only appears in the description, as a comparison.
+- **"safe to spend"**: about 15 of the top 25 competitors put it in their title, but eRank shows no searches for it. It stays in the description and the photos, where it helps people decide, not in the tags.
+- **"adhd budget planner app"** (221 searches, difficulty 5): the title plus the tags already cover these words.
+- These had fewer than 20 searches: "budget app", "money planner", "cute budget planner", "dark mode planner", "aesthetic budget planner", "offline budget app", "envelope budget", "irregular income budget", "impulse spending tracker", "no spend tracker".
+
+---
+
+## 3. Description
+
+The first 2 lines are what Google and Etsy show, so they carry the main keywords and the demo.
+
+```
+ADHD budget planner app for your phone and laptop: a paycheck budget, bill tracker, expense tracker, debt payoff tracker and savings tracker in one calm place. One number tells you what's safe to spend until payday.
+
+✦ TRY THE FREE DEMO FIRST
+quietwinsmoney-demo.netlify.app
+(Type it in your browser. Links in Etsy descriptions can't be clicked.)
+Click around with sample numbers. No sign up.
+
+✦ WHY IT'S DIFFERENT
+Most budget templates and budget spreadsheets hand you empty cells and formulas. This ADHD planner does the maths for you, remembers the dates, and never judges. You open it, you see one number: what's safe to spend until payday, after bills and savings. Everything else is one tap away.
+
+✦ WHAT'S INSIDE (16 TOOLS, ONE CALM APP)
+• Safe to spend: until payday and per day, with a days-to-payday ring
+• Quick log: add a spend in 3 taps, with undo. A simple expense tracker and spending tracker
+• Paycheck plan: see which paycheck pays which bill. Weekly, every 2 weeks (biweekly budget), twice a month, monthly or irregular pay
+• Bill tracker + bill calendar: due dates and paydays on one calendar. Tap to mark paid
+• Subscription tracker: Keep or Cancel each one, and see the yearly cost
+• Categories: monthly budgets with rollover, and "Cover it" when one runs over
+• Savings pots: an amount per paycheck and a full-by date (sinking funds)
+• Debt payoff tracker: debt snowball or avalanche, an extra-payment slider and your debt-free date
+• Park it: a 48-hour pause for impulse buys, and a "saved by waiting" total
+• Insights: this paycheck vs last, and your month in review
+• ADHD tax tracker: late fees, forgotten subscriptions, rush shipping. See it, shrink it
+• Reward jar: coins for small wins, then treat yourself
+• 10-minute money date: 4 small steps with a timer, once a week
+• Bill reminders: add them to your phone's own calendar
+• CSV import and export, from your bank's file
+• Focus mode: just the number, nothing else
+
+✦ ADHD-FRIENDLY BY DESIGN
+Made for brains that hate budgeting. No shame, no red alerts.
+• Focus mode and simple mode: fewer things on screen
+• Forgiving streaks: a missed day never breaks them
+• Undo for everything
+• Catch-up screen if you've been away for a week
+• Easy-read font, 3 text sizes, low-stim and reduce-motion modes
+
+✦ MAKE IT YOURS
+4 cozy colour themes (Sage, Peach, Lavender, Midnight), each in light and dark. Every theme passes the WCAG AA contrast check, so the text is easy to read.
+
+✦ WHAT YOU GET (DIGITAL DOWNLOAD)
+• START HERE (PDF) with your app link and a QR code
+• The app: opens in your browser on phone, tablet and laptop. Add it to your home screen like a normal app
+• An offline copy: one HTML file for your computer, no internet needed (yes, an HTML planner)
+• A short getting-started guide with pictures
+• Free updates in the same link
+
+✦ WORKS ON
+iPhone, iPad, Android, Mac, Windows and Chromebook (Safari or Chrome).
+No app store. No account. No bank login. No monthly fee. No ads, no tracking.
+Works offline after the first open. 20 currencies.
+
+✦ HOW IT WORKS
+1. Buy, then download your files on etsy.com: You → Purchases and reviews
+2. Open START HERE and tap the link (or scan the QR code)
+3. Answer 5 quick questions (payday, bills, a look you like)
+4. Your safe-to-spend number is ready in about 2 minutes
+
+✦ ALREADY HAVE MONEY PLANNER (v1)?
+This is the new version, free for you. Open your usual link: the welcome screen offers "Bring my data in". Settings → Restore also takes your old backup file.
+
+✦ GOOD TO KNOW
+• Digital download. Nothing is shipped.
+• Please download on the Etsy website in a browser. The Etsy phone app can't download files.
+• Your numbers stay on your own device. Nothing is sent anywhere.
+• Each device keeps its own numbers. The backup button moves them to a new phone.
+• For personal use. Please don't share or resell the link or files.
+• Made with the help of AI tools, then tested by me.
+• A budgeting tool, not financial advice.
+• Because this is a digital item, I can't accept returns. If anything doesn't work, message me and I'll help.
+```
+
+**Every feature above was checked against the v2 app:**
+- 16 tools (photo 04)
+- 20 currencies (Settings)
+- 5 setup questions (photo 19)
+- WCAG AA for every theme (`scripts/contrast.js`)
+- No PIN lock in v2, so it isn't mentioned
+
+---
+
+## 4. Photos and videos (in this order)
+
+Delete the 15 v1 photos, then upload the 20 files in `listing-photos/`, starting with 01. Each one is 3000 x 2250 (4:3) JPG.
+
+| # | File | What it shows |
+|---|---|---|
+| 1 | `01-cover.jpg` | Thumbnail: safe to spend on phone + laptop, free demo badge |
+| 2 | `02-safe-to-spend.jpg` | The home screen explained |
+| 3 | `03-quick-log.jpg` | 3 taps to log a spend |
+| 4 | `04-whats-inside.jpg` | All 16 tools |
+| 5 | `05-paycheck-plan.jpg` | Which paycheck pays which bill |
+| 6 | `06-bill-calendar.jpg` | Bills and paydays calendar |
+| 7 | `07-debt-payoff.jpg` | Debt-free date, snowball or avalanche |
+| 8 | `08-savings-pots.jpg` | Savings pots |
+| 9 | `09-spending.jpg` | Categories, rollover, Cover it |
+| 10 | `10-park-it.jpg` | 48-hour impulse pause |
+| 11 | `11-insights.jpg` | This paycheck vs last |
+| 12 | `12-adhd-friendly.jpg` | ADHD-friendly features |
+| 13 | `13-little-wins.jpg` | Check-in, reward jar, money date |
+| 14 | `14-adhd-tax.jpg` | ADHD tax tracker |
+| 15 | `15-themes.jpg` | 4 themes, light and dark |
+| 16 | `16-comfort.jpg` | Low-stim, easy-read, reduce motion |
+| 17 | `17-every-device.jpg` | Phone, tablet, laptop |
+| 18 | `18-private-offline.jpg` | Private, offline, no bank login |
+| 19 | `19-setup.jpg` | Set up in about 2 minutes |
+| 20 | `20-what-you-get.jpg` | What's in the download + demo link |
+
+If your form allows only 10 photos, use: 01, 02, 03, 04, 05, 07, 10, 12, 15, 20.
+
+**Videos:**
+- `listing-videos/etsy-listing-video.mp4` goes in the Video box. It is 15 s, 1440 x 1080, with no sound.
+- If Etsy offers a second video slot, add `listing-videos/social-vertical-video.mp4` (22 s, 9:16).
+
+**Alt text** (Etsy asks for it under each photo): use the "What it shows" column, starting with "ADHD budget planner app:". For example: "ADHD budget planner app: home screen showing $310.64 safe to spend until payday".
+
+---
+
+## 5. Digital files (replace the v1 files)
+
+| File | Where it comes from |
+|---|---|
+| `START-HERE.pdf` | Has the app link and a QR code. **Still to make** (next step) |
+| `QuietWins-Money-Guide.pdf` | The getting-started guide with pictures. **Still to make** |
+| `QuietWins-Money-Offline.html` | `release/QuietWins-Money-Offline.html` |
+
+Etsy allows 5 files, 20 MB each.
+
+---
+
+## 6. Other settings
+
+| Field | What to choose |
+|---|---|
+| Category | Paper & Party Supplies → … → Templates → **Personal Finance Templates** (keep the current one) |
+| Type | Digital files |
+| Who made it | I did |
+| What is it | A finished product |
+| When was it made | 2020–2026 |
+| AI question | Say that AI tools helped you make it |
+| Quantity | 999 |
+| Personalisation | Off |
+| Renewal | Automatic |
+| Attributes | Fill in the ones that are true. Colour: green (Sage is the default look) |
+| Shop section | "Budget apps" (make it if there isn't one) |
+
+---
+
+## 7. Price
+
+The top 25 results for "adhd budget planner" cost $2 to $25. App versions (not spreadsheets) cost **$12 to $25**, and most are $13 to $18.
+
+**Keep $17.99.** v2 does more than most app listings: 16 tools, 4 themes, offline file, real phone + laptop layouts.
+
+Optional: run a launch sale of **20–25% off for 2 weeks** (Marketing → Sales and discounts). Buyers then pay $13.49–$14.39. Stop it once the first reviews come in.
+
+---
+
+## 8. Message to buyers (Settings → Digital items)
+
+```
+Thank you for your order! Your files are on etsy.com under You → Purchases and reviews.
+Open START-HERE.pdf first: it has your app link and a QR code.
+Already using Money Planner v1? Open your usual link and tap "Bring my data in".
+If anything doesn't work, send me a message here and tell me your device. I'll help.
+```
+
+---
+
+## 9. After launch: the first 2 weeks
+
+- Pin one Pinterest pin a day (`pinterest/pins.md`).
+- Post the vertical video on TikTok or Reels, with the shop name in your bio.
+- After 7 days, check eRank: views per tag, and whether any tag gets nothing.
+  - Swap a dead tag for "digital budget planner" (1,325 searches) or "savings tracker" (788).
+- Don't edit the title more than once in those 2 weeks. Etsy needs time to re-rank.

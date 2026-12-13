@@ -46,6 +46,7 @@ This is the new version of the Money Planner app sold in the QuietWinsMoney Etsy
 | `listing-photos/` | The 20 Etsy photos (3000 x 2250) |
 | `listing-videos/` | `etsy-listing-video.mp4` (15 s, 4:3) and `social-vertical-video.mp4` (22 s, 9:16), no sound |
 | `pinterest/` | 6 pins (2000 x 3000) and `pins.md` |
+| `LISTING.md` | Etsy title, 13 tags, description, photo order, settings and price, ready to copy |
 
 ## Commands (run inside this folder)
 
