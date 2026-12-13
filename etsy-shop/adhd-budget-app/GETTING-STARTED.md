@@ -4,7 +4,7 @@ Thank you for your order! Setting up takes about 2 minutes.
 
 ## 1. Open the app
 
-Open the app link from your START HERE file. It works in any modern browser (Chrome, Safari, Edge or Firefox), on phone, tablet and laptop.
+Open the app link from the App Link PDF. It works in any modern browser (Chrome, Safari, Edge or Firefox), on phone, tablet and laptop.
 
 **On a computer with no internet:** double-click `QuietWins-Money-Offline.html`. That's the whole app in one file.
 

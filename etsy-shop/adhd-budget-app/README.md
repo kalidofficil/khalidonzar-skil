@@ -39,7 +39,7 @@ This is the new version of the Money Planner app sold in the QuietWinsMoney Etsy
 | `src/styles/` | `tokens.css` (themes), `base.css`, `components.css`, `screens.css` |
 | `config/editions.json` | App name, Etsy links, editions and listing angles |
 | `dist/` | Made by `node build.js`. Not in git. |
-| `release/` | Made by `node build.js`: the 3 zips for Netlify Drop and `QuietWins-Money-Offline.html` for buyers. Made by `node delivery/make-pdfs.js`: `START-HERE.pdf` and `QuietWins-Money-Guide.pdf` |
+| `release/` | Made by `node build.js`: the 3 zips for Netlify Drop and `QuietWins-Money-Offline.html` for buyers. Made by `node delivery/make-pdfs.js`: `QuietWins-Money-Your-App-Link.pdf` and `QuietWins-Money-Guide.pdf` |
 | `scripts/` | Dev server, screenshots, contrast check, icon maker |
 | `tests/` | Unit tests, the browser test and the editions test |
 | `delivery/` | Listing photos, videos and pins, made from real screenshots: `make-photos.js`, `make-videos.js` and `make-premium-videos.js` (need ffmpeg), `make-pins.js` and `make-premium-pins.js`, plus `brand.js`, `desk.js` (cover desk props), `shots.js` and `motion.js` |

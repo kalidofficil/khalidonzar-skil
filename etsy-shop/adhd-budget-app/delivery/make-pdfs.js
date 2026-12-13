@@ -1,7 +1,7 @@
 // The PDFs the buyer downloads from Etsy, made from real app screenshots.
 //   node delivery/make-pdfs.js
 // Output (US Letter):
-//   release/START-HERE.pdf               the app link as a button and a QR code, 3 steps, good to know
+//   release/QuietWins-Money-Your-App-Link.pdf the app link as a button and a QR code, 3 steps, good to know
 //   release/QuietWins-Money-Guide.pdf    every part of the app, with short notes and real screens
 // The app link comes from hosting.full in config/editions.json.
 // The FAQ comes from src/screens/help.js, so the app and the guide always say the same thing.
@@ -350,7 +350,7 @@ async function pdf(pages, file) {
 }
 
 try {
-  await pdf(await startHere(), 'START-HERE.pdf');
+  await pdf(await startHere(), 'QuietWins-Money-Your-App-Link.pdf');
   await pdf(await guide(), 'QuietWins-Money-Guide.pdf');
 } finally {
   await stop();

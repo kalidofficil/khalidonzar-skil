@@ -134,10 +134,10 @@ Made for brains that hate budgeting. No shame, no red alerts.
 4 cozy colour themes (Sage, Peach, Lavender, Midnight), each in light and dark. Every theme passes the WCAG AA contrast check, so the text is easy to read.
 
 ✦ A THOUGHTFUL ADHD GIFT
-Know someone who finds budgeting hard? It's an instant download, so it makes a last-minute gift. Buy it as a gift, then send them the START HERE file.
+Know someone who finds budgeting hard? It's an instant download, so it makes a last-minute gift. Buy it as a gift, then send them the App Link PDF.
 
 ✦ WHAT YOU GET (DIGITAL DOWNLOAD)
-• START HERE (PDF) with your app link and a QR code
+• App Link PDF with your personal app link and a QR code
 • The app: opens in your browser on phone, tablet and laptop. Add it to your home screen like a normal app
 • An offline copy: one HTML file for your computer, no internet needed
 • A 10-page guide with pictures and answers to common questions
@@ -150,7 +150,7 @@ Works offline after the first open. 20 currencies.
 
 ✦ HOW IT WORKS
 1. Buy, then download your files on etsy.com: You → Purchases and reviews
-2. Open START HERE and tap the link (or scan the QR code)
+2. Open the App Link PDF and tap the link (or scan the QR code)
 3. Answer 5 quick questions (payday, bills, a look you like)
 4. Your safe-to-spend number is ready in about 2 minutes
 
@@ -225,7 +225,7 @@ Upload these 3 from `release/`:
 
 | File | What it is |
 |---|---|
-| `START-HERE.pdf` | 2 pages: an "Open my app" button, the link, a QR code, 3 steps and "good to know" |
+| `QuietWins-Money-Your-App-Link.pdf` | 2 pages: an "Open my app" button, the link, a QR code, 3 steps and "good to know" |
 | `QuietWins-Money-Guide.pdf` | 10 pages: every part of the app with real screens and short notes, plus the FAQ |
 | `QuietWins-Money-Offline.html` | The whole app in one file for a computer, no internet needed |
 
@@ -269,7 +269,7 @@ Optional: run a launch sale of **20–25% off for 2 weeks** (Marketing → Sales
 
 ```
 Thank you for your order! Your files are on etsy.com under You → Purchases and reviews.
-Open START-HERE.pdf first: it has your app link and a QR code.
+Open QuietWins-Money-Your-App-Link.pdf first: it has your app link and a QR code.
 Coming from Money Planner? Save a backup there, then use Settings → Restore in this app.
 If anything doesn't work, send me a message here and tell me your device. I'll help.
 ```
