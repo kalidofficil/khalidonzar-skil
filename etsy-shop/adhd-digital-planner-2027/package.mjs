@@ -51,7 +51,7 @@ ul{padding-left:18px}.foot{position:absolute;bottom:.5in;left:.75in;right:.75in;
   <p>On a computer, unzip the download first (double-click the zip, or right-click and choose Extract).</p>
   <h2>3. Use the links</h2>
   ${step(1, 'Switch to read mode to tap links', 'In GoodNotes tap the pen icon to turn off writing, or use the hand/read tool. In other apps, tap with your finger while a pen tool is not selected.')}
-  ${step(2, 'Tabs on the right, menu on top', 'The month tabs and the top bar (Start, Year, Today, Brain dump, Toolkit, Money, Notes) are on every page.')}
+  ${step(2, 'Tabs on the right, menu on top', 'The month tabs and the top bar (Start, Year, Today, Brain dump, Toolkit, Money, Notes) are on every page. In the 2027 versions, tap any date on a calendar to open that day.')}
   ${step(3, 'Need more pages?', 'Duplicate any page, like Today or Notes, as often as you like with your app’s duplicate page option.')}
   <div class="foot">QuietWins Planner · For personal use. Please don't share or resell the files.</div>
 </section>
@@ -63,8 +63,10 @@ ul{padding-left:18px}.foot{position:absolute;bottom:.5in;left:.75in;right:.75in;
   ${step(3, 'Brain too busy? Dump it', 'Tap Brain dump on the top bar, write everything down, then sort it later.')}
   ${step(4, 'Hard day? Open the Toolkit', 'Make it smaller, the dopamine menu, the stuck list and the rough day plan are made for those days.')}
   ${step(5, 'Missed a week? Just start on today', 'Blank pages are normal. Nothing breaks. Tap the month tab and pick up from here.')}
-  <h2>Stickers</h2>
-  <p>Go to Toolkit, then Stickers. Use your app's lasso tool to copy a sticker and paste it on any page.</p>
+  <h2>Stickers, covers and your own sections</h2>
+  <p>Stickers: open Toolkit, then Stickers or More stickers. Copy one with your app's lasso tool and paste it on any page.</p>
+  <p>Covers: open Toolkit, then Cover options. Move the cover you like to page 1 with your app's move page option.</p>
+  <p>My sections: 6 sections at the end of the Toolkit. Write your own name on each one, for a hobby, school or work.</p>
   <h2>Questions?</h2>
   <p>Message us through Etsy, we are happy to help. If a link does not work, first check that your app's pen tool is off, then try opening the PDF again.</p>
   <div class="card" style="margin-top:22px"><p><b>Good to know:</b> this planner is a planning tool with an ADHD-friendly layout. It is not medical advice or a treatment.</p></div>

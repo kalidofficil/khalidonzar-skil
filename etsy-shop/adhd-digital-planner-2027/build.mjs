@@ -7,7 +7,8 @@
 //
 // Editions: dated-mon, dated-sun (Dec 2026 bonus + all of 2027), undated-mon, undated-sun.
 import { createRequire } from 'node:module';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -47,6 +48,7 @@ const add = (d, n) => new Date(d.getTime() + n * DAY);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MON3 = MONTHS.map((m) => m.slice(0, 3));
 const DOW = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export const dayId = (d) => `d-${d.toISOString().slice(0, 10)}`;
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 function calendar(ed) {
@@ -73,7 +75,8 @@ function calendar(ed) {
     per.forEach((n, mi) => { for (let j = 0; j < n; j++) { weeks.push({ id: `w-${k + 1}`, i: k, label: `Week ${k + 1}`, month: months[mi] }); k++; } });
   }
   const weekOf = (d) => weeks.find((wk) => wk.start && d >= wk.start && d < add(wk.start, 7));
-  return { months, weeks, weekOf, s };
+  const monthOf = (d) => months.find((mo) => mo.y === d.getUTCFullYear() && mo.m === d.getUTCMonth());
+  return { months, weeks, weekOf, monthOf, s };
 }
 
 // ---------- tiny UI kit ----------
@@ -109,14 +112,14 @@ const row = (...cols) => `<div class="row">${cols.join('')}</div>`;
 const col = (flex, html) => `<div style="flex:${flex};min-width:0;display:flex;flex-direction:column;gap:14px">${html}</div>`;
 
 // ---------- the spread frame ----------
-function spread(T, C, ed, { id, tab = -1, nav = '', left, right, foot = '' }) {
+function spread(T, C, ed, { id, tab = -1, nav = '', left, right, foot = '', kind = '' }) {
   const tabs = C.months.map((mo, i) => {
     const lab = ed.dated ? (mo.bonus ? `Dec<br><b>'26</b>` : MON3[mo.m]) : String(i + 1).padStart(2, '0');
-    return a(mo.id, lab, 'tab' + (i === tab ? ' on' : '') + (mo.bonus ? ' bonus' : ''));
+    return a(mo.id, `<span>${lab}</span>`, 'tab' + (i === tab ? ' on' : '') + (mo.bonus ? ' bonus' : ''));
   }).join('');
   const navItems = [['index', 'home', 'Start'], ['year', 'year', 'Year'], ['today', 'today', 'Today'], ['brain', 'brain', 'Brain dump'], ['toolkit', 'tools', 'Toolkit'], ['money', 'coin', 'Money'], ['notes', 'note', 'Notes']]
     .map(([h, ic, t]) => a(h, `${icon(I[ic], 16, 2)}<span>${t}</span>`, 'nv' + (nav === h ? ' on' : ''))).join('');
-  return `<section class="pg" id="${id}">
+  return `<section class="pg" id="${id}" data-k="${tab}|${nav}|${kind}"${kind ? ' data-s="1"' : ''}>
     <div class="nav">${a('cover', `<span class="brandmark">${icon(I.sprout, 16, 2.2)}</span>`, 'nvlogo')}${navItems}<div class="nvsp"></div><span class="ed">${ed.dated ? '2027' : 'Undated'}</span></div>
     <div class="book"><div class="page l">${left}</div><div class="spine"></div><div class="page r">${right}</div></div>
     <div class="tabs">${tabs}</div>${foot}
@@ -139,24 +142,39 @@ function cover(T, C, ed) {
     </div></section>`;
 }
 
-const TOOLKIT = [
-  ['today', 'Today', 'One page for one day', 'today'],
-  ['brain', 'Brain dump', 'Empty your head, then sort it', 'brain'],
-  ['smaller', 'Make it smaller', 'Big task into tiny steps', 'sparkle'],
-  ['dopamine', 'Dopamine menu', 'Your go-to boosts', 'bolt'],
-  ['routines', 'Routines', 'Morning and evening', 'sun'],
-  ['reset', 'Weekly reset', 'Reset and look back', 'sprout'],
-  ['rough', 'Rough day plan', 'When everything slips', 'heart'],
-  ['habits', 'Habit tracker', 'Most days counts', 'check'],
-  ['wins', 'Done list', 'Wins jar and done list', 'star'],
-  ['money', 'Money', 'Budget and bills', 'coin'],
-  ['subs', 'Subscriptions', 'And the impulse pause', 'pause'],
-  ['projects', 'Projects', 'Plan it, then waiting on', 'tools'],
-  ['remember', 'Remember', 'People, ideas, where it is', 'note'],
-  ['meals', 'Meals', 'Meal plan and groceries', 'cup'],
-  ['home', 'Home', 'Ten-minute tidy zones', 'home'],
-  ['stickers', 'Stickers', 'Copy and paste', 'gift']
+const GROUPS = [
+  ['Plan your day', [['today', 'Today', 'One page for one day', 'today'], ['brain', 'Brain dump', 'Empty your head, then sort it', 'brain'], ['smaller', 'Make it smaller', 'Big task into tiny steps', 'sparkle'], ['routines', 'Routines', 'Morning and evening', 'sun'], ['wkone', 'Week templates', 'One page and time blocks', 'year']]],
+  ['Focus & feelings', [['dopamine', 'Dopamine menu', 'Your go-to boosts', 'bolt'], ['focus', 'Focus sessions', 'Timers and body doubling', 'today'], ['energy', 'Energy & mood', 'Energy budget, year in pixels', 'sun'], ['rough', 'Rough day plan', 'When everything slips', 'heart'], ['journal', 'Journal', 'Gentle prompts', 'note']]],
+  ['Habits & rest', [['habits', 'Habit tracker', 'Most days counts', 'check'], ['sleep', 'Sleep & water', 'Rest, water and moving', 'moon'], ['wins', 'Wins & done list', 'See what you did', 'star'], ['reset', 'Weekly reset', 'Reset and look back', 'sprout']]],
+  ['Money', [['money', 'Budget & bills', 'Safe to spend', 'coin'], ['subs', 'Subscriptions', 'And the 48-hour pause', 'pause'], ['savings', 'Savings', 'Tracker and sinking funds', 'sprout'], ['debt', 'Debt & spending', 'Payoff plan and log', 'coin']]],
+  ['Life admin', [['goals', 'Goals', 'Planner and 30-day challenge', 'star'], ['projects', 'Projects', 'Plan it, then waiting on', 'tools'], ['appts', 'Appointments', 'And important info', 'today'], ['remember', 'Remember', 'People, ideas, where it is', 'note'], ['meals', 'Meals', 'Meal plan and groceries', 'cup'], ['home', 'Home', 'Ten-minute tidy zones', 'home'], ['lists', 'Lists', 'Watch, read and gift ideas', 'gift']]],
+  ['Notes & extras', [['notes', 'Notes', 'Lined, dot, grid, blank', 'note'], ['cornell', 'Cornell & meetings', 'Study and meeting notes', 'tools'], ['custom1', 'My sections', '6 sections to name yourself', 'sparkle'], ['stickers', 'Stickers', 'Copy and paste', 'gift'], ['stickers2', 'More stickers', 'Mood, energy, progress', 'heart'], ['cover2', 'Cover options', '4 more covers', 'star']]]
 ];
+function altCovers(T, C, ed) {
+  const yr = ed.dated ? '2027' : 'Any year';
+  const btn = (st = '') => a('index', `Open my planner ${icon(I.right, 18, 2.4)}`, 'cvbtn', st);
+  const note = `<div class="cvnote">Cover option · to use it, move this page to the front of your planner</div>`;
+  const plum = T.dark ? T.desk : '#3B1530', pink = T.dark ? T.accent : T.warm;
+  return [
+    `<section class="pg cover" id="cover2"><div class="cv" style="background:${T.paper};border:14px solid ${T.accent}"><div class="cvin" style="color:${T.ink};text-align:center;left:80px;right:80px;top:150px">
+       <div class="cvk" style="justify-content:center;color:${T.accent}">${icon(I.sprout, 22, 2.2)} QuietWins Planner</div>
+       <div class="cvy" style="color:${T.accent};font-size:170px">${yr}</div><div class="cvt">Plan gently.</div><div class="cvs" style="opacity:1;color:${T.muted}">One small step at a time</div>${btn(`background:${T.accent};color:${T.dark ? T.desk : '#fff'}`)}</div></div>${note}</section>`,
+    `<section class="pg cover" id="cover3"><div class="cv" style="background:${T.accent}"><div class="cvband"></div><div class="cvin">
+       <div class="cvk">${icon(I.sprout, 22, 2.2)} QuietWins Planner</div>
+       <div class="cvy" style="font-size:330px;line-height:.9;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.85)">${ed.dated ? '27' : 'Hi.'}</div>
+       <div class="cvt">Small steps,<br>big year.</div>${btn()}</div></div>${note}</section>`,
+    `<section class="pg cover" id="cover4"><div class="cv" style="background:${plum}"><div class="cvband" style="background:${pink};opacity:.9"></div><div class="cvin" style="color:#FBEAF1">
+       <div class="cvk" style="color:${pink}">${icon(I.sparkle, 22, 2.2)} QuietWins Planner</div>
+       <div class="cvt" style="font-size:76px;margin-top:40px">Calm days<br>ahead.</div>
+       <div class="cvy" style="font-size:120px;color:${pink};margin-top:30px">${yr}</div>${btn(`color:${plum}`)}</div></div>${note}</section>`,
+    `<section class="pg cover" id="cover5"><div class="cv" style="background:linear-gradient(90deg,${T.soft} 0 42%,${T.accent} 42%)"><div class="cvin" style="left:auto;right:90px;width:560px;text-align:right">
+       <div class="cvk" style="justify-content:flex-end">QuietWins Planner ${icon(I.sprout, 22, 2.2)}</div>
+       <div class="cvy" style="font-size:150px">${yr}</div><div class="cvt">My busy-brain<br>planner.</div>${btn()}</div>
+       <div style="position:absolute;left:70px;top:120px;bottom:120px;width:380px;display:flex;flex-direction:column;justify-content:center;gap:18px">${['Weekly focus', ed.dated ? 'Daily pages' : 'Today pages', 'Toolkit for hard days', 'Money pages'].map((t) => `<div style="font:600 34px Fraunces;color:${T.accent}">${t}</div>`).join('')}</div></div>${note}</section>`
+  ];
+}
+
+const TOOLKIT = GROUPS.flatMap(([, items]) => items);
 
 function index(T, C, ed) {
   const left = `${kicker('Start here')}${h1('Hi. This planner<br>is on your side.')}
@@ -167,7 +185,8 @@ function index(T, C, ed) {
          ['Brain busy? Dump it', 'Brain dump and the toolkit are one tap away, on every page.']]
          .map(([t, d], i) => `<div class="step"><span class="num">${i + 1}</span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}
     </div>
-    <div class="tip">${icon(I.heart, 16, 2)} A tool, not a test. Blank pages are fine.</div>`;
+    <div class="tip">${icon(I.heart, 16, 2)} A tool, not a test. Blank pages are fine.</div>
+    ${box('Inside your planner', `<div class="list">${(ed.dated ? ['A daily page for every day of 2027, plus December 2026', '13 months and 57 weeks, all linked', '32 tools for focus, feelings, money and life admin', '6 sections you can name yourself', 'Stickers, and 5 covers to choose from'] : ['12 undated months and 52 weeks', 'A Today page and a week template to duplicate', '32 tools for focus, feelings, money and life admin', '6 sections you can name yourself', 'Stickers, and 5 covers to choose from']).map((t) => `<div class="li" style="height:40px;font-size:15px">${icon(I.check, 16, 2.4)}${t}</div>`).join('')}</div>`, 'margin-top:auto', 'gift')}`;
   const right = `${kicker('Jump to')}
     <div class="jump">
       ${a('year', `${icon(I.year)} Year at a glance`, 'jl')}${a('goals', `${icon(I.star)} Year goals and key dates`, 'jl')}
@@ -175,9 +194,8 @@ function index(T, C, ed) {
     <div class="bl2">Months</div>
     <div class="chips">${C.months.map((mo, i) => a(mo.id, ed.dated ? (mo.bonus ? 'Dec 2026 ✦' : MON3[mo.m]) : `Month ${i + 1}`, 'chip')).join('')}</div>
     <div class="bl2">Toolkit</div>
-    <div class="tk">${TOOLKIT.map(([h, t, , ic]) => a(h, `${icon(I[ic], 16, 2)}<span>${t}</span>`, 'tki')).join('')}</div>
-    <div class="bl2">Notes</div>
-    <div class="chips">${['Lined', 'Dot grid', 'Grid', 'Blank'].map((t, i) => a(i < 2 ? 'notes' : 'notes2', t, 'chip')).join('')}</div>`;
+    <div class="tk">${TOOLKIT.map(([h, t, , ic]) => a(h, `${icon(I[ic], 15, 2)}<span>${t}</span>`, 'tki')).join('')}</div>
+`;
   return spread(T, C, ed, { id: 'index', nav: 'index', left, right });
 }
 
@@ -187,14 +205,14 @@ function miniMonth(C, ed, mo, big = false) {
   if (ed.dated) {
     const first = D(mo.y, mo.m, 1); const off = (first.getUTCDay() - C.s + 7) % 7;
     const n = new Date(Date.UTC(mo.y, mo.m + 1, 0)).getUTCDate();
-    cells = '<b></b>'.repeat(off) + Array.from({ length: n }, (_, k) => { const wk = C.weekOf(D(mo.y, mo.m, k + 1)); return a(wk.id, k + 1, 'dd'); }).join('');
+    cells = '<b></b>'.repeat(off) + Array.from({ length: n }, (_, k) => { return a(dayId(D(mo.y, mo.m, k + 1)), k + 1, 'dd'); }).join('');
   } else cells = '<b class="blank"></b>'.repeat(35);
   return `<div class="mini${big ? ' big' : ''}">${a(mo.id, ed.dated ? `${MONTHS[mo.m]}${mo.bonus ? ' 2026' : ''}` : `Month ${mo.i + 1}: ______`, 'mt')}<div class="mg">${head}${cells}</div></div>`;
 }
 
 function year(T, C, ed) {
   const ms = C.months.filter((mo) => !mo.bonus);
-  const left = `${kicker(ed.dated ? 'Year at a glance' : 'Your year')}${h1(ed.dated ? '2027' : 'The year ahead', 'Tap a month, or tap a day to open its week.')}<div class="yg">${ms.slice(0, 6).map((mo) => miniMonth(C, ed, mo)).join('')}</div>`;
+  const left = `${kicker(ed.dated ? 'Year at a glance' : 'Your year')}${h1(ed.dated ? '2027' : 'The year ahead', ed.dated ? 'Tap a month, or tap a day to open that day.' : 'Tap a month to open it.')}<div class="yg">${ms.slice(0, 6).map((mo) => miniMonth(C, ed, mo)).join('')}</div>`;
   const right = `<div style="height:96px"></div><div class="yg">${ms.slice(6).map((mo) => miniMonth(C, ed, mo)).join('')}</div>`;
   return spread(T, C, ed, { id: 'year', nav: 'year', left, right });
 }
@@ -224,7 +242,7 @@ function month(T, C, ed, mo) {
       weekLinks += a(wk.id, (wk.label.replace(/\D/g, '') ? `W${wk.label.replace(/\D/g, '')}` : 'B'), 'wl', `height:${100 / rows.length}%`);
       for (let k = 0; k < 7; k++) {
         const d = add(w, k); const inM = d.getUTCMonth() === mo.m;
-        grid += a(wk.id, `<span>${d.getUTCDate()}</span>`, 'cell' + (inM ? '' : ' out') + ((d.getUTCDay() === 0 || d.getUTCDay() === 6) ? ' we' : ''));
+        grid += a(dayId(d), `<span>${d.getUTCDate()}</span>`, 'cell' + (inM ? '' : ' out') + ((d.getUTCDay() === 0 || d.getUTCDay() === 6) ? ' we' : ''));
       }
     });
     grid = `<div class="cal" style="grid-template-rows:34px repeat(${rows.length},1fr)">${head}${grid}</div>`;
@@ -258,19 +276,50 @@ function week(T, C, ed, wk) {
     return { name, d };
   });
   const dayBox = ({ name, d }, h) => `<div class="day" style="height:${h}px">
-      <div class="dh"><span class="dn">${name}</span>${d ? `<span class="dd2">${d.getUTCDate()}${d.getUTCDate() === 1 || !wk.start ? ` <small>${MON3[d.getUTCMonth()]}</small>` : ''}</span>` : '<span class="dd2 blank">__</span>'}</div>
+      ${d ? a(dayId(d), `<span class="dn">${name} <em>open day ›</em></span><span class="dd2">${d.getUTCDate()}${d.getUTCDate() === 1 ? ` <small>${MON3[d.getUTCMonth()]}</small>` : ''}</span>`, 'dh var') : `<div class="dh var"><span class="dn">${name}</span><span class="dd2 blank">__</span></div>`}
       <div class="one">${icon(I.star, 14, 2)}<span>One thing:</span></div>
       ${checks(Math.max(2, Math.floor((h - 78) / 28)), 28)}</div>`;
   const range = wk.start ? `${MON3[wk.start.getUTCMonth()]} ${wk.start.getUTCDate()} – ${MON3[add(wk.start, 6).getUTCMonth()]} ${add(wk.start, 6).getUTCDate()}` : 'Dates: ____________';
   const prev = C.weeks[wk.i - 1], next = C.weeks[wk.i + 1];
-  const left = `<div class="mh"><div>${kicker(range)}<div class="h1">${wk.label}</div></div>
+  const left = `<div class="mh var"><div>${kicker(range)}<div class="h1">${wk.label}</div></div>
       <div class="mnav">${a(wk.month.id, `${icon(I.year, 16, 2)} ${ed.dated ? MON3[wk.month.m] : 'Month'}`, 'pill')}${prev ? a(prev.id, icon(I.left, 18, 2.4), 'arr') : ''}${next ? a(next.id, icon(I.right, 18, 2.4), 'arr') : ''}</div></div>
     <div class="w3">${box('This week\'s 3', checks(3, 32), 'flex:1.25', 'star')}${box('Not this week', lines(96, 32), 'flex:1', 'pause')}</div>
     ${days.slice(0, 3).map((d) => dayBox(d, 196)).join('')}`;
   const right = `${days.slice(3, 5).map((d) => dayBox(d, 196)).join('')}
     <div class="row">${days.slice(5, 7).map((d) => `<div style="flex:1;min-width:0">${dayBox(d, 196)}</div>`).join('')}</div>
     <div class="row">${box('Brain dump', dots(176), 'flex:1.3', 'brain')}${box('Wins', lines(176, 30), 'flex:1', 'heart')}</div>`;
-  return spread(T, C, ed, { id: wk.id, tab: wk.month.i, left, right });
+  return spread(T, C, ed, { id: wk.id, tab: wk.month.i, left, right, kind: 'week' });
+}
+
+// ---------- daily pages (dated editions): 4 spreads per week, two days per spread ----------
+function dayPage(T, C, ed, wk, d, prevD, nextD) {
+  const hours = Array.from({ length: 18 }, (_, k) => { const h = k + 6; return `<div class="tb2"><span>${((h + 11) % 12) + 1}${h < 12 ? 'am' : 'pm'}</span></div>`; }).join('');
+  const mo = C.monthOf(d);
+  return `<div class="dayp" id="${dayId(d)}">
+    <div class="mh var"><div>${kicker(`${DOW[d.getUTCDay()]} · ${wk.label}`)}<div class="h1">${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}</div></div>
+      <div class="mnav">${a(wk.id, `${icon(I.year, 15, 2)} Week`, 'pill')}${mo ? a(mo.id, MON3[d.getUTCMonth()], 'pill') : ''}${prevD ? a(dayId(prevD), icon(I.left, 18, 2.4), 'arr') : ''}${nextD ? a(dayId(nextD), icon(I.right, 18, 2.4), 'arr') : ''}</div></div>
+    ${box('The one thing', lines(32, 32), 'border-color:var(--ac)', 'star')}
+    <div class="row" style="flex:1;min-height:0">
+      ${col(1.05, box('Time blocks', `<div class="tbs2">${hours}</div>`, 'flex:1', 'today'))}
+      ${col(1, box('Top 3', checks(3, 29), '', 'sparkle') + box('Basics', `<div class="drops">${'<i></i>'.repeat(8)}<span>water</span></div><div class="basics sm">${['Food', 'Move', 'Rest', 'Meds / vitamins'].map((t) => `<span><i></i>${t}</span>`).join('')}</div>`, '', 'check') + box('Brain dump', '<div class="dots" style="flex:1;min-height:90px"></div>', 'flex:1;display:flex;flex-direction:column', 'brain'))}
+    </div>
+    <div class="row">${box('Spent today', lines(30, 30), 'flex:1', 'coin')}${box('One win', lines(30, 30), 'flex:1.4', 'heart')}</div>
+  </div>`;
+}
+
+function dailySpreads(T, C, ed, wk, allDays) {
+  const days = Array.from({ length: 7 }, (_, k) => add(wk.start, k));
+  const out = [];
+  for (let k = 0; k < 7; k += 2) {
+    const d1 = days[k], d2 = days[k + 1];
+    const i1 = allDays.findIndex((x) => x.getTime() === d1.getTime());
+    const left = dayPage(T, C, ed, wk, d1, allDays[i1 - 1], allDays[i1 + 1]);
+    const right = d2 ? dayPage(T, C, ed, wk, d2, allDays[i1], allDays[i1 + 2])
+      : `<div class="mh var"><div>${kicker(wk.label)}<div class="h1">Week notes</div></div><div class="mnav">${a(wk.id, `${icon(I.year, 15, 2)} Back to week`, 'pill')}</div></div>
+         ${dots(560)}${row(box('Best moment this week', lines(60, 30), 'flex:1', 'heart'), box('Carry over', checks(2, 30), 'flex:1', 'right'))}`;
+    out.push(spread(T, C, ed, { id: `${wk.id}-d${k / 2 + 1}`, tab: (C.monthOf(d1) || wk.month).i, nav: 'days', left, right, kind: d2 ? 'day' : 'daynotes' }));
+  }
+  return out;
 }
 
 // ---------- toolkit ----------
@@ -278,9 +327,9 @@ const tk = (T, C, ed, id, left, right) => spread(T, C, ed, { id, nav: ['today', 
 
 function toolkitPages(T, C, ed) {
   const P = [];
-  P.push(tk(T, C, ed, 'toolkit', `${kicker('ADHD-friendly toolkit')}${h1('Tools for the<br>busy-brain days')}<div class="lead">Use what helps, skip the rest. Duplicate any page in your app as often as you like.</div>
-      <div class="tkl">${TOOLKIT.slice(0, 8).map(([h, t, d, ic]) => a(h, `<span class="tki2">${icon(I[ic], 20, 2)}</span><div><b>${t}</b><small>${d}</small></div>`, 'tkr')).join('')}</div>`,
-    `<div style="height:150px"></div><div class="tkl">${TOOLKIT.slice(8).map(([h, t, d, ic]) => a(h, `<span class="tki2">${icon(I[ic], 20, 2)}</span><div><b>${t}</b><small>${d}</small></div>`, 'tkr')).join('')}</div>`));
+  const grp = ([g, items]) => `<div class="bl2">${g}</div><div class="tkg">${items.map(([h, t, d, ic]) => a(h, `<span class="tki2">${icon(I[ic], 18, 2)}</span><div><b>${t}</b><small>${d}</small></div>`, 'tkr')).join('')}</div>`;
+  P.push(tk(T, C, ed, 'toolkit', `${kicker('ADHD-friendly toolkit')}${h1('Tools for the busy-brain days')}<div class="sub">Use what helps, skip the rest. Duplicate any page as often as you like.</div>${GROUPS.slice(0, 3).map(grp).join('')}`,
+    `${GROUPS.slice(3).map(grp).join('')}`));
 
   const hours = Array.from({ length: 15 }, (_, k) => `<div class="tb"><span>${((k + 7 - 1) % 12) + 1}${k + 7 < 12 ? 'am' : 'pm'}</span></div>`).join('');
   P.push(tk(T, C, ed, 'today', `${kicker('Today')}${h1('Date: ____________', 'Duplicate this page whenever you want a day page.')}
@@ -392,6 +441,97 @@ function toolkitPages(T, C, ed) {
     `<div style="height:96px"></div><div class="stk icons">${icons.concat(icons).map((ic, i) => `<span class="si s${i % 4}">${icon(I[ic], 30, 2)}</span>`).join('')}</div>
       <div class="stk">${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((w, i) => `<span class="sw s${i % 4}">${w}</span>`).join('')}</div>`));
 
+  // ---- v2 additions ----
+  const tbl = (cols, n, w0 = '', cls = '') => `<table class="tbl ${cls}"><tr>${cols.map((c, i) => `<th${i === 0 && w0 ? ` style="width:${w0}"` : ''}>${c}</th>`).join('')}</tr>${`<tr>${'<td></td>'.repeat(cols.length)}</tr>`.repeat(n)}</table>`;
+  const sq = (n) => `<span class="sqs">${'<i></i>'.repeat(n)}</span>`;
+
+  P.push(tk(T, C, ed, 'focus', `${kicker('Focus sessions')}${h1('One timer at a time', 'Pick one task, set a timer, stop when it rings. Breaks count.')}
+      ${tbl(['Date', 'Task', 'Planned', 'Real', 'Done'], 15, '18%')}`,
+    `${kicker('Body doubling')}${h1('Work next to someone', 'A friend on a call, a library, a co-working video. Write what helps.')}
+      ${tbl(['When', 'With who or where', 'What I did'], 8, '20%')}
+      ${box('Focus helpers that work for me', checks(6, 30), 'margin-top:14px', 'sparkle')}`));
+
+  const pix = `<div class="pix"><b></b>${MON3.map((m) => `<b>${ed.dated ? m[0] : ''}</b>`).join('')}${Array.from({ length: 31 }, (_, r) => `<b>${r + 1}</b>${'<i></i>'.repeat(12)}`).join('')}</div>`;
+  P.push(tk(T, C, ed, 'energy', `${kicker('Energy budget')}${h1('Spend your energy on purpose', 'Some things drain you, some fill you back up. Both are worth knowing.')}
+      ${row(col(1, box('Drains me', checks(8, 30), '', 'bolt')), col(1, box('Fills me up', checks(8, 30), '', 'heart')))}
+      ${box('Today I have energy for', `<div class="batt">${[1, 2, 3, 4, 5].map((n) => `<span><i style="height:${n * 20}%"></i></span>`).join('')}<small>Colour the battery, then plan to match it.</small></div>`, '', 'sun')}
+      ${box('Low-energy tasks I can still do', checks(3, 30), '', 'check')}`,
+    `${kicker('Year in pixels')}${h1('One colour a day')}
+      <div class="key">${['Great', 'Good', 'Okay', 'Low', 'Rough'].map((t) => `<span><i></i>${t}</span>`).join('')}</div>${pix}`));
+
+  P.push(tk(T, C, ed, 'sleep', `${kicker('Rest log')}${h1('Sleep & rest', 'Month: ____________')}
+      ${tbl(['Day', 'Bed', 'Up', 'Hours', 'How I feel 1–5'], 31, '12%', 'tight')}`,
+    `${kicker('Water & move')}${h1('Little and often', 'Month: ____________')}
+      <table class="tbl tight"><tr><th style="width:12%">Day</th><th>Water</th><th>Move (min)</th><th>Outside</th></tr>${Array.from({ length: 31 }, (_, k) => `<tr><td><b>${k + 1}</b></td><td>${sq(8)}</td><td></td><td><i class="cbx"></i></td></tr>`).join('')}</table>`));
+
+  const prompts = ['What made today a little easier?', 'What is taking up space in my head?', 'One thing I handled better than last time', 'What do I need more of this week?', 'Something I can let go of', 'Who or what made me smile?', 'What would make tomorrow 1% easier?', 'A worry, and one small thing I can do about it', 'Something I am proud of, even if it is small', 'What helped me focus today?', 'What did my body need today?', 'A kind thing to say to myself right now'];
+  P.push(tk(T, C, ed, 'journal', `${kicker('Journal prompts')}${h1('Not sure what to write?', 'Pick one prompt. Two lines is enough.')}
+      <div class="list">${prompts.map((t, i) => `<div class="li"><span class="num s">${i + 1}</span>${t}</div>`).join('')}</div>`,
+    `${kicker('Journal')}${h1('Date: ____________')}${field('Prompt')}${lines(640, 34)}`));
+
+  P.push(tk(T, C, ed, 'savings', `${kicker('Savings tracker')}${h1('Saving for: __________')}
+      ${row(field('Goal amount'), field('By when'))}
+      ${box('Colour one box for every 2% saved', `<div class="coins">${'<i></i>'.repeat(50)}</div>`, 'margin-top:14px', 'coin')}
+      ${tbl(['Date', 'Added', 'Total so far'], 8, '30%')}`,
+    `${kicker('Sinking funds')}${h1('Little pots for big costs', 'Gifts, car, holidays, yearly bills: save a little every month.')}
+      <div class="g2">${[1, 2, 3, 4].map(() => box('', `${field('Fund')}${row(field('Target'), field('Monthly'))}<div class="coins sm">${'<i></i>'.repeat(20)}</div>`)).join('')}</div>`));
+
+  P.push(tk(T, C, ed, 'debt', `${kicker('Debt payoff')}${h1('One debt at a time', 'Pay the minimum on all, then extra on one. When it is gone, roll that money to the next.')}
+      ${tbl(['Debt', 'Balance', 'Minimum', 'Rate', 'Order'], 8, '32%')}
+      ${box('Paid off! Celebrate each one', checks(4, 30), 'margin-top:14px', 'star')}`,
+    `${kicker('Spending log')}${h1('Where did it go?', 'No judging. Just noticing.')}
+      ${tbl(['Date', 'What', 'Category', 'Amount', 'Need / want'], 17, '14%')}`));
+
+  P.push(tk(T, C, ed, 'goals', `${kicker('Goal planner')}${h1('Goal: ____________')}
+      ${row(field('Why it matters'), field('By when'))}
+      ${[1, 2, 3].map((n) => box(`Milestone ${n}`, checks(3, 28), 'margin-top:10px', 'sprout')).join('')}
+      ${row(box('First tiny step', lines(30, 30), 'flex:1;margin-top:10px', 'sparkle'), box('Reward', lines(30, 30), 'flex:1;margin-top:10px', 'gift'))}`,
+    `${kicker('30-day challenge')}${h1('Challenge: ____________', 'Missed a day? Skip the box and keep going. That still counts.')}
+      <div class="days30">${Array.from({ length: 30 }, (_, k) => `<i>${k + 1}</i>`).join('')}</div>
+      ${box('Notes', lines(150, 30), 'margin-top:14px', 'note')}`));
+
+  P.push(tk(T, C, ed, 'appts', `${kicker('Appointments')}${h1('Where I need to be')}
+      ${tbl(['Date', 'Time', 'What', 'Where', 'Done'], 15, '15%')}`,
+    `${kicker('Important info')}${h1('Find it fast')}
+      ${row(col(1, box('Where my documents are', lines(120, 30), '', 'home')), col(1, box('Emergency contacts', lines(120, 30), '', 'heart')))}
+      ${box('Renewals & expiry dates', tbl(['What', 'Renews on', 'Reminder set'], 6, '50%'), '', 'year')}
+      ${box('Services & numbers', lines(90, 30), '', 'note')}`));
+
+  P.push(tk(T, C, ed, 'lists', `${kicker('Watch & read')}${h1('Books, shows & films')}
+      ${tbl(['Title', 'Book / show / film', 'Rating'], 16, '50%')}`,
+    `${kicker('Gift ideas')}${h1('Ideas, ready when you need them', 'Write it down the moment you hear it.')}
+      ${tbl(['Person', 'Idea', 'Budget', 'Bought'], 16, '26%')}`));
+
+  const dayN = (ed.start ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']);
+  P.push(tk(T, C, ed, 'wkone', `${kicker('Week on one page')}${h1('Week of ____________', 'Duplicate this page for any week.')}
+      ${box('This week\'s 3', checks(3, 30), '', 'star')}
+      <div class="g2">${dayN.map((d) => box(d, checks(3, 26))).join('')}${box('Notes', lines(78, 26))}</div>`,
+    `${kicker('Time-block week')}${h1('See the whole week')}
+      <table class="tbl tbw"><tr><th></th>${dayN.map((d) => `<th>${d}</th>`).join('')}</tr>${Array.from({ length: 17 }, (_, k) => { const h = k + 6; return `<tr><td>${((h + 11) % 12) + 1}${h < 12 ? 'a' : 'p'}</td>${'<td></td>'.repeat(7)}</tr>`; }).join('')}</table>`));
+
+  P.push(tk(T, C, ed, 'cornell', `${kicker('Cornell notes')}${h1('Topic: ____________')}
+      <div class="cornell"><div><small>Key words & questions</small></div><div><small>Notes</small></div></div>
+      ${box('Summary in 2 lines', lines(60, 30), '', 'sparkle')}`,
+    `${kicker('Meeting notes')}${h1('Meeting: ____________')}
+      ${row(field('Date'), field('Who'))}
+      ${box('Notes', lines(330, 30), 'margin-top:12px', 'note')}
+      ${box('Action items: who does what by when', checks(6, 30), '', 'check')}`));
+
+  for (let n = 1; n <= 6; n++) {
+    P.push(tk(T, C, ed, `custom${n}`, `${kicker(`My section ${n}`)}<div class="h1">Section: ____________</div><div class="sub">Make it yours: a hobby, school, work, a side project.</div>${lines(700, 34)}`,
+      `${kicker(`My section ${n}`)}${dots(800)}`));
+  }
+
+  const faces = [['M8 14c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2', 'Great'], ['M8.5 14.5c1 .8 2.2 1.2 3.5 1.2s2.5-.4 3.5-1.2', 'Good'], ['M8.5 15h7', 'Okay'], ['M8.5 16c1-.8 2.2-1.2 3.5-1.2s2.5.4 3.5 1.2', 'Low'], ['M8 16.5c1-1.4 2.4-2 4-2s3 .6 4 2', 'Rough']];
+  const faceSvg = (p) => icon(`<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="${p}"/>`, 40, 1.6);
+  const words2 = ['Brain break', 'Body double', 'Hyperfocus', 'Done is better than perfect', 'Small steps', 'Future me says thanks', 'Out of energy', 'Reset day', 'Snack break', 'Ask for help', 'Start ugly', 'Phone away', 'Timer on', 'Waiting on', 'Doing', 'Done', 'To do', 'Pay day', 'No-spend day', 'I did it!'];
+  P.push(tk(T, C, ed, 'stickers2', `${kicker('More stickers')}${h1('Busy-brain stickers', 'Copy with the lasso tool and paste anywhere.')}
+      <div class="stk">${words2.map((w, i) => `<span class="sw s${i % 4}">${w}</span>`).join('')}</div>`,
+    `${kicker('Mood, energy & progress')}<div class="faces">${faces.map(([p, t], i) => `<span class="s${i % 4 === 3 ? 1 : i % 4}">${faceSvg(p)}<small>${t}</small></span>`).join('')}</div>
+      <div class="batts">${[1, 2, 3, 4, 5].map((n) => `<span><i style="width:${n * 20}%"></i></span>`).join('')}</div>
+      <div class="bars">${[0, 25, 50, 75, 100].map((n) => `<span><i style="width:${n}%"></i><b>${n}%</b></span>`).join('')}</div>
+      <div class="nums">${Array.from({ length: 31 }, (_, k) => `<i class="s${k % 2 ? 1 : 0}">${k + 1}</i>`).join('')}</div>`));
+
   P.push(tk(T, C, ed, 'notes', `${kicker('Notes')}${h1('Lined')}${lines(780, 34)}`, `${kicker('Notes')}${h1('Dot grid')}${dots(780)}`));
   P.push(tk(T, C, ed, 'notes2', `${kicker('Notes')}${h1('Grid')}<div class="grid" style="height:780px"></div>`, `${kicker('Notes')}${h1('Blank')}<div style="height:780px"></div>`));
   return P;
@@ -444,7 +584,7 @@ a{color:inherit;text-decoration:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:8px 14px;border-radius:999px;background:${T.soft};font-weight:800;font-size:15px}
 .tk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tki{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 6px;border-radius:14px;background:${T.soft2};border:1.5px solid ${T.line};font-weight:800;font-size:13.5px;text-align:center}.tki svg{color:${T.accent}}
+.tki{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:12px;background:${T.soft2};border:1.5px solid ${T.line};font-weight:800;font-size:12.5px;line-height:1.15}.tki svg{color:${T.accent}}
 .yg{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;flex:1}
 .mini .mt{display:block;font:600 21px Fraunces;margin-bottom:6px;color:${T.ink}}
 .mg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
@@ -484,6 +624,28 @@ a{color:inherit;text-decoration:none}
 .basics{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;font-weight:700;font-size:15px}.basics span{display:flex;align-items:center;gap:9px}
 .energy{display:flex;gap:10px}.energy i{flex:1;height:38px;border-radius:12px;border:1.6px solid ${T.line};display:grid;place-items:center;font:600 18px Fraunces;font-style:normal;color:${T.muted}}
 .tbs{display:flex;flex-direction:column}.tb{height:52px;border-bottom:1.4px solid ${T.line};font-size:13px;font-weight:800;color:${T.muted};padding-top:4px}
+.dayp{display:flex;flex-direction:column;gap:12px;height:100%}
+.tbs2{display:flex;flex-direction:column}.tb2{height:30px;border-bottom:1.3px solid ${T.line};font-size:12px;font-weight:800;color:${T.muted};padding-top:3px}
+.drops{display:flex;align-items:center;gap:7px;margin:2px 0 8px}.drops i{width:17px;height:17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:1.6px solid ${T.accent}88}.drops span{font-size:12px;font-weight:800;color:${T.muted};margin-left:4px}
+.basics.sm{font-size:13.5px;gap:7px 10px}
+a.dh{display:flex}.dn em{font-style:normal;font-size:11px;letter-spacing:.04em;text-transform:none;color:${T.accent};margin-left:6px}
+:root{--ac:${T.accent}}
+.tkg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}.tkg .tkr{padding:8px 12px;gap:12px;border-radius:14px}.tkg .tkr b{font-size:15.5px}.tkg .tkr small{font-size:12px}.tkg .tki2{width:36px;height:36px}
+.sqs{display:inline-flex;gap:4px}.sqs i{width:13px;height:13px;border:1.4px solid ${T.dark ? '#7a4a6c' : '#cfb3c0'}}
+.tbl.tight td{height:22px}.tbl.tight th{padding:4px 8px}
+.pix{display:grid;grid-template-columns:28px repeat(12,1fr);gap:2px 4px;margin-top:4px}.pix b{font-size:10px;font-weight:800;color:${T.muted};text-align:center;line-height:17px}.pix i{height:17px;border:1.2px solid ${T.line}}
+.key{display:flex;gap:14px;font-weight:800;font-size:13px;color:${T.muted}}.key span{display:flex;align-items:center;gap:6px}.key i{width:18px;height:18px;border:1.6px solid ${T.dark ? '#7a4a6c' : '#cfb3c0'}}
+.batt{display:flex;align-items:flex-end;gap:8px}.batt span{width:40px;height:56px;border:2px solid ${T.accent};border-radius:6px;position:relative}.batt small{font-size:13px;font-weight:700;color:${T.muted};margin-left:10px;align-self:center}
+.batt i{display:none}
+.coins{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-top:4px}.coins i{height:30px;border:1.5px solid ${T.dark ? '#7a4a6c' : '#cfb3c0'}}.coins.sm i{height:22px}
+.days30{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.days30 i{height:74px;border:1.6px solid ${T.line};border-radius:12px;font-style:normal;font:600 18px Fraunces;color:${T.muted};padding:6px 10px}
+.tbw td{height:36px;text-align:center}.tbw td:first-child{width:40px;font-size:12px;font-weight:800;color:${T.muted}}.tbw th{text-align:center}
+.cornell{display:flex;height:560px;border:1.6px solid ${T.line};border-radius:16px}.cornell div{padding:10px 14px}.cornell div:first-child{width:34%;border-right:1.6px solid ${T.line}}.cornell div:last-child{flex:1;background-image:linear-gradient(to bottom,transparent calc(100% - 1.4px),${T.line} calc(100% - 1.4px));background-size:100% 32px}
+.cornell small{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:${T.accent}}
+.faces{display:flex;gap:12px;margin:10px 0 18px}.faces span{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 12px;border-radius:18px}.faces small{font-weight:800;font-size:13px}
+.batts{display:flex;gap:14px;margin-bottom:18px}.batts span{width:84px;height:38px;border:2.4px solid ${T.accent};border-radius:9px;padding:4px;position:relative}.batts span::after{content:'';position:absolute;right:-8px;top:11px;width:5px;height:12px;background:${T.accent};border-radius:0 3px 3px 0}.batts i{display:block;height:100%;background:${T.accent};border-radius:4px}
+.bars{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}.bars span{display:flex;align-items:center;gap:12px;height:22px;width:380px;border-radius:999px;background:${T.soft};position:relative}.bars i{display:block;height:100%;background:${T.accent};border-radius:999px}.bars b{position:absolute;right:-50px;font-size:13px;color:${T.muted}}
+.nums{display:flex;flex-wrap:wrap;gap:8px}.nums i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:16px}
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
 .tbl th{text-align:left;font-weight:800;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:${T.muted};padding:6px 8px;border-bottom:1.8px solid ${T.accent}55}
 .tbl td{height:40px;border-bottom:1.4px solid ${T.line};padding:0 8px;vertical-align:middle}
@@ -514,6 +676,7 @@ a{color:inherit;text-decoration:none}
 .cvt{font:600 52px/1.08 Fraunces;letter-spacing:-.02em;margin-top:10px}
 .cvs{font-size:20px;font-weight:700;opacity:.85;margin-top:18px}
 .cvbtn{display:inline-flex;align-items:center;gap:10px;margin-top:40px;padding:16px 28px;border-radius:999px;background:${T.dark ? T.paper : '#fff'};color:${T.accent};font-weight:800;font-size:20px}
+.cvnote{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:13px;font-weight:700;color:${T.dark ? T.muted : T.ink};opacity:.6}
 .cvfoot{position:absolute;right:50px;bottom:36px;color:${T.dark ? T.ink : '#fff'};opacity:.75;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
 .cv{background:${T.dark ? `linear-gradient(140deg,${T.soft},${T.paper})` : `linear-gradient(140deg,${T.accent},${T.accent}dd)`}}
 ${T.dark ? `.cvin,.cvfoot{color:${T.ink}}.cvy{color:${T.accent}}` : ''}
@@ -521,13 +684,48 @@ ${T.dark ? `.cvin,.cvfoot{color:${T.ink}}.cvy{color:${T.accent}}` : ''}
 
 export function buildHtml(themeKey, edKey) {
   const T = THEMES[themeKey], ed = EDITIONS[edKey], C = calendar(ed);
+  const allDays = ed.dated ? C.weeks.flatMap((w) => Array.from({ length: 7 }, (_, k) => add(w.start, k))) : [];
   const pages = [cover(T, C, ed), index(T, C, ed), year(T, C, ed), goals(T, C, ed),
-    ...C.months.flatMap((mo) => [month(T, C, ed, mo), ...C.weeks.filter((w) => w.month === mo).map((w) => week(T, C, ed, w))]),
-    ...toolkitPages(T, C, ed)];
+    ...C.months.flatMap((mo) => [month(T, C, ed, mo), ...C.weeks.filter((w) => w.month === mo).flatMap((w) => [week(T, C, ed, w), ...(ed.dated ? dailySpreads(T, C, ed, w, allDays) : [])])]),
+    ...toolkitPages(T, C, ed), ...altCovers(T, C, ed)];
+  const body = pages.join('');
+  const ids = new Set([...body.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
+  const missing = [...new Set([...body.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]))].filter((h) => !ids.has(h));
+  if (missing.length) throw new Error(`${themeKey}/${edKey}: links to missing pages: ${missing.join(', ')}`);
   return { html: `<!doctype html><html><head><meta charset="utf-8"><style>${css(T)}</style></head><body>${pages.join('')}</body></html>`, count: pages.length };
 }
 
 export const fileName = (themeKey, edKey) => `QuietWins-Planner-${edKey.startsWith('dated') ? '2027' : 'Undated'}-${edKey.endsWith('mon') ? 'Monday' : 'Sunday'}-${THEMES[themeKey].name.replace(/\s+/g, '-')}.pdf`;
+
+// Layered render: the frame (desk, top bar, tabs, paper) repeats on every page, so it is drawn once per
+// variant and reused on every page as a shared PDF object; each page then only carries its own content.
+// Links stay on the content layer (transparent anchors), so every tab and button keeps working.
+const CONTENT_CSS = `.pg[data-k]{background:none!important}
+.pg[data-k] .nav a,.pg[data-k] .tabs a{background:transparent!important;color:transparent!important}
+.pg[data-k] .nav a>*,.pg[data-k] .tabs a>*,.pg[data-k] .ed{visibility:hidden!important}
+.pg[data-k] .page{background:none!important;border-bottom-color:transparent!important}.pg[data-k] .spine{background:none!important}
+.pg[data-s] .page *{visibility:hidden!important}.pg[data-s] .page .var,.pg[data-s] .page .var *{visibility:visible!important}`;
+const FRAME_CSS = `.pg:not([data-s]) .page>*{visibility:hidden!important}.pg[data-s] .var{visibility:hidden!important}`;
+
+export async function renderPdf(page, html, outPath) {
+  const tmp = outPath + '.parts';
+  mkdirSync(tmp, { recursive: true });
+  await page.setContent(html.replace('</style>', CONTENT_CSS + '</style>'), { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  const keys = await page.evaluate(() => [...document.querySelectorAll('section.pg')].map((s) => s.dataset.k || ''));
+  await page.pdf({ path: tmp + '/content.pdf', width: `${PW}px`, height: `${PH}px`, printBackground: true });
+  const uniq = [...new Set(keys.filter(Boolean))];
+  const head = html.slice(0, html.indexOf('<body>') + 6);
+  const secs = html.split('<section ').slice(1).map((x) => '<section ' + x.replace(/<\/body><\/html>$/, ''));
+  const frames = uniq.map((k) => secs.find((x) => x.includes(`data-k="${k}"`)));
+  await page.setContent(head.replace('</style>', FRAME_CSS + '</style>') + frames.join('') + '</body></html>', { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
+  await page.pdf({ path: tmp + '/frames.pdf', width: `${PW}px`, height: `${PH}px`, printBackground: true });
+  writeFileSync(tmp + '/map.json', JSON.stringify(keys.map((k) => (k ? uniq.indexOf(k) : -1))));
+  execFileSync('python3', [HERE + 'merge_layers.py', tmp + '/content.pdf', tmp + '/frames.pdf', tmp + '/map.json', outPath]);
+  execFileSync('rm', ['-r', tmp]);
+  return keys.length;
+}
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [onlyTheme, onlyEd] = process.argv.slice(2);
@@ -537,12 +735,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (onlyTheme && t !== onlyTheme) continue;
     for (const e of Object.keys(EDITIONS)) {
       if (onlyEd && e !== onlyEd) continue;
-      const { html, count } = buildHtml(t, e);
+      const { html } = buildHtml(t, e);
       writeFileSync(OUT + 'last.html', html);
-      await page.setContent(html, { waitUntil: 'load' });
-      await page.evaluate(() => document.fonts.ready);
-      await page.pdf({ path: OUT + fileName(t, e), width: `${PW}px`, height: `${PH}px`, printBackground: true });
-      console.log(fileName(t, e), count, 'pages');
+      const n = await renderPdf(page, html, OUT + fileName(t, e));
+      console.log(fileName(t, e), n, 'pages', (statSync(OUT + fileName(t, e)).size / 1e6).toFixed(1) + ' MB');
     }
   }
   await browser.close();

@@ -10,12 +10,19 @@ Built from code (HTML/CSS printed to PDF by Chromium), so every tab and button i
 Colours: Blush, Rose, Berry, Plum, Plum Night (dark).
 Editions: 2027 Monday start, 2027 Sunday start (both with a bonus Dec 2026), Undated Monday, Undated Sunday.
 
-Contents (93 spreads dated / 87 undated): cover, start-here index, year at a glance, year goals and key dates,
-13 month spreads (calendar, month's 3, dates and bills, habits, review), 57 week spreads (this week's 3,
-not this week, 7 days with "one thing", brain dump, wins), and a toolkit: Today page, brain dump and sort,
-make it smaller and time guess log, dopamine menu and stuck list, routines, weekly reset and review,
-rough day plan, habit tracker, wins jar and done list, monthly budget and bills, subscriptions and
-48-hour impulse pause, project and waiting on, things to remember and ideas, meal plan and groceries,
-ten-minute tidy and home upkeep, stickers, notes (lined, dot, grid, blank).
+Contents (2027: 343 pages, about 10,400 links. Undated: 109 pages):
+- Cover, start-here index, year at a glance (tap a day to open it), year goals and key dates
+- 13 month spreads (Dec 2026 bonus + 2027) and 57 week spreads
+- Dated editions: a daily page for every day from Nov 30 2026 to Jan 2 2028 (two days per spread,
+  4 spreads per week, the last one with week notes). Each day: the one thing, time blocks 6am-11pm,
+  top 3, basics (water, food, move, rest, meds/vitamins), brain dump, spent today, one win
+- Toolkit of 32 tools in 6 groups: plan your day, focus & feelings, habits & rest, money, life admin,
+  notes & extras (incl. focus sessions, body doubling, energy budget, year in pixels, sleep and water,
+  journal prompts, savings and sinking funds, debt payoff and spending log, goals and 30-day challenge,
+  appointments and important info, lists, week templates, Cornell and meeting notes, 6 custom sections,
+  2 sticker spreads, 4 extra covers)
+
+Size trick: the frame (top bar, tabs, paper) and the lines and boxes of week and day pages are drawn once
+and shared by every page (`merge_layers.py`), so a 343-page PDF is about 4.8 MB.
 
 ADHD-friendly wording only; no medical claims. Our own design and text; competitors were used for research only.
