@@ -45,7 +45,7 @@ This is the new version of the Money Planner app sold in the QuietWinsMoney Etsy
 | `delivery/` | Listing photos, videos and pins, made from real screenshots: `make-photos.js`, `make-videos.js` and `make-premium-videos.js` (need ffmpeg), `make-pins.js` and `make-premium-pins.js`, plus `brand.js`, `desk.js` (cover desk props), `shots.js` and `motion.js` |
 | `listing-photos/` | The 20 Etsy photos (3000 x 2250) |
 | `listing-videos/` | `etsy-listing-video.mp4` (15 s, 4:3) and `social-vertical-video.mp4` (22 s, 9:16), no sound |
-| `pinterest/` | 15 pins (2000 x 3000): pins 1-6 sage, pins 7-15 premium warm and `pins.md` |
+| `pinterest/` | 17 pins (2000 x 3000): pins 1-6 sage, pins 7-17 premium warm and `pins.md` |
 | `LISTING.md` | Etsy title, 13 tags, description, photo order, settings and price, ready to copy |
 
 ## Commands (run inside this folder)
