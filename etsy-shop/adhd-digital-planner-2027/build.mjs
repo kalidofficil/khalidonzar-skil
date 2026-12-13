@@ -3,7 +3,7 @@
 // which keeps every <a href="#id"> as a working link inside the PDF.
 //
 //   node build.mjs                 all themes and editions -> dist/*.pdf
-//   node build.mjs sage dated-mon  one theme, one edition (fast preview)
+//   node build.mjs blush dated-mon  one theme, one edition (fast preview)
 //
 // Editions: dated-mon, dated-sun (Dec 2026 bonus + all of 2027), undated-mon, undated-sun.
 import { createRequire } from 'node:module';
@@ -27,11 +27,11 @@ const FONTS = `
 
 // ---------- themes: calm, low-contrast paper with one accent ----------
 export const THEMES = {
-  sage:     { name: 'Calm Sage',     dark: false, desk: '#DFE6DC', paper: '#FBFAF6', ink: '#2C3630', muted: '#7B867E', line: '#DDE2DA', accent: '#5B8768', soft: '#E4EDE5', soft2: '#F2F5EF', warm: '#E9D9B8' },
-  oat:      { name: 'Warm Oat',      dark: false, desk: '#E9E0D1', paper: '#FCF9F3', ink: '#3A3027', muted: '#8A7D6F', line: '#E5DDD0', accent: '#A9744A', soft: '#F1E5D5', soft2: '#F8F2E9', warm: '#E8CFB0' },
-  dusk:     { name: 'Dusk Blue',     dark: false, desk: '#DCE3EC', paper: '#FAFBFD', ink: '#28323F', muted: '#7A8696', line: '#DFE4EB', accent: '#5577A3', soft: '#E1E9F3', soft2: '#F1F4F8', warm: '#D9CDE6' },
-  lavender: { name: 'Soft Lavender', dark: false, desk: '#E6E0EE', paper: '#FCFBFE', ink: '#302A3D', muted: '#857D93', line: '#E5E0EC', accent: '#8269B0', soft: '#ECE6F5', soft2: '#F5F2FA', warm: '#F0D6DE' },
-  midnight: { name: 'Midnight',      dark: true,  desk: '#11151B', paper: '#1C222A', ink: '#E7E4DE', muted: '#98A0AA', line: '#313945', accent: '#E1A86C', soft: '#28303A', soft2: '#222932', warm: '#3A3227' }
+  blush:     { name: 'Blush',      dark: false, deskDark: false, desk: '#F2D5E0', paper: '#FFF9FB', ink: '#3E1F2F', muted: '#9A7486', line: '#F0DCE4', accent: '#C2668D', soft: '#F8E3EB', soft2: '#FDF2F6', warm: '#F3CBD8' },
+  rose:      { name: 'Rose',       dark: false, deskDark: false, desk: '#E3A3BB', paper: '#FFF8FA', ink: '#3E1F2F', muted: '#94707F', line: '#EFD8E1', accent: '#B24B79', soft: '#F6DDE7', soft2: '#FCF0F4', warm: '#EFC6D4' },
+  berry:     { name: 'Berry',      dark: false, deskDark: true,  desk: '#9C3F6C', paper: '#FFF8FA', ink: '#3A1A2C', muted: '#8F6C7D', line: '#ECD6E0', accent: '#8E2F5E', soft: '#F3DCE6', soft2: '#FBEFF4', warm: '#EBC5D3' },
+  plum:      { name: 'Plum',       dark: false, deskDark: true,  desk: '#4E1A3B', paper: '#FFF7FA', ink: '#3A1730', muted: '#8C6A7C', line: '#ECD7E0', accent: '#6E2350', soft: '#F2DDE7', soft2: '#FBF0F5', warm: '#F0BFD0' },
+  plumnight: { name: 'Plum Night', dark: true,  deskDark: true,  desk: '#250C1E', paper: '#38152F', ink: '#F8E8EF', muted: '#CBA6B8', line: '#5A2B4C', accent: '#F2A7C2', soft: '#4B1E40', soft2: '#421A39', warm: '#5E2A4E' }
 };
 const EDITIONS = {
   'dated-mon':   { dated: true,  start: 1, label: '2027 · Monday start' },
@@ -406,14 +406,14 @@ a{color:inherit;text-decoration:none}
 .pg{width:${PW}px;height:${PH}px;position:relative;overflow:hidden;background:${T.desk};page-break-after:always;break-after:page}
 .nav{position:absolute;left:30px;right:92px;top:16px;height:42px;display:flex;align-items:center;gap:6px}
 .nvlogo{width:38px;height:38px;border-radius:12px;background:${T.accent};color:${T.dark ? T.paper : '#fff'};display:grid;place-items:center;margin-right:6px}
-.nv{display:flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:999px;font-weight:800;font-size:15px;color:${T.muted};background:${T.dark ? 'rgba(255,255,255,.04)' : 'rgba(255,255,255,.45)'}}
+.nv{display:flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:999px;font-weight:800;font-size:15px;color:${T.deskDark ? '#F6DDE8' : T.muted};background:${T.deskDark ? 'rgba(255,255,255,.12)' : 'rgba(255,255,255,.45)'}}
 .nv.on{background:${T.paper};color:${T.accent}}
-.nvsp{flex:1}.ed{font:600 20px Fraunces;color:${T.muted};letter-spacing:-.01em}
+.nvsp{flex:1}.ed{font:600 20px Fraunces;color:${T.deskDark ? '#F6DDE8' : T.muted};letter-spacing:-.01em}
 .book{position:absolute;left:30px;top:70px;width:1238px;height:930px;display:flex}
-.book .page{border-bottom:5px solid ${T.dark ? '#0c0f14' : 'rgba(0,0,0,.07)'}}
+.book .page{border-bottom:5px solid ${T.dark ? '#16060f' : 'rgba(60,10,40,.10)'}}
 .page{flex:1;background:${T.paper};padding:30px 34px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .page.l{border-radius:20px 4px 4px 20px}.page.r{border-radius:4px 20px 20px 4px}
-.spine{width:14px;background:linear-gradient(90deg,${T.paper},${T.dark ? '#0d1116' : '#d9d5cc'} 50%,${T.paper})}
+.spine{width:14px;background:linear-gradient(90deg,${T.paper},${T.dark ? T.desk : '#e6d3db'} 50%,${T.paper})}
 .tabs{position:absolute;right:16px;top:82px;width:62px;height:906px;display:flex;flex-direction:column;gap:5px}
 .tab{flex:1;border-radius:0 14px 14px 0;background:${T.soft};color:${T.muted};font-weight:800;font-size:14px;display:grid;place-items:center;text-align:center;line-height:1.05;letter-spacing:.02em;text-transform:uppercase}
 .tab.bonus{background:${T.soft2};font-size:12px}.tab.bonus b{font-size:13px}
@@ -427,11 +427,11 @@ a{color:inherit;text-decoration:none}
 .bl svg{color:${T.accent}}
 .bl2{font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:${T.muted};margin-top:8px}
 .ln{background-image:linear-gradient(to bottom,transparent calc(100% - 1.4px),${T.line} calc(100% - 1.4px));background-repeat:repeat-y}
-.dots{background-image:radial-gradient(${T.dark ? '#46505e' : '#cdd2c9'} 1.3px,transparent 1.6px);background-size:24px 24px;border-radius:10px}
+.dots{background-image:radial-gradient(${T.dark ? '#6a3a5c' : '#dcc6d0'} 1.3px,transparent 1.6px);background-size:24px 24px;border-radius:10px}
 .grid{background-image:linear-gradient(${T.line} 1px,transparent 1px),linear-gradient(90deg,${T.line} 1px,transparent 1px);background-size:24px 24px}
 .cks{display:flex;flex-direction:column}
 .ck{display:flex;align-items:center;gap:10px;border-bottom:1.4px solid ${T.line}}
-.ck i,.basics i,.li i,.cbx{width:16px;height:16px;border:1.8px solid ${T.dark ? '#5b6573' : '#b9c0b7'};flex:none;display:inline-block}
+.ck i,.basics i,.li i,.cbx{width:16px;height:16px;border:1.8px solid ${T.dark ? '#7a4a6c' : '#cfb3c0'};flex:none;display:inline-block}
 .row{display:flex;gap:14px}
 .fld{border-bottom:1.6px solid ${T.line};padding:6px 0;font-size:14px;font-weight:800;color:${T.muted};min-height:36px;display:flex;align-items:flex-end}
 .steps{display:flex;flex-direction:column;gap:18px;margin-top:10px}
@@ -470,7 +470,7 @@ a{color:inherit;text-decoration:none}
 .blankn{display:block;width:24px;height:20px;border-bottom:1.5px solid ${T.line}}
 .hab{display:flex;flex-direction:column;gap:3px}
 .hr{display:flex;gap:2px;align-items:center}.hn{width:96px;flex:none;height:22px;border-bottom:1.4px solid ${T.line};font-size:12px;font-weight:800;color:${T.muted}}
-.hr b{flex:1;height:14px;border:1.3px solid ${T.dark ? '#4a5462' : '#cfd5cc'}}
+.hr b{flex:1;height:14px;border:1.3px solid ${T.dark ? '#6a3a5c' : '#e0cbd5'}}
 .hh i{flex:1;font-style:normal;font-size:9px;font-weight:800;text-align:center;color:${T.muted}}
 .hab.big .hr b{height:30px}.hab.big .hn{width:120px;height:34px;font-size:14px}.hab.big .hh i{font-size:11px}.hab.big{gap:8px}
 .wkrow{display:flex;gap:8px;margin-top:auto}
@@ -515,7 +515,7 @@ a{color:inherit;text-decoration:none}
 .cvs{font-size:20px;font-weight:700;opacity:.85;margin-top:18px}
 .cvbtn{display:inline-flex;align-items:center;gap:10px;margin-top:40px;padding:16px 28px;border-radius:999px;background:${T.dark ? T.paper : '#fff'};color:${T.accent};font-weight:800;font-size:20px}
 .cvfoot{position:absolute;right:50px;bottom:36px;color:${T.dark ? T.ink : '#fff'};opacity:.75;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
-.cv{background:${T.dark ? `linear-gradient(140deg,#262d37,#1a1f27)` : `linear-gradient(140deg,${T.accent},${T.accent}dd)`}}
+.cv{background:${T.dark ? `linear-gradient(140deg,${T.soft},${T.paper})` : `linear-gradient(140deg,${T.accent},${T.accent}dd)`}}
 ${T.dark ? `.cvin,.cvfoot{color:${T.ink}}.cvy{color:${T.accent}}` : ''}
 `;
 

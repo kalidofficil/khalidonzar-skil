@@ -7,7 +7,7 @@ Built from code (HTML/CSS printed to PDF by Chromium), so every tab and button i
 - `node package.mjs`: the buyer guide PDF plus 5 zips in `release/` (one per colour: 4 editions and the guide, about 11 MB each, under Etsy's 20 MB per file).
 - `python3 verify_links.py dist/*.pdf`: checks that every link points to a real page.
 
-Colours: Calm Sage, Warm Oat, Dusk Blue, Soft Lavender, Midnight (dark).
+Colours: Blush, Rose, Berry, Plum, Plum Night (dark).
 Editions: 2027 Monday start, 2027 Sunday start (both with a bonus Dec 2026), Undated Monday, Undated Sunday.
 
 Contents (93 spreads dated / 87 undated): cover, start-here index, year at a glance, year goals and key dates,

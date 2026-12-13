@@ -10,7 +10,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = fileURLToPath(new URL('./', import.meta.url));
 const FONT_DIR = HERE + '../adhd-budget-app/src/fonts/';
 const woff = (f) => `url(data:font/woff2;base64,${readFileSync(FONT_DIR + f).toString('base64')}) format('woff2')`;
-const T = THEMES.sage;
+const T = THEMES.blush;
 const GUIDE = 'QuietWins-Planner-How-To-Start.pdf';
 
 const step = (n, t, d) => `<div class="st"><span>${n}</span><div><b>${t}</b><p>${d}</p></div></div>`;
@@ -24,13 +24,13 @@ body{font-family:Nunito;font-weight:600;color:${T.ink};-webkit-print-color-adjus
 .k{font-weight:800;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:${T.accent}}
 h1{font:600 38px/1.1 Fraunces;letter-spacing:-.02em;margin:8px 0 10px}
 h2{font:600 22px Fraunces;margin:26px 0 10px}
-p,li{font-size:13.5px;line-height:1.55;color:#4d5850}
+p,li{font-size:13.5px;line-height:1.55;color:#5a4150}
 .st{display:flex;gap:14px;margin:12px 0}.st span{width:30px;height:30px;border-radius:50%;background:${T.accent};color:#fff;display:grid;place-items:center;font:600 15px Fraunces;flex:none}
 .st b{font-size:15px}
 .card{background:${T.soft2};border:1.5px solid ${T.line};border-radius:14px;padding:14px 18px;margin:10px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}td,th{text-align:left;padding:8px 6px;border-bottom:1.2px solid ${T.line}}th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:${T.accent}}
-ul{padding-left:18px}.foot{position:absolute;bottom:.5in;left:.75in;right:.75in;font-size:11px;color:#8a948c}
+ul{padding-left:18px}.foot{position:absolute;bottom:.5in;left:.75in;right:.75in;font-size:11px;color:#9a8290}
 </style></head><body>
 <section class="pg">
   <div class="k">QuietWins Planner · Start here</div>
