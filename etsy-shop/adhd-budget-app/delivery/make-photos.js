@@ -8,6 +8,7 @@ import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { shot, stop } from './shots.js';
 import * as K from './brand.js';
+import * as D from './desk.js';
 const PH = K.PHONE_SHOT_H;
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -29,26 +30,32 @@ const stepNum = (n, x, y, color) => `<div class="abs" style="left:${x}px;top:${y
 const PHOTOS = {
   // 01 — Cover
   async '01-cover'() {
-    const lap = await shot({ screen: 'home', theme: 'lavender', mode: 'light', size: 'laptop', dsf: 2 });
-    const ph = await P('home', 'sage', 'light', { rects: HOME_RECTS });
-    const ph2 = await P('goals/debt', 'midnight', 'dark');
-    const L = laptop(lap, 640, 236, 800, { z: 2 });
-    const A = phone(ph, 560, 318, 318, { z: 5, theme: 'sage' });
-    const B = phone(ph2, 1180, 470, 250, { z: 4, theme: 'midnight', mode: 'dark', rot: 7 });
-    const num = at(A, ph.rects.num, 'l', 6);
-    return page(`${BG.cream()}
-      ${heading(70, 92, 500, { kick: 'ADHD-friendly budget app', size: 80,
-        title: 'Know what’s <span class="hl">safe to spend</span> until payday.',
-        lead: 'One calm number. Bills, savings and debt are sorted behind it, so you don’t have to.' })}
-      <div class="abs" style="left:70px;top:742px;width:470px;display:flex;flex-wrap:wrap;gap:12px;z-index:6">
-        ${['Phone + laptop|devices|sage', 'No subscription|infinity|peach', 'Works offline|offline|lav', 'No bank login|lock|teal'].map((s) => { const [t, i, c] = s.split('|'); return chip(0, 0, t, i, c, { style: 'position:relative;left:auto;top:auto' }); }).join('')}
+    // A cozy desk scene drawn in code around real app screens: laptop, phone on a stand,
+    // latte, plant, notebook and a sticky note. Big ADHD title for the thumbnail.
+    const lap = await shot({ screen: 'home', theme: 'peach', mode: 'light', size: 'laptop', dsf: 2 });
+    const ph = await P('goals', 'sage', 'light');
+    const TOP = 770, LW = 730, LX = (W - LW) / 2, LY = 318;
+    const L = laptop(lap, LX, LY, LW, { z: 4 });
+    const A = phone(ph, 1150, 470, 222, { z: 6, floor: false });
+    const terra = '#BF5F37', esp = '#2B221D';
+    const band = ['No subscription', 'Works offline', 'Phone + laptop', 'No bank login'];
+    return page(`${D.room(W, H, TOP)}
+      <div class="abs" style="left:0;right:0;top:38px;text-align:center;z-index:8">
+        <span style="display:inline-flex;align-items:center;gap:10px;padding:9px 20px 9px 15px;border-radius:999px;background:rgba(255,255,255,.75);border:1.5px solid rgba(43,34,29,.08);font-weight:800;font-size:16px;letter-spacing:.16em;text-transform:uppercase;color:${terra}"><i style="width:9px;height:9px;border-radius:50%;background:currentColor"></i>Budget app for phone + laptop</span>
+        <h1 style="margin-top:18px;font-size:98px;line-height:1;color:${esp};letter-spacing:-.04em"><em style="font-style:italic;background:linear-gradient(100deg,#C4562E,#E08A5C);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em">ADHD</em> Budget Planner</h1>
+        <div style="margin-top:16px;font-size:19px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#7A6658">Paycheck budget <span style="color:${terra}">·</span> Bills <span style="color:${terra}">·</span> Debt payoff <span style="color:${terra}">·</span> Savings</div>
       </div>
-      ${L.html}${A.html}${B.html}
-      ${hand(250, 590, 'one number,<br>zero guilt', { size: 44, color: C.sage, rot: -6, w: 250, align: 'right' })}
-      ${arrow({ x: 505, y: 640 }, { x: num.x - 6, y: num.y + 10 }, C.sage, 0.3)}
-      ${sticker(1290, 92, 150, 'New', '2027', 'version', { bg: C.peach, rot: 10 })}
-      ${sparkle(1235, 400, 34, C.amber, 10)}${sparkle(600, 225, 22, C.lav)}
-      ${brand()}`);
+      ${D.plant(20, 352, 240, { z: 3 })}
+      ${L.html}
+      ${D.stand(1135, 925, 252, { z: 5 })}${A.html}
+      ${D.mug(215, 780, 170, { z: 8 })}
+      ${D.notebook(470, 862, 300, { z: 9, rot: -6 })}
+      ${D.sticky(1262, 250, 168, ['to do:', '✓ pay rent', '✓ log coffee', '♡ $310 safe'], { z: 3, rot: 6, size: 27 })}
+      ${hand(840, 870, 'one number,<br>zero guilt ♡', { size: 40, color: terra, rot: -5, w: 260, align: 'left', z: 10 })}
+      ${sticker(1352, 26, 124, 'New', '2027', 'version', { bg: terra, rot: 10 })}
+      <div class="abs" style="left:0;right:0;bottom:0;height:72px;background:${esp};display:flex;align-items:center;justify-content:center;gap:26px;z-index:20">
+        ${band.map((t) => `<span style="font-size:20px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#F4ECE1">${t}</span>`).join(`<span style="color:#E08A5C;font-size:20px">✦</span>`)}
+      </div>`);
   },
 
   // 02 — The one number, explained

@@ -150,7 +150,7 @@ Delete the 15 v1 photos, then upload the 20 files in `listing-photos/`, starting
 
 | # | File | What it shows |
 |---|---|---|
-| 1 | `01-cover.jpg` | Thumbnail: safe to spend on phone + laptop, free demo badge |
+| 1 | `01-cover.jpg` | Thumbnail: big "ADHD Budget Planner" title over a cozy desk with the app on laptop and phone |
 | 2 | `02-safe-to-spend.jpg` | The home screen explained |
 | 3 | `03-quick-log.jpg` | 3 taps to log a spend |
 | 4 | `04-whats-inside.jpg` | All 16 tools |
