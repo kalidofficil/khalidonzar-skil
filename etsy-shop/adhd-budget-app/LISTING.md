@@ -72,27 +72,38 @@ adhd budget planner, budget planner app, adhd planner, budget planner, budget tr
 
 ## 3. Description
 
-The first 2 lines are what Google and Etsy show, so they carry the main keywords and the demo.
+The first 2 lines are what Google and Etsy show, so they repeat the title keywords (ADHD budget planner app, paycheck budget, bill tracker, debt payoff tracker, subscription tracker) and the 3 reasons to buy.
 
 ```
-ADHD budget planner app for your phone and laptop: a paycheck budget, bill tracker, expense tracker, debt payoff tracker and savings tracker in one calm place. One number tells you what's safe to spend until payday.
+ADHD budget planner app for phone and laptop: a paycheck budget, bill tracker, debt payoff tracker and subscription tracker in one calm place. Open it and see one number: what's safe to spend until payday. Pay once, works offline, no bank login.
 
 ✦ TRY THE FREE DEMO FIRST
 quietwinsmoney-demo.netlify.app
 (Type it in your browser. Links in Etsy descriptions can't be clicked.)
-Click around with sample numbers. No sign up.
+Click around with sample numbers. No sign up, nothing to install.
+
+✦ PERFECT IF YOU…
+• Have started (and quit) budget spreadsheets before
+• Get paid weekly, biweekly or on an irregular schedule
+• Forget bills until the late fee shows up
+• Have subscriptions you keep meaning to cancel
+• Want to pay off debt but can't see the finish line
+• Just want to know: "Can I buy this right now?"
 
 ✦ WHY IT'S DIFFERENT
-Most budget templates and budget spreadsheets hand you empty cells and formulas. This ADHD planner does the maths for you, remembers the dates, and never judges. You open it, you see one number: what's safe to spend until payday, after bills and savings. Everything else is one tap away.
+Budget templates and budget spreadsheets give you empty cells and formulas. This ADHD planner does the maths for you, remembers the dates, and never judges. Bills, savings and debt are already taken out, so the number you see is the number you can spend. Everything else is one tap away.
+
+Spreadsheet: formulas, tiny cells on a phone, an evening of setup.
+This app: one number, big calm screens, ready in about 2 minutes.
 
 ✦ WHAT'S INSIDE (16 TOOLS, ONE CALM APP)
 • Safe to spend: until payday and per day, with a days-to-payday ring
 • Quick log: add a spend in 3 taps, with undo. A simple expense tracker and spending tracker
-• Paycheck plan: see which paycheck pays which bill. Weekly, every 2 weeks (biweekly budget), twice a month, monthly or irregular pay
+• Paycheck budget: see which paycheck pays which bill. Weekly, biweekly, twice a month, monthly or irregular pay
 • Bill tracker + bill calendar: due dates and paydays on one calendar. Tap to mark paid
 • Subscription tracker: Keep or Cancel each one, and see the yearly cost
 • Categories: monthly budgets with rollover, and "Cover it" when one runs over
-• Savings pots: an amount per paycheck and a full-by date (sinking funds)
+• Savings tracker: savings pots with an amount per paycheck and a full-by date (sinking funds)
 • Debt payoff tracker: debt snowball or avalanche, an extra-payment slider and your debt-free date
 • Park it: a 48-hour pause for impulse buys, and a "saved by waiting" total
 • Insights: this paycheck vs last, and your month in review
@@ -108,7 +119,7 @@ Made for brains that hate budgeting. No shame, no red alerts.
 • Focus mode and simple mode: fewer things on screen
 • Forgiving streaks: a missed day never breaks them
 • Undo for everything
-• Catch-up screen if you've been away for a week
+• A catch-up screen if you've been away for a week
 • Easy-read font, 3 text sizes, low-stim and reduce-motion modes
 
 ✦ MAKE IT YOURS
@@ -117,8 +128,8 @@ Made for brains that hate budgeting. No shame, no red alerts.
 ✦ WHAT YOU GET (DIGITAL DOWNLOAD)
 • START HERE (PDF) with your app link and a QR code
 • The app: opens in your browser on phone, tablet and laptop. Add it to your home screen like a normal app
-• An offline copy: one HTML file for your computer, no internet needed (yes, an HTML planner)
-• A short getting-started guide with pictures
+• An offline copy: one HTML file for your computer, no internet needed
+• A 10-page guide with pictures and answers to common questions
 • Free updates in the same link
 
 ✦ WORKS ON
@@ -132,14 +143,18 @@ Works offline after the first open. 20 currencies.
 3. Answer 5 quick questions (payday, bills, a look you like)
 4. Your safe-to-spend number is ready in about 2 minutes
 
+✦ QUICK ANSWERS
+• Is there a monthly fee? No. You pay once.
+• Does it connect to my bank? No. You type amounts in, or import your bank's CSV file.
+• Can I use it on my phone and laptop? Yes. Each device keeps its own numbers, and the backup button moves them between devices.
+• Where is my data? Only on your own device. Nothing is sent anywhere.
+
 ✦ ALREADY HAVE MONEY PLANNER (v1)?
 This is the new version, free for you. Open your usual link: the welcome screen offers "Bring my data in". Settings → Restore also takes your old backup file.
 
 ✦ GOOD TO KNOW
 • Digital download. Nothing is shipped.
 • Please download on the Etsy website in a browser. The Etsy phone app can't download files.
-• Your numbers stay on your own device. Nothing is sent anywhere.
-• Each device keeps its own numbers. The backup button moves them to a new phone.
 • For personal use. Please don't share or resell the link or files.
 • Made with the help of AI tools, then tested by me.
 • A budgeting tool, not financial advice.
