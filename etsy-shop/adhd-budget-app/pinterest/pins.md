@@ -1,6 +1,8 @@
-# Pinterest: 6 pins for the ADHD Budget Planner App (v2)
+# Pinterest: 15 pins for the ADHD Budget Planner App (v2)
 
-The pictures are in this folder: `pin-01` to `pin-06`. Each is 2000 x 3000 (2:3). They are made by `node delivery/make-pins.js`.
+The pictures are in this folder. Each is 2000 x 3000 (2:3).
+- `pin-01` to `pin-06`: the first set (sage look), made by `node delivery/make-pins.js`.
+- `pin-07` to `pin-15`: the premium set (warm cream, espresso and terracotta, like the premium videos), made by `node delivery/make-premium-pins.js`.
 
 Every screen is a real screenshot of the app with its sample data. Rewrite the texts in your own words if you like, but keep the keywords.
 
@@ -75,6 +77,91 @@ Every screen is a real screenshot of the app with its sample data. Rewrite the t
   > Want it right now? Park it instead. In 48 hours the app asks again: buy it, or let it go. Then watch "saved by waiting" grow. This is a small habit for ADHD impulse spending, built into a calm budget app. #impulsespending #adhd #savemoney #moneytips #adhdbudget
 - **Alt text:** A phone showing $81.99 saved by waiting and two parked items ready to decide.
 
-## Video pin
+## Premium set (pins 7 to 15)
 
-`listing-videos/social-vertical-video.mp4` (22 seconds, 9:16) also works as a Pinterest video pin and as a TikTok or Reel. Use the listing link and the Pin 1 description.
+**When to post:** one a day after pins 1 to 6, or mix them in. Pinterest favours fresh pictures, so each new design counts as a new pin even if it uses the same link.
+
+## Pin 7: `pin-07-safe-to-spend-warm.jpg`
+- **Board:** ADHD Budget Planner
+- **Link:** listing
+- **Title:** Know What's Safe to Spend Until Payday: Simple ADHD Budget App
+- **Description:**
+  > Just one number: what's safe to spend until payday. Bills, savings and debt are already taken out, so you don't have to do the maths. Pay once, no subscription. It works offline, with no bank login. #adhdbudget #budgetplanner #paycheckbudget #budgetapp #moneytips
+- **Alt text:** A phone showing $310.64 safe to spend until payday, circled, with the note "just this one number".
+
+## Pin 8: `pin-08-not-a-spreadsheet.jpg`
+- **Board:** Budgeting for Beginners
+- **Link:** listing
+- **Title:** Budget Spreadsheet Alternative: Less Setup, More Calm
+- **Description:**
+  > Tired of budget spreadsheets? No formulas to break and no tiny cells on your phone. This budget planner app works out your number for you, with big, calm screens. It is ready in about 2 minutes. Pay once, no subscription. #budgetspreadsheet #budgetingforbeginners #budgetplanner #adhdbudget #budgetapp
+- **Alt text:** A dark card listing spreadsheet problems next to a white card listing what the QuietWins Money app does instead.
+
+## Pin 9: `pin-09-adhd-budget-tools.jpg`
+- **Board:** ADHD Budget Planner
+- **Link:** listing
+- **Title:** 6 ADHD-Friendly Budget Tools for Busy Brains
+- **Description:**
+  > 1. One calm number
+  > 2. A 3-tap quick log
+  > 3. A 48-hour pause for impulse buys
+  > 4. Streaks that forgive
+  > 5. A reward jar
+  > 6. An ADHD tax tracker
+  >
+  > All six are in one budget planner app for phone and laptop. #adhd #adhdtips #adhdbudget #adhdhacks #budgetplanner
+- **Alt text:** A numbered list of six ADHD-friendly budget tools next to a phone in focus mode showing one number.
+
+## Pin 10: `pin-10-three-taps.jpg`
+- **Board:** ADHD Budget Planner
+- **Link:** listing
+- **Title:** Track Spending in 3 Taps: Easy Expense Tracker App
+- **Description:**
+  > Tap Spent, type the amount, pick a category. Your safe-to-spend number updates straight away. It is quick enough to log a coffee before you forget it. #expensetracker #spendingtracker #budgetapp #adhdbudget #budgetingtips
+- **Alt text:** Three phones showing the steps to log a $12.40 coffee, ending with the safe-to-spend number going down to $298.24.
+
+## Pin 11: `pin-11-paycheck-plan.jpg`
+- **Board:** Budgeting for Beginners
+- **Link:** listing
+- **Title:** Paycheck to Paycheck Budget: Every Bill Matched to a Paycheck
+- **Description:**
+  > Paid weekly, biweekly, twice a month or irregularly? See which bills each paycheck covers, and what's left. It works on laptop, tablet and phone. #paycheckbudget #paycheckbudgeting #biweeklybudget #budgetplanner #billtracker
+- **Alt text:** A laptop showing a paycheck plan and a phone showing a bill calendar for January 2027.
+
+## Pin 12: `pin-12-debt-free-date-espresso.jpg`
+- **Board:** Debt Payoff Plan
+- **Link:** listing
+- **Title:** Debt Payoff Tracker: See Your Debt-Free Date
+- **Description:**
+  > Choose snowball or avalanche and see the month you'll be debt free. Add a little extra each paycheck and watch the date move closer, with the interest you save. #debtpayoff #debtsnowball #debtavalanche #debtfreejourney #debtfree
+- **Alt text:** A dark-mode phone with a debt payoff chart showing debt free by January 2029, saving $1,238 interest and 30 months sooner.
+
+## Pin 13: `pin-13-savings-pots.jpg`
+- **Board:** Budgeting for Beginners
+- **Link:** listing
+- **Title:** Savings Tracker for the Fun Stuff: Holiday, Calm Fund and More
+- **Description:**
+  > Make a savings pot for each goal, like a calm fund, holidays or a beach trip. A little goes in each payday, and you can see the date each pot will be full. #savingstracker #savingsgoals #savemoney #sinkingfunds #budgetplanner
+- **Alt text:** A phone showing savings pots: $1,070 saved, with a calm fund and a holiday fund and their progress rings.
+
+## Pin 14: `pin-14-adhd-tax.jpg`
+- **Board:** ADHD Budget Planner
+- **Link:** listing
+- **Title:** Track Your ADHD Tax: Late Fees, Impulse Buys, Forgotten Subscriptions
+- **Description:**
+  > The ADHD tax is real: late fees, impulse regrets and subscriptions you forgot about. Log them with no shame, see where most of it goes, and get one small tip to shrink it. #adhdtax #adhd #adhdlife #adhdbudget #moneytips
+- **Alt text:** A phone showing $65.99 of ADHD tax in January, split into late fees, impulse regret and a forgotten subscription.
+
+## Pin 15: `pin-15-cozy-themes-espresso.jpg`
+- **Board:** ADHD Budget Planner
+- **Link:** listing
+- **Title:** Aesthetic Budget App: 4 Cozy Themes, Light and Dark
+- **Description:**
+  > Sage, Peach, Lavender and Midnight themes, each with a light and a dark mode. There is also an easy-read font and a low-stim mode for calmer screens. #aestheticbudget #cutebudget #budgetplanner #budgetapp #adhdbudget
+- **Alt text:** Four phones showing the budget app in sage, peach, lavender and midnight themes on a dark brown background.
+
+## Video pins
+
+- `listing-videos/social-vertical-premium.mp4` (22 seconds, 9:16, warm look) is the best video pin. Use the listing link, the Pin 7 title and the Pin 7 description.
+- `listing-videos/social-vertical-video.mp4` (the first sage version) is a spare.
+- Both also work as TikToks or Reels.

@@ -42,10 +42,10 @@ This is the new version of the Money Planner app sold in the QuietWinsMoney Etsy
 | `release/` | Made by `node build.js`: the 3 zips for Netlify Drop and `QuietWins-Money-Offline.html` for buyers. Made by `node delivery/make-pdfs.js`: `START-HERE.pdf` and `QuietWins-Money-Guide.pdf` |
 | `scripts/` | Dev server, screenshots, contrast check, icon maker |
 | `tests/` | Unit tests, the browser test and the editions test |
-| `delivery/` | Listing photos, videos and pins, made from real screenshots: `make-photos.js`, `make-videos.js` and `make-premium-videos.js` (need ffmpeg), `make-pins.js`, plus `brand.js`, `shots.js` and `motion.js` |
+| `delivery/` | Listing photos, videos and pins, made from real screenshots: `make-photos.js`, `make-videos.js` and `make-premium-videos.js` (need ffmpeg), `make-pins.js` and `make-premium-pins.js`, plus `brand.js`, `shots.js` and `motion.js` |
 | `listing-photos/` | The 20 Etsy photos (3000 x 2250) |
 | `listing-videos/` | `etsy-listing-video.mp4` (15 s, 4:3) and `social-vertical-video.mp4` (22 s, 9:16), no sound |
-| `pinterest/` | 6 pins (2000 x 3000) and `pins.md` |
+| `pinterest/` | 15 pins (2000 x 3000): pins 1-6 sage, pins 7-15 premium warm and `pins.md` |
 | `LISTING.md` | Etsy title, 13 tags, description, photo order, settings and price, ready to copy |
 
 ## Commands (run inside this folder)
@@ -107,6 +107,7 @@ node delivery/make-premium-videos.js     # warm premium cut: etsy-video-premium.
 
 ```bash
 node delivery/make-pins.js
+node delivery/make-premium-pins.js       # warm premium set: pin-07 to pin-15
 ```
 
 The buyer PDFs (link, QR code and guide):
