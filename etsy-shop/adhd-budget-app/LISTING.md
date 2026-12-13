@@ -40,33 +40,34 @@ ADHD Budget Planner App: Paycheck Budget, Bill Tracker, Debt Payoff Tracker, Spe
 
 ## 2. Tags (13, each 20 characters or less)
 
+Checked on eRank (December 2026, US).
+
 ```
-adhd budget planner, budget planner app, adhd planner, budget planner, budget tracker, debt payoff tracker, adhd digital planner, expense tracker, bill tracker, subscription tracker, spending tracker, paycheck budget, html planner
+adhd budget planner, adhd planner, adhd digital planner, html planner, debt payoff tracker, subscription tracker, bill tracker, paycheck budget, biweekly budget, spending tracker, budget tracker, expense tracker, budget planner
 ```
 
 | Tag | Searches/month | Competing listings | Difficulty (0–100) | Why |
 |---|---|---|---|---|
-| adhd budget planner | 963 (**4,330 in Nov**) | 2,466 | 20 | Our exact product. Rising fast: from about 10 in June to 4,330 in November |
-| budget planner app | 103 (1,190 in Nov) | 10,372 | high | The exact product name. It just started rising |
-| adhd planner | **6,040** | 36,504 | 39 | **NEW.** Big search with medium difficulty. It replaces "financial planner" |
-| budget planner | 6,615 | 117,929 | 63 | The biggest search for this kind of product |
-| budget tracker | 3,625 (6,720 in Nov) | 96,895 | 71 | Big search, same buyer |
-| debt payoff tracker | 2,206 | 6,874 | **25** | Big and easy. The app has a full debt page |
-| adhd digital planner | 2,163 | 22,554 | 51 | Big, medium difficulty |
-| expense tracker | 1,955 | 34,739 | 62 | Steady |
-| bill tracker | 1,725 | 17,367 | 50 | The app has bills and a bill calendar |
-| subscription tracker | 1,017 (3,420 in Nov) | **1,986** | **15** | Rising, with little competition. The app has Keep / Cancel for subscriptions |
-| spending tracker | 1,016 | 12,190 | 54 | Steady |
-| paycheck budget | 865 | 12,346 | 58 | The app is built around paychecks |
-| html planner | 683 (3,720 in Nov) | **288** | **1** | Almost no competition, and the offline copy IS an HTML file |
+| adhd budget planner | 963 (**4,330 in Nov**) | 2,466 | 20 | Our exact product, rising fast |
+| adhd planner | **6,040** | 36,504 | 39 | Big search, medium difficulty |
+| adhd digital planner | 2,163 (3,570 in Nov) | 22,554 | 51 | Big and rising |
+| html planner | 683 (**3,720 in Nov**) | **288** | **1** | Almost no competition. The offline copy is an HTML file |
+| debt payoff tracker | 2,206 | 6,874 | 25 | Easy, and in the title |
+| subscription tracker | 1,017 (**3,420 in Nov**) | 1,986 | **15** | Easy, rising, and in the title |
+| bill tracker | 1,725 | 17,367 | 50 | In the title |
+| paycheck budget | 865 | 12,346 | 58 | In the title |
+| biweekly budget | 595 | 4,132 | 42 | NEW. Few competitors; the app does biweekly pay |
+| spending tracker | 1,016 | 12,190 | 54 | |
+| budget tracker | 3,625 | 96,895 | 71 | Big search |
+| expense tracker | 1,955 | 34,739 | 62 | |
+| budget planner | 6,615 | 117,929 | 63 | Biggest search for the product type |
 
-**Taken out:** "financial planner". Its searches fell to almost nothing in November, and it is hard to rank for (difficulty 70).
-
-**Checked, but not used as tags:**
-- **"budget spreadsheet"** (3,779 searches): the app is not a spreadsheet, so this tag would bring the wrong buyers. It only appears in the description, as a comparison.
-- **"safe to spend"**: about 15 of the top 25 competitors put it in their title, but eRank shows no searches for it. It stays in the description and the photos, where it helps people decide, not in the tags.
-- **"adhd budget planner app"** (221 searches, difficulty 5): the title plus the tags already cover these words.
-- These had fewer than 20 searches: "budget app", "money planner", "cute budget planner", "dark mode planner", "aesthetic budget planner", "offline budget app", "envelope budget", "irregular income budget", "impulse spending tracker", "no spend tracker".
+**Checked but not used:**
+- budget planner app: only 103 a month, and the title already has these exact words
+- budget spreadsheet (3,779): it isn't a spreadsheet, so these buyers would be let down
+- adhd gifts (295, difficulty 100): too hard as a tag. It is in the description instead
+- savings challenge: the app has no savings challenge
+- money tracker, adhd tools, budget worksheet, bill organizer, sinking funds: under 25 searches a month
 
 ---
 
