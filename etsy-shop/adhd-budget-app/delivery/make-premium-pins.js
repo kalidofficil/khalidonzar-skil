@@ -163,6 +163,38 @@ const PINS = {
       ${ph.map((p) => p.html).join('')}
       ${abs(0, 1250, `<div style="width:${PW}px;display:flex;justify-content:center;gap:16px">${pill('Easy-read font', 'text', { dark: true })}${pill('Low-stim mode', 'leaf', { dark: true })}</div>`, 'z-index:12')}
       ${foot(true)}`, true);
+  },
+
+  async 'pin-16-subscription-tracker'() {
+    const s = await P('plan/subs', 'peach', 'light', { rects: { total: '.feature-card' } });
+    const D = phone(s, 300, 500, 410, { rot: 2, theme: 'peach' });
+    return page(`${paperBG()}
+      ${head(70, 'Subscription tracker', 'Find the subscriptions\nyou *forgot about*.', { size: 80, lead: 'See what they cost a month and a year.<br>Keep or cancel each one. No wrong answer.', leadSize: 26 })}
+      ${D.html}${ring(D, s.rects.total)}
+      ${hand(20, 640, 'wait, I still<br>pay for that?', { size: 44, color: W.terra, rot: -7, w: 270, align: 'center' })}
+      ${abs(700, 820, pill('Yearly total', 'calendar', { rot: 4 }), 'z-index:12')}
+      ${abs(30, 1000, pill('Keep or cancel', 'check', { rot: -4, icBg: '#DCE7DA', icFg: C.sageInk }), 'z-index:12')}
+      ${abs(690, 1150, pill('No bank login', 'lock', { rot: 3 }), 'z-index:12')}
+      ${foot()}`);
+  },
+
+  async 'pin-17-adhd-friendly-gift'() {
+    const lap = await shot({ screen: 'home', theme: 'lavender', mode: 'light', size: 'laptop', dsf: 1.5 });
+    const s = await P('home', 'peach', 'light');
+    const L = laptop(lap, 60, 560, 760, { z: 2 });
+    const D = phone(s, 680, 720, 260, { rot: 4, z: 6, theme: 'peach' });
+    const tag = `<div style="width:300px;padding:28px 26px 26px;border-radius:24px 24px 24px 24px;background:${W.cream};transform:rotate(-6deg);box-shadow:0 30px 50px -26px rgba(0,0,0,.7);text-align:center;position:relative">
+      <div style="position:absolute;left:50%;top:-14px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:${W.espresso};border:5px solid ${W.terraLight}"></div>
+      <div style="display:grid;place-items:center;margin:4px 0 10px">${icon('gift', 54, W.terra, 2)}</div>
+      <div style="font:600 34px Fraunces;color:${W.espresso};line-height:1.05">Instant<br>download</div>
+      <div style="font-size:19px;font-weight:800;color:${W.muted};margin-top:10px">Send the app link<br>in minutes</div></div>`;
+    return page(`${nightBG()}
+      ${head(70, 'Last-minute gift idea', 'The *ADHD-friendly* gift\nthey’ll actually use.', { size: 80, dark: true, lead: 'A calm budget app for phone and laptop.<br>Pay once. No subscription for them.', leadSize: 26 })}
+      ${L.html}${D.html}
+      ${abs(80, 1080, tag, 'z-index:12')}
+      ${abs(450, 1150, pill('Works offline', 'offline', { dark: true, rot: -3 }), 'z-index:12')}
+      ${abs(470, 1260, pill('Private: no bank login', 'lock', { dark: true, rot: 2 }), 'z-index:12')}
+      ${foot(true)}`, true);
   }
 };
 

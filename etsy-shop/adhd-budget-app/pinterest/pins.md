@@ -1,8 +1,8 @@
-# Pinterest: 15 pins for the ADHD Budget Planner App (v2)
+# Pinterest: 17 pins for the ADHD Budget Planner App (v2)
 
 The pictures are in this folder. Each is 2000 x 3000 (2:3).
 - `pin-01` to `pin-06`: the first set (sage look), made by `node delivery/make-pins.js`.
-- `pin-07` to `pin-15`: the premium set (warm cream, espresso and terracotta, like the premium videos), made by `node delivery/make-premium-pins.js`.
+- `pin-07` to `pin-17`: the premium set (warm cream, espresso and terracotta, like the premium videos), made by `node delivery/make-premium-pins.js`.
 
 Every screen is a real screenshot of the app with its sample data. Rewrite the texts in your own words if you like, but keep the keywords.
 
@@ -159,6 +159,26 @@ Every screen is a real screenshot of the app with its sample data. Rewrite the t
 - **Description:**
   > Sage, Peach, Lavender and Midnight themes, each with a light and a dark mode. There is also an easy-read font and a low-stim mode for calmer screens. #aestheticbudget #cutebudget #budgetplanner #budgetapp #adhdbudget
 - **Alt text:** Four phones showing the budget app in sage, peach, lavender and midnight themes on a dark brown background.
+
+## New pins (16 and 17)
+
+Made by `node delivery/make-premium-pins.js`, in the same warm look. Post these first: pin 17 is a gift pin, so it works best before the holidays.
+
+## Pin 16: `pin-16-subscription-tracker.jpg`
+- **Board:** ADHD Budget Planner (then Budgeting for Beginners a week later)
+- **Link:** listing
+- **Title:** Subscription Tracker: Find the Subscriptions You Forgot About
+- **Description:**
+  > Gym, streaming, music, apps... See what your subscriptions really cost a month and a year, then tap Keep or Cancel for each one. Part of a calm ADHD-friendly budget planner app for phone and laptop. Pay once, no subscription, no bank login. #subscriptiontracker #adhdbudget #budgetplanner #moneysavingtips #budgettracker
+- **Alt text:** A phone showing a subscription tracker: $58.47 a month, $701.64 a year, with Keep and Cancel buttons for gym, streaming and music.
+
+## Pin 17: `pin-17-adhd-friendly-gift.jpg`
+- **Board:** ADHD Budget Planner
+- **Link:** listing
+- **Title:** ADHD-Friendly Gift Idea: A Calm Budget Planner App, Instant Download
+- **Description:**
+  > A last-minute gift for someone who finds budgeting hard. A calm budget planner app for phone and laptop: one safe-to-spend number, bill tracker, savings and debt payoff. Instant download, so you can send them the app link in minutes. Pay once, no subscription for them. #adhdgifts #giftideas #lastminutegifts #adhdbudget #budgetplanner
+- **Alt text:** A laptop and a phone showing a budget app, with a gift tag that says Instant download, on a dark brown background.
 
 ## Video pins
 
