@@ -42,6 +42,10 @@ This is the new version of the Money Planner app sold in the QuietWinsMoney Etsy
 | `release/` | Made by `node build.js`: the 3 zips for Netlify Drop and `QuietWins-Money-Offline.html` for buyers |
 | `scripts/` | Dev server, screenshots, contrast check, icon maker |
 | `tests/` | Unit tests, the browser test and the editions test |
+| `delivery/` | Listing photos, videos and pins, made from real screenshots: `make-photos.js`, `make-videos.js` (needs ffmpeg), `make-pins.js`, plus `brand.js`, `shots.js` and `motion.js` |
+| `listing-photos/` | The 20 Etsy photos (3000 x 2250) |
+| `listing-videos/` | `etsy-listing-video.mp4` (15 s, 4:3) and `social-vertical-video.mp4` (22 s, 9:16), no sound |
+| `pinterest/` | 6 pins (2000 x 3000) and `pins.md` |
 
 ## Commands (run inside this folder)
 
@@ -86,6 +90,24 @@ Run it locally at http://localhost:5173/:
 ```bash
 node scripts/serve.js src 5173
 ```
+
+## Listing photos, videos and pins
+
+These commands remake them from the app as it is now:
+
+```bash
+node delivery/make-photos.js
+```
+
+```bash
+node delivery/make-videos.js
+```
+
+```bash
+node delivery/make-pins.js
+```
+
+Screenshots are cached in `delivery/.cache/`. Delete that folder after changing the app.
 
 ## Listing angles
 

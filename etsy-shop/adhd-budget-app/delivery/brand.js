@@ -75,9 +75,9 @@ const FONTS = `
 @font-face { font-family: Fraunces; font-weight: 600; src: ${woff(SRC + 'fonts/fraunces-latin-600-normal.woff2')}; }
 @font-face { font-family: Hand; font-weight: 600; src: ${woff(HERE + 'fonts/caveat-600.woff2')}; }`;
 
-const BASE = `
+const BASE = (w, h) => `
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: ${W}px; height: ${H}px; overflow: hidden; }
+html, body { width: ${w}px; height: ${h}px; overflow: hidden; }
 body { font-family: Nunito, sans-serif; color: ${C.ink}; background: ${C.cream}; position: relative; -webkit-font-smoothing: antialiased; }
 .abs { position: absolute; }
 h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing: -0.035em; line-height: 0.98; }
@@ -100,7 +100,7 @@ h1, h2 { font-family: Fraunces, Georgia, serif; font-weight: 600; letter-spacing
 .grain { position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply; z-index: 0; }
 `;
 
-const GRAIN = `<svg class="grain" width="${W}" height="${H}"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .36  0 0 0 0 .3  0 0 0 .07 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>`;
+const GRAIN = `<svg class="grain" width="100%" height="100%"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .4  0 0 0 0 .36  0 0 0 0 .3  0 0 0 .07 0"/></filter><rect width="100%" height="100%" filter="url(#g)"/></svg>`;
 
 /** Soft aurora background. blobs: [[x, y, r, colour, opacity]] */
 export function aurora(base, blobs, { grain = true, dots = false } = {}) {
@@ -138,7 +138,7 @@ function statusBar(theme, mode, w) {
  * Returns { html, sx, sy, sc } where (sx, sy) is the screen's top-left of the app content and sc its scale.
  */
 export function phone(shot, x, y, w, o = {}) {
-  const { rot = 0, theme = 'sage', mode = 'light', z = 3, shadow = true, floor = true, island = true } = o;
+  const { rot = 0, theme = 'sage', mode = 'light', z = 3, shadow = true, floor = true, island = true, layers = '' } = o;
   const bez = w * 0.032, sw = w - bez * 2, sc = sw / 390;
   const sbH = 47 * sc, scrH = sbH + shot.h * sc;
   const h = scrH + bez * 2, r = w * 0.16;
@@ -153,11 +153,12 @@ export function phone(shot, x, y, w, o = {}) {
     <div class="abs" style="left:${bez}px;top:${bez}px;width:${sw}px;height:${scrH}px;border-radius:${r - bez}px;overflow:hidden;background:#000">
       ${statusBar(theme, mode, sw)}
       <img src="${shot.src}" style="display:block;width:${sw}px;height:${shot.h * sc}px">
+      ${typeof layers === 'function' ? layers({ sbH, sw, sc }) : layers}
       ${island ? `<i class="abs" style="left:${sw / 2 - sw * 0.155}px;top:${sc * 11}px;width:${sw * 0.31}px;height:${sc * 33}px;border-radius:99px;background:#000"></i>` : ''}
       <i class="abs" style="inset:0;background:linear-gradient(125deg,rgba(255,255,255,.10),rgba(255,255,255,0) 32%);pointer-events:none"></i>
     </div>
   </div>`;
-  return { html, sx: x + bez, sy: y + bez + sbH, sc, w, h };
+  return { html, sx: x + bez, sy: y + bez + sbH, sc, w, h, sbH, scrW: sw, x, y };
 }
 
 /** Laptop: screen with a thin black bezel, camera, and an aluminium base. shot: laptop size (1440x900). */
@@ -226,7 +227,7 @@ export function callout(x, y, w, ic, title, text, tint = 'sage', o = {}) {
 /** Dashed connector from a to b with a dot at b. */
 export function connect(a, b, color = C.sage, bend = 0.2) {
   const mx = (a.x + b.x) / 2 + (b.y - a.y) * bend, my = (a.y + b.y) / 2 - (b.x - a.x) * bend;
-  return `<svg class="abs" width="${W}" height="${H}" style="left:0;top:0;z-index:9;overflow:visible;pointer-events:none">
+  return `<svg class="abs" width="100%" height="100%" style="left:0;top:0;z-index:9;overflow:visible;pointer-events:none">
     <path d="M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}" fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
     <circle cx="${b.x}" cy="${b.y}" r="9" fill="#fff" stroke="${color}" stroke-width="4"/><circle cx="${a.x}" cy="${a.y}" r="5" fill="${color}"/></svg>`;
 }
@@ -236,7 +237,7 @@ export function arrow(a, b, color = C.ink, bend = 0.25, width = 3.2) {
   const mx = (a.x + b.x) / 2 + (b.y - a.y) * bend, my = (a.y + b.y) / 2 - (b.x - a.x) * bend;
   const ang = Math.atan2(b.y - my, b.x - mx), L = 18;
   const p1 = { x: b.x - L * Math.cos(ang - 0.45), y: b.y - L * Math.sin(ang - 0.45) }, p2 = { x: b.x - L * Math.cos(ang + 0.45), y: b.y - L * Math.sin(ang + 0.45) };
-  return `<svg class="abs" width="${W}" height="${H}" style="left:0;top:0;z-index:9;overflow:visible;pointer-events:none"><g fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round">
+  return `<svg class="abs" width="100%" height="100%" style="left:0;top:0;z-index:9;overflow:visible;pointer-events:none"><g fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round">
     <path d="M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}"/><path d="M${p1.x} ${p1.y} L${b.x} ${b.y} L${p2.x} ${p2.y}"/></g></svg>`;
 }
 
@@ -281,8 +282,8 @@ export function brand(x = 56, y = 1050, { dark = false } = {}) {
     <span style="font-family:Fraunces;font-weight:600;font-size:24px;letter-spacing:-.02em;color:${dark ? '#F3F7FA' : C.ink}">QuietWins Money</span></div>`;
 }
 
-export function page(body, { dark = false } = {}) {
-  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${FONTS}${BASE}</style></head><body class="${dark ? 'dark' : ''}">${body}</body></html>`;
+export function page(body, { dark = false, w = W, h = H } = {}) {
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${FONTS}${BASE(w, h)}</style></head><body class="${dark ? 'dark' : ''}">${body}</body></html>`;
 }
 
 /** Point on the edge of a device screen, level with a rect in the shot (keeps connectors off the screen). */
