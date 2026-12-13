@@ -2,7 +2,7 @@
   "appName": "QuietWins Money",
   "subtitle": "ADHD Budget Planner",
   "links": {
-    "full": "https://www.etsy.com/listing/4637356268/adhd-budget-planner-app-paycheck-bills",
+    "full": "https://quietwinsmoney.etsy.com",
     "lite": "",
     "shop": "https://quietwinsmoney.etsy.com"
   },
@@ -40,7 +40,7 @@
     }
   },
   "hosting": {
-    "full": "https://quietwinsmoney.netlify.app",
-    "demo": "https://quietwinsmoney-demo.netlify.app"
+    "full": "https://quietwins-adhd-budget.netlify.app",
+    "demo": "https://quietwins-adhd-budget-demo.netlify.app"
   }
 }

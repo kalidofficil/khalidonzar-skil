@@ -8,8 +8,8 @@ Every screen is a real screenshot of the app with its sample data. Rewrite the t
 
 ## Links
 
-- **Listing (v2 replaces v1 on the same listing):** `https://www.etsy.com/listing/4637356268/adhd-budget-planner-app-paycheck-bills`
-- **Demo:** `https://quietwinsmoney-demo.netlify.app`. Upload the new `dist/demo` there first.
+- **Listing:** the new v2 listing (add its link once it is published). Until then, use the shop: `https://quietwinsmoney.etsy.com`
+- **Demo:** `https://quietwins-adhd-budget-demo.netlify.app`.
 
 ## Boards
 

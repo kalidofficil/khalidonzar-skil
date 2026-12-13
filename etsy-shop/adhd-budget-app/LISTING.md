@@ -1,6 +1,6 @@
 # Etsy listing: ADHD Budget Planner App v2 (ready to copy)
 
-Use this on the **same listing** as v1: `etsy.com/listing/4637356268`. Edit the listing; don't make a new one. That way it keeps its views, favourites and age.
+This is a **new listing**. Money Planner v1 stays as it is, on its own listing (`etsy.com/listing/4637356268`) and its own site (quietwinsmoney.netlify.app). Don't edit or delete it.
 
 Keyword data comes from eRank, USA, pulled on 2026-12-13. Searches are eRank's monthly estimates. Change any words you like, but keep the facts the same.
 
@@ -8,12 +8,19 @@ Keyword data comes from eRank, USA, pulled on 2026-12-13. Searches are eRank's m
 
 ## 0. Before you press Publish
 
-1. Upload `release/QuietWins-Money-full.zip` to **quietwinsmoney.netlify.app**:
-   - In Netlify, open the site, go to Deploys, and drag the zip in.
-   - v1 buyers keep the same link. They get "Bring my data in" on the welcome screen.
-2. Upload `release/QuietWins-Money-demo.zip` to **quietwinsmoney-demo.netlify.app** the same way.
-3. Open both links on your phone. Check that they show v2: green/peach colours and "Safe to spend".
-4. Replace the digital files (section 5). They are ready in `release/`.
+Make 2 **new** Netlify sites. Don't touch the v1 sites (quietwinsmoney and quietwinsmoney-demo).
+
+1. Full app:
+   - Unzip `release/QuietWins-Money-full.zip`.
+   - Go to app.netlify.com/drop and drag the unzipped folder onto the page. Netlify makes a new site with a random name.
+   - Open the new site → Site configuration → Change site name → **quietwins-adhd-budget**.
+2. Demo: do the same with `release/QuietWins-Money-demo.zip`, and name the site **quietwins-adhd-budget-demo**.
+3. Open both on your phone and check that you see "Safe to spend":
+   - quietwins-adhd-budget.netlify.app
+   - quietwins-adhd-budget-demo.netlify.app
+4. If Netlify says a name is taken, don't pick another one alone: the PDFs and photo 20 use these names, so they would need to be made again.
+5. On Etsy: Shop Manager → Listings → **Add a listing**.
+6. After you publish, send the new listing link so the Demo's "Get the full app" button can point to it. Until then it points to the shop.
 
 ---
 
@@ -79,7 +86,7 @@ Keywords checked on eRank (December 2026, US). The first 2 lines are what Google
 ADHD budget planner app for phone and laptop: a paycheck budget planner, bill tracker, debt payoff tracker, subscription tracker and expense tracker in one calm digital planner. Open it and see one number: what's safe to spend until payday. Pay once, works offline, no bank login.
 
 ✦ TRY THE FREE DEMO FIRST
-quietwinsmoney-demo.netlify.app
+quietwins-adhd-budget-demo.netlify.app
 (Type it in your browser. Links in Etsy descriptions can't be clicked.)
 Click around with sample numbers. No sign up, nothing to install.
 
@@ -153,8 +160,8 @@ Works offline after the first open. 20 currencies.
 • Can I use it on my phone and laptop? Yes. Each device keeps its own numbers, and the backup button moves them between devices.
 • Where is my data? Only on your own device. Nothing is sent anywhere.
 
-✦ ALREADY HAVE MONEY PLANNER (v1)?
-This is the new version, free for you. Open your usual link: the welcome screen offers "Bring my data in". Settings → Restore also takes your old backup file.
+✦ ALREADY HAVE OUR MONEY PLANNER?
+This is a separate, newer app. You can bring your numbers in: save a backup in Money Planner, then open this app and go to Settings → Restore.
 
 ✦ GOOD TO KNOW
 • Digital download. Nothing is shipped.
@@ -176,7 +183,7 @@ This is the new version, free for you. Open your usual link: the welcome screen 
 
 ## 4. Photos and videos (in this order)
 
-Delete the 15 v1 photos, then upload the 20 files in `listing-photos/`, starting with 01. Each one is 3000 x 2250 (4:3) JPG.
+Upload the 20 files in `listing-photos/`, starting with 01. Each one is 3000 x 2250 (4:3) JPG.
 
 | # | File | What it shows |
 |---|---|---|
@@ -212,9 +219,9 @@ If your form allows only 10 photos, use: 01, 02, 03, 04, 05, 07, 10, 12, 15, 20.
 
 ---
 
-## 5. Digital files (replace the v1 files)
+## 5. Digital files
 
-Delete the 3 v1 files, then upload these 3 from `release/`:
+Upload these 3 from `release/`:
 
 | File | What it is |
 |---|---|
@@ -263,7 +270,7 @@ Optional: run a launch sale of **20–25% off for 2 weeks** (Marketing → Sales
 ```
 Thank you for your order! Your files are on etsy.com under You → Purchases and reviews.
 Open START-HERE.pdf first: it has your app link and a QR code.
-Already using Money Planner v1? Open your usual link and tap "Bring my data in".
+Coming from Money Planner? Save a backup there, then use Settings → Restore in this app.
 If anything doesn't work, send me a message here and tell me your device. I'll help.
 ```
 

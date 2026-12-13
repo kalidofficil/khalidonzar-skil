@@ -391,7 +391,7 @@ const PHOTOS = {
       ${L.html}${A.html}
       <div class="abs card" style="left:720px;top:110px;width:700px;padding:26px 30px;z-index:6;display:grid;grid-template-columns:64px 1fr;gap:20px;align-items:center;background:${C.sage};color:#fff;border-color:${C.sage}">
         <span style="width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.16);display:grid;place-items:center">${icon('tap', 34, '#fff', 2.1)}</span>
-        <span><b style="font-size:28px;display:block;font-weight:800">Try the free demo first</b><span style="font-size:19px;font-weight:700;opacity:.9">quietwinsmoney-demo.netlify.app</span></span></div>
+        <span><b style="font-size:28px;display:block;font-weight:800">Try the free demo first</b><span style="font-size:19px;font-weight:700;opacity:.9">quietwins-adhd-budget-demo.netlify.app</span></span></div>
       ${hand(740, 250, 'click around, nothing to sign up for', { size: 34, color: C.sageInk, rot: -2 })}
       ${brand()}`);
   },

@@ -1,7 +1,7 @@
 ADHD budget planner app for phone and laptop: a paycheck budget planner, bill tracker, debt payoff tracker, subscription tracker and expense tracker in one calm digital planner. Open it and see one number: what's safe to spend until payday. Pay once, works offline, no bank login.
 
 ✦ TRY THE FREE DEMO FIRST
-quietwinsmoney-demo.netlify.app
+quietwins-adhd-budget-demo.netlify.app
 (Type it in your browser. Links in Etsy descriptions can't be clicked.)
 Click around with sample numbers. No sign up, nothing to install.
 
@@ -75,8 +75,8 @@ Works offline after the first open. 20 currencies.
 • Can I use it on my phone and laptop? Yes. Each device keeps its own numbers, and the backup button moves them between devices.
 • Where is my data? Only on your own device. Nothing is sent anywhere.
 
-✦ ALREADY HAVE MONEY PLANNER (v1)?
-This is the new version, free for you. Open your usual link: the welcome screen offers "Bring my data in". Settings → Restore also takes your old backup file.
+✦ ALREADY HAVE OUR MONEY PLANNER?
+This is a separate, newer app. You can bring your numbers in: save a backup in Money Planner, then open this app and go to Settings → Restore.
 
 ✦ GOOD TO KNOW
 • Digital download. Nothing is shipped.

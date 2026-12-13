@@ -132,7 +132,7 @@ Screenshots are cached in `delivery/.cache/`. Delete that folder after changing 
 ## Settings to fill in later
 
 In `config/editions.json`:
-- `links.full`: the Full listing URL on Etsy. The Demo banner and the Lite unlock cards link to it. It is already set to listing 4637356268.
+- `links.full`: the Full listing URL on Etsy. The Demo banner and the Lite unlock cards link to it. Until the v2 listing is published it points to the shop. v1 (listing 4637356268) is a separate product.
 - `links.lite`: the Lite listing URL. Leave it empty until a Lite listing exists. Until then, Lite unlock cards show "In the Full app" with no link.
 - `hosting.full` and `hosting.demo`: where the apps are hosted. Only the buyer PDFs use them, through `delivery/make-pdfs.js`. They are never put into the app code, so the Demo can't reveal the Full app's address.
 
@@ -141,8 +141,8 @@ Then run `node build.js` again.
 ## Uploading to Netlify Drop
 
 1. Go to https://app.netlify.com/drop.
-2. Drag the **`dist/full` folder** onto the page. To replace the v1 app, open the existing site, then Deploys, and drop the folder there.
-3. Do the same with `dist/demo` on the demo site.
+2. Drag the **`dist/full` folder** onto the page. Rename the new site to `quietwins-adhd-budget`. The v1 sites stay as they are.
+3. Do the same with `dist/demo`, named `quietwins-adhd-budget-demo`.
 
 You can also unzip `release/QuietWins-Money-full.zip` and drop the unzipped folder.
 
