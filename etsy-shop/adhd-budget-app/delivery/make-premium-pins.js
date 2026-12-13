@@ -195,6 +195,41 @@ const PINS = {
       ${abs(450, 1150, pill('Works offline', 'offline', { dark: true, rot: -3 }), 'z-index:12')}
       ${abs(470, 1260, pill('Private: no bank login', 'lock', { dark: true, rot: 2 }), 'z-index:12')}
       ${foot(true)}`, true);
+  },
+
+  async 'pin-18-sunset-hero'() {
+    const S = { plum: '#25133A', coral: '#FF7A59', mango: '#FFC15E', pink: '#FF5E8A', lilac: '#B78CFF', cream: '#FFF4E8' };
+    const home = await P('home', 'peach', 'light', { rects: { num: '.hero__num' } });
+    const goals = await P('goals', 'lavender', 'light');
+    const plan = await P('plan/subs', 'peach', 'light');
+    const L = phone(goals, 40, 640, 300, { rot: -9, z: 3, theme: 'lavender' });
+    const R = phone(plan, 660, 640, 300, { rot: 9, z: 3, theme: 'peach' });
+    const M = phone(home, 300, 560, 400, { z: 6, theme: 'peach' });
+    const bg = `<div class="abs" style="inset:0;background:
+        radial-gradient(620px 520px at 85% 8%, rgba(255,94,138,.55), transparent 70%),
+        radial-gradient(700px 600px at 5% 30%, rgba(183,140,255,.45), transparent 70%),
+        radial-gradient(900px 700px at 50% 105%, rgba(255,122,89,.85), transparent 70%),
+        radial-gradient(500px 400px at 95% 75%, rgba(255,193,94,.55), transparent 70%),
+        linear-gradient(170deg, #1C0E2E 0%, ${S.plum} 45%, #4A1D45 100%)"></div>
+      <div class="abs" style="left:-120px;top:980px;width:1240px;height:1240px;border-radius:50%;border:2px solid rgba(255,244,232,.10)"></div>
+      <div class="abs" style="left:60px;top:1060px;width:880px;height:880px;border-radius:50%;border:2px solid rgba(255,244,232,.08)"></div>`;
+    const glass = (text, ic, color, rot) => `<span style="display:inline-flex;align-items:center;gap:12px;padding:12px 24px 12px 12px;border-radius:999px;background:rgba(37,19,58,.88);border:1.5px solid rgba(255,244,232,.22);color:${S.cream};font-weight:800;font-size:23px;white-space:nowrap;transform:rotate(${rot}deg);box-shadow:0 20px 40px -18px rgba(0,0,0,.6)">
+      <span style="width:42px;height:42px;border-radius:50%;background:${color};display:grid;place-items:center">${icon(ic, 23, S.plum, 2.4)}</span>${text}</span>`;
+    const grad = `background:linear-gradient(95deg, ${S.mango} 0%, ${S.coral} 50%, ${S.pink} 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;padding-right:8px`;
+    return page(`${bg}
+      <div class="abs" style="left:50px;right:50px;top:72px;text-align:center;z-index:8">
+        <span style="display:inline-flex;align-items:center;gap:10px;padding:10px 22px 10px 16px;border-radius:999px;background:rgba(255,244,232,.1);border:1.5px solid rgba(255,244,232,.22);font-weight:800;font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:${S.mango}"><i style="width:9px;height:9px;border-radius:50%;background:currentColor"></i>ADHD-friendly budget planner</span>
+        <h1 style="margin-top:26px;font-family:Fraunces;font-weight:600;font-size:96px;line-height:1.02;letter-spacing:-.04em;color:${S.cream}">The budget app for<br><em style="${grad};display:inline-block;padding:0 14px 10px 4px">busy brains.</em></h1>
+        <p style="margin-top:22px;font-size:28px;font-weight:700;line-height:1.4;color:rgba(255,244,232,.78)">One calm number: what’s safe to spend until payday.</p>
+      </div>
+      ${L.html}${R.html}${M.html}${ring(M, home.rects.num, S.mango, 10)}
+      ${abs(28, 560, glass('Pay once', 'infinity', S.mango, -5), 'z-index:12')}
+      ${abs(700, 540, glass('Works offline', 'offline', S.lilac, 5), 'z-index:12')}
+      ${abs(20, 1170, glass('No bank login', 'lock', '#9FE3C4', -4), 'z-index:12')}
+      ${abs(680, 1190, glass('Phone + laptop', 'devices', S.pink, 4), 'z-index:12')}
+      <div class="abs" style="left:0;right:0;bottom:40px;display:flex;justify-content:center;align-items:center;gap:14px;z-index:20">
+        ${logoMark(46)}<span style="font:600 30px Fraunces;letter-spacing:-.02em;color:${S.cream}">QuietWins Money</span>
+        <span style="padding:9px 18px;border-radius:999px;background:linear-gradient(95deg, ${S.mango}, ${S.coral});color:${S.plum};font-weight:900;font-size:18px">Free demo · on Etsy</span></div>`, true);
   }
 };
 

@@ -1,8 +1,8 @@
-# Pinterest: 17 pins for the ADHD Budget Planner App (v2)
+# Pinterest: 18 pins for the ADHD Budget Planner App (v2)
 
 The pictures are in this folder. Each is 2000 x 3000 (2:3).
 - `pin-01` to `pin-06`: the first set (sage look), made by `node delivery/make-pins.js`.
-- `pin-07` to `pin-17`: the premium set (warm cream, espresso and terracotta, like the premium videos), made by `node delivery/make-premium-pins.js`.
+- `pin-07` to `pin-18`: the premium set (warm cream, espresso and terracotta, like the premium videos), made by `node delivery/make-premium-pins.js`.
 
 Every screen is a real screenshot of the app with its sample data. Rewrite the texts in your own words if you like, but keep the keywords.
 
@@ -160,7 +160,7 @@ Every screen is a real screenshot of the app with its sample data. Rewrite the t
   > Sage, Peach, Lavender and Midnight themes, each with a light and a dark mode. There is also an easy-read font and a low-stim mode for calmer screens. #aestheticbudget #cutebudget #budgetplanner #budgetapp #adhdbudget
 - **Alt text:** Four phones showing the budget app in sage, peach, lavender and midnight themes on a dark brown background.
 
-## New pins (16 and 17)
+## New pins (16 to 18)
 
 Made by `node delivery/make-premium-pins.js`, in the same warm look. Post these first: pin 17 is a gift pin, so it works best before the holidays.
 
@@ -181,6 +181,16 @@ Made by `node delivery/make-premium-pins.js`, in the same warm look. Post these 
   > A last-minute gift for someone who finds budgeting hard. A calm budget planner app for phone and laptop: one safe-to-spend number, bill tracker, savings and debt payoff. Instant download, so you can send them the app link in minutes. Pay once, no subscription for them. #adhdgifts #giftideas #lastminutegifts #adhdbudget #budgetplanner
 - **Tagged topics:** Gift Ideas, Last Minute Gifts, Christmas Gift Ideas, Gifts For Her, ADHD, Budget Planner, Budgeting, Digital Planner, Personal Finance, Stocking Stuffers
 - **Alt text:** A laptop and a phone showing a budget app, with a gift tag that says Instant download, on a dark brown background.
+
+## Pin 18: `pin-18-sunset-hero.jpg`
+Bold sunset colours (plum, coral, mango, lilac), made to stand out in the feed.
+- **Board:** ADHD Budget Planner (then Budgeting for Beginners a week later)
+- **Link:** listing
+- **Title:** ADHD Budget Planner App: Know What's Safe to Spend Until Payday
+- **Description:**
+  > The budget app for busy brains. One calm number shows what's safe to spend until payday, with bills and savings already taken out. Paycheck budget, bill tracker, savings pots, subscription tracker and debt payoff in one ADHD-friendly app for phone and laptop. Pay once, works offline, no bank login. #adhdbudget #budgetplanner #budgetapp #paycheckbudget #budgetingtips
+- **Tagged topics:** Budgeting, Budget Planner, ADHD, Personal Finance, Money Management, Budget Tracker, Saving Money, Finance Tips, Digital Planner, Money Saving Tips
+- **Alt text:** Three phones showing a budget app on a plum and coral sunset background. The middle phone shows $310.64 safe to spend until payday.
 
 ## Video pins
 
