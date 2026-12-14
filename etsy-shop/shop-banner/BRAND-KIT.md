@@ -111,6 +111,19 @@ Upload from the `about/` folder.
 | 4 | `04-product-2.jpg` | Paycheck Budget: know what's safe to spend every payday |
 | 5 | `05-product-3.jpg` | Set-It-Once Budget: type your bills once, the year fills in |
 
+### Shop members (About page)
+
+No personal name: the member is the studio.
+
+- **Photo:** `etsy-shop-member-avatar-500.png`
+- **Name:** `The QuietWins Studio`
+- **Role:** Owner (or "Designer & maker" if Etsy lets you type a custom role)
+- **Bio:**
+
+```
+Hi, welcome to QuietWins! ✨ We design calm, ADHD-friendly tools for real life: budget planners for Google Sheets, hyperlinked GoodNotes planners and cosy reading journals. Every page is made to feel simple, not overwhelming, so you can open it, do one small thing and feel good. Questions? Send us a message, we're always happy to help 💜
+```
+
 ## 7. FAQ (Shop Manager → Settings → Policies → FAQ)
 
 **Is this a physical product?**
