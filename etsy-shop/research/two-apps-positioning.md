@@ -27,11 +27,11 @@ This causes 2 problems:
 | Title starts with | **Digital Budget Planner App** | **ADHD Budget Planner App** (keep) |
 
 **Price:** v2 is the newer app with more tools (16 vs 12). It should not be cheaper than v1.
-Suggestion: give v1 the lower price, and v2 the higher one.
-- Money Planner: regular $11.99, sale 45% → $6.59
-- ADHD Budget App: regular $18.99, sale 45% → $10.44
+Fix it without raising any price: **lower the Money Planner** below the ADHD app.
+- Money Planner: regular $8.99, sale 45% → **$4.94**
+- ADHD Budget App: keep regular $11.54, sale 45% → **$6.34**
 
-Use the real price you plan to keep as the regular price. Don't raise a price just to show a bigger discount.
+Don't raise a regular price just before or during a sale: Etsy doesn't allow it, and it would be a fake discount.
 
 ---
 
