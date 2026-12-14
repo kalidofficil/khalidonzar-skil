@@ -166,25 +166,74 @@ const mark = (dark = false) => `<div style="${abs(56, 1062, `display:flex;align-
 const shot = (body, o = {}) => photo(body + (o.mark === false ? '' : mark(o.dark)), { dark: o.dark, mark: false });
 const badge = (x, y, big, small, rot = -10) => `<div style="${abs(x, y, `z-index:12;width:158px;height:158px;border-radius:50%;background:${P.rose};color:#fff;display:grid;place-items:center;text-align:center;transform:rotate(${rot}deg);box-shadow:0 18px 30px -14px rgba(46,15,36,.6)`)}"><div><div style="font:600 42px/1 Fraunces">${big}</div><div style="font:800 13.5px/1.2 Nunito;letter-spacing:.06em;margin-top:6px">${small}</div></div></div>`;
 
+
+// ---------- realistic props for the cover ----------
+/** Generic laptop (no logo): screen shows a spread, base drawn in perspective. */
+const laptop = (shot, x, y, w, { z = 4 } = {}) => {
+  const sh = w * 0.625, bz = w * 0.022;
+  return `<div style="${abs(x, y, `width:${w}px;z-index:${z}`)}">
+    <div style="position:relative;width:${w}px;height:${sh}px;border-radius:${w * 0.028}px ${w * 0.028}px 6px 6px;background:linear-gradient(160deg,#2A2228,#0E0A0D);box-shadow:0 0 0 1.5px #6B5E66 inset">
+      <div style="${abs(bz, bz, `width:${w - bz * 2}px;height:${sh - bz * 2}px;border-radius:6px;overflow:hidden;background:#F2D5E0`)}"><img src="${shot.src}" style="width:100%;height:100%;object-fit:cover;object-position:50% 0"></div>
+      <div style="${abs(w / 2 - 3, bz * 0.3, 'width:6px;height:6px;border-radius:50%;background:#333')}"></div></div>
+    <div style="position:relative;margin-left:${-w * 0.07}px;width:${w * 1.14}px;height:${w * 0.032}px;border-radius:0 0 ${w * 0.04}px ${w * 0.04}px;background:linear-gradient(180deg,#E9E4E8,#B9B1B7 60%,#8E868C);box-shadow:0 26px 40px -16px rgba(0,0,0,.65)">
+      <div style="${abs(w * 0.57 - w * 0.08, 0, `width:${w * 0.16}px;height:${w * 0.011}px;border-radius:0 0 8px 8px;background:#A69EA4`)}"></div></div></div>`;
+};
+/** Generic phone (no logo), portrait; the shot is cropped to one page. */
+const phone = (shot, x, y, w, { z = 7, rot = 0, pos = '0% 0%' } = {}) => {
+  const h = w * 2.05, bz = w * 0.045;
+  return `<div style="${abs(x, y, `width:${w}px;height:${h}px;z-index:${z};transform:rotate(${rot}deg);border-radius:${w * 0.16}px;background:linear-gradient(150deg,#5A4B54,#1A1418 30%,#110C0F 70%,#4A3B44);box-shadow:0 0 0 1.5px rgba(255,255,255,.18) inset,0 40px 60px -26px rgba(0,0,0,.7)`)}">
+    <div style="${abs(bz, bz, `width:${w - bz * 2}px;height:${h - bz * 2}px;border-radius:${w * 0.125}px;overflow:hidden;background:#fff`)}"><img src="${shot.src}" style="width:100%;height:100%;object-fit:cover;object-position:${pos}"></div>
+    <div style="${abs(w / 2 - w * 0.15, bz + 10, `width:${w * 0.3}px;height:${w * 0.085}px;border-radius:99px;background:#0B080A`)}"></div>
+    <div style="${abs(w - 2, h * 0.22, `width:4px;height:${h * 0.12}px;border-radius:2px;background:#3A3036`)}"></div></div>`;
+};
+/** A stack of hardcover books lying flat: [width, colour, title]. */
+const bookStack = (x, y, books, z = 8) => `<div style="${abs(x, y - books.length * 50, `z-index:${z};display:flex;flex-direction:column;align-items:flex-start`)}">${books.map(([w, c, t], i) => `
+  <div style="position:relative;width:${w}px;height:50px;margin-left:${(i % 2 ? 14 : 0) + (i * 7) % 20}px;transform:rotate(${i % 2 ? .8 : -.6}deg)">
+    <div style="position:absolute;left:8px;right:0;top:0;height:7px;background:linear-gradient(90deg,#F7EFE6,#E8DCCF);border-radius:2px 3px 0 0;background-image:repeating-linear-gradient(180deg,#F8F1E8 0 1px,#E3D6C8 1px 2px)"></div>
+    <div style="position:absolute;left:0;right:6px;top:6px;bottom:0;border-radius:4px 2px 2px 4px;background:linear-gradient(180deg,${c} 0%,${c} 55%,rgba(0,0,0,.22) 100%),${c};box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset -8px 0 0 rgba(0,0,0,.12),0 10px 16px -8px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;gap:12px">
+      <i style="width:22px;height:2px;background:rgba(255,236,200,.75)"></i><span style="font:600 17px Corm;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,246,232,.92);white-space:nowrap">${t}</span><i style="width:22px;height:2px;background:rgba(255,236,200,.75)"></i></div>
+    <div style="position:absolute;right:0;top:6px;bottom:2px;width:7px;background:repeating-linear-gradient(180deg,#FBF5EC 0 1px,#E0D2C3 1px 2px);border-radius:0 2px 2px 0"></div></div>`).join('')}</div>`;
+
 // ---------- the photos ----------
 const PHOTOS = {
   async '01-cover'() {
-    // Thumbnail: everything important sits in the centre, so Etsy's square-ish crop never cuts it.
+    // Thumbnail: the title and the main tablet sit in the centre, so Etsy's square-ish crop never cuts them.
     const sh = await spread('blush', 'shelf1', { fill: FILL_SHELF('blush') });
-    const rv = await spread('plum', 'b-1', { fill: FILL_REVIEW });
     const mb = await spread('blush', 'mb-1', { fill: FILL_MOOD });
-    const T1 = tablet(sh, 370, 395, 760, { z: 6 });
-    const T2 = tablet(rv, 205, 610, 390, { rot: -7, z: 4 });
-    const T3 = tablet(mb, 905, 610, 390, { rot: 7, z: 4 });
+    const q = await spread('rose', 'q-1', { fill: FILL_QUICK });
     const fx = `<style>@font-face{font-family:Allura;src:url(data:font/woff2;base64,${readFileSync(HERE + 'fonts/allura-latin-400-normal.woff2').toString('base64')}) format('woff2')}
       @font-face{font-family:Corm;font-weight:600;src:url(data:font/woff2;base64,${readFileSync(HERE + 'fonts/cormorant-garamond-latin-600-normal.woff2').toString('base64')}) format('woff2')}</style>`;
-    return shot(`${fx}<div style="${abs(0, 62, `width:${W}px;text-align:center;z-index:10`)}">
+    const T = tablet(mb, 450, 405, 650, { z: 6 });
+    const STK = [
+      [300, 392, -9, `<span class="stk p" style="background:${P.rose};color:#fff">${ic('book', 22, '#fff')}Currently reading</span>`],
+      [975, 382, 8, `<span class="stk c" style="background:#FFE9F1;color:${P.rose}">${'<svg viewBox="0 0 24 24" width="28" height="28"><path d="m12 3.5 2.6 5.4 5.9.7-4.4 4 1.2 5.8L12 16.6l-5.3 2.8 1.2-5.8-4.4-4 5.9-.7z" fill="#C2668D"/></svg>'.repeat(5)}</span>`],
+      [262, 900, -6, `<span class="stk t" style="background:#FFF8EF;color:${P.plum}"><i style="font:400 40px/1 Allura">just one more chapter</i></span>`],
+      [905, 905, 7, `<span class="stk p" style="background:${P.plum};color:#FFE3EE">${ic('heart', 22, '#FFE3EE')}Book club</span>`],
+      [1040, 760, -10, `<span class="stk r" style="background:#F2A7C2;color:${P.deep}"><b style="font:800 26px Nunito">TBR</b></span>`],
+      [405, 770, 10, `<span class="stk r sm" style="background:#9DBFA6;color:#fff">${ic('moon', 30, '#fff')}</span>`],
+      [610, 958, -4, `<span class="stk p" style="background:#FFF;color:${P.rose}">${ic('sparkle', 22, P.rose)}Plot twist!</span>`],
+      [70, 392, -7, `<span class="stk p" style="background:#F2B45A;color:#4E1A3B"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.6 3-5.6 3.6-9.5 2.4 1.5 3.9 4 3.9 6.3 1-.9 1.6-2.2 1.6-3.6 2.5 2 3.9 4.5 3.9 6.8 0 3.4-2.6 6-6.5 6z" fill="#B24B79"/></svg>Spicy</span>`],
+      [1300, 610, 9, `<span class="stk r" style="background:#FFF1F6;color:${P.rose}"><span style="font:400 30px/1 Allura;text-align:center">book<br>worm</span></span>`],
+      [700, 362, 5, `<span class="stk p" style="background:#9DBFA6;color:#fff">${ic('check', 22, '#fff', 3)}Finished!</span>`],
+    ];
+    const tape = (x, y, r, w = 120) => `<div style="${abs(x, y, `width:${w}px;height:34px;transform:rotate(${r}deg);z-index:9;background:repeating-linear-gradient(90deg,rgba(242,167,194,.82) 0 10px,rgba(255,226,236,.82) 10px 20px);box-shadow:0 4px 10px -6px rgba(0,0,0,.4);clip-path:polygon(3% 0,97% 4%,100% 50%,97% 96%,3% 100%,0 50%)`)}"></div>`;
+    return shot(`${fx}<style>
+      .stk{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font:800 19px Nunito;box-shadow:0 0 0 6px #fff,0 18px 26px -10px rgba(0,0,0,.55)}
+      .stk.c{gap:2px;padding:10px 16px}.stk.t{border-radius:10px;padding:8px 22px 12px}.stk.r{width:86px;height:86px;justify-content:center;padding:0;border-radius:50%}.stk.sm{width:70px;height:70px}
+      .stk svg{flex:none}</style>
+      <div style="${abs(0, 48, `width:${W}px;text-align:center;z-index:10`)}">
         <div style="font:800 17px Nunito;letter-spacing:.32em;text-transform:uppercase;color:#E9B4CB">Book tracker · Reading journal · Moodboards</div>
-        <div style="font:400 168px/1 Allura;color:${P.pink};margin-top:18px;text-shadow:0 6px 30px rgba(242,167,194,.35)">Reading Journal</div>
-        <div style="font:600 58px/1 Corm;letter-spacing:.34em;text-transform:uppercase;color:#FFF1F6;margin-top:6px;padding-left:.34em">Book Tracker</div></div>
-      ${T2.html}${T3.html}${T1.html}
-      <div style="${abs(0, 1028, `width:${W}px;display:flex;justify-content:center;gap:10px;z-index:10`)}">${pill('256 pages', 'book')}${pill('200 books', 'star')}${pill('100 moodboards', 'heart')}${pill('5 colours', 'moon')}</div>
-      ${badge(1105, 395, '7,100+', 'TAPPABLE<br>LINKS', 10)}`, { dark: true, mark: false });
+        <div style="font:400 158px/1 Allura;color:${P.pink};margin-top:14px;text-shadow:0 6px 30px rgba(242,167,194,.35)">Reading Journal</div>
+        <div style="font:600 54px/1 Corm;letter-spacing:.34em;text-transform:uppercase;color:#FFF1F6;margin-top:4px;padding-left:.34em">Book Tracker</div></div>
+      ${laptop(sh, 40, 455, 560, { z: 4 })}
+      ${T.html}
+      ${phone(q, 1120, 430, 220, { z: 7, rot: 4, pos: '0% 0%' })}
+      ${tape(470, 392, -14)}${tape(985, 905, -10, 110)}
+      ${bookStack(1150, 930, [[290, '#8E2F5E', 'Pride & Prejudice'], [262, '#E3A3BB', 'Little Women'], [300, '#5E8A6E', 'Persuasion'], [240, '#C9A46E', 'Jane Eyre']], 8)}
+      ${bookStack(-20, 1080, [[250, '#4E1A3B', 'Emma'], [280, '#F3CBD8', 'Heidi'], [236, '#B24B79', 'Dracula']], 8)}
+      ${STK.map(([x, y, r, h]) => `<div style="${abs(x, y, `z-index:10;transform:rotate(${r}deg)`)}">${h}</div>`).join('')}
+      ${badge(1148, 205, '200', 'BOOKS TO<br>TRACK', 9)}
+      <div style="${abs(0, 1050, `width:${W}px;display:flex;justify-content:center;gap:10px;z-index:11`)}">${pill('256 pages', 'book')}${pill('7,100+ links', 'tap')}${pill('100 moodboards', 'heart')}${pill('5 colours', 'moon')}</div>`, { dark: true, mark: false });
   },
 
   async '02-whats-inside'() {
