@@ -4,7 +4,7 @@
 // Output: listing-photos/NN-name.jpg, 3000 x 2250 (4:3). Every page shown is a real spread rendered from the
 // same HTML as the PDF; some are filled in with sample handwriting (public-domain classics only).
 import { createRequire } from 'node:module';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildHtml, THEMES } from './build.mjs';
 import { tablet, card, callout, ic, kick, title, em, lead, pill, photo, abs, FONTS, P, W, H } from '../adhd-digital-planner-2027/make_photos.mjs';
@@ -169,18 +169,22 @@ const badge = (x, y, big, small, rot = -10) => `<div style="${abs(x, y, `z-index
 // ---------- the photos ----------
 const PHOTOS = {
   async '01-cover'() {
+    // Thumbnail: everything important sits in the centre, so Etsy's square-ish crop never cuts it.
     const sh = await spread('blush', 'shelf1', { fill: FILL_SHELF('blush') });
     const rv = await spread('plum', 'b-1', { fill: FILL_REVIEW });
-    const cv = await spread('blush', 'cover');
-    const T1 = tablet(sh, 560, 255, 900, { z: 5 });
-    const T2 = tablet(rv, 620, 700, 470, { rot: -5, z: 7 });
-    const T3 = tablet(cv, 1080, 80, 380, { rot: 6, z: 3 });
-    return shot(`<div style="${abs(78, 92, 'width:500px;z-index:10')}">${kick('Digital reading journal')}
-        ${title(`Reading<br>Journal &amp;<br>${em('Book Tracker')}`, 90)}
-        <div style="width:440px">${lead('Hyperlinked for GoodNotes, Notability and Android tablets. Tap a spine, open its review.', P.muted, 22)}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;width:460px">${pill('256 pages', 'book')}${pill('200 books', 'star')}${pill('100 moodboards', 'heart')}${pill('5 colours + dark', 'moon')}</div></div>
-      ${T3.html}${T1.html}${T2.html}
-      ${badge(390, 860, '7,100+', 'TAPPABLE<br>LINKS')}`);
+    const mb = await spread('blush', 'mb-1', { fill: FILL_MOOD });
+    const T1 = tablet(sh, 370, 395, 760, { z: 6 });
+    const T2 = tablet(rv, 205, 610, 390, { rot: -7, z: 4 });
+    const T3 = tablet(mb, 905, 610, 390, { rot: 7, z: 4 });
+    const fx = `<style>@font-face{font-family:Allura;src:url(data:font/woff2;base64,${readFileSync(HERE + 'fonts/allura-latin-400-normal.woff2').toString('base64')}) format('woff2')}
+      @font-face{font-family:Corm;font-weight:600;src:url(data:font/woff2;base64,${readFileSync(HERE + 'fonts/cormorant-garamond-latin-600-normal.woff2').toString('base64')}) format('woff2')}</style>`;
+    return shot(`${fx}<div style="${abs(0, 62, `width:${W}px;text-align:center;z-index:10`)}">
+        <div style="font:800 17px Nunito;letter-spacing:.32em;text-transform:uppercase;color:#E9B4CB">Book tracker · Reading journal · Moodboards</div>
+        <div style="font:400 168px/1 Allura;color:${P.pink};margin-top:18px;text-shadow:0 6px 30px rgba(242,167,194,.35)">Reading Journal</div>
+        <div style="font:600 58px/1 Corm;letter-spacing:.34em;text-transform:uppercase;color:#FFF1F6;margin-top:6px;padding-left:.34em">Book Tracker</div></div>
+      ${T2.html}${T3.html}${T1.html}
+      <div style="${abs(0, 1028, `width:${W}px;display:flex;justify-content:center;gap:10px;z-index:10`)}">${pill('256 pages', 'book')}${pill('200 books', 'star')}${pill('100 moodboards', 'heart')}${pill('5 colours', 'moon')}</div>
+      ${badge(1105, 395, '7,100+', 'TAPPABLE<br>LINKS', 10)}`, { dark: true, mark: false });
   },
 
   async '02-whats-inside'() {
