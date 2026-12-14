@@ -56,7 +56,7 @@ const SCENES = [
   { src: P('adhd-digital-planner-2027', 'listing-video'), ss: 4, dur: 6, chip: 'Planner 2027' },
 
   chapter('02', 'Payday', `Know what's ${em('safe')} to spend.`, 'before the money disappears'),
-  { src: P('product-2', 'listing-videos'), ss: 0.6, dur: 6, chip: 'Cozy Paycheck Budget' },
+  { src: P('product-2', 'listing-videos'), ss: 0.8, dur: 4.8, chip: 'Cozy Paycheck Budget' },
 
   chapter('03', 'Lunch break', `Log it in ${em('10 seconds')}.`, 'set it once, the year fills in'),
   { src: P('product-3', 'listing-videos'), ss: 4.2, dur: 6.4, chip: 'Set-It-Once Budget' },
