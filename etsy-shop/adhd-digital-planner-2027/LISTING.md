@@ -70,4 +70,4 @@ Design made by QuietWinsMoney. Some writing and layout help came from AI tools; 
 Questions? Send a message and I'll help you get set up.
 
 ## Video
-listing-video/etsy-listing-video.mp4 — 15 s, 1440×1080, no sound. Made by make_video.mjs from the real pages: year → month → day (fills in) → toolkit → dopamine menu → 5 colours → end card.
+listing-video/etsy-listing-video.mp4: 15 s, 1440×1080, no sound. Made by make_video.mjs. The real pages run live inside a generic note-app screen on a 3D tablet. A stylus taps the real links (cover → start → year → March 15 → toolkit → dopamine menu) and writes sample handwriting as it moves, and the camera zooms in on the writing. Then the 5 colours (circle reveal) and an end card with counting stats.

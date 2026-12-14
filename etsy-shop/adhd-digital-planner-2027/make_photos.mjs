@@ -299,7 +299,7 @@ const PHOTOS = {
   }
 };
 
-export { spread, tablet, card, callout, ic, kick, title, em, lead, pill, photo, abs, blobs, confetti, brandmark, FONTS, P, W, H, DAY, DAY2, FILL_DAY, WEEK, FILL_WEEK, FILL_MONTH, FILL_DOPA };
+export { spread, tablet, card, callout, ic, kick, title, em, lead, pill, photo, abs, blobs, confetti, brandmark, FONTS, P, W, H, DAY, DAY2, FILL_DAY, WEEK, FILL_WEEK, FILL_MONTH, FILL_DOPA, HW_JS };
 /** For other scripts (the listing video): open the shot page in their browser. */
 export async function initShots(b) { browser = b; shotPage = await b.newPage({ viewport: { width: 1366, height: 1024 }, deviceScaleFactor: 2 }); return shotPage; }
 
