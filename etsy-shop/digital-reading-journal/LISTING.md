@@ -5,27 +5,32 @@ Entry product: low price to get the first sales and reviews, then lead buyers to
 ## Price
 $2.59, flat. Don't inflate the price and then put on a fake "75% off".
 
-## Title (133 characters)
-Digital Reading Journal & Book Tracker, Reading Log for GoodNotes iPad Android, Book Review Journal, Reading Tracker, Book Lover Gift
+## Title (129 characters)
+Digital Reading Journal Goodnotes, Book Tracker, Reading Log & Book Review Journal, Reading Tracker iPad Android, Book Lover Gift
 
-## Tags (13). Searches a month on Etsy, US, from eRank (Nov 2026)
-| Tag | Searches | Note |
-|---|---|---|
-| reading journal | 2,518 | KD 62 |
-| book tracker | 1,906 | KD 68 |
-| reading tracker | 1,713 | KD 61 |
-| book journal | 1,617 | |
-| reading log | 1,168 | KD 59, low competition |
-| book review journal | 887 | KD 63, low competition |
-| book lover gift | 6,938 | big, gift searches |
-| booktok | 914 | |
-| book review template | 434 | KD 57, low competition |
-| book club journal | 380 | low competition |
-| goodnotes template | 329 | |
-| digital book tracker | 105 | |
-| reading planner | 113 | |
+Why: the top-ranking listings for "digital reading journal" lead with "Digital Reading Journal for GoodNotes" and then list Book Tracker, Reading Log and Book Review. The first words hold the two phrases with low competition for their searches: "digital reading journal" (888 searches, 29,011 competing listings) and "reading journal goodnotes" (106 searches, only 3,507 competing listings). "Book lover gift" (6,938 searches) is too crowded for a tag, so it sits at the end of the title to catch gift searches in December.
 
-Weak (fewer than 20 searches a month), so not used: book planner (90), digital reading log, tbr list, tbr tracker, ipad reading journal, goodnotes reading journal, 2027 reading journal, reading log template.
+## Tags (13). eRank, Etsy US, checked Dec 2026
+Competition = how many listings compete for the phrase. KD = eRank keyword difficulty (lower is easier).
+
+| # | Tag | Searches/month | Competition | KD | Why |
+|---|---|---|---|---|---|
+| 1 | reading log | 1,168 | 18,040 | 59 | big searches, low competition |
+| 2 | book review journal | 887 | 16,255 | 63 | big searches, low competition |
+| 3 | book review template | 434 | 6,026 | 57 | best ratio of searches to competition |
+| 4 | book club journal | 380 | 7,842 | 66 | low competition |
+| 5 | reading tracker | 1,713 | 28,874 | 61 | big searches |
+| 6 | reading journal | 2,518 | 43,378 | 62 | main keyword |
+| 7 | book tracker | 1,906 | 44,412 | 68 | main keyword |
+| 8 | book log | 205 | 29,099 | 100 | extra searches |
+| 9 | digital book tracker | 105 | 18,067 | 100 | buyers who want digital |
+| 10 | reading challenge | 26 | 9,203 | 100 | the journal has 5 challenges |
+| 11 | ipad reading journal | <20 | 1,729 | – | very easy to rank |
+| 12 | tbr tracker | <20 | 2,083 | – | very easy to rank |
+| 13 | trope book tracker | <20 | 363 | – | very easy to rank (has a trope challenge) |
+
+Taken out because too many listings compete for them: book journal (254,672), book lover gift (537,834), booktok (144,215), goodnotes template (75,537), digital book journal (62,877), reading planner (34,256).
+Too long for a tag (more than 20 characters), so they go in the title: digital reading journal, reading journal goodnotes, romantasy reading journal.
 
 ## Description
 See `description.txt` (paste it as is).
