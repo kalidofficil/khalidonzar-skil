@@ -1,0 +1,153 @@
+# QuietWinsMoney brand kit (Etsy)
+
+Everything here is ready to copy into Etsy. The files sit in this folder.
+
+## 1. Files to upload
+
+| Where in Etsy | File | Size |
+|---|---|---|
+| Shop icon | `etsy-shop-icon-500-plum.png` (main) or `etsy-shop-icon-500-blush.png` | 500 × 500 |
+| Big banner | `etsy-banner-3360x840.jpg` | 3360 × 840 |
+| Mini banner (only if you choose it) | `etsy-mini-banner-1200x300.jpg` | 1200 × 300 |
+
+Use the **plum** icon: it matches the banner. Keep the blush icon for Pinterest or Instagram.
+
+## 2. Brand colours
+
+| Name | Hex | Use |
+|---|---|---|
+| Night plum | `#2A0C22` | Dark backgrounds |
+| Plum | `#5A1F43` | Main brand colour, titles |
+| Berry | `#B24B79` | Accents, buttons |
+| Pink | `#F2B8CD` | Script text, highlights |
+| Blush | `#FBE9EF` | Light backgrounds |
+| Cream | `#FFF4EE` | Text on plum |
+| Gold | `#E2B979` | Badges, thin lines, stars |
+
+Fonts: **Fraunces** (titles), **Allura** (script tagline), **Nunito** (small caps and body).
+Tagline: *calm tools, one small win at a time*
+
+## 3. Shop title (Etsy: Shop Manager → Settings → Info & Appearance)
+
+55 characters, the Etsy maximum:
+
+```
+Calm ADHD-friendly planners, budgets & reading trackers
+```
+
+Shorter option (49):
+
+```
+Calm planners, budget trackers & reading journals
+```
+
+## 4. Announcement
+
+```
+✨ Welcome to QuietWinsMoney ✨
+Calm, ADHD-friendly digital tools for your money, your books and your year.
+
+📥 Instant download: your files are ready right after checkout
+📱 Works with GoodNotes, Notability, Xodo, Google Sheets and Excel
+💌 Pay once, free updates on the same product
+🖨️ Printable versions coming soon
+
+Not sure which one fits you? Send me a message, I reply within 24 hours.
+```
+
+## 5. Shop sections (Shop Manager → Listings → Sections)
+
+Make one section per product family, so the shop looks organised:
+
+1. **Budget & Money Planners**: Cozy Paycheck Budget, Set-It-Once Budget, ADHD Budget Planner App
+2. **Reading Journals & Book Trackers**: QuietWins Reading Journal, Cozy Library Book Tracker
+3. **2027 Planners**: QuietWins Planner 2027
+4. **Printables**: create this one only when the first printable is live. An empty section looks unfinished.
+
+## 6. About section (Shop Manager → Settings → About your shop)
+
+No personal name, as you asked: the shop speaks as "we" / "QuietWinsMoney".
+
+**Story headline** (max 50):
+
+```
+Calm tools for busy, scattered brains
+```
+
+**Story:**
+
+```
+QuietWinsMoney started with one simple idea: planning should feel calm, not stressful.
+
+Many planners and budget sheets are crowded, complicated and easy to give up on. We design the opposite. Every product uses soft colours, clear steps and only the boxes you need, so you can open it, do one small thing, and feel good about it.
+
+Our tools are ADHD-friendly: big buttons, short lists, gentle reminders and no guilt when you miss a day. Just pick up where you left off.
+
+What we make:
+• Budget planners and money trackers for Google Sheets, Excel and phone
+• Digital reading journals and book trackers for GoodNotes and Notability
+• Hyperlinked 2027 planners for iPad and Android tablets
+
+Everything is a digital download. Nothing is shipped, and you can start using your files within minutes.
+
+Some product images and text were made with the help of AI tools and then checked and edited by us. The planners, sheets and journals themselves are designed and tested by QuietWinsMoney.
+
+One small win at a time. 💜
+```
+
+## 7. FAQ (Shop Manager → Settings → Policies → FAQ)
+
+**Is this a physical product?**
+No. Every item is a digital download. Nothing will be shipped to you.
+
+**How do I get my files?**
+Right after payment, go to Etsy → You → Purchases and reviews, then tap "Download files". Etsy also sends you an email with the link. On a phone, use a browser (not the Etsy app) if the download button does not show.
+
+**Which apps do I need?**
+PDF journals and planners: GoodNotes, Notability, Xodo, Noteshelf or any PDF annotation app. Spreadsheets: Google Sheets (free) or Excel. The money app works in any modern phone or computer browser. Each listing says exactly which apps it works with.
+
+**Does it work on Android and Windows?**
+Yes. The PDFs open in Xodo or Samsung Notes, and the spreadsheets work in Google Sheets on any device.
+
+**Can I print it?**
+The PDFs can be printed at home. Dedicated printable versions are coming soon.
+
+**Do I get updates?**
+Yes. When we improve a product, you can download the new version for free from your Etsy purchases.
+
+**Can I get a refund?**
+Because digital files can't be returned, we don't offer refunds. If something doesn't work, message us and we will fix it or help you set it up.
+
+**Can I share or resell the files?**
+The files are for your personal use only. Please don't share, resell or redistribute them.
+
+**I need help, how do I reach you?**
+Send a message through Etsy. We usually reply within 24 hours.
+
+## 8. Message to buyers (Shop Manager → Settings → Info & Appearance)
+
+```
+Thank you so much for your order! 💜
+
+Your files are ready now: Etsy → You → Purchases and reviews → Download files.
+Start with the START-HERE file, it shows you the setup step by step.
+
+If anything is unclear, just send me a message. I'm happy to help.
+
+One small win at a time,
+QuietWinsMoney
+```
+
+No request for reviews in exchange for anything: that's against Etsy rules.
+
+## 9. Checklist
+
+- [ ] Upload the shop icon (plum)
+- [ ] Upload the big banner
+- [ ] Shop title
+- [ ] Announcement
+- [ ] Sections, and move each listing into its section
+- [ ] About: headline + story
+- [ ] FAQ
+- [ ] Message to buyers
+- [ ] Policies: "Digital downloads: no returns or exchanges"
