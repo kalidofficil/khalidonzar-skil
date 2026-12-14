@@ -12,7 +12,7 @@ import { spawn } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { buildHtml, THEMES } from './build.mjs';
-import { HW_JS, FILL_SHELF, FILL_MONTH } from './make_photos.mjs';
+import { HW_JS, FILL_SHELF, FILL_MOOD, FILL_QUICK, FILL_BINGO } from './make_photos.mjs';
 import { ic, kick, title, em, abs, blobs, confetti, FONTS, P, W, H } from '../adhd-digital-planner-2027/make_photos.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -32,7 +32,7 @@ function journalDoc(theme, keep) {
     return (keep.includes(id) ? '<section ' + p.slice(0, end) : '') + (i + 1 === last ? p.slice(end) : '');
   }).join('');
   const T = THEMES[theme], ink = T.dark ? '#FFE3EE' : '#33264F';
-  const style = `${FONTS}:root{--hw:${ink}}html,body{margin:0;overflow:hidden}.hide{display:none!important}
+  const style = `${FONTS}:root{--hw:${ink};--sb:${T.warm}}html,body{margin:0;overflow:hidden}.hide{display:none!important}
     .hw{font-family:Caveat;font-weight:600;font-size:25px;line-height:1;color:${ink};margin-left:10px;white-space:nowrap;display:inline-block}
     .cp.on{box-shadow:0 0 0 2.6px ${ink};transform:rotate(-2deg)}
     .sp span.hw{writing-mode:vertical-rl;transform:rotate(180deg);margin:6px 0 0;font-size:22px;max-height:74%;overflow:hidden;width:auto;height:auto;border:0;background:none;border-radius:0;display:block}
@@ -40,9 +40,9 @@ function journalDoc(theme, keep) {
   const defs = `<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="half"><stop offset="50%" stop-color="${T.accent}"/><stop offset="50%" stop-color="transparent"/></linearGradient></defs></svg>`;
   return (parts[0] + body).replace('</style>', style + '</style>').replace('<body>', '<body>' + defs).replace('</body>', `<script>${HW_JS}</script></body>`);
 }
-const MAIN = journalDoc('blush', ['cover', 'index', 'shelf1', 'b-1', 'm-1']);
+const MAIN = journalDoc('blush', ['cover', 'index', 'shelf1', 'b-1', 'mb-1', 'q-1', 'challenge', 'goals']);
 const COLOURS = [['rose', 'Rose'], ['berry', 'Berry'], ['plum', 'Plum'], ['plumnight', 'Plum Night · dark mode']];
-const OTHERS = COLOURS.map(([k]) => journalDoc(k, ['m-1']));
+const OTHERS = COLOURS.map(([k]) => journalDoc(k, ['goals']));
 
 // ---------- the stage ----------
 // Tablet space: screen 1366 x 1024 plus a bezel. Screen: status bar, app bar, then the page (scaled to fit).
@@ -70,12 +70,14 @@ const PEN = `<svg width="${PEN_LEN + 20}" height="60" viewBox="-6 -30 ${PEN_LEN 
   <rect x="${PEN_LEN - 150}" y="-13" width="3" height="26" fill="rgba(0,0,0,.06)"/></svg>`;
 const PEN_SHADOW = `<svg width="${PEN_LEN + 20}" height="60" viewBox="-6 -30 ${PEN_LEN + 20} 60" style="position:absolute;left:-6px;top:-30px;overflow:visible">${penShape('rgba(46,15,36,.34)')}</svg>`;
 
+const END = 12.95;
 const CAPS = [
-  [0.35, 2.7, 'Digital reading journal', `Your ${em('reading life,')} in one place.`],
-  [2.7, 3.55, '100 linked book pages', `Tap a ${em('spine')} to open its review.`],
-  [3.55, 8.65, 'A review page for every book', `Stars, spice and ${em('your thoughts.')}`],
-  [8.65, 10.9, '12 monthly logs · TBR · challenge', `${em('Track')} every book you read.`],
-  [10.9, 13.15, 'All included', `${em('5 colours,')} with a dark mode.`],
+  [0.3, 2.2, 'Digital reading journal', `Your ${em('reading life,')} in one place.`],
+  [2.2, 5.2, 'Tap a spine · review every book', `Stars, spice and ${em('your thoughts.')}`],
+  [5.2, 7.2, 'New · 100 moodboards', `Capture the ${em('feeling')} of a book.`],
+  [7.2, 8.85, 'Quick log · books 101 to 200', `Room for ${em('200 books.')}`],
+  [8.85, 10.8, '5 reading challenges', `Goals, ${em('bingo')} and more.`],
+  [10.8, END, 'All included', `${em('5 colours,')} with a dark mode.`],
 ];
 const STATS = [[256, '', 'pages'], [7100, '+', 'links'], [200, '', 'books to log'], [100, '', 'moodboards'], [5, '', 'colours']];
 const mark = `<div style="${abs(56, 1062, `display:flex;align-items:center;gap:10px;font:800 15px Nunito;letter-spacing:.2em;text-transform:uppercase;color:${P.muted};z-index:20`)}">
@@ -118,12 +120,12 @@ ${mark}
     <span style="width:26px;height:26px;border-radius:8px;background:${P.pink};display:grid;place-items:center;color:${P.deep}">${ic('book', 15)}</span>QuietWins Reading Journal</div>
 </div>
 <script>
-const CAPS=${JSON.stringify(CAPS)}, STATS=${JSON.stringify(STATS)}, COLOURS=${JSON.stringify(COLOURS.map(([, n]) => n))};
-const DOCS=${JSON.stringify([MAIN, ...OTHERS]).replace(/<\//g, "<\\/")}, FILL_SHELF=${JSON.stringify(FILL_SHELF('blush')).replace(/<\//g, "<\\/")}, FILL_MONTH=${JSON.stringify(FILL_MONTH).replace(/<\//g, "<\\/")};
+const CAPS=${JSON.stringify(CAPS)}, END=${END}, STATS=${JSON.stringify(STATS)}, COLOURS=${JSON.stringify(COLOURS.map(([, n]) => n))};
+const DOCS=${JSON.stringify([MAIN, ...OTHERS]).replace(/<\//g, "<\\/")}, FILL_SHELF=${JSON.stringify(FILL_SHELF('blush')).replace(/<\//g, "<\\/")}, FILL_MOOD=${JSON.stringify(FILL_MOOD).replace(/<\//g, "<\\/")}, FILL_QUICK=${JSON.stringify(FILL_QUICK).replace(/<\//g, "<\\/")}, FILL_BINGO=${JSON.stringify(FILL_BINGO).replace(/<\//g, "<\\/")};
 const B=${B}, PS=${PS}, POX=${POX}, BAR=${BAR}, TBW=${TBW}, TBH=${TBH}, W=${W}, H=${H};
 const cl=(x)=>Math.max(0,Math.min(1,x)), ease=(x)=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, lerp=(a,b,u)=>a+(b-a)*u;
 const out=(x)=>1-Math.pow(1-cl(x),3);
-let D, F, SECS, SHOW=[], WRITES=[], TICKS=[], DROPS=[], TAPS=[], WAY=[], REVEALS=[], CHIPS=[], FADES=[];
+let D, F, SECS, SHOW=[], WRITES=[], TICKS=[], DROPS=[], TAPS=[], WAY=[], REVEALS=[], CHIPS=[], FADES=[], POPS=[], SETS=[];
 
 window.init = async () => {
   F=[...document.querySelectorAll('iframe')];
@@ -150,49 +152,78 @@ window.init = async () => {
   const grabS=(code,doc=D,win=F[0].contentWindow)=>{const before=new Set(doc.querySelectorAll('.hw, svg path[stroke-width="3.2"]'));win.eval(code);return [...doc.querySelectorAll('.hw, svg path[stroke-width="3.2"]')].filter((e)=>!before.has(e));};
   SHOW.push([0,'cover']);
   F[0].contentWindow.eval(FILL_SHELF);
+  const BASE=(t,z=.75,ax=8,ay=-6,az=-1.5)=>[t,z,TBW/2,TBH/2+10,ax,ay,az,0];
+  const set=(el,t,props)=>{const orig={};for(const k in props)orig[k]='';SETS.push({el,t,props,orig});for(const k in props)el.style[k]='';};
+  // cover -> index -> shelf -> spine 1
   show('cover'); const btn=pt(q('#cover a[href="#index"]'));
-  WAY.push({t:0,x:TBW+380,y:TBH*.62,lift:2.2}); way(1.05,{x:TBW+380,y:TBH*.62},2.2);
-  way(1.55,btn,1); tap(1.68,btn,'index');
+  WAY.push({t:0,x:TBW+380,y:TBH*.62,lift:2.2}); way(.6,{x:TBW+380,y:TBH*.62},2.2);
+  way(1.0,btn,1); tap(1.1,btn,'index');
   show('index'); const sh=pt(q('#index .nav a[href="#shelf1"]'));
-  moveTo(1.8,2.25,sh); tap(2.36,sh,'shelf1');
+  moveTo(1.2,1.5,sh); tap(1.6,sh,'shelf1');
   show('shelf1'); const sp=pt(q('#shelf1 a.sp[href="#b-1"]'),.5,.55);
-  moveTo(2.5,3.05,sp); tap(3.18,sp,'b-1');
-  // review page: write live
+  moveTo(1.7,2.02,sp); tap(2.12,sp,'b-1');
+  // review: write live
   show('b-1');
   const [tt]=grab((H)=>H.fld('#b-1','Title','Pride and Prejudice'));
   const [au]=grab((H)=>H.fld('#b-1','Author','Jane Austen'));
   const [ge]=grab((H)=>H.fld('#b-1','Genre','Classic romance'));
   const one=grab((H)=>H.ln('#b-1','In one sentence',['Witty, warm and so much','better than I expected.']));
   q('#b-1 .cvbox').innerHTML='<div class="art" style="background:#8E2F5E;color:#FFE9F1"><div style="font:600 30px/1.05 Fraunces">Pride &amp; Prejudice</div><div style="width:40px;height:2px;background:#FFE9F1;opacity:.6"></div><div style="font:800 12px Nunito;letter-spacing:.16em;text-transform:uppercase">Jane Austen</div></div>';
-  const art=q('#b-1 .cvbox .art'); FADES.push({el:art,t:4.95});
-  moveTo(3.3,3.75,pt(tt,0,.72)); write(tt,3.8,4.45);
-  moveTo(4.5,4.62,pt(au,0,.72)); write(au,4.65,5.1);
-  moveTo(5.15,5.27,pt(ge,0,.72)); write(ge,5.3,5.75);
+  POPS.push({el:q('#b-1 .cvbox .art'),t:3.0});
+  moveTo(2.2,2.42,pt(tt,0,.72)); write(tt,2.45,2.95);
+  moveTo(2.98,3.06,pt(au,0,.72)); write(au,3.08,3.4);
+  FADES.push({el:ge,t:3.45});
   const stars=[...box('b-1','My rating').querySelectorAll('.stars svg')];
-  stars.forEach((st,i)=>{const p=pt(st);if(i===0)moveTo(5.8,5.98,p);else moveTo(6.02+(i-1)*.15,6.02+i*.15-.05,p);tap(6.04+i*.15,p);DROPS.push({el:st,t:6.04+i*.15,half:i===4});});
+  stars.forEach((st,i)=>{const p=pt(st);if(i===0)moveTo(3.42,3.55,p);else moveTo(3.58+(i-1)*.12,3.58+i*.12-.04,p);tap(3.6+i*.12,p);DROPS.push({el:st,t:3.6+i*.12,half:i===4});});
   const chip=[...box('b-1','The mood · circle any').querySelectorAll('.cp')].find((c)=>c.textContent==='Romantic');
-  const cp=pt(chip); moveTo(6.85,7.0,cp); tap(7.05,cp); CHIPS.push({el:chip,t:7.05});
-  moveTo(7.15,7.35,pt(one[0],0,.72)); write(one[0],7.38,7.95); moveTo(7.98,8.05,pt(one[1],0,.72)); write(one[1],8.08,8.5);
+  const cp=pt(chip); moveTo(4.2,4.33,cp); tap(4.38,cp); CHIPS.push({el:chip,t:4.38});
+  moveTo(4.45,4.58,pt(one[0],0,.72)); write(one[0],4.6,5.0); FADES.push({el:one[1],t:5.0});
   const focusDay={x:(pt(tt).x+pt(one[0]).x)/2,y:(pt(tt).y+pt(one[0]).y)/2+20};
-  // month tab -> month log
-  const tab=pt(D.getElementById('b-1').querySelector('.tabs a[href="#m-1"]'));
-  moveTo(8.6,8.85,tab); tap(8.95,tab,'m-1');
-  show('m-1');
-  const mfill=grabS(FILL_MONTH);
-  const jan=mfill[0];
-  const row=grab((H)=>H.td('#m-1 .tbl',[[],[],[],[],['5','Little Women','L. M. Alcott','449','5 ★']]));
-  moveTo(9.05,9.35,pt(jan,0,.72)); write(jan,9.4,9.85);
-  moveTo(9.9,10.05,pt(row[1],0,.72)); write(row[1],10.08,10.5); moveTo(10.52,10.6,pt(row[2],0,.72)); write(row[2],10.62,10.95);
-  row.filter((e,i)=>i!==1&&i!==2).forEach((e,i)=>FADES.push({el:e,t:10.95+i*.05}));
-  way(11.4,{x:TBW+420,y:TBH*.75},2.4);
-  const focusMo=pt(row[1],.5,-2);
-  F.slice(1).forEach((f)=>{f.contentWindow.eval(FILL_MONTH);f.contentWindow.HW.td('#m-1 .tbl',[[],[],[],[],['5','Little Women','L. M. Alcott','449','5 ★']]);});
-  REVEALS=[11.15,11.7,12.25,12.8].map((t,i)=>({t,i:i+1,o:pt(row[2],1,.72)}));
+  // moodboard
+  const mbp=pt(q('#b-1 .mh .mnav a[href="#mb-1"]')); moveTo(5.03,5.14,mbp); tap(5.22,mbp,'mb-1');
+  show('mb-1');
+  const mtxt=grabS(FILL_MOOD).filter((e)=>!e.closest('.ph'));
+  const scenes=[...D.querySelectorAll('#mb-1 .ph > div')];
+  scenes.forEach((e,i)=>POPS.push({el:e,t:5.45+i*.15}));
+  [...D.querySelectorAll('#mb-1 .pal i')].forEach((e,i)=>set(e,6.1+i*.07,{background:e.style.background,borderStyle:'solid'}));
+  [...D.querySelectorAll('#mb-1 .pal.ic span')].slice(0,2).forEach((e,i)=>set(e,6.5+i*.1,{background:e.style.background,color:e.style.color}));
+  const w1=mtxt.find((e)=>e.textContent==='witty');
+  moveTo(5.3,5.85,pt(w1,0,.72)); write(w1,6.0,6.35);
+  mtxt.filter((e)=>e!==w1).forEach((e,i)=>FADES.push({el:e,t:5.6+i*.07}));
+  const moodL=pt(D.querySelector('#mb-1 .mood')), moodR=pt(D.querySelector('#mb-1 .page.r'),.5,.45);
+  // quick log
+  const ql=pt(D.querySelector('#mb-1 .nav a[href="#q-1"]')); moveTo(6.6,6.95,ql); tap(7.05,ql,'q-1');
+  show('q-1');
+  const qtxt=grabS(FILL_QUICK);
+  const cards=[...D.querySelectorAll('#q-1 .qk')];
+  qtxt.forEach((e,i)=>{const c=cards.indexOf(e.closest('.qk'));const k=c===3?2:c;FADES.push({el:e,t:7.3+k*.38+(i%6)*.04});});
+  cards.forEach((c,ci)=>{const k=ci===3?2:ci;[...c.querySelectorAll('.stars svg')].forEach((st,j)=>{const f=st.getAttribute('fill');if(f&&f!=='none')DROPS.push({el:st,t:7.4+k*.38+j*.05,half:false});});
+    const fi=c.querySelector('.qf i');if(fi.style.background)set(fi,7.45+k*.38,{background:fi.style.background,color:fi.style.color});});
+  const qc1=pt(cards[0]), qc3=pt(cards[2]);
+  // challenge -> goals (bingo)
+  const chn=pt(D.querySelector('#q-1 .nav a[href="#challenge"]')); moveTo(8.2,8.6,chn); tap(8.72,chn,'challenge');
+  show('challenge'); const more=pt(D.querySelector('#challenge a[href="#goals"]')); moveTo(8.82,9.0,more); tap(9.1,more,'goals');
+  show('goals');
+  const sq=[...D.querySelectorAll('#goals .bingo div')];
+  grabS(FILL_BINGO);
+  const circ=[...D.querySelectorAll('#goals .cnt i')].filter((e)=>e.style.background);
+  circ.forEach((e,i)=>set(e,9.3+i*.02,{background:e.style.background,color:e.style.color}));
+  const diag=[0,6,12,18,24];
+  sq.forEach((e,k)=>{const di=diag.indexOf(k);if(!e.style.background&&di<0)return;const t=di>=0?9.55+di*.17:10.45+(k%5)*.06;
+    if(e.style.background)set(e,t,{background:e.style.background});else{POPS.push({el:e.querySelector('b'),t});}
+    const hw=e.querySelector('.hw');if(hw)FADES.push({el:hw,t:t+.03});
+    if(di>=0){const p=pt(e);if(di===0)moveTo(9.25,9.48,p);else moveTo(9.55+(di-1)*.17+.05,9.55+di*.17-.03,p);tap(9.55+di*.17,p);}});
+  const bingo=pt(D.querySelector('#goals .bingo')), free=pt(sq[12]);
+  way(10.85,{x:TBW+420,y:TBH*.75},2.4);
+  F.slice(1).forEach((f)=>f.contentWindow.eval(FILL_BINGO));
+  REVEALS=[10.95,11.45,11.95,12.45].map((t,i)=>({t,i:i+1,o:free}));
   show(null);
   window.CAMK=[ // t, zoom, focus x, focus y, tilt x, tilt y, rot z, lift y
-    [0, .5, TBW/2, TBH/2, 52, 0, -8, 160],[1.25,.74,TBW/2,TBH/2+10,9,-7,-1.5,0],[3.2,.75,TBW/2,TBH/2+10,8,-6,-1.5,0],
-    [3.85,1.1,focusDay.x,focusDay.y,6,-4,-1,0],[8.4,1.13,focusDay.x+10,focusDay.y+20,5,-3,-1,0],[9.0,.76,TBW/2,TBH/2+10,8,-6,-1.5,0],
-    [9.7,1.0,focusMo.x,focusMo.y,7,-5,-1,0],[10.85,1.02,focusMo.x,focusMo.y,7,-5,-1,0],[11.4,.76,TBW/2,TBH/2+10,9,6,1.2,0],[13.2,.8,TBW/2,TBH/2+10,10,8,1.6,0]];
+    [0,.5,TBW/2,TBH/2,52,0,-8,160],BASE(1.0,.74,9,-7),BASE(2.1),
+    [2.55,1.08,focusDay.x,focusDay.y,6,-4,-1,0],[4.95,1.12,focusDay.x+10,focusDay.y+30,5,-3,-1,0],BASE(5.3,.78),
+    [5.7,.88,TBW/2-70,TBH/2-10,6,-5,-1,0],[6.9,.9,TBW/2+70,TBH/2-10,6,-3,-.5,0],BASE(7.15,.78),
+    [7.5,1.0,qc1.x,qc1.y,7,-5,-1,0],[8.25,1.0,qc3.x,qc3.y,7,-3,-.5,0],BASE(8.75,.78),BASE(9.15,.78),
+    [9.55,.9,TBW/2+60,TBH/2-10,6,-3,-.6,0],[10.6,.93,TBW/2+90,TBH/2,6,-2,-.4,0],BASE(10.95,.76,9,6,1.2),BASE(END,.8,10,8,1.6)];
 };
 
 const camAt=(t)=>{const K=window.CAMK;let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];const u=ease((t-a[0])/(b[0]-a[0]));return a.map((v,j)=>lerp(v,b[j],u));};
@@ -213,12 +244,14 @@ window.render=(t)=>{
   for(const k of TICKS)k.path.style.strokeDashoffset=30*(1-cl((t-k.t0)/(k.t1-k.t0)));
   for(const d of DROPS)d.el.setAttribute('fill',t>=d.t?(d.half?'url(#half)':'var(--ac)'):'none');
   for(const c of CHIPS)c.el.classList.toggle('on',t>=c.t);
-  for(const f of FADES)f.el.style.opacity=cl((t-f.t)/.3);
+  for(const f of FADES)f.el.style.opacity=cl((t-f.t)/.25);
+  for(const p of POPS){const u=out((t-p.t)/.38);p.el.style.opacity=u;p.el.style.transform='scale('+(.72+.28*u+.07*Math.sin(Math.PI*u))+') rotate('+((1-u)*-4)+'deg)';}
+  for(const s of SETS){const on=t>=s.t;for(const k in s.props)s.el.style[k]=on?s.props[k]:s.orig[k];}
   // colours
   REVEALS.forEach((r)=>{const u=out((t-r.t)/.6);const f=document.getElementById('f'+r.i);
     f.style.clipPath=t<r.t?'circle(0px at '+r.o.x+'px '+r.o.y+'px)':'circle('+(u*2300)+'px at '+((r.o.x-B-POX)/PS)+'px '+((r.o.y-B-BAR)/PS)+'px)';});
   const nm=document.getElementById('name');nm.style.opacity=0;
-  REVEALS.forEach((r,i)=>{const nx=REVEALS[i+1]?REVEALS[i+1].t:13.15;if(t>=r.t+.1&&t<nx){nm.textContent=COLOURS[i];nm.style.opacity=cl((t-r.t-.1)/.15);}});
+  REVEALS.forEach((r,i)=>{const nx=REVEALS[i+1]?REVEALS[i+1].t:END;if(t>=r.t+.1&&t<nx){nm.textContent=COLOURS[i];nm.style.opacity=cl((t-r.t-.1)/.15);}});
   // camera
   const [,z,fx,fy,ax,ay,az,ly]=camAt(t);
   document.getElementById('tab').style.transform='translate('+(W/2)+'px,'+(H/2+40+ly)+'px) rotateX('+ax+'deg) rotateY('+ay+'deg) rotateZ('+az+'deg) scale('+z+') translate('+(-fx)+'px,'+(-fy)+'px)';
@@ -234,10 +267,10 @@ window.render=(t)=>{
   for(const k of TAPS){const u=(t-k.t)/.42;if(u>=0&&u<=1){tp.style.left=(k.p.x-B)+'px';tp.style.top=(k.p.y-B)+'px';tp.style.opacity=1-u;tp.style.transform='scale('+(.4+out(u)*.9)+')';}}
   // caption
   const cap=document.getElementById('cap');let c=null;for(const k of CAPS)if(t>=k[0]&&t<k[1])c=k;
-  if(c){cap.querySelector('.k div').textContent=c[2];cap.querySelector('.t').innerHTML=c[3];const u=out((t-c[0])/.35),v=c[1]>=13?cl((c[1]-t)/.3):1;
+  if(c){cap.querySelector('.k div').textContent=c[2];cap.querySelector('.t').innerHTML=c[3];const u=out((t-c[0])/.35),v=c[1]>=END?cl((c[1]-t)/.3):1;
     cap.style.opacity=Math.min(u,v);cap.style.transform='translateX(-50%) translateY('+((1-u)*-14)+'px)';}else cap.style.opacity=0;
   // end card
-  const E=13.15,en=document.getElementById('end');en.style.opacity=out((t-E)/.4);
+  const E=END,en=document.getElementById('end');en.style.opacity=out((t-E)/.4);
   [...en.children].forEach((ch,i)=>{ch.style.transform='translateY('+((1-out((t-E-.08-i*.07)/.5))*26)+'px)';});
   STATS.forEach(([n,s],i)=>{const u=out((t-E-.25-i*.06)/.9);document.getElementById('n'+i).textContent=Math.round(n*u).toLocaleString('en-US')+(u>=1?s:'');});
 };
@@ -250,7 +283,7 @@ await pg.evaluate(() => document.fonts.ready);
 await pg.evaluate(() => window.init());
 if (process.argv[2] === 'stills') {
   const ts = process.argv.slice(3).map(Number);
-  for (const t of ts.length ? ts : [0.6, 1.7, 2.4, 3.2, 4.4, 5.9, 7.1, 8.2, 9.1, 10.3, 11.3, 12.4, 13.0, 14.6]) {
+  for (const t of ts.length ? ts : [0.5, 1.4, 2.8, 4.1, 5.5, 6.0, 6.8, 7.9, 9.0, 9.8, 10.6, 11.7, 13.4, 14.6]) {
     await pg.evaluate((x) => window.render(x), t);
     await pg.screenshot({ path: `${OUT}still-${t.toFixed(2).replace('.', '_')}.jpg`, type: 'jpeg', quality: 80 });
   }
