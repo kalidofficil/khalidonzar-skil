@@ -33,7 +33,7 @@ Taken out because too many listings compete for them: book journal (254,672), bo
 Too long for a tag (more than 20 characters), so they go in the title: digital reading journal, reading journal goodnotes, romantasy reading journal.
 
 ## Description
-See `description.txt` (paste it as is).
+See `description.txt` (paste it as is). It follows the top sellers' layout: a hook line, a short story paragraph, WHAT'S INCLUDED, WORKS WITH, HOW IT WORKS, PLEASE NOTE. The first sentence holds the main keywords (Etsy and Google show it in search). Keywords are spread through the text: high volume (reading journal, book tracker, reading tracker, reading log, book lover, booktok), medium (book review journal, book review template, book club journal, reading challenge, bookish gift, gift for readers), and long-tail (tbr tracker, reading bingo, book moodboard, trope, spice, romantasy, library book tracker, 2027 book tracker).
 
 ## Files to upload (5, each about 3.2 MB)
 `release/QuietWins-Reading-Journal-Blush.pdf`, `-Rose.pdf`, `-Berry.pdf`, `-Plum.pdf`, `-Plum-Night.pdf`.
