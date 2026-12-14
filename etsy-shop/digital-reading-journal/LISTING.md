@@ -30,12 +30,12 @@ Weak (fewer than 20 searches a month), so not used: book planner (90), digital r
 ## Description
 See `description.txt` (paste it as is).
 
-## Files to upload (5, each about 1.9 MB)
+## Files to upload (5, each about 3.2 MB)
 `release/QuietWins-Reading-Journal-Blush.pdf`, `-Rose.pdf`, `-Berry.pdf`, `-Plum.pdf`, `-Plum-Night.pdf`.
 No zips needed: 5 PDFs fit Etsy's limit of 5 files.
 
 ## Photos and video
-- `listing-photos/01-cover.jpg` … `10-how-it-works.jpg` (3000 × 2250). 01 is the thumbnail.
+- `listing-photos/01-cover.jpg` … `12-how-it-works.jpg` (3000 × 2250). 01 is the thumbnail.
 - `listing-video/etsy-listing-video.mp4` (15 s, 1440 × 1080, no sound).
 
 ## Settings

@@ -41,7 +41,7 @@ async function load(theme) {
   if (cur === theme) return;
   const { html } = buildHtml(theme);
   const ink = THEMES[theme].dark ? '#FFE3EE' : '#33264F';
-  const extra = `${FONTS}:root{--hw:${ink}}.hw{font-family:Caveat;font-weight:600;font-size:25px;line-height:1;color:${ink};margin-left:10px;white-space:nowrap}
+  const extra = `${FONTS}:root{--hw:${ink};--sb:${THEMES[theme].warm}}.hw{font-family:Caveat;font-weight:600;font-size:25px;line-height:1;color:${ink};margin-left:10px;white-space:nowrap}
     .cp.on{box-shadow:0 0 0 2.6px ${ink};transform:rotate(-2deg)}
     .sp span.hw{writing-mode:vertical-rl;transform:rotate(180deg);margin:6px 0 0;font-size:22px;max-height:74%;overflow:hidden;width:auto;height:auto;border:0;background:none;border-radius:0;display:block;color:inherit}
     .cvbox .art{width:100%;height:100%;border-radius:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px;gap:10px}`;
@@ -111,6 +111,56 @@ export const FILL_CHALLENGE = `
   const rows = document.querySelectorAll('#challenge .chl');
   [[0, 'Middlemarch'], [1, 'The Secret Garden'], [2, 'Moby Dick'], [6, 'Persuasion'], [8, 'Dracula (audio)'], [10, 'Pride and Prejudice'], [13, 'Little Women']].forEach(([k, t]) => { rows[k].querySelector('i').innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" style="margin:-5px 0 0 -2px"><path d="M4 12.5l5 5L20 6" fill="none" stroke="#33264F" stroke-width="3.2" stroke-linecap="round"/></svg>'; rows[k].querySelector('em').appendChild(Object.assign(document.createElement('span'), { className: 'hw', textContent: t })); });`;
 
+const SCENE = (bg, icn, cap) => `<div style="position:absolute;inset:0;border-radius:10px;background:${bg};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:rgba(255,255,255,.92)">${icn}<span class="hw" style="margin:0;background:#FFFDF8;color:#33264F;padding:4px 12px;border-radius:4px;transform:rotate(-2deg);font-size:22px;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)">${cap}</span></div>`;
+const SVG = (p, s = 64) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const IC = {
+  cup: '<path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c0 1 1 1.5 1 2.5M11.5 3.5c0 1 1 1.5 1 2.5"/>',
+  moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
+  heart: '<path d="M12 19.5s-7.5-4.4-7.5-9.6A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.3c0 5.2-7.5 9.6-7.5 9.6z"/>',
+  house: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+  letter: '<rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="m4 7 8 6 8-6"/>',
+  music: '<path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>',
+  sprout: '<path d="M12 20v-7"/><path d="M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5zM12 13c0-3-2.3-5-5.5-5 0 3 2.3 5 5.5 5z"/>'
+};
+export const FILL_MOOD = `
+  const ph = document.querySelectorAll('#mb-1 .page.l .ph');
+  const sc = [
+    [${JSON.stringify('linear-gradient(160deg,#9DBFA6,#5E8A6E)')}, ${JSON.stringify(SVG(IC.house, 90))}, 'Pemberley walks'],
+    [${JSON.stringify('linear-gradient(160deg,#E9A9C0,#C2668D)')}, ${JSON.stringify(SVG(IC.letter, 60))}, 'the letter'],
+    [${JSON.stringify('linear-gradient(160deg,#E7C39A,#B98A5A)')}, ${JSON.stringify(SVG(IC.cup, 60))}, 'tea at Longbourn'],
+    [${JSON.stringify('linear-gradient(160deg,#8E2F5E,#4E1A3B)')}, ${JSON.stringify(SVG(IC.music, 60))}, 'the ball'],
+    [${JSON.stringify('linear-gradient(160deg,#F3CBD8,#C77A9F)')}, ${JSON.stringify(SVG(IC.heart, 70))}, 'slow burn'],
+  ];
+  ph.forEach((p, k) => { const [bg, ic, cap] = sc[k]; p.querySelector('svg').remove(); p.insertAdjacentHTML('beforeend', ${'`'}${SCENE('${bg}', '${ic}', '${cap}')}${'`'}); });
+  const r = document.querySelector('#mb-1 .page.r .ph'); r.querySelector('svg').remove(); r.insertAdjacentHTML('beforeend', ${'`'}${SCENE('linear-gradient(160deg,#C7DCEB,#7C9DB8)', SVG(IC.moon, 70), 'rainy reading')}${'`'});
+  HW.fld('#mb-1', 'Title', 'Pride and Prejudice'); HW.fld('#mb-1', 'Author', 'Jane Austen');
+  HW.fld('#mb-1', '1', 'witty'); HW.fld('#mb-1', '2', 'romantic'); HW.fld('#mb-1', '3', 'cozy');
+  ['#C2668D', '#9DBFA6', '#E7C39A', '#F3CBD8', '#4E1A3B'].forEach((c, k) => { const i = document.querySelectorAll('#mb-1 .pal i')[k]; i.style.background = c; i.style.borderStyle = 'solid'; });
+  document.querySelectorAll('#mb-1 .pal.ic span').forEach((s, k) => { if (k < 2) { s.style.background = 'var(--ac)'; s.style.color = '#fff'; } });
+  const sl = document.querySelectorAll('#mb-1 .li.sm'); ['Moonlight Sonata', 'Clair de Lune', 'Spring · Vivaldi', 'Gymnopédie No. 1'].forEach((t, k) => sl[k].appendChild(Object.assign(document.createElement('span'), { className: 'hw', textContent: t })));
+  HW.td('#mb-1 .tbl', [['Lizzy', 'someone witty'], ['Mr Darcy', 'tall + brooding'], ['Jane', 'soft + kind']]);
+  HW.ln('#mb-1', 'Scenes I keep picturing', ['', 'Rain at Hunsford', 'The walk at dawn', 'Pemberley lake', 'Mrs Bennet\\'s nerves!'], 31);`;
+const qfill = (sel, t, a, g, s, f, p, st, th, bm) => `{
+  const q = document.querySelector('${sel}'); const put = (lab, v) => { const f = [...q.querySelectorAll('.fld')].find((x) => x.textContent.trim().toLowerCase() === lab); f.appendChild(Object.assign(document.createElement('span'), { className: 'hw', textContent: v, style: 'text-transform:none;letter-spacing:0;margin-left:10px' })); };
+  put('title', '${t}'); put('author', '${a}'); put('genre', '${g}'); put('started', '${s}'); put('finished', '${f}'); put('pages', '${p}');
+  q.querySelectorAll('.stars svg').forEach((v, k) => { if (k < ${st}) v.setAttribute('fill', 'var(--ac)'); });
+  q.querySelector('.qf i').style.background = 'var(--ac)'; q.querySelector('.qf i').style.color = '#fff';
+  const ls = q.querySelectorAll('.ln'); [${JSON.stringify(th)}, ${JSON.stringify(bm)}].forEach((arr, j) => { ls[j].style.position = 'relative'; arr.forEach((x, k) => ls[j].appendChild(Object.assign(document.createElement('span'), { className: 'hw', textContent: x, style: 'position:absolute;left:2px;top:' + (k * 31 + 2) + 'px;font-size:22px' }))); });
+}`;
+export const FILL_QUICK = [
+  qfill('#q-1 .page.l .qk:nth-of-type(2)', 'The Secret Garden', 'F. H. Burnett', 'Classic', 'Feb 2', 'Feb 6', '288', 4, ['So comforting. Mary and', 'Dickon made me smile.'], ['the garden door!']),
+  qfill('#q-1 .page.l .qk:nth-of-type(3)', 'Treasure Island', 'R. L. Stevenson', 'Adventure', 'Feb 7', 'Feb 11', '292', 3, ['Fun pirate story, a', 'bit slow in the middle.'], ['Long John Silver']),
+  qfill('#q-1 .page.r .qk:nth-of-type(3)', 'Heidi', 'Johanna Spyri', 'Classic', 'Feb 12', 'Feb 15', '240', 5, ['Mountains, goats and', 'grandpa. Pure joy.'], ['the hayloft bed']),
+].join('\n');
+export const FILL_BINGO = `
+  const sq = document.querySelectorAll('#goals .bingo div');
+  [[0, 'Peter Pan'], [6, 'Treasure Island'], [12, ''], [18, 'Persuasion'], [24, 'Emma'], [3, 'Dracula'], [8, 'Middlemarch'], [16, 'Black Beauty']].forEach(([k, t]) => { if (k !== 12) { sq[k].style.background = 'var(--sb)'; sq[k].querySelector('em').appendChild(Object.assign(document.createElement('span'), { className: 'hw', textContent: t, style: 'margin:0;font-size:20px' })); } });
+  [...document.querySelectorAll('#goals .cnt')].forEach((c, k) => [...c.querySelectorAll('i')].slice(0, [10, 14, 14, 14][k]).forEach((i) => { i.style.background = 'var(--ac)'; i.style.color = '#fff'; }));`;
+export const FILL_CLASSICS = `
+  const rows = document.querySelectorAll('#classics .cls div');
+  [[0, 4.5], [3, 4], [5, 3], [8, 5], [9, 4], [10, 4], [11, 5]].forEach(([k, n]) => { rows[k].querySelector('i').innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" style="margin:-4px 0 0 -2px"><path d="M4 12.5l5 5L20 6" fill="none" stroke="#33264F" stroke-width="3.2" stroke-linecap="round"/></svg>'; rows[k].querySelectorAll('.stars svg').forEach((v, j) => { if (j < Math.floor(n)) v.setAttribute('fill', 'var(--ac)'); else if (j < n) v.setAttribute('fill', 'url(#half)'); }); });
+  const tr = document.querySelectorAll('#classics .trp div'); [[0, 'Pride and Prejudice'], [2, 'Little Women'], [9, 'Treasure Island'], [6, 'Persuasion'], [13, 'Peter Pan']].forEach(([k, t]) => { tr[k].querySelector('svg').setAttribute('fill', 'var(--ac)'); tr[k].querySelector('em').appendChild(Object.assign(document.createElement('span'), { className: 'hw', textContent: t, style: 'margin:0;font-size:21px' })); });`;
+
 const mark = (dark = false) => `<div style="${abs(56, 1062, `display:flex;align-items:center;gap:10px;font:800 15px Nunito;letter-spacing:.2em;text-transform:uppercase;color:${dark ? '#F4C9DA' : P.muted};z-index:20`)}">
   <span style="width:26px;height:26px;border-radius:8px;background:${dark ? P.pink : P.rose};display:grid;place-items:center;color:${dark ? P.deep : '#fff'}">${ic('book', 15)}</span>QuietWins Reading Journal</div>`;
 const shot = (body, o = {}) => photo(body + (o.mark === false ? '' : mark(o.dark)), { dark: o.dark, mark: false });
@@ -128,15 +178,15 @@ const PHOTOS = {
     return shot(`<div style="${abs(78, 92, 'width:500px;z-index:10')}">${kick('Digital reading journal')}
         ${title(`Reading<br>Journal &amp;<br>${em('Book Tracker')}`, 90)}
         <div style="width:440px">${lead('Hyperlinked for GoodNotes, Notability and Android tablets. Tap a spine, open its review.', P.muted, 22)}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;width:460px">${pill('129 pages', 'book')}${pill('100 book reviews', 'star')}${pill('5 colours', 'heart')}${pill('Dark mode', 'moon')}</div></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;width:460px">${pill('256 pages', 'book')}${pill('200 books', 'star')}${pill('100 moodboards', 'heart')}${pill('5 colours + dark', 'moon')}</div></div>
       ${T3.html}${T1.html}${T2.html}
-      ${badge(390, 860, '3,100+', 'TAPPABLE<br>LINKS')}`);
+      ${badge(390, 860, '7,100+', 'TAPPABLE<br>LINKS')}`);
   },
 
   async '02-whats-inside'() {
     const idx = await spread('blush', 'index');
     const T1 = tablet(idx, 760, 330, 680);
-    const tiles = [['129', 'pages in every colour'], ['100', 'linked book review pages'], ['3,100+', 'links, every tab and spine tappable'], ['12', 'undated monthly reading logs'], ['50', 'reading challenge prompts'], ['5', 'colours, including dark mode'], ['40', 'TBR lines + wishlist + library loans'], ['60+', 'bookish stickers']];
+    const tiles = [['256', 'pages in every colour'], ['200', 'books: 100 full reviews + 100 quick reviews'], ['100', 'moodboard pages, one per review'], ['7,100+', 'links, every tab and spine tappable'], ['12', 'undated monthly reading logs'], ['5', 'challenges: prompts, goals, bingo, classics, tropes'], ['5', 'colours, including dark mode'], ['60+', 'bookish stickers']];
     return shot(`<div style="${abs(80, 80, 'width:1340px;z-index:10')}">${kick('Everything you get')}${title(`One journal, ${em('all of this')} inside.`, 64)}</div>
       <div style="${abs(80, 260, 'width:640px;display:grid;grid-template-columns:1fr 1fr;gap:16px;z-index:10')}">${tiles.map(([n, t]) => `<div style="background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 14px 30px -20px rgba(46,15,36,.45)"><div style="font:600 42px/1 Fraunces;color:${P.rose}">${n}</div><div style="font:700 16.5px/1.35 Nunito;color:${P.plum};margin-top:8px">${t}</div></div>`).join('')}</div>
       ${T1.html}`);
@@ -163,12 +213,34 @@ const PHOTOS = {
       ${callout(40, 300, 260, 'book', 'Draw or paste the cover', 'Plus title, author, genre, pages, series and dates.', T.at(r.cover, 'l'))}
       ${callout(40, 590, 260, 'star', 'Stars & spice', 'Half stars too. Colour them in.', T.at(r.rating, 'l'))}
       ${callout(40, 850, 260, 'heart', 'Mood & tropes', 'Circle the vibe, note the tropes.', T.at(r.mood, 'l'))}
-      ${callout(1200, 300, 260, 'arrows', 'Tap to move', 'Back to the shelf, next or previous book.', T.at(r.nav, 'r'))}
+      ${callout(1200, 300, 260, 'arrows', 'Tap to move', 'Shelf, moodboard, next or previous book.', T.at(r.nav, 'r'))}
       ${callout(1200, 560, 260, 'sparkle', 'Your thoughts', 'One sentence, then as much as you like.', T.at(r.thoughts, 'r'))}
       ${callout(1200, 820, 260, 'heart', 'Quotes & characters', 'And would you recommend or reread it?', T.at(r.quote, 'r'))}`);
   },
 
-  async '05-month-year'() {
+  async '05-moodboard'() {
+    const mb = await spread('blush', 'mb-1', { fill: FILL_MOOD });
+    const rv = await spread('blush', 'b-1', { fill: FILL_REVIEW, rects: { pill: ['#b-1 .mh .mnav a:nth-child(2)'] } });
+    const T = tablet(mb, 520, 250, 930, { z: 4 });
+    const C = card(rv, 70, 580, 440, { rot: -3, z: 6, label: 'Tap “Moodboard” on any review' });
+    return shot(`<div style="${abs(80, 90, 'width:430px;z-index:10')}">${kick('New · moodboards')}${title(`Capture the ${em('feeling')} of a book.`, 58)}
+        ${lead('Paste photos and stickers, pick its colours, its soundtrack and your dream cast. 100 moodboards, each linked to its review.')}</div>
+      ${T.html}${C}`);
+  },
+
+  async '06-quick-log'() {
+    const q = await spread('rose', 'q-1', { fill: FILL_QUICK, rects: { strip: ['#q-1 .qs'] } });
+    const T = tablet(q, 330, 300, 840);
+    const r = q.rects;
+    return shot(`<div style="${abs(80, 70, 'width:1340px;text-align:center;z-index:10')}">${kick('Quick log · books 101 to 200')}${title(`Short review? ${em('Four books a spread.')}`, 58)}</div>
+      ${T.html}
+      ${callout(40, 380, 260, 'star', '100 more books', 'Cover, details, stars, format and a few lines each.')}
+      ${callout(40, 680, 260, 'heart', 'Best moment', 'The scene you will still think about next year.')}
+      ${callout(1200, 330, 260, 'arrows', 'Jump to any page', 'Tap a number from 1 to 25.', T.at(r.strip, 'r'))}
+      ${callout(1200, 640, 260, 'book', '200 books in total', '100 full reviews on the shelf + 100 quick reviews.')}`);
+  },
+
+  async '07-month-year'() {
     const mo = await spread('blush', 'm-1', { fill: FILL_MONTH });
     const yr = await spread('blush', 'year', { fill: FILL_YEAR });
     const T1 = tablet(mo, 470, 300, 960, { z: 4 });
@@ -179,7 +251,7 @@ const PHOTOS = {
       <div style="${abs(1140, 228, 'z-index:9')}">${pill('Start any month', 'calendar')}</div>`);
   },
 
-  async '06-lists'() {
+  async '08-lists'() {
     const ids = [['tbr', 'TBR · 40 lines', FILL_TBR], ['wish', 'Wishlist & library loans'], ['series', 'Series & genre tracker'], ['authors', 'Authors, DNF & rereads'], ['quotes', 'Favourite quotes'], ['club', 'Book club notes']];
     const shots = [];
     for (const [id, , f] of ids) shots.push(await spread('blush', id, f ? { fill: f } : {}));
@@ -187,16 +259,17 @@ const PHOTOS = {
       ${ids.map(([, label], i) => card(shots[i], 95 + (i % 3) * 445, 270 + Math.floor(i / 3) * 400, 420, { label })).join('')}`);
   },
 
-  async '07-challenge'() {
+  async '09-challenges'() {
+    const go = await spread('rose', 'goals', { fill: FILL_BINGO });
     const ch = await spread('rose', 'challenge', { fill: FILL_CHALLENGE });
-    const wr = await spread('rose', 'wrap');
-    const T1 = tablet(ch, 560, 250, 880, { z: 4 });
-    return shot(`<div style="${abs(80, 90, 'width:440px;z-index:10')}">${kick('Reading challenge')}${title(`50 prompts to ${em('read wider.')}`, 60)}
-        ${lead('From “a book under 250 pages” to “a book picked by a coin flip”. Plus a year wrap-up for your top 10.')}</div>
-      ${card(wr, 80, 650, 470, { rot: -3, z: 6, label: 'Year in books wrap-up' })}${T1.html}`);
+    const cl = await spread('rose', 'classics', { fill: FILL_CLASSICS });
+    const T1 = tablet(go, 560, 230, 880, { z: 4 });
+    return shot(`<div style="${abs(70, 80, 'width:500px;z-index:10')}">${kick('5 reading challenges')}${title(`Read wider, ${em('for fun.')}`, 54)}
+        ${lead('Goals for 10, 25, 50 or 100 books, reading bingo, 50 prompts, 25 classics and a trope challenge.', P.muted, 19)}</div>
+      ${card(ch, 70, 410, 410, { rot: -3, z: 6, label: '50 prompts' })}${card(cl, 95, 775, 410, { rot: 2, z: 7, label: 'Classics & tropes' })}${T1.html}`, { mark: false });
   },
 
-  async '08-colours'() {
+  async '10-colours'() {
     const keys = ['blush', 'rose', 'berry', 'plum', 'plumnight'];
     const shots = [];
     for (const k of keys) shots.push(await spread(k, 'b-1', { fill: FILL_REVIEW }));
@@ -205,7 +278,7 @@ const PHOTOS = {
       ${keys.map((k, i) => card(shots[i], pos[i][0], pos[i][1] - (i < 2 ? 70 : 0), pos[i][2], { label: THEMES[k].name + (THEMES[k].dark ? ' (dark mode)' : '') })).join('')}`, { mark: false });
   },
 
-  async '09-stickers'() {
+  async '11-stickers'() {
     const st = await spread('blush', 'stickers');
     const st2 = await spread('plumnight', 'stickers');
     return shot(`<div style="${abs(80, 90, 'width:520px;z-index:10')}">${kick('Bookish stickers')}${title(`Make every page ${em('yours.')}`, 62)}
@@ -213,7 +286,7 @@ const PHOTOS = {
       ${card(st2, 120, 640, 470, { rot: -4, z: 4, label: 'Dark mode stickers' })}${tablet(st, 640, 230, 810).html}`);
   },
 
-  async '10-how-it-works'() {
+  async '12-how-it-works'() {
     const steps = [['download', 'Download', 'After you buy, open Purchases on Etsy and download the PDF in your colour.'], ['book', 'Open in your app', 'Import the PDF into GoodNotes, Notability, Xodo, Samsung Notes or similar.'], ['tap', 'Tap & read', 'Fill a spine, tap it, review the book. Duplicate any page you need more of.']];
     const apps = ['GoodNotes', 'Notability', 'Noteshelf', 'Xodo', 'Samsung Notes', 'Flexcil'];
     return shot(`<div style="${abs(80, 90, 'width:1340px;text-align:center;z-index:10')}">${kick('How it works', '#F4C9DA')}${title(`Ready in ${em('2 minutes.', P.pink)}`, 66, '#FFF1F6')}</div>
@@ -222,7 +295,7 @@ const PHOTOS = {
         <div style="font:600 32px Fraunces;color:#FFF1F6;margin-top:22px">${t}</div><div style="font:600 19px/1.45 Nunito;color:#E9C3D3;margin-top:10px">${d}</div></div>`).join('')}</div>
       <div style="${abs(110, 735, 'width:1280px;text-align:center;z-index:10')}"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${apps.map((t) => pill(t, 'check')).join('')}</div></div>
       <div style="${abs(110, 840, 'width:1280px;display:grid;grid-template-columns:1fr 1fr;gap:28px;z-index:10;font:600 18px/1.5 Nunito;color:#E9C3D3')}">
-        <div><b style="color:#FFF1F6;font-weight:800">In the download:</b> 5 PDFs, one per colour (Blush, Rose, Berry, Plum, Plum Night). Each is the full 129-page journal.</div>
+        <div><b style="color:#FFF1F6;font-weight:800">In the download:</b> 5 PDFs, one per colour (Blush, Rose, Berry, Plum, Plum Night). Each is the full 256-page journal.</div>
         <div><b style="color:#FFF1F6;font-weight:800">Good to know:</b> digital download, nothing is shipped. Landscape, undated, for iPad, Android tablets and Chromebooks. Personal use.</div></div>`, { dark: true });
   }
 };

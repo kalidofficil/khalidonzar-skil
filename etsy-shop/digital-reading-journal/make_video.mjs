@@ -77,7 +77,7 @@ const CAPS = [
   [8.65, 10.9, '12 monthly logs · TBR · challenge', `${em('Track')} every book you read.`],
   [10.9, 13.15, 'All included', `${em('5 colours,')} with a dark mode.`],
 ];
-const STATS = [[129, '', 'pages'], [3100, '+', 'links'], [100, '', 'book reviews'], [50, '', 'challenge prompts'], [5, '', 'colours']];
+const STATS = [[256, '', 'pages'], [7100, '+', 'links'], [200, '', 'books to log'], [100, '', 'moodboards'], [5, '', 'colours']];
 const mark = `<div style="${abs(56, 1062, `display:flex;align-items:center;gap:10px;font:800 15px Nunito;letter-spacing:.2em;text-transform:uppercase;color:${P.muted};z-index:20`)}">
   <span style="width:26px;height:26px;border-radius:8px;background:${P.rose};display:grid;place-items:center;color:#fff">${ic('book', 15)}</span>QuietWins Reading Journal</div>`;
 

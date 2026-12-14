@@ -66,6 +66,10 @@ const I = {
   library: '<path d="M3.5 9 12 4l8.5 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3.5 20h17"/>',
   moon: '<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
   sprout: '<path d="M12 20v-7"/><path d="M12 13c0-4 3-6.5 7-6.5 0 4-3 6.5-7 6.5zM12 13c0-3-2.3-5-5.5-5 0 3 2.3 5 5.5 5z"/>',
+  image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17.5 5-4.5 4 3.5 3-2.5 4 3.5"/>',
+  music: '<path d="M9 17.5V6l10-2v11.5"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>',
+  palette: '<path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 1.9-1 1.4-2.1-.6-1.2.1-2.4 1.5-2.4h2A3.6 3.6 0 0 0 20.5 12 8.5 8.5 0 0 0 12 3.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.8" r="1"/>',
+  bolt: '<path d="M13 3.5 5.5 13h6l-1 7.5L18 11h-6z"/>',
   jar: '<path d="M7.5 3.5h9M8 3.5v3l-2 2.5v10a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 18 19V9l-2-2.5v-3"/><path d="M9 13h6M9 16.5h4"/>'
 };
 const a = (href, inner, cls = '', st = '') => `<a href="#${href}" class="${cls}" style="${st}">${inner}</a>`;
@@ -84,7 +88,7 @@ const stars = (n = 5, s = 30) => `<span class="stars">${Array.from({ length: n }
 const peppers = (n = 5, s = 26) => `<span class="stars">${Array.from({ length: n }, () => icon(I.pepper, s, 1.6)).join('')}</span>`;
 
 // ---------- the spread frame ----------
-const NAV = [['index', 'home', 'Start'], ['year', 'year', 'My year'], ['shelf1', 'shelf', 'Bookshelf'], ['tbr', 'list', 'TBR'], ['challenge', 'trophy', 'Challenge'], ['quotes', 'quote', 'Quotes'], ['wrap', 'star', 'Wrap-up'], ['notes', 'note', 'Notes']];
+const NAV = [['index', 'home', 'Start'], ['year', 'year', 'My year'], ['shelf1', 'shelf', 'Bookshelf'], ['q-1', 'bolt', 'Quick log'], ['tbr', 'list', 'TBR'], ['challenge', 'trophy', 'Challenge'], ['quotes', 'quote', 'Quotes'], ['wrap', 'star', 'Wrap-up'], ['notes', 'note', 'Notes']];
 function spread({ id, tab = -1, nav = '', left, right, kind = '' }) {
   const tabs = Array.from({ length: 12 }, (_, i) => a(`m-${i + 1}`, `<span>${String(i + 1).padStart(2, '0')}</span>`, 'tab' + (i === tab ? ' on' : ''))).join('');
   const navItems = NAV.map(([h, ic, t]) => a(h, `${icon(I[ic], 16, 2)}<span>${t}</span>`, 'nv' + (nav === h ? ' on' : ''))).join('');
@@ -95,6 +99,7 @@ function spread({ id, tab = -1, nav = '', left, right, kind = '' }) {
   </section>`;
 }
 const ghost = (k, t, sub = '') => `<div style="visibility:hidden;display:flex;flex-direction:column;gap:12px">${kicker(k)}${h1(t, sub)}</div>`;
+const ghostHead = `<div class="mh" style="visibility:hidden"><div><div class="kick">x</div><div class="h1">x</div></div><div class="mnav"><span class="pill">x</span></div></div><div class="sub" style="visibility:hidden">x</div>`;
 const head = (k, title, links = '', cls = '') => `<div class="mh ${cls}"><div>${kicker(k)}<div class="h1">${title}</div></div><div class="mnav">${links}</div></div>`;
 
 // ---------- pages ----------
@@ -105,6 +110,7 @@ function cover(T) {
         <div class="cvk">${icon(I.open, 22, 2.2)} QuietWins</div>
         <div class="cvt">My Reading<br>Journal</div>
         <div class="cvs">Book tracker · reviews · TBR · reading challenge</div>
+        <div class="cvown"><span>This journal belongs to</span><i></i></div>
         ${a('index', `Open my journal ${icon(I.right, 20, 2.4)}`, 'cvbtn')}
       </div>
       <div class="cvbooks">${coverBooks(T)}</div>
@@ -132,9 +138,9 @@ function index(T) {
          .map(([t, d], i) => `<div class="step"><span class="num">${i + 1}</span><div><b>${t}</b><p>${d}</p></div></div>`).join('')}
     </div>
     <div class="decorow">${stack(T, 92)}${mug(T, 74)}${plant(T, 100)}${candle(T, 80)}</div>
-    ${box('Inside your journal', `<div class="list">${['100 linked book review pages, opened from a bookshelf', '12 undated monthly logs and a year at a glance', 'TBR, wishlist, library loans, DNF and reread lists', 'Reading challenge, series, authors and genres', 'Quotes, book club notes, year wrap-up, bookish stickers'].map((t) => `<div class="li">${icon(I.check, 16, 2.4)}${t}</div>`).join('')}</div>`, '', 'gift')}`;
-  const J = [['year', 'year', 'My reading year', 'Goals, books by month, reading days'], ['shelf1', 'shelf', 'Bookshelf', 'Books 1 to 50'], ['shelf2', 'shelf', 'Bookshelf 2', 'Books 51 to 100'],
-    ['tbr', 'list', 'TBR', 'To be read, 40 lines'], ['wish', 'cart', 'Wishlist & library', 'Books to buy, loans due'], ['challenge', 'trophy', 'Reading challenge', '50 prompts'],
+    ${box('Inside your journal', `<div class="list">${['200 books: 100 full reviews + 100 quick reviews', '12 undated monthly logs and a year at a glance', 'TBR, wishlist, library loans, DNF and reread lists', 'A moodboard page for every reviewed book', '5 challenges, bingo, series, quotes, wrap-up, stickers'].map((t) => `<div class="li">${icon(I.check, 16, 2.4)}${t}</div>`).join('')}</div>`, '', 'gift')}`;
+  const J = [['year', 'year', 'My reading year', 'Goals, books by month, reading days'], ['shelf1', 'shelf', 'Bookshelf', 'Books 1 to 50'], ['shelf2', 'shelf', 'Bookshelf 2', 'Books 51 to 100'], ['q-1', 'bolt', 'Quick log', 'Books 101 to 200'], ['mb-1', 'image', 'Moodboards', 'One for every book'],
+    ['tbr', 'list', 'TBR', 'To be read, 40 lines'], ['wish', 'cart', 'Wishlist & library', 'Books to buy, loans due'], ['challenge', 'trophy', 'Reading challenge', '50 prompts'], ['goals', 'sparkle', 'Goals & bingo', '10 · 25 · 50 · 100 books'], ['classics', 'library', 'Classics & tropes', '2 more challenges'],
     ['series', 'book', 'Series & genres', 'Track every series'], ['authors', 'heart', 'Authors & DNF', 'Favourites, rereads, DNF'], ['quotes', 'quote', 'Favourite quotes', '2 spreads'],
     ['club', 'chat', 'Book club', 'Meeting notes'], ['wrap', 'star', 'Year wrap-up', 'Your year in books'], ['stickers', 'sparkle', 'Stickers', 'Copy and paste'],
     ['notes', 'note', 'Notes', 'Lined and dot'], ['more', 'gift', 'More from QuietWins', 'Spreadsheet version']];
@@ -151,8 +157,8 @@ function year(T) {
     ${box('Colour a book for every book you finish', `<div class="b100">${Array.from({ length: 100 }, (_, k) => `<i><b>${k + 1}</b></i>`).join('')}</div>`, '', 'book')}
     ${box('Books by month · colour one block per book', `<div class="bym">${Array.from({ length: 12 }, (_, m) => `<div><span>${'<i></i>'.repeat(10)}</span><b>${m + 1}</b></div>`).join('')}</div>`, 'flex:1', 'year')}`;
   const pix = `<div class="pix"><b></b>${Array.from({ length: 12 }, (_, m) => `<b>${m + 1}</b>`).join('')}${Array.from({ length: 31 }, (_, r) => `<b>${r + 1}</b>${'<i></i>'.repeat(12)}`).join('')}</div>`;
-  const right = `${kicker('Reading days')}${h1('One square a day')}
-    <div class="key">${['Read a little', 'Read a lot', 'Finished a book', 'No reading'].map((t, i) => `<span><i class="k${i}"></i>${t}</span>`).join('')}</div>${pix}`;
+  const right = `${kicker('Reading days')}${h1('One square a day', 'Colour each day by how much you read.')}
+    <div class="key">${['1–20 pages', '21–50 pages', '51+ pages', 'Finished a book'].map((t, i) => `<span><i class="k${i}"></i>${t}</span>`).join('')}</div>${pix}`;
   return spread({ id: 'year', nav: 'year', left, right });
 }
 
@@ -190,13 +196,13 @@ function shelves(T) {
   const r1 = first(0), r2 = first(1), r3 = first(2), r4 = first(3);
   return [
     spread({ id: 'shelf1', nav: 'shelf1', left: `${head('Bookshelf', 'My shelf', a('shelf2', `Shelf 2 ${icon(I.right, 16, 2.4)}`, 'pill'))}<div class="sub">Write a title on a spine, then tap it to open its review. Books ${r1[0]}–${r2[1]}.</div>${pages[0]}`, right: `<div class="mh" style="visibility:hidden"><div>${kicker('x')}<div class="h1">x</div></div></div><div class="sub">Tip: colour the spines by genre, or by your rating.</div>${pages[1]}` }),
-    spread({ id: 'shelf2', nav: 'shelf1', left: `${head('Bookshelf', 'My shelf · 2', a('shelf1', `${icon(I.left, 16, 2.4)} Shelf 1`, 'pill'))}<div class="sub">Books ${r3[0]}–${r4[1]}. Need more? Duplicate this spread in your app.</div>${pages[2]}`, right: `<div class="mh" style="visibility:hidden"><div>${kicker('x')}<div class="h1">x</div></div></div><div class="sub">Tip: duplicate a spread when you run out of spines.</div>${pages[3]}` })
+    spread({ id: 'shelf2', nav: 'shelf1', left: `${head('Bookshelf', 'My shelf · 2', a('shelf1', `${icon(I.left, 16, 2.4)} Shelf 1`, 'pill'))}<div class="sub">Books ${r3[0]}–${r4[1]}. Need more? Duplicate this spread in your app.</div>${pages[2]}`, right: `<div class="mh" style="visibility:hidden"><div>${kicker('x')}<div class="h1">x</div></div></div><div class="sub">Tip: duplicate a spread when you run out of spines.</div>${pages[3]}${a('q-1', `${icon(I.bolt, 16, 2)} Books 101–200 live in the Quick log ${icon(I.right, 16, 2.4)}`, 'pill', 'align-self:flex-end;margin-top:auto')}` })
   ];
 }
 const shelfOf = (n) => (n <= 50 ? 'shelf1' : 'shelf2');
 
 function review(T, n) {
-  const nav = `${a(shelfOf(n), `${icon(I.shelf, 16, 2)} Shelf`, 'pill')}${n > 1 ? a(`b-${n - 1}`, icon(I.left, 18, 2.4), 'arr') : ''}${n < BOOKS ? a(`b-${n + 1}`, icon(I.right, 18, 2.4), 'arr') : ''}`;
+  const nav = `${a(shelfOf(n), `${icon(I.shelf, 16, 2)} Shelf`, 'pill')}${a(`mb-${n}`, `${icon(I.image, 16, 2)} Moodboard`, 'pill')}${n > 1 ? a(`b-${n - 1}`, icon(I.left, 18, 2.4), 'arr') : ''}${n < BOOKS ? a(`b-${n + 1}`, icon(I.right, 18, 2.4), 'arr') : ''}`;
   const left = `${head(`Book ${n} of ${BOOKS}`, 'Book review', nav, 'var')}
     <div class="row">
       <div class="cvbox"><span>${icon(I.book, 30, 1.6)}<br>Draw or paste<br>the cover</span></div>
@@ -239,8 +245,83 @@ const PROMPTS = ['A book you have owned for over a year', 'A book under 250 page
 function challenge(T) {
   const li = (k) => `<div class="chl"><i></i><span class="cn">${k + 1}</span><div><b>${PROMPTS[k]}</b><em></em></div></div>`;
   return spread({ id: 'challenge', nav: 'challenge',
-    left: `${kicker('Reading challenge')}${h1('50 books, 50 prompts', 'Write the title you picked under each prompt. Tick it when you finish.')}<div class="chg">${Array.from({ length: 25 }, (_, k) => li(k)).join('')}</div>`,
-    right: `${ghost('x', 'x', 'x')}<div class="chg">${Array.from({ length: 25 }, (_, k) => li(k + 25)).join('')}</div>` });
+    left: `${head('Reading challenge', '50 prompts', a('goals', `More challenges ${icon(I.right, 16, 2.4)}`, 'pill'))}<div class="sub">Write the title you picked under each prompt. Tick it when you finish.</div><div class="chg">${Array.from({ length: 25 }, (_, k) => li(k)).join('')}</div>`,
+    right: `${ghostHead}<div class="chg">${Array.from({ length: 25 }, (_, k) => li(k + 25)).join('')}</div>` });
+}
+
+// ---------- moodboards: one per reviewed book ----------
+// 4 collage layouts rotate so the pages do not all look the same.
+const LAYOUTS = [
+  ['1/1/3/3', '1/3/2/4', '2/3/3/4', '3/1/4/2', '3/2/4/4'],
+  ['1/1/2/3', '1/3/3/4', '2/1/4/2', '2/2/3/3', '3/2/4/4'],
+  ['1/1/3/2', '1/2/2/4', '2/2/4/3', '3/1/4/2', '2/3/4/4'],
+  ['1/1/2/2', '1/2/3/4', '2/1/4/2', '3/2/4/3', '3/3/4/4']
+];
+const photo = (area, i) => `<div class="ph" style="grid-area:${area}">${i % 3 === 0 ? '<b class="tape"></b>' : ''}${icon(I.image, 26, 1.6)}</div>`;
+function moodboard(T, n) {
+  const L = (n - 1) % 4;
+  const nav = `${a(`b-${n}`, `${icon(I.left, 16, 2.4)} Review`, 'pill')}${n > 1 ? a(`mb-${n - 1}`, icon(I.left, 18, 2.4), 'arr') : ''}${n < BOOKS ? a(`mb-${n + 1}`, icon(I.right, 18, 2.4), 'arr') : ''}`;
+  const left = `${head(`Book ${n} · moodboard`, 'The feel of it', nav, 'var')}
+    ${row(field('Title', 'flex:1.4'), field('Author', 'flex:1'))}
+    <div class="mood">${LAYOUTS[L].map(photo).join('')}</div>`;
+  const right = `${head('Moodboard', 'Vibes &amp; notes', `<span class="pill">${icon(I.sparkle, 16, 2)} Paste photos, stickers, anything</span>`)}
+    ${box('The book in 3 words', `<div class="row">${field('1', 'flex:1')}${field('2', 'flex:1')}${field('3', 'flex:1')}</div>`, '', 'sparkle')}
+    ${row(box('Its colours', `<div class="pal">${'<i></i>'.repeat(5)}</div>`, 'flex:1', 'palette'), box('Read it with', `<div class="pal ic">${['cup', 'moon', 'headphones', 'heart'].map((k) => `<span>${icon(I[k], 22, 1.8)}</span>`).join('')}</div>`, 'flex:1', 'cup'))}
+    ${row(box('Soundtrack', `<div class="list">${Array.from({ length: 5 }, (_, k) => `<div class="li sm"><span class="num s">${k + 1}</span></div>`).join('')}</div>`, 'flex:1', 'music'),
+      box('Dream cast', tbl(['Character', 'Played by'], 5, ['50%', '50%'], 'sm'), 'flex:1.15', 'heart'))}
+    <div class="row" style="flex:1">${`<div class="ph" style="flex:1"><b class="tape"></b>${icon(I.image, 24, 1.6)}</div>`}${box('Scenes I keep picturing', lines(186, 31), 'flex:1.3', 'note')}</div>`;
+  return spread({ id: `mb-${n}`, nav: 'shelf1', left, right, kind: `mood${L}` });
+}
+
+// ---------- quick log: books 101-200, four to a spread ----------
+export const QPAGES = 25;
+function qcard(n) {
+  return `<div class="qk">
+    <div class="qkt"><span class="qn var">Book ${n}</span>${stars(5, 21)}<span class="qf">${['tablet', 'headphones', 'book'].map((k) => `<i>${icon(I[k], 15, 1.9)}</i>`).join('')}</span></div>
+    <div class="row"><div class="cvbox xs">${icon(I.book, 22, 1.6)}</div>
+      ${col(1, `${field('Title')}${row(field('Author', 'flex:1.3'), field('Genre', 'flex:1'))}${row(field('Started', 'flex:1'), field('Finished', 'flex:1'), field('Pages', 'flex:.7'))}`)}</div>
+    <div class="row" style="flex:1;gap:14px"><div style="flex:1.5;display:flex;flex-direction:column"><div class="qkl">My thoughts</div>${lines(124, 31)}</div>
+      <div style="flex:1;display:flex;flex-direction:column"><div class="qkl">Best moment</div>${lines(124, 31)}</div></div>
+  </div>`;
+}
+function quick(T, p) {
+  const first = BOOKS + (p - 1) * 4 + 1;
+  const strip = `<div class="qs">${Array.from({ length: QPAGES }, (_, k) => a(`q-${k + 1}`, `${k + 1}`, 'qsn' + (k + 1 === p ? ' on' : ''))).join('')}</div>`;
+  const nav = `${p > 1 ? a(`q-${p - 1}`, icon(I.left, 18, 2.4), 'arr') : ''}${p < QPAGES ? a(`q-${p + 1}`, icon(I.right, 18, 2.4), 'arr') : ''}`;
+  const left = `${head(`Quick log · books ${first}–${first + 3}`, 'Quick reviews', nav, 'var')}${qcard(first)}${qcard(first + 1)}`;
+  const right = `<div class="mh"><div><div class="kick">Jump to page</div></div></div>${strip}${qcard(first + 2)}${qcard(first + 3)}`;
+  return spread({ id: `q-${p}`, nav: 'q-1', left: left, right: right.replace(strip, `<div class="var">${strip}</div>`), kind: 'quick' });
+}
+
+// ---------- more challenges ----------
+const BINGO = ['A book under 200 pages', 'A new-to-me author', 'A green cover', 'Set in a city', 'A book from a friend',
+  'A reread', 'A book with a map', 'Written before 1950', 'An audiobook', 'A book in one day',
+  'A series starter', 'Over 400 pages', 'Free square: any book', 'A library book', 'A cozy mystery',
+  'A book set at sea', 'A title with a name', 'A five-star read', 'A buddy read', 'A book with an animal',
+  'Set in another country', 'A debut', 'A book you DNF-ed before', 'A one-word title', 'A book from your TBR jar'];
+const CLASSICS = ['Pride and Prejudice · Austen', 'Jane Eyre · C. Brontë', 'Wuthering Heights · E. Brontë', 'Little Women · Alcott', 'Frankenstein · Shelley',
+  'Dracula · Stoker', 'The Picture of Dorian Gray · Wilde', 'Great Expectations · Dickens', 'Anne of Green Gables · Montgomery', 'The Secret Garden · Burnett',
+  'Emma · Austen', 'Persuasion · Austen', 'North and South · Gaskell', 'Middlemarch · Eliot', 'Sense and Sensibility · Austen',
+  'The Count of Monte Cristo · Dumas', 'Les Misérables · Hugo', 'Anna Karenina · Tolstoy', 'Crime and Punishment · Dostoevsky', 'Moby-Dick · Melville',
+  'The Wind in the Willows · Grahame', 'Treasure Island · Stevenson', 'The Age of Innocence · Wharton', 'Alice in Wonderland · Carroll', 'The Odyssey · Homer'];
+const TROPES = ['Enemies to lovers', 'Friends to lovers', 'Found family', 'Second chance', 'Fake dating', 'Forced proximity', 'Slow burn', 'Grumpy & sunshine',
+  'Chosen one', 'Heist', 'Locked room', 'Small town', 'Road trip', 'Royal secrets', 'Magic school', 'Time loop', 'Unreliable narrator', 'Dual timeline',
+  'Rivals', 'Quest', 'Morally grey hero', 'Secret identity', 'Snowed in', 'Only one bed'];
+function moreChallenges(T) {
+  const count = (n, cols) => box(`${n} book challenge`, `<div class="cnt" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({ length: n }, (_, k) => `<i>${k + 1}</i>`).join('')}</div>`, '', 'trophy');
+  const goals = spread({ id: 'goals', nav: 'challenge',
+    left: `${head('Pick your goal', 'Book count goals', `${a('challenge', icon(I.left, 18, 2.4), 'arr')}${a('classics', icon(I.right, 18, 2.4), 'arr')}`)}
+      <div class="sub">Choose one goal, or race through all four. Colour a circle for every book you finish.</div>
+      ${row(col(1, count(10, 5)), col(1.5, count(25, 9)))}${count(50, 13)}${count(100, 17)}`,
+    right: `${head('Reading bingo', 'Five in a row wins', '')}<div class="sub">Write the title in the square, then colour it in. Go for a line, then a full card.</div>
+      <div class="bingo">${BINGO.map((t, k) => `<div class="${k === 12 ? 'free' : ''}"><b>${t}</b><em></em></div>`).join('')}</div>` });
+  const classics = spread({ id: 'classics', nav: 'challenge',
+    left: `${head('Classics challenge', '25 timeless reads', `${a('goals', `${icon(I.left, 16, 2.4)} Goals`, 'pill')}`)}
+      <div class="sub">Tick the ones you finish and give each a quick rating.</div>
+      <div class="cls">${CLASSICS.map((t) => { const [b, au] = t.split(' · '); return `<div><i></i><b>${b}</b><small>${au}</small>${stars(5, 15)}</div>`; }).join('')}</div>`,
+    right: `${head('Trope challenge', 'Read one of each', '')}<div class="sub">Write the book you read for each trope. Colour the heart when it is done.</div>
+      <div class="trp">${TROPES.map((t) => `<div><span>${icon(I.heart, 18, 1.9)}<b>${t}</b></span><em></em></div>`).join('')}</div>` });
+  return [goals, classics];
 }
 
 function lists(T) {
@@ -359,7 +440,7 @@ a{color:inherit;text-decoration:none}
 .bym div{flex:1;display:flex;flex-direction:column;align-items:stretch;gap:4px}.bym span{flex:1;display:flex;flex-direction:column-reverse;gap:3px}
 .bym i{flex:1;border:1.4px solid ${T.dark ? '#7a4a6c' : '#e0cbd5'};border-radius:3px}.bym b{text-align:center;font-size:12px;font-weight:800;color:${T.muted}}
 .key{display:flex;gap:14px;font-weight:800;font-size:13px;color:${T.muted};flex-wrap:wrap}.key span{display:flex;align-items:center;gap:6px}.key i{width:18px;height:18px;border:1.6px solid ${T.dark ? '#7a4a6c' : '#cfb3c0'};border-radius:4px}
-.key .k0{background:${T.soft}}.key .k1{background:${T.warm}}.key .k2{background:${T.accent}}.key .k3{background:${T.soft2}}
+.key .k0{background:${T.soft}}.key .k1{background:${T.warm}}.key .k2{background:${T.dark ? '#B9789A' : T.muted}}.key .k3{background:${T.accent}}
 .pix{display:grid;grid-template-columns:28px repeat(12,1fr);gap:2px 4px;margin-top:4px}.pix b{font-size:10.5px;font-weight:800;color:${T.muted};text-align:center;line-height:20px}.pix i{height:20px;border:1.2px solid ${T.line};border-radius:3px}
 .shelf{height:330px;display:flex;align-items:flex-end;gap:4px;padding:0 6px;margin-top:6px}
 .sp{flex:1;min-width:0;border:1.8px solid ${T.dark ? '#7a4a6c' : '#d9bccb'};border-radius:5px 5px 2px 2px;display:flex;flex-direction:column;align-items:center;padding:10px 0 8px;position:relative}
@@ -411,6 +492,31 @@ ${T.dark ? `.cvt{color:${T.accent}}` : ''}
 .cvbooks{position:absolute;right:70px;bottom:0;height:330px;display:flex;align-items:flex-end;gap:10px}
 .cvbooks i{display:block;width:54px;border-radius:6px 6px 0 0}
 .cvplant{margin-left:6px;align-self:flex-end}
+.cvown{margin-top:34px;width:330px;display:flex;flex-direction:column;gap:6px}.cvown span{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.8}.cvown i{height:40px;border-bottom:2px solid currentColor;opacity:.55}
+.mood{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:12px}
+.ph{position:relative;border:2px dashed ${T.dark ? '#7a4a6c' : '#d9bccb'};border-radius:12px;background:${T.soft2};display:grid;place-items:center;color:${T.dark ? '#7a4a6c' : '#d9bccb'};min-height:90px}
+.tape{position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:${T.warm};opacity:.85;transform:rotate(-4deg);border-radius:2px}
+.pal{display:flex;gap:10px;padding:4px 0}.pal i{width:40px;height:40px;border-radius:50%;border:1.8px dashed ${T.dark ? '#7a4a6c' : '#cfb3c0'}}
+.pal.ic span{width:40px;height:40px;border-radius:50%;background:${T.soft};color:${T.accent};display:grid;place-items:center}
+.li.sm{height:34px}
+.tbl.sm td{height:34px}
+.qk{flex:1;border:1.6px solid ${T.line};border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;background:${T.paper}}
+.qkt{display:flex;align-items:center;gap:12px}.qn{font:600 20px Fraunces;color:${T.accent};margin-right:auto}
+.qf{display:flex;gap:5px}.qf i{width:28px;height:28px;border-radius:50%;border:1.5px solid ${T.line};display:grid;place-items:center;color:${T.muted}}
+.cvbox.xs{width:104px;height:148px}
+.qkl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:${T.muted}}
+.qs{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin-top:-4px}
+.qsn{height:26px;border-radius:6px;background:${T.soft2};border:1.3px solid ${T.line};display:grid;place-items:center;font-size:12px;font-weight:800;color:${T.muted}}
+.qsn.on{background:${T.accent};color:${T.dark ? T.paper : '#fff'};border-color:${T.accent}}
+.cnt{display:grid;gap:6px}.cnt i{aspect-ratio:1;border-radius:50%;border:1.6px solid ${T.dark ? '#7a4a6c' : '#d9bccb'};display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:${T.muted}}
+.bingo{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:7px}
+.bingo div{border:1.6px solid ${T.line};border-radius:12px;padding:8px;display:flex;flex-direction:column;background:${T.soft2}}
+.bingo b{font-size:12.5px;font-weight:800;line-height:1.25;color:${T.ink}}.bingo em{flex:1;border-bottom:1.3px solid ${T.line};margin-bottom:6px}
+.bingo .free{background:${T.accent};border-color:${T.accent}}.bingo .free b{color:${T.dark ? T.paper : '#fff'};font:600 16px/1.2 Fraunces;margin:auto 0;text-align:center}.bingo .free em{display:none}
+.cls{display:flex;flex-direction:column}.cls div{display:flex;align-items:center;gap:10px;height:31.5px;border-bottom:1.3px solid ${T.line}}
+.cls i{width:16px;height:16px;border:1.8px solid ${T.dark ? '#7a4a6c' : '#cfb3c0'};border-radius:4px;flex:none}.cls b{font-size:14.5px;font-weight:700}.cls small{font-size:12.5px;font-weight:700;color:${T.muted};margin-right:auto}
+.trp{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px}.trp div{border:1.5px solid ${T.line};border-radius:12px;padding:6px 12px;display:flex;flex-direction:column;gap:2px}
+.trp span{display:flex;align-items:center;gap:7px;color:${T.accent}}.trp b{font-size:13.5px;font-weight:800;color:${T.ink}}.trp em{flex:1;border-bottom:1.3px solid ${T.line};min-height:20px}
 .cvfoot{position:absolute;left:130px;bottom:40px;color:${T.dark ? T.ink : '#fff'};opacity:.75;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
 `;
 
@@ -419,7 +525,9 @@ export function buildHtml(themeKey) {
   const pages = [cover(T), index(T), year(T), ...shelves(T),
     ...Array.from({ length: BOOKS }, (_, k) => review(T, k + 1)),
     ...Array.from({ length: 12 }, (_, k) => month(T, k + 1)),
-    challenge(T), ...lists(T)];
+    ...Array.from({ length: BOOKS }, (_, k) => moodboard(T, k + 1)),
+    ...Array.from({ length: QPAGES }, (_, k) => quick(T, k + 1)),
+    challenge(T), ...moreChallenges(T), ...lists(T)];
   const body = pages.join('');
   const ids = new Set([...body.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
   const missing = [...new Set([...body.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]))].filter((h) => !ids.has(h));
