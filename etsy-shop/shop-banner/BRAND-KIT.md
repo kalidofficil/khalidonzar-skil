@@ -71,26 +71,35 @@ No personal name, as you asked: the shop speaks as "we" / "QuietWinsMoney".
 **Story headline** (max 50):
 
 ```
-Calm tools for busy, scattered brains
+Calm planners for your money, books and days
 ```
 
 **Story:**
 
 ```
-QuietWinsMoney started with one simple idea: planning should feel calm, not stressful.
+Hi, and welcome to QuietWins. ✨
 
-Many planners and budget sheets are crowded, complicated and easy to give up on. We design the opposite. Every product uses soft colours, clear steps and only the boxes you need, so you can open it, do one small thing, and feel good about it.
+We started QuietWins for anyone who has bought a planner, filled in two pages and given up. Not because they were lazy, but because the planner asked for too much: tiny boxes, long lists, complicated formulas, and a little guilt every time a day was missed.
 
-Our tools are ADHD-friendly: big buttons, short lists, gentle reminders and no guilt when you miss a day. Just pick up where you left off.
+So we make the opposite: calm tools that ask for less.
 
-What we make:
-• Budget planners and money trackers for Google Sheets, Excel and phone
-• Digital reading journals and book trackers for GoodNotes and Notability
-• Hyperlinked 2027 planners for iPad and Android tablets
+WHAT WE MAKE
+• Budget tools: budget apps for your phone and computer, and Google Sheets + Excel budget spreadsheets that do the maths for you
+• Reading tools: a hyperlinked reading journal for GoodNotes and Notability, and a book tracker spreadsheet that fills your shelves by itself
+• Planners: a hyperlinked 2027 planner for iPad and Android tablets
 
-Everything is a digital download. Nothing is shipped, and you can start using your files within minutes.
+HOW WE DESIGN
+• Simple first: big clear numbers, soft colours and only the boxes you really need
+• ADHD-friendly: one small step at a time, undo when you tap the wrong thing, and no guilt when you miss a day. Just pick up where you left off
+• Private: your numbers stay on your own device. No account, no bank login
+• Fair: you pay once. No subscription, and free updates on the same product
+• Honest: our budget apps have a free demo, so you can try before you buy
 
-Some product images and text were made with the help of AI tools and then checked and edited by us. The planners, sheets and journals themselves are designed and tested by QuietWinsMoney.
+Every product is a digital download. Nothing is shipped, and you can start within minutes of checkout.
+
+We design, build and test every page ourselves. Some listing images and text were made with the help of AI tools, then checked and edited by us.
+
+Stuck, or not sure which one is right for you? Send us a message. We read every one and we're happy to help.
 
 One small win at a time. 💜
 ```
