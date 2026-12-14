@@ -46,10 +46,10 @@ function tablet(src, x, y, w, { z = 4, rot = 0, pos = '50% 0' } = {}) {
 }
 
 // ---------- template ----------
-const stat = (n, l) => `<div style="width:178px;padding:16px 0 14px;border-radius:18px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1.3px rgba(226,185,121,.55),0 18px 30px -18px rgba(0,0,0,.7);backdrop-filter:blur(4px)">
-  <div style="font:600 50px/1 Fraunces;color:${GOLD};letter-spacing:-.02em">${n}</div>
-  <div style="font:800 13.5px/1.25 Nunito;letter-spacing:.16em;text-transform:uppercase;color:${CREAM};margin-top:8px">${l}</div></div>`;
-const seal = (l1, l2) => `<div style="${abs(1262, 392, 'width:178px;height:178px;border-radius:50%;z-index:12;display:grid;place-items:center;text-align:center;transform:rotate(8deg);background:radial-gradient(circle at 35% 30%,#F4D9A6,#E2B979 55%,#BF9150);box-shadow:0 18px 34px -12px rgba(0,0,0,.6),inset 0 0 0 7px rgba(255,255,255,.25)')}">
+const stat = (n, l) => `<div style="width:150px;padding:14px 0 12px;border-radius:18px;text-align:center;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1.3px rgba(226,185,121,.55),0 18px 30px -18px rgba(0,0,0,.7);backdrop-filter:blur(4px)">
+  <div style="font:600 44px/1 Fraunces;color:${GOLD};letter-spacing:-.02em">${n}</div>
+  <div style="font:800 12px/1.25 Nunito;letter-spacing:.14em;text-transform:uppercase;color:${CREAM};margin-top:8px">${l}</div></div>`;
+const seal = (l1, l2) => `<div style="${abs(1124, 372, 'width:170px;height:170px;border-radius:50%;z-index:12;display:grid;place-items:center;text-align:center;transform:rotate(8deg);background:radial-gradient(circle at 35% 30%,#F4D9A6,#E2B979 55%,#BF9150);box-shadow:0 18px 34px -12px rgba(0,0,0,.6),inset 0 0 0 7px rgba(255,255,255,.25)')}">
   <div style="position:absolute;inset:12px;border-radius:50%;border:1.5px dashed rgba(58,18,48,.45)"></div>
   <div style="font:800 15px/1.3 Nunito;letter-spacing:.2em;text-transform:uppercase;color:#3A1230">${l1}<div style="font:600 italic 34px/1.05 Fraunces;letter-spacing:-.01em;text-transform:none;margin:4px 0">${l2}</div>✦ ✦ ✦</div></div>`;
 const pill = (t) => `<span style="padding:13px 24px;border-radius:99px;background:rgba(42,12,34,.72);box-shadow:inset 0 0 0 1.4px ${GOLD};font:800 16.5px Nunito;letter-spacing:.14em;text-transform:uppercase;color:${CREAM};white-space:nowrap"><span style="color:${GOLD}">✦</span>&nbsp; ${t}</span>`;
@@ -61,8 +61,7 @@ body{width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:Nu
  radial-gradient(640px 420px at 0% 0%,rgba(110,36,78,.75),transparent 70%),
  linear-gradient(165deg,#43163A 0%,#2E0E27 55%,#220A1C 100%)}
 .grain{position:absolute;inset:0;background:${GRAIN};opacity:.07;mix-blend-mode:overlay;z-index:30;pointer-events:none}</style></head><body>
-<div style="${abs(24, 24, `width:${W - 48}px;height:${H - 48}px;border:1.5px solid rgba(226,185,121,.5);border-radius:10px;z-index:20`)}"></div>
-<div style="${abs(34, 34, `width:${W - 68}px;height:${H - 68}px;border:1px solid rgba(226,185,121,.2);border-radius:8px;z-index:20`)}"></div>
+
 <!-- stage glow + floor line -->
 <div style="${abs(150, 930, `width:1200px;height:150px;background:radial-gradient(closest-side,rgba(242,184,205,.28),transparent);z-index:1`)}"></div>
 
@@ -76,7 +75,7 @@ body{width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:Nu
 </div>
 
 <!-- stats -->
-<div style="${abs(78, 456, 'display:flex;flex-direction:column;gap:20px;z-index:12')}">${p.stats.map(([n, l]) => stat(n, l)).join('')}</div>
+<div style="${abs(205, 470, 'display:flex;flex-direction:column;gap:16px;z-index:12')}">${p.stats.map(([n, l]) => stat(n, l)).join('')}</div>
 ${seal(...(p.seal || ['Instant', 'Download']))}
 
 <!-- devices -->
@@ -85,7 +84,7 @@ ${p.devices}
 <!-- footer -->
 <div style="${abs(0, 990, `width:${W}px;display:flex;justify-content:center;gap:16px;z-index:12`)}">${p.pills.map(pill).join('')}</div>
 <div style="${abs(0, 1058, `width:${W}px;text-align:center;font:600 22px Fraunces;letter-spacing:-.01em;color:${CREAM};z-index:12`)}">QuietWins<em style="color:${PINK}">Money</em> <span style="font:800 12px Nunito;letter-spacing:.3em;color:${GOLD};margin-left:10px">· INSTANT DOWNLOAD ·</span></div>
-${STAR(1190, 120, 26)}${STAR(300, 210, 18, PINK, .9)}${STAR(1240, 300, 14, PINK, .8)}${STAR(250, 110, 12, GOLD, .7)}${STAR(1420, 640, 14, GOLD, .7)}
+${STAR(1150, 130, 24)}${STAR(320, 220, 16, PINK, .9)}${STAR(1210, 300, 13, PINK, .8)}${STAR(260, 110, 12, GOLD, .7)}
 <div class="grain"></div></body></html>`;
 
 // ---------- the products ----------
@@ -96,48 +95,48 @@ const PRODUCTS = {
     sub: 'Book tracker, reviews, TBR &amp; reading challenges',
     stats: [['256', 'pages'], ['200', 'books'], ['5', 'colours']],
     pills: ['GoodNotes · Notability', 'iPad &amp; Android', 'Hyperlinked tabs'],
-    devices: tablet(S('shop-banner/shots/reading-journal-moodboard.jpg'), 760, 470, 470, { z: 3, rot: 5 })
-      + tablet(S('shop-banner/shots/journal-review-rose.jpg'), 310, 500, 640, { z: 5, rot: -2 }),
+    devices: tablet(S('shop-banner/shots/reading-journal-moodboard.jpg'), 800, 480, 430, { z: 3, rot: 5 })
+      + tablet(S('shop-banner/shots/journal-review-rose.jpg'), 345, 505, 600, { z: 5, rot: -2 }),
   },
   planner: {
     kicker: 'Digital · Hyperlinked · 2027', script: 'Calm', serif: 'Planner 2027',
     sub: 'Daily, weekly &amp; monthly pages for busy brains',
     stats: [['343', 'pages'], ['365', 'day pages'], ['32', 'tools']],
     pills: ['GoodNotes · Notability', 'Dated &amp; undated', '5 colours'],
-    devices: tablet(S('shop-banner/shots/planner-2027-cover.jpg'), 780, 470, 460, { z: 3, rot: 5 })
-      + tablet(S('shop-banner/shots/planner-day-rose.jpg'), 310, 500, 640, { z: 5, rot: -2 }),
+    devices: tablet(S('shop-banner/shots/planner-2027-cover.jpg'), 800, 480, 430, { z: 3, rot: 5 })
+      + tablet(S('shop-banner/shots/planner-day-rose.jpg'), 345, 505, 600, { z: 5, rot: -2 }),
   },
   booktracker: {
     kicker: 'Google Sheets · Excel', script: 'Cozy Library', serif: 'Book Tracker', scriptSize: 132,
     sub: 'Type each book once. Your shelves fill in by themselves.',
     stats: [['13', 'tabs'], ['2', 'themes'], ['ISBN', 'auto covers']],
     pills: ['Auto shelves &amp; charts', 'TBR jar', 'Reading challenge'],
-    devices: laptop(S('book-tracker/mockup-shots/b-shelves.png'), 335, 462, 750, { pos: '50% 0' })
-      + phone(S('book-tracker/mockup-shots/b-dashboard.png'), 1012, 540, 190, { rot: 4 }),
+    devices: laptop(S('book-tracker/mockup-shots/b-shelves.png'), 380, 478, 700, { pos: '50% 0' })
+      + phone(S('book-tracker/mockup-shots/b-dashboard.png'), 1010, 556, 176, { rot: 4 }),
   },
   paycheck: {
     kicker: 'Google Sheets · Excel · 2027', script: 'Cozy', serif: 'Paycheck Budget',
     sub: 'Know what’s safe to spend until payday',
     stats: [['16', 'tabs'], ['2', 'themes'], ['4', 'printables']],
     pills: ['Weekly · biweekly · monthly', 'Debt &amp; savings', 'ADHD-friendly'],
-    devices: laptop(S('product-2/mockup-shots/b-paycheck-plan.png'), 335, 462, 750, { pos: '50% 0' })
-      + phone(S('product-2/mockup-shots/b-today.png'), 1012, 540, 190, { rot: 4 }),
+    devices: laptop(S('product-2/mockup-shots/b-paycheck-plan.png'), 380, 478, 700, { pos: '50% 0' })
+      + phone(S('product-2/mockup-shots/b-today.png'), 1010, 556, 176, { rot: 4 }),
   },
   setitonce: {
     kicker: 'Google Sheets · Excel · 2027', script: 'Set-It-Once', serif: 'Budget 2027', scriptSize: 138,
     sub: 'Type your bills once. The whole year fills in by itself.',
     stats: [['29', 'tabs'], ['13', 'auto charts'], ['2', 'themes']],
     pills: ['Monthly &amp; yearly', 'Debt payoff', 'Any currency'],
-    devices: laptop(S('product-3/mockup-shots/a-dashboard.png'), 335, 462, 750, { pos: '50% 0' })
-      + phone(S('product-3/mockup-shots/a-log.png'), 1012, 540, 190, { rot: 4, pos: '0 0' }),
+    devices: laptop(S('product-3/mockup-shots/a-dashboard.png'), 380, 478, 700, { pos: '50% 0' })
+      + phone(S('product-3/mockup-shots/a-log.png'), 1010, 556, 176, { rot: 4, pos: '0 0' }),
   },
   app: {
     kicker: 'Phone &amp; computer · works offline', script: 'ADHD-friendly', serif: 'Budget App', scriptSize: 132,
     sub: 'One number: what’s safe to spend until payday',
     stats: [['4', 'themes'], ['20', 'currencies'], ['0', 'bank logins']],
     pills: ['Bill calendar', 'Debt payoff', 'Pay once'],
-    devices: laptop(S('adhd-budget-app/screenshots/app/spend-lavender-light-laptop.png'), 335, 462, 750, { pos: '50% 0' })
-      + phone(S('adhd-budget-app/screenshots/app/home-lavender-light-phone.png'), 1012, 540, 190, { rot: 4, ratio: 2.1 }),
+    devices: laptop(S('adhd-budget-app/screenshots/app/spend-lavender-light-laptop.png'), 380, 478, 700, { pos: '50% 0' })
+      + phone(S('adhd-budget-app/screenshots/app/home-lavender-light-phone.png'), 1010, 556, 176, { rot: 4, ratio: 2.1 }),
   },
 };
 
