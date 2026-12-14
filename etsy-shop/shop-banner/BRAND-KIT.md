@@ -95,6 +95,22 @@ Some product images and text were made with the help of AI tools and then checke
 One small win at a time. 💜
 ```
 
+### About: video and 5 photos
+
+Upload from the `about/` folder.
+
+**Video:** `quietwins-about-video.mp4` (25 s, 9 MB, no sound). It shows the intro card, the 5 products, then the outro card.
+
+**Photos and captions**, in this order:
+
+| # | File | Caption |
+|---|---|---|
+| 1 | `01-digital-reading-journal.jpg` | Our Reading Journal: a cosy home for every book you read |
+| 2 | `02-book-tracker.jpg` | Cozy Library: type a book once, your shelves fill in by themselves |
+| 3 | `03-adhd-digital-planner-2027.jpg` | Planner 2027: one small thing a day, tick it off |
+| 4 | `04-product-2.jpg` | Paycheck Budget: know what's safe to spend every payday |
+| 5 | `05-product-3.jpg` | Set-It-Once Budget: type your bills once, the year fills in |
+
 ## 7. FAQ (Shop Manager → Settings → Policies → FAQ)
 
 **Is this a physical product?**
