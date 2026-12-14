@@ -138,6 +138,15 @@ const PRODUCTS = {
     devices: laptop(S('adhd-budget-app/screenshots/app/spend-lavender-light-laptop.png'), 380, 478, 700, { pos: '50% 0' })
       + phone(S('adhd-budget-app/screenshots/app/home-lavender-light-phone.png'), 1010, 556, 176, { rot: 4, ratio: 2.1 }),
   },
+  moneyplanner: {
+    kicker: 'Phone &amp; laptop · works offline', script: 'Money', serif: 'Planner App',
+    sub: 'Know what’s safe to spend, every single day',
+    stats: [['12', 'tools'], ['5', 'themes'], ['0', 'bank logins']],
+    seal: ['Try the', 'Free demo'],
+    pills: ['Bills &amp; debt payoff', 'Savings goals', 'Pay once'],
+    devices: laptop(S('shop-banner/shots/mp-laptop-home.png'), 380, 478, 700, { pos: '50% 0' })
+      + phone(S('shop-banner/shots/mp-phone-home.png'), 1010, 556, 190, { rot: 4, ratio: 626 / 390 }),
+  },
 };
 
 const only = process.argv.slice(2);
