@@ -140,10 +140,10 @@ const PRODUCTS = {
   },
   moneyplanner: {
     kicker: 'Phone &amp; laptop · works offline', script: 'Money', serif: 'Planner App',
-    sub: 'Know what’s safe to spend, every single day',
-    stats: [['12', 'tools'], ['5', 'themes'], ['0', 'bank logins']],
+    sub: 'Your monthly budget, like a paper planner',
+    stats: [['12', 'tools'], ['12', 'month tabs'], ['40', 'currencies']],
     seal: ['Try the', 'Free demo'],
-    pills: ['Bills &amp; debt payoff', 'Savings goals', 'Pay once'],
+    pills: ['Monthly envelopes', 'Bill calendar', 'PIN lock'],
     devices: laptop(S('shop-banner/shots/mp-laptop-home.png'), 380, 478, 700, { pos: '50% 0' })
       + phone(S('shop-banner/shots/mp-phone-home.png'), 1010, 556, 190, { rot: 4, ratio: 626 / 390 }),
   },
