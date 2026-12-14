@@ -68,3 +68,6 @@ GoodNotes, Notability, Noteshelf, Xodo, Samsung Notes, Flexcil, Penly and other 
 Design made by QuietWinsMoney. Some writing and layout help came from AI tools; every page was checked by hand.
 
 Questions? Send a message and I'll help you get set up.
+
+## Video
+listing-video/etsy-listing-video.mp4 — 15 s, 1440×1080, no sound. Made by make_video.mjs from the real pages: year → month → day (fills in) → toolkit → dopamine menu → 5 colours → end card.

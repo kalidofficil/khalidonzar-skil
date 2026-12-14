@@ -299,6 +299,11 @@ const PHOTOS = {
   }
 };
 
+export { spread, tablet, card, callout, ic, kick, title, em, lead, pill, photo, abs, blobs, confetti, brandmark, FONTS, P, W, H, DAY, DAY2, FILL_DAY, WEEK, FILL_WEEK, FILL_MONTH, FILL_DOPA };
+/** For other scripts (the listing video): open the shot page in their browser. */
+export async function initShots(b) { browser = b; shotPage = await b.newPage({ viewport: { width: 1366, height: 1024 }, deviceScaleFactor: 2 }); return shotPage; }
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
 browser = await chromium.launch();
 shotPage = await browser.newPage({ viewport: { width: 1366, height: 1024 }, deviceScaleFactor: 2 });
 const out = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
@@ -312,3 +317,4 @@ for (const [name, fn] of Object.entries(PHOTOS)) {
   console.log(name);
 }
 await browser.close();
+}
