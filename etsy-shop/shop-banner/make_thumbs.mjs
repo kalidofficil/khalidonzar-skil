@@ -147,6 +147,14 @@ const PRODUCTS = {
     devices: laptop(S('shop-banner/shots/mp-laptop-home.png'), 380, 478, 700, { pos: '50% 0' })
       + phone(S('shop-banner/shots/mp-phone-home.png'), 1010, 556, 190, { rot: 4, ratio: 626 / 390 }),
   },
+  debt: {
+    kicker: 'Google Sheets · Excel · Numbers', script: 'Debt-Free', serif: 'Payoff Planner', scriptSize: 140,
+    sub: 'Type your debts once. See your debt-free date.',
+    stats: [['10', 'debts'], ['3', 'ways compared'], ['50 yr', 'schedule']],
+    pills: ['Snowball &amp; avalanche', 'Auto chart', 'ADHD-friendly'],
+    devices: laptop(S('shop-banner/shots/debt-plan-top.png'), 380, 478, 700, { pos: '0 0' })
+      + phone(S('shop-banner/shots/debt-plan-order.png'), 1010, 556, 176, { rot: 4, pos: '0 0' }),
+  },
 };
 
 const only = process.argv.slice(2);

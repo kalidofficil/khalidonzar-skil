@@ -11,7 +11,7 @@
 
 1. **Start Here**: three steps, colour key, how the math works.
 2. **My Debts**: the only tab buyers type in (pink cells): up to 10 debts, extra per month, Snowball or Avalanche, first payment month.
-3. **My Plan**: debt-free date, this month's payments, payoff order, and the three ways compared.
+3. **My Plan**: debt-free date, this month's payments, payoff order, the three ways compared, and a "Watch your debt shrink" chart (your plan vs minimums only, first 10 years).
 4. **Snowball / Avalanche / Minimums Only**: month by month for 50 years. Locked (no password) so nothing breaks by accident.
 
 ## Same math as the app

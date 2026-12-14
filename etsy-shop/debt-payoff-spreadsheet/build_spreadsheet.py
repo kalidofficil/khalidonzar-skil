@@ -572,11 +572,65 @@ mp.cell(r3 + 1, 4, 'Snowball').font = font(8, color=PLUM_MUTED)
 mp.cell(r3 + 1, 5, 'Avalanche').font = font(8, color=PLUM_MUTED)
 mp.cell(r3 + 1, 6, 'Minimums only').font = font(8, color=PLUM_MUTED)
 
+# --- Chart: total debt left, month by month (your plan vs minimums only)
+from openpyxl.chart import LineChart, Reference
+CH_MONTHS = 120                     # 10 years on the chart
+CH_TOP = 5                          # helper rows start here (hidden columns L:N)
+mp['L4'], mp['M4'], mp['N4'] = 'Month', 'Your plan', 'Minimums only'
+def left_total(method, row):
+    return f'SUM({TAB[method]}!{bcol(E, 1)}{row}:{bcol(E, N_DEBTS)}{row})'
+for m in range(0, CH_MONTHS + 1):
+    rr = CH_TOP + m
+    mp[f'L{rr}'] = m
+    if m == 0:
+        mp[f'M{rr}'] = f"='My Debts'!$D${TR}"
+        mp[f'N{rr}'] = f"='My Debts'!$D${TR}"
+    else:
+        row = FIRST + m - 1
+        mp[f'M{rr}'] = '=' + chosen(left_total('snowball', row), left_total('avalanche', row))
+        mp[f'N{rr}'] = '=' + left_total('minimums', row)
+    mp[f'M{rr}'].number_format = MONEY
+    mp[f'N{rr}'].number_format = MONEY
+for col in 'LMN':
+    mp.column_dimensions[col].hidden = True
+r4 = r3 + 3
+mp[f'B{r4}'] = 'Watch your debt shrink'
+mp[f'B{r4}'].font = Font(name=HEAD, size=15, bold=True, color=PLUM)
+mp[f'B{r4 + 1}'] = 'Total debt left each month: your plan (mint) vs paying minimums only (grey). First 10 years.'
+mp[f'B{r4 + 1}'].font = font(9, color=PLUM_MUTED, italic=True)
+ch = LineChart()
+ch.title = None
+ch.height, ch.width = 8.5, 17.5
+ch.y_axis.title = 'Debt left'
+ch.x_axis.title = 'Months from now'
+ch.y_axis.numFmt = '$#,##0'
+ch.y_axis.majorGridlines = None
+ch.x_axis.tickLblSkip = 12
+ch.x_axis.tickMarkSkip = 12
+ch.add_data(Reference(mp, min_col=13, max_col=14, min_row=4, max_row=CH_TOP + CH_MONTHS), titles_from_data=True)
+ch.set_categories(Reference(mp, min_col=12, min_row=CH_TOP, max_row=CH_TOP + CH_MONTHS))
+for s, colr, w in zip(ch.series, (MINT, GREY), (38100, 22225)):
+    s.graphicalProperties.line.solidFill = colr
+    s.graphicalProperties.line.width = w
+    s.smooth = False
+ch.legend.position = 'b'
+ch.roundedCorners = False
+ch.visible_cells_only = False
+ch.legend.overlay = False
+ch.x_axis.title.overlay = False
+ch.y_axis.title.overlay = False
+ch.x_axis.delete = False
+ch.y_axis.delete = False
+mp.add_chart(ch, f'C{r4 + 3}')
+for rr in range(61, r4 + 23):
+    for c in range(1, 10):
+        mp.cell(rr, c).fill = fill(CREAM)
+
 mp.sheet_view.showGridLines = False
 mp.protection.sheet = True
 mp.protection.formatColumns = False
 mp.page_setup.fitToWidth = 1
-mp.page_setup.fitToHeight = 0
+mp.page_setup.fitToHeight = 1
 mp.sheet_properties.pageSetUpPr.fitToPage = True
 st.protection.sheet = True
 md.protection.sheet = True
