@@ -13,7 +13,8 @@ const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
 
-const OUT = path.join(__dirname, 'out');
+const USED = process.argv.includes('used');
+const OUT = path.join(__dirname, USED ? 'preview-used' : 'out');
 const KIT = path.join(__dirname, '..', 'money-planner-app');
 const b64 = (f) => fs.readFileSync(f).toString('base64');
 const woff = (f) => `url(data:font/woff2;base64,${b64(f)}) format('woff2')`;
@@ -234,8 +235,9 @@ function cells(c, sz, vals, label = (v) => money(v)) {
   const fs = (t) => Math.min(size * 0.3, size * 1.45 / Math.max(2.4, t.length)) ;
   const grid = vals.map((v, i) => {
     const p = palOf(c, i), t = v === null ? '' : label(v), lit = c.pal === 'rainbow' ? true : i % 3 === 0;
+    const done = USED && v !== null && ((i * 7919 + c.title.length * 31) % 100) < 42; // preview only: coloured in by hand
     const sw = c.shape === 'env' ? 3.5 : 4;
-    return `<div class="cell" style="width:${size}mm;height:${size}mm"><svg viewBox="0 0 100 100" fill="${lit ? p[2] : '#fff'}" stroke="${p[1]}" stroke-width="${sw}" stroke-linejoin="round">${shape}</svg>
+    return `<div class="cell" style="width:${size}mm;height:${size}mm"><svg viewBox="0 0 100 100" fill="${done ? p[1] : lit ? p[2] : '#fff'}" stroke="${done ? p[0] : p[1]}" stroke-width="${sw}" stroke-linejoin="round">${shape}</svg>
       <b style="font-size:${fs(t).toFixed(2)}mm;color:${p[0]};${c.shape === 'env' ? 'margin-top:28%' : c.shape === 'house' ? 'margin-top:20%' : c.shape === 'tree' ? 'margin-top:30%' : c.shape === 'car' ? 'margin-top:-6%' : ''}">${t}</b></div>`;
   }).join('');
   return `<div class="grid" style="grid-template-columns:repeat(${cols},${s}mm);grid-auto-rows:${s}mm">${grid}</div>`;
@@ -395,4 +397,4 @@ async function main() {
   await browser.close();
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { CH, PAL, P, SHAPES, RAINBOW, html, SIZES };
+module.exports = { CH, PAL, P, SHAPES, RAINBOW, html, SIZES, FONTS };
