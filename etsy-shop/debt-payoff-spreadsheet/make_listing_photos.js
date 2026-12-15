@@ -237,13 +237,13 @@ const PHOTOS = [
   ['01-cover', () => dark(0) +
     topBanner('✦ Instant download &nbsp;·&nbsp; Google Sheets &nbsp;·&nbsp; Excel &nbsp;·&nbsp; Numbers ✦') +
     head(54, 'Debt-Free', 'Payoff Planner', '', { dk: true, ss: 112, size: 84 }) +
-    laptop(215, 300, 1070, win('s-dashboard', R(0, 0, 2224, 1340))) +
-    phone(1180, 560, 200, stack('n-dashboard', [X.dKpi, X.dDonut1, X.dCard1], P.night2), { rot: 6, bg: P.night2, z: 9 }) +
-    gsSticker(70, 250, { rot: -6, size: 1.15, sub: 'Spreadsheet template' }) +
-    seal(1225, 150, 170, 'Instant', 'Download', '✦ ✦ ✦') +
-    sticker(60, 520, 'Debt-free date', { emoji: '🎉', bg: P.gold, fg: P.ink, rot: -7, size: 19 }) +
-    sticker(20, 930, '4 payoff methods', { emoji: '❄️', bg: P.berry, rot: 5, size: 19 }) +
-    sticker(1190, 470, 'Donut charts', { emoji: '🍩', bg: P.mint, rot: 6, size: 20, z: 16 }) +
+    laptop(285, 300, 930, win('s-dashboard', R(0, 0, 2224, 1340))) +
+    phone(1065, 590, 180, stack('n-dashboard', [X.dKpi, X.dDonut1, X.dCard1], P.night2), { rot: 6, bg: P.night2, z: 9 }) +
+    gsSticker(205, 262, { rot: -6, size: 0.95, sub: 'Spreadsheet template' }) +
+    seal(1120, 150, 150, 'Instant', 'Download', '✦ ✦ ✦') +
+    sticker(205, 455, 'Debt-free date', { emoji: '🎉', bg: P.gold, fg: P.ink, rot: -7, size: 18 }) +
+    sticker(215, 900, '4 payoff methods', { emoji: '❄️', bg: P.berry, rot: 5, size: 18 }) +
+    sticker(1080, 470, 'Donut charts', { emoji: '🍩', bg: P.mint, rot: 6, size: 18, z: 16 }) +
     brand() + stars([[1180, 110, 18], [330, 120, 16, 0.9], [1430, 560, 14, 0.8], [140, 470, 12, 0.7]]) + grain()],
 
   // 02 · Debt-free date + KPI cards
