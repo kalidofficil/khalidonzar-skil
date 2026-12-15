@@ -4,7 +4,7 @@ Shared settings for all three listings:
 - **Price:** $0.99 at launch. Later raise it to $2.49–2.99 as a plain new price (no fake "sale").
 - **Category:** Paper & Party Supplies › Paper › Stationery › Design & Templates › Templates › Personal Finance Templates
 - **Section:** Budget & Money Planners
-- **Type:** Digital download. Who made it: "I did". What is it: "A finished product". When made: "Made to order" is not needed; pick "2020–2026".
+- **Type:** Digital download. Who made it: "I did". What is it: "A finished product". When made: "2020–2026".
 - **File to upload:** only the zip of that set (8.6–12.9 MB).
 - **Photos:** `listing-photos/<set>/01…06.jpg`, in order. 01 is the thumbnail.
 - **Reviews:** never ask for reviews in exchange for anything. A plain thank-you note in the PDF is fine.
