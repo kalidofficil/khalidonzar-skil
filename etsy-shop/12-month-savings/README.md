@@ -34,7 +34,8 @@ Listing text: see `listing-pack.md`.
 ## Listing assets
 
 ```bash
-node make_mockups.js     # 5 scene mockups per set → listing-photos/<set>/07…11.jpg
+node make_mockups.js     # scene mockups 07…11 per set
+node make_mockups2.js    # scene mockups 12…18 per set (before/after, fridge, tablet, A6 size …)
 node make_video.js       # 13 s video per set → listing-videos/<set>.mp4 (add "still" for check frames)
 python3 make_ready.py    # READY-TO-LIST/<n>-<set>/ with photos in order, video, zip and LISTING.txt
 ```

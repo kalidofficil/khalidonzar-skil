@@ -103,4 +103,5 @@ async function main() {
   }
   await browser.close();
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+module.exports = { desk, shadow, pencil, coin, bill, binder, leaf, mug, label, badge };

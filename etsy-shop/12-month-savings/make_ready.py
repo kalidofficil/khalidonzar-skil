@@ -21,7 +21,7 @@ P={
   hook='Saving money, but make it sweet! Sweet Treats is a 2027 Savings Challenge with a happy dessert for every month: cocoa, cookies, donuts, cupcakes, strawberries, ice cream, popsicles, watermelon, apples, latte, pie and gingerbread. Colour one cell each time you save.',
   kw='2027 savings challenge, 12 month savings challenge, cute savings tracker, dessert savings challenge, monthly savings challenge, a6 cash stuffing, low income savings'),
 }
-ORDER=['01-cover','07-desk-binder','04-colour-in','02-whats-included','03-four-levels','10-colour-closeup','08-cash-envelope','09-print-sheet','11-twelve-fan','05-year-tracker','06-download']
+ORDER=['01-cover','07-desk-binder','12-before-after','04-colour-in','15-meet-the-critters','02-whats-included','03-four-levels','18-mix-your-levels','10-colour-closeup','08-cash-envelope','13-on-the-fridge','14-tablet','16-true-a6-size','09-print-sheet','11-twelve-fan','17-starter-pages','05-year-tracker','06-download']
 BODY='''
 
 WHAT'S INCLUDED (51 cards)
@@ -76,7 +76,7 @@ TYPE: Digital
 ABOUT: Who made it: I did | What is it: A finished product | When was it made: 2020 - 2026
 RENEWAL: Automatic
 
-PHOTOS: upload PHOTOS/01 ... 11 in this order (01 = thumbnail)
+PHOTOS: upload PHOTOS/01 ... 18 in this order (01 = thumbnail)
 VIDEO: VIDEO.mp4 (13 seconds)
 DIGITAL FILE: upload only DIGITAL-FILE-upload-this/{p['zip']}
   File name shown to the buyer: {p['zip']}

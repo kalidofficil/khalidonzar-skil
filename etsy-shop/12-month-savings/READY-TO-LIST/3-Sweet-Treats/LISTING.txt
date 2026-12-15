@@ -27,7 +27,7 @@ TYPE: Digital
 ABOUT: Who made it: I did | What is it: A finished product | When was it made: 2020 - 2026
 RENEWAL: Automatic
 
-PHOTOS: upload PHOTOS/01 ... 11 in this order (01 = thumbnail)
+PHOTOS: upload PHOTOS/01 ... 18 in this order (01 = thumbnail)
 VIDEO: VIDEO.mp4 (13 seconds)
 DIGITAL FILE: upload only DIGITAL-FILE-upload-this/Sweet-Treats-12-Month-Savings-Challenge.zip
   File name shown to the buyer: Sweet-Treats-12-Month-Savings-Challenge.zip
