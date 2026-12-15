@@ -397,4 +397,4 @@ async function main() {
   await browser.close();
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { CH, PAL, P, SHAPES, RAINBOW, html, SIZES, FONTS, css, challengePage };
+module.exports = { CH, PAL, P, SHAPES, RAINBOW, html, SIZES, FONTS, css, challengePage, amounts };
