@@ -33,13 +33,29 @@ const GRAIN = `url("data:image/svg+xml,${encodeURIComponent("<svg xmlns='http://
 const grain = (o = 0.07) => `<div class="abs" style="inset:0;background:${GRAIN};opacity:${o};mix-blend-mode:overlay;z-index:40;pointer-events:none"></div>`;
 const STAR = (x, y, s, c = P.gold, o = 1, z = 3) => `<svg class="abs" style="left:${x}px;top:${y}px;opacity:${o};z-index:${z}" width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 1 14 10 23 12 14 14 12 23 10 14 1 12 10 10z" fill="${c}"/></svg>`;
 const stars = (list, c = P.gold) => list.map(([x, y, s, o]) => STAR(x, y, s, c, o == null ? 1 : o)).join('');
+// Floating chart shapes behind everything: donut rings, bar charts, coins, a dotted path.
+function decor(k, dk) {
+  const c1 = dk ? 'rgba(242,184,205,.13)' : 'rgba(178,75,121,.10)', c2 = dk ? 'rgba(226,185,121,.16)' : 'rgba(184,134,46,.13)';
+  const donut = (x, y, d, c, pct) => `<svg class="abs" style="left:${x}px;top:${y}px;z-index:1" width="${d}" height="${d}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="${c}" stroke-width="16"/>
+    <circle cx="50" cy="50" r="38" fill="none" stroke="${c2}" stroke-width="16" stroke-dasharray="${pct * 2.39} 239" transform="rotate(-90 50 50)"/></svg>`;
+  const bars = (x, y, w, c, rot = 0) => `<svg class="abs" style="left:${x}px;top:${y}px;z-index:1;transform:rotate(${rot}deg)" width="${w}" height="${w}" viewBox="0 0 100 100">
+    ${[[8, 60], [30, 40], [52, 70], [74, 25]].map(([bx, by]) => `<rect x="${bx}" y="${by}" width="16" height="${92 - by}" rx="4" fill="${c}"/>`).join('')}<path d="M4 94h92" stroke="${c}" stroke-width="3"/></svg>`;
+  const coin = (x, y, d) => `<svg class="abs" style="left:${x}px;top:${y}px;z-index:1" width="${d}" height="${d}" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="${c2}" stroke-width="6"/>
+    <text x="50" y="66" text-anchor="middle" font-family="Fraunces,serif" font-size="46" font-weight="600" fill="${c2}">$</text></svg>`;
+  const path_ = (d) => `<svg class="abs" style="left:0;top:0;z-index:1" width="1500" height="1125"><path d="${d}" fill="none" stroke="${c1}" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/></svg>`;
+  return [
+    donut(-70, 640, 260, c1, 70) + bars(1330, 120, 150, c1, -6) + coin(1360, 880, 90) + coin(60, 120, 60) + path_('M-20 980 C 300 900, 520 1080, 820 1010 S 1300 900, 1540 980'),
+    donut(1290, 650, 280, c1, 45) + bars(-20, 140, 170, c1, 5) + coin(120, 920, 80) + coin(1380, 110, 64) + path_('M-20 120 C 300 40, 520 200, 820 110 S 1300 20, 1540 140'),
+    donut(1250, -90, 300, c1, 60) + bars(30, 860, 160, c1, -4) + coin(1320, 940, 84) + coin(90, 150, 56) + path_('M-20 1060 C 360 980, 600 1120, 900 1040 S 1320 960, 1540 1040')
+  ][k % 3];
+}
 function dark(k = 0) {
   const G = [
     ['640px 460px at 50% 70%,rgba(194,102,141,.40)', '720px 480px at 100% 100%,rgba(126,40,86,.8)', '640px 420px at 0% 0%,rgba(110,36,78,.75)'],
     ['700px 500px at 20% 80%,rgba(194,102,141,.38)', '760px 520px at 100% 0%,rgba(126,40,86,.85)', '520px 420px at 0% 0%,rgba(226,185,121,.18)'],
     ['800px 520px at 80% 60%,rgba(178,75,121,.42)', '620px 480px at 0% 100%,rgba(126,40,86,.8)', '520px 380px at 50% 0%,rgba(226,185,121,.16)']
   ][k % 3];
-  return `<div class="abs" style="inset:0;z-index:0;background:radial-gradient(${G[0]},transparent 70%),radial-gradient(${G[1]},transparent 70%),radial-gradient(${G[2]},transparent 70%),linear-gradient(165deg,#43163A 0%,#2E0E27 55%,#220A1C 100%)"></div>`;
+  return `<div class="abs" style="inset:0;z-index:0;background:radial-gradient(${G[0]},transparent 70%),radial-gradient(${G[1]},transparent 70%),radial-gradient(${G[2]},transparent 70%),linear-gradient(165deg,#43163A 0%,#2E0E27 55%,#220A1C 100%)"></div>` + decor(k, true);
 }
 function light(k = 0) {
   const B = [
@@ -49,7 +65,7 @@ function light(k = 0) {
   ][k % 3];
   return `<div class="abs" style="inset:0;z-index:0;background:${P.cream}"></div>` +
     B.map(([c, x, y, s]) => `<i class="abs" style="z-index:0;background:${c};left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;filter:blur(70px);opacity:.95"></i>`).join('') +
-    `<div class="abs" style="inset:0;z-index:0;background-image:radial-gradient(rgba(90,31,67,.11) 1.4px, transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0) 62%)"></div>`;
+    `<div class="abs" style="inset:0;z-index:0;background-image:radial-gradient(rgba(90,31,67,.11) 1.4px, transparent 1.6px);background-size:26px 26px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0) 62%)"></div>` + decor(k, false);
 }
 
 // ---- Type ----------------------------------------------------------------------------------------
@@ -128,6 +144,54 @@ const fitH = (k, r, bg) => (sw, sh) => {                                        
   const s = Math.min(sw / r.w, sh / r.h), w = r.w * s;
   return `<div class="abs" style="inset:0;background:${bg || '#fff'}"></div>` + crop(k, r, (sw - w) / 2, (sh - r.h * s) / 2, w, { z: 1 }).html;
 };
+// Generic green spreadsheet icon (our own drawing, not a product logo).
+const gridIcon = (d, bg = '#1E8E5A') => `<svg width="${d}" height="${d}" viewBox="0 0 40 40" style="flex:none;display:block"><rect x="2" y="2" width="36" height="36" rx="9" fill="${bg}"/>
+  <rect x="9" y="10" width="22" height="20" rx="2.5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M9 17h22M9 23.5h22M17 10v20" stroke="#fff" stroke-width="2.6"/></svg>`;
+// "Google Sheets" die-cut sticker. o.sub = small second line.
+function gsSticker(x, y, o = {}) {
+  const s = o.size || 1, rot = o.rot == null ? -5 : o.rot;
+  return `<div class="abs" style="left:${x}px;top:${y}px;z-index:${o.z || 18};transform:rotate(${rot}deg)">
+    <div style="display:inline-flex;align-items:center;gap:${12 * s}px;padding:${10 * s}px ${20 * s}px ${10 * s}px ${12 * s}px;border-radius:${20 * s}px;background:#fff;border:${6 * s}px solid #fff;
+      box-shadow:0 0 0 ${2 * s}px rgba(30,142,90,.25),0 18px 32px -12px rgba(42,12,34,.55)">${gridIcon(46 * s)}
+      <div style="text-align:left"><div style="font:800 ${21 * s}px/1.05 Inter;color:#1F3D2E;white-space:nowrap">Google Sheets</div>
+      <div style="font:700 ${12.5 * s}px/1.3 Inter;letter-spacing:.12em;text-transform:uppercase;color:#1E8E5A;margin-top:${3 * s}px;white-space:nowrap">${o.sub || 'Template · ready to use'}</div></div></div></div>`;
+}
+// Small round "works in" chips row: Sheets / Excel / Numbers.
+const appChips = (x, y, dk = true) => `<div class="abs" style="left:${x}px;top:${y}px;z-index:17;display:flex;gap:10px">${[['#1E8E5A', 'Google Sheets'], ['#1D6F42', 'Excel'], ['#2E9E47', 'Numbers']]
+  .map(([c, t]) => `<span style="display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:99px;background:${dk ? 'rgba(255,255,255,.95)' : '#fff'};border:1.5px solid ${P.line};font:800 15px Inter;color:${P.ink};box-shadow:0 10px 22px -12px rgba(42,12,34,.5)">${gridIcon(24, c)}${t}</span>`).join('')}</div>`;
+// Corner ribbon banner. side: 'right' | 'left'.
+const ribbon = (txt, side = 'right', bg = P.gold, fg = P.ink) => `<div class="abs" style="${side}:-74px;top:46px;width:330px;transform:rotate(${side === 'right' ? 45 : -45}deg);z-index:30;
+  background:${bg};color:${fg};text-align:center;padding:12px 0;font:800 16px Inter;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);border-top:2px dashed rgba(255,255,255,.55);border-bottom:2px dashed rgba(255,255,255,.55)">${txt}</div>`;
+// Wide banner strip (top of the photo).
+const topBanner = (txt, dk = true) => `<div class="abs" style="left:0;top:0;width:1500px;height:40px;z-index:29;background:${dk ? P.gold : P.plum};color:${dk ? P.ink : P.cream};display:flex;align-items:center;justify-content:center;gap:22px;font:800 14px Inter;letter-spacing:.26em;text-transform:uppercase">${txt}</div>`;
+
+// A spreadsheet app window around a shot: title bar, menus, toolbar, formula bar, sheet tabs.
+// Generic drawing (no product logo). Content = region r of shot k, scaled to the window width.
+const SHEET_TABS = ['Start Here', 'My Debts', 'Dashboard', 'Compare', 'Payment Tracker', 'Snowball', 'Avalanche', 'Credit Score'];
+const WIN_CHROME = 92, WIN_TABS = 32;   // in units of window-width / 1000
+function win(k, r, tab = 'Dashboard') {
+  return (sw, sh) => {
+    const s = sw / 1000, nk = k[0] === 'n';
+    const pillB = (w) => `<i style="display:inline-block;width:${w * s}px;height:${12 * s}px;border-radius:${6 * s}px;background:#E4E7EB;margin-right:${8 * s}px"></i>`;
+    const tabs = SHEET_TABS.map((n) => n === tab
+      ? `<span style="padding:0 ${14 * s}px;display:inline-flex;align-items:center;background:#fff;color:#1E8E5A;font-weight:800;border-radius:${6 * s}px ${6 * s}px 0 0;box-shadow:0 -1px 0 #DADCE0 inset;border-bottom:${3 * s}px solid #1E8E5A">${n}</span>`
+      : `<span style="padding:0 ${11 * s}px;display:inline-flex;align-items:center;color:#5F6368">${n}</span>`).join('');
+    const c = crop(k, r, 0, WIN_CHROME * s, sw, { z: 1 });
+    return `<div class="abs" style="inset:0;background:${nk ? '#240A1C' : '#fff'}"></div>${c.html}
+    <div class="abs" style="left:0;top:0;width:${sw}px;height:${WIN_CHROME * s}px;background:#F9FBFD;z-index:3;font-family:Inter;border-bottom:1px solid #DADCE0">
+      <div style="height:${38 * s}px;display:flex;align-items:center;gap:${10 * s}px;padding:0 ${14 * s}px">${gridIcon(26 * s)}
+        <b style="font-size:${15 * s}px;font-weight:600;color:#202124;white-space:nowrap">Debt-Free Payoff Planner</b>
+        <span style="font-size:${12 * s}px;color:#80868B">☆</span><span style="font-size:${11 * s}px;color:#80868B;white-space:nowrap">Saved to Drive</span>
+        <span style="margin-left:auto;display:flex;gap:${8 * s}px;align-items:center"><span style="padding:${5 * s}px ${14 * s}px;border-radius:${14 * s}px;background:#C2E7D4;color:#0B5132;font-size:${12 * s}px;font-weight:700">Share</span>
+        <i style="width:${24 * s}px;height:${24 * s}px;border-radius:50%;background:${P.berry}"></i></span></div>
+      <div style="height:${22 * s}px;display:flex;align-items:center;gap:${15 * s}px;padding:0 ${48 * s}px;font-size:${11.5 * s}px;color:#3C4043;white-space:nowrap">
+        <span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Data</span><span>Tools</span><span>Extensions</span><span>Help</span></div>
+      <div style="height:${30 * s}px;display:flex;align-items:center;padding:0 ${14 * s}px;margin:0 ${10 * s}px;border-radius:${15 * s}px;background:#EDF2FA">${pillB(22)}${pillB(22)}${pillB(40)}${pillB(60)}${pillB(28)}${pillB(28)}${pillB(50)}${pillB(34)}${pillB(70)}</div></div>
+    <div class="abs" style="left:0;bottom:0;width:${sw}px;height:${WIN_TABS * s}px;z-index:3;background:#F1F3F4;border-top:1px solid #DADCE0;display:flex;align-items:stretch;gap:${2 * s}px;padding:0 ${10 * s}px;font:600 ${11.5 * s}px Inter;white-space:nowrap;overflow:hidden">
+      <span style="display:inline-flex;align-items:center;padding:0 ${8 * s}px;color:#5F6368;font-size:${17 * s}px">+</span><span style="display:inline-flex;align-items:center;padding:0 ${8 * s}px;color:#5F6368;font-size:${14 * s}px">≡</span>${tabs}</div>`;
+  };
+}
+
 // Stack of crops on a phone (scroll view).
 const stack = (k, pieces, bg) => (sw, sh) => {
   let y = sw * 0.16, out = `<div class="abs" style="inset:0;background:${bg}"></div>`;
@@ -171,14 +235,16 @@ const X = {
 const PHOTOS = [
   // 01 · Cover (same look as the shop thumbnails, richer)
   ['01-cover', () => dark(0) +
-    head(52, 'Debt-Free', 'Payoff Planner', 'Dashboard, donut charts &amp; a card for every debt', { dk: true, kicker: 'Google Sheets · Excel · Numbers', ss: 132, size: 100 }) +
-    laptop(330, 470, 760, fit('s-dashboard', X.dTop)) +
-    tablet(40, 600, 360, fit('n-compare', R(0, 0, 2425, 1760)), { z: 3, rot: -5 }) +
-    phone(1110, 540, 190, stack('n-dashboard', [X.dCard1, R(480, 1385, 440, 330), R(935, 1385, 440, 330)], P.night2), { rot: 5 }) +
-    seal(1180, 330, 180, 'Instant', 'Download', '✦ ✦ ✦') +
-    sticker(250, 520, 'Debt-free date', { emoji: '🎉', bg: P.gold, fg: P.ink, rot: -7, size: 21 }) +
-    pills(985, ['15 debts', '4 payoff methods', '2 themes', 'ADHD-friendly']) + brand() +
-    stars([[1240, 140, 24], [300, 240, 16, 0.9], [1180, 560, 14, 0.8], [210, 120, 12, 0.7]]) + grain()],
+    topBanner('✦ Instant download &nbsp;·&nbsp; Google Sheets &nbsp;·&nbsp; Excel &nbsp;·&nbsp; Numbers ✦') +
+    head(54, 'Debt-Free', 'Payoff Planner', '', { dk: true, ss: 112, size: 84 }) +
+    laptop(215, 300, 1070, win('s-dashboard', R(0, 0, 2224, 1340))) +
+    phone(1180, 560, 200, stack('n-dashboard', [X.dKpi, X.dDonut1, X.dCard1], P.night2), { rot: 6, bg: P.night2, z: 9 }) +
+    gsSticker(70, 250, { rot: -6, size: 1.15, sub: 'Spreadsheet template' }) +
+    seal(1225, 150, 170, 'Instant', 'Download', '✦ ✦ ✦') +
+    sticker(60, 520, 'Debt-free date', { emoji: '🎉', bg: P.gold, fg: P.ink, rot: -7, size: 19 }) +
+    sticker(20, 930, '4 payoff methods', { emoji: '❄️', bg: P.berry, rot: 5, size: 19 }) +
+    sticker(1190, 470, 'Donut charts', { emoji: '🍩', bg: P.mint, rot: 6, size: 20, z: 16 }) +
+    brand() + stars([[1180, 110, 18], [330, 120, 16, 0.9], [1430, 560, 14, 0.8], [140, 470, 12, 0.7]]) + grain()],
 
   // 02 · Debt-free date + KPI cards
   ['02-debt-free-date', () => {
@@ -196,10 +262,10 @@ const PHOTOS = [
 
   // 03 · Whole dashboard on a laptop with callouts
   ['03-dashboard', () => {
-    const lx = 330, ly = 300, lw = 840, bz = lw * 0.022, sw = lw - bz * 2, s = sw / X.dTop.w;
-    const at = (q) => ({ x: lx + bz + q.x * s, y: ly + bz + q.y * s, w: q.w * s, h: q.h * s });
+    const lx = 330, ly = 300, lw = 840, bz = lw * 0.022, sw = lw - bz * 2, s = sw / X.dTop.w, top = WIN_CHROME * sw / 1000;
+    const at = (q) => ({ x: lx + bz + q.x * s, y: ly + bz + top + q.y * s, w: q.w * s, h: q.h * s });
     return dark(1) + head(46, '', 'Your whole plan, <em style="color:' + P.pink + '">one page.</em>', 'Cards, donuts, a debt-left chart and milestone stickers that light up.', { dk: true, kicker: 'Debt-free dashboard', size: 70 }) +
-      laptop(lx, ly, lw, fit('s-dashboard', X.dTop)) +
+      laptop(lx, ly, lw, win('s-dashboard', X.dTop)) + gsSticker(1150, 250, { rot: 6, size: 0.9 }) +
       label(60, 380, '5 big number cards', { n: 1 }) + arrow(260, 430, at({ x: 200, y: 290 }).x, at({ x: 200, y: 290 }).y, 0.2, P.gold) +
       label(60, 560, 'Milestone stickers', { n: 2 }) + arrow(250, 610, at({ x: 300, y: 480 }).x, at({ x: 300, y: 480 }).y, -0.2, P.gold) +
       label(60, 760, '2 donut charts', { n: 3 }) + arrow(230, 790, at({ x: 380, y: 950 }).x, at({ x: 380, y: 950 }).y, -0.25, P.gold) +
@@ -301,7 +367,7 @@ const PHOTOS = [
   // 12 · Payment tracker
   ['12-payment-tracker', () => {
     return light(2) + head(60, 'Tick it off', 'Month by month, for 30 years.', '', { kicker: 'Payment tracker', ss: 100, size: 64, x: 70, w: 640, align: 'left' }) +
-      tablet(660, 230, 790, fit('a-tracker', R(0, 0, 2418, 1650)), { dk: false }) +
+      tablet(660, 230, 790, win('a-tracker', R(0, 0, 2418, 1650), 'Payment Tracker'), { dk: false }) +
       featureBox(70, 400, 540, '✅', 'Paid? ✓ every month', 'Ticked months turn green', {}) +
       featureBox(70, 530, 540, '📊', 'Progress bar ■■■□□', 'See the % gone, month by month', {}) +
       featureBox(70, 660, 540, '🎉', 'Payoff stickers', '“Visa card paid off” the month it happens', {}) +
@@ -311,7 +377,7 @@ const PHOTOS = [
 
   // 13 · Night theme
   ['13-night-theme', () => dark(1) + head(46, 'Night', 'A dark mode, too.', 'Same planner, easy on the eyes at night.', { dk: true, kicker: 'Theme 2 of 2', ss: 110, size: 66 }) +
-    laptop(300, 380, 820, fit('n-dashboard', X.dTop)) +
+    laptop(300, 380, 820, win('n-dashboard', X.dTop)) +
     phone(1140, 420, 210, stack('n-dashboard', [X.dKpi, X.dDonut1, X.dCard1], P.night2), { rot: 5, bg: P.night2 }) +
     sticker(120, 480, 'Night', { emoji: '🌙', bg: P.night, rot: -6, size: 26 }) + pills(985, ['Same features', 'Same charts', 'Pick your mood']) + brand() +
     stars([[1260, 200, 22], [200, 260, 14, 0.8], [1100, 330, 12, 0.7]]) + grain()],
@@ -325,7 +391,7 @@ const PHOTOS = [
 
   // 15 · Works everywhere
   ['15-devices', () => dark(0) + head(46, 'Anywhere', 'Laptop, tablet or phone.', 'Google Sheets (free), Microsoft Excel and Apple Numbers.', { dk: true, kicker: 'Works on every device', ss: 110, size: 64 }) +
-    laptop(420, 420, 700, fit('s-compare', X.cTop)) +
+    laptop(420, 420, 700, win('s-compare', X.cTop, 'Compare')) +
     tablet(70, 540, 430, fit('s-dashboard', X.dTop), { z: 5, rot: -4 }) +
     phone(1130, 470, 200, stack('s-dashboard', [X.dKpi, X.dDonut2, X.dCard1], P.cream), { rot: 5 }) +
     pills(985, ['Google Sheets', 'Excel', 'Numbers', 'Any currency']) + brand() + stars([[1300, 230, 20], [180, 210, 14, 0.8]]) + grain()],
@@ -369,6 +435,25 @@ const PHOTOS = [
 ];
 
 // ---- Render ---------------------------------------------------------------------------------------
+const ADD = {
+  '02': () => gsSticker(1150, 40, { rot: 5, size: 0.85 }) + ribbon('Auto-filled', 'left', P.berry, '#fff'),
+  '03': () => '',
+  '04': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + ribbon('Auto charts', 'right', P.berry, '#fff') + appChips(470, 1000, false),
+  '05': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + ribbon('15 debts', 'right'),
+  '06': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + ribbon('ADHD-friendly', 'right', P.plum, '#fff'),
+  '07': () => gsSticker(1150, 40, { rot: 5, size: 0.85 }) + sticker(1000, 1000, 'Paid ✓', { bg: P.mint, rot: -6, size: 24 }),
+  '08': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + ribbon('4 methods', 'right') + appChips(470, 950, false),
+  '09': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + ribbon('Side by side', 'right'),
+  '10': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + appChips(470, 1000, false),
+  '11': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + ribbon('Type once', 'right'),
+  '12': () => gsSticker(1150, 30, { rot: 5, size: 0.8 }),
+  '13': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + ribbon('Dark mode', 'right'),
+  '14': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + ribbon('2 themes', 'right', P.berry, '#fff') + appChips(470, 1000, false),
+  '15': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + ribbon('Any device', 'right'),
+  '16': () => gsSticker(1150, 40, { rot: 5, size: 0.85 }) + ribbon('10 tabs', 'left', P.berry, '#fff'),
+  '17': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + ribbon('Busy brains', 'right'),
+  '18': () => gsSticker(60, 40, { rot: -5, size: 0.85 }) + ribbon('Instant download', 'right', P.berry, '#fff')
+};
 const EXTRA_CSS = `.hand{font-family:Hand,cursive}.shot{position:absolute;overflow:hidden}.shot img{position:absolute;max-width:none;display:block}`;
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
@@ -378,7 +463,7 @@ async function main() {
   const tmp = path.join(__dirname, '.photo.html');
   for (const [name, fn] of PHOTOS) {
     if (only.length && !only.some((o) => name.startsWith(o))) continue;
-    fs.writeFileSync(tmp, K.page(W, H, fn(), 0, EXTRA_CSS));
+    fs.writeFileSync(tmp, K.page(W, H, fn() + (ADD[name.slice(0, 2)] || (() => ''))(), 0, EXTRA_CSS));
     await pg.goto('file://' + tmp);
     await pg.evaluate(() => document.fonts.ready);
     await pg.waitForTimeout(200);
@@ -392,4 +477,4 @@ async function main() {
   await browser.close();
 }
 if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { X, W, H, P, PHOTOS, dark, light, head, sticker, seal, confetti, laptop, tablet, phone, fit, stack, card, brand, grain, stars, pills, featureBox };
+module.exports = { win, gsSticker, appChips, ribbon, topBanner, gridIcon, X, W, H, P, PHOTOS, dark, light, head, sticker, seal, confetti, laptop, tablet, phone, fit, stack, card, brand, grain, stars, pills, featureBox };
