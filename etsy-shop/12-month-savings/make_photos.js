@@ -82,5 +82,6 @@ async function main() {
   }
   await browser.close();
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
+module.exports = { CSS, W, H, PX, place, chip, bgFor, head, titleFont, COLOR_IN };
 void MONTHS;

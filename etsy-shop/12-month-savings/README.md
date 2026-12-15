@@ -30,3 +30,11 @@ Avoid CSS gradients and repeating backgrounds inside the cards: Chrome rasterize
 `fonts/fredoka-latin.woff2` (Fredoka) and `fonts/pacifico-latin.woff2` (Pacifico) are from Google Fonts, under the SIL Open Font License 1.1, which allows embedding in sold PDFs.
 
 Listing text: see `listing-pack.md`.
+
+## Listing assets
+
+```bash
+node make_mockups.js     # 5 scene mockups per set → listing-photos/<set>/07…11.jpg
+node make_video.js       # 13 s video per set → listing-videos/<set>.mp4 (add "still" for check frames)
+python3 make_ready.py    # READY-TO-LIST/<n>-<set>/ with photos in order, video, zip and LISTING.txt
+```
