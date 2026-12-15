@@ -1,3 +1,23 @@
+# Debt-Free Payoff Planner 2.0 (sold on Etsy)
+
+| File | What it is |
+|---|---|
+| `Debt-Free-Payoff-Planner-Blush.xlsx` / `-Night.xlsx` | The two themes buyers download. |
+| `Debt-Free-Payoff-Planner.zip` | Both files, for the Etsy listing. |
+| `build_planner.py` | Makes both files: `python3 build_planner.py`, then run `recalc.py` on each. |
+| `cross_check_v2.py` | Proves 2.0 gives the app's numbers: `RECALC=/path/to/recalc.py python3 cross_check_v2.py 8`. Last run: 14 of 14 match. |
+
+Tabs: Start Here, My Debts (15 debts, inputs), Dashboard (KPI cards, 2 donuts, debt-left chart,
+milestone stickers, a card per debt, this month with Paid ✓), Compare (4 methods + minimums,
+charts, guide), Payment Tracker (30 years, Paid ✓, payoff stickers), then locked Snowball,
+Avalanche, Credit Score, Custom, Minimums Only, and a hidden Calc tab.
+
+Zip: `zip -j Debt-Free-Payoff-Planner.zip Debt-Free-Payoff-Planner-Blush.xlsx Debt-Free-Payoff-Planner-Night.xlsx`
+
+---
+
+# v1 (kept for reference and the app link)
+
 # ADHD Debt Payoff Planner: spreadsheet (QuietWinsMoney)
 
 | File | What it is |
