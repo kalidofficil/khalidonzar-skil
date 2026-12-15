@@ -127,5 +127,5 @@ All 3000 x 2250, in `listing-photos/` (`node make_listing_photos.js`, after `pyt
 ## Videos
 
 In `listing-videos/` (`node make_listing_videos.js`):
-- `etsy-listing-video.mp4`: 1440 x 1080, 15 s, no sound. Upload it as the listing video.
-- `social-vertical-video.mp4`: 1080 x 1920, 15 s. For Pinterest, Instagram Reels, TikTok.
+- `etsy-listing-video.mp4`: 1440 x 1080, 15 s, no sound. Upload it as the listing video. A mouse types a debt and 400 extra money into the pink cells, then the dashboard numbers move to the real new values (Apr 2030 to Nov 2029, interest $6,045 to $5,146).
+- `social-vertical-video.mp4`: 1080 x 1920, 18 s. For Pinterest, Instagram Reels, TikTok.

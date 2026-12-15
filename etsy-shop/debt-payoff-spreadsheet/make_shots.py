@@ -10,6 +10,8 @@ Uses the built files (run build_planner.py first). Variants:
   n  Night, example debts, Snowball
   a  Blush after ticking: Payment Tracker months 1-5 and this month's list marked ✓
   v  Blush, Avalanche picked (for the "switch method" video)
+  b  Blush with the Phone plan row empty (the video types it in)
+  x  Blush with extra money 400 instead of 250 (the video types it, numbers move)
 One printed page per tab (LibreOffice), cropped, plus shots.json with each image's size and
 every word's box so the photo script can zoom on the right place. Charts are the
 spreadsheet's own charts. No AI images.
@@ -32,8 +34,9 @@ DPI = 300
 K = DPI / 72.0
 TABS = [('start', 'Start Here', None), ('debts', 'My Debts', None), ('dashboard', 'Dashboard', None),
         ('compare', 'Compare', None), ('tracker', 'Payment Tracker', 'A1:J34'), ('snowball', 'Snowball', 'A1:AH32')]
-VARIANTS = [('s', 'Blush', None, None), ('n', 'Night', None, None), ('a', 'Blush', None, 'ticks'), ('v', 'Blush', 'Avalanche', None)]
-ONLY = {'a': {'dashboard', 'tracker'}, 'v': {'dashboard', 'compare'}}
+VARIANTS = [('s', 'Blush', None, None), ('n', 'Night', None, None), ('a', 'Blush', None, 'ticks'), ('v', 'Blush', 'Avalanche', None),
+            ('b', 'Blush', None, 'blank-row'), ('x', 'Blush', None, 'extra-400')]
+ONLY = {'a': {'dashboard', 'tracker'}, 'v': {'dashboard', 'compare'}, 'b': {'debts', 'dashboard'}, 'x': {'debts', 'dashboard'}}
 
 
 def run(*a):
@@ -64,6 +67,11 @@ def prepare(theme, method, extra, path):
             wb[t].print_area = area
     if method:
         wb['My Debts']['E23'] = method
+    if extra == 'blank-row':      # the video types this row in (Phone plan, row 12)
+        for c in 'CDEFGHIJ':
+            wb['My Debts'][f'{c}12'] = None
+    if extra == 'extra-400':      # the video types 400 as extra money
+        wb['My Debts']['E22'] = 400
     if extra == 'ticks':
         for r in range(5, 10):
             wb['Payment Tracker'][f'H{r}'] = '✓'
@@ -95,7 +103,7 @@ def main():
             base = os.path.join(tmp, f'{tag}-{p}')
             run('pdftoppm', '-f', str(p), '-l', str(p), '-r', str(DPI), '-png', '-singlefile', pdf, base)
             im = Image.open(base + '.png').convert('RGB')
-            bb = boxes.get(name) if tag in ('a', 'v') else None   # same crop as s, so frames line up
+            bb = boxes.get(name) if tag != 's' and tag != 'n' else None   # same crop as s, so frames line up
             bb = bb or ImageChops.difference(im, Image.new('RGB', im.size, 'white')).point(lambda v: 255 if v > 8 else 0).getbbox()
             if tag == 's':
                 boxes[name] = bb

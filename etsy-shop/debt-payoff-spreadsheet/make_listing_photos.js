@@ -169,14 +169,14 @@ const topBanner = (txt, dk = true) => `<div class="abs" style="left:0;top:0;widt
 // Generic drawing (no product logo). Content = region r of shot k, scaled to the window width.
 const SHEET_TABS = ['Start Here', 'My Debts', 'Dashboard', 'Compare', 'Payment Tracker', 'Snowball', 'Avalanche', 'Credit Score'];
 const WIN_CHROME = 92, WIN_TABS = 32;   // in units of window-width / 1000
-function win(k, r, tab = 'Dashboard') {
+function win(k, r, tab = 'Dashboard', content) {
   return (sw, sh) => {
     const s = sw / 1000, nk = k[0] === 'n';
     const pillB = (w) => `<i style="display:inline-block;width:${w * s}px;height:${12 * s}px;border-radius:${6 * s}px;background:#E4E7EB;margin-right:${8 * s}px"></i>`;
     const tabs = SHEET_TABS.map((n) => n === tab
       ? `<span style="padding:0 ${14 * s}px;display:inline-flex;align-items:center;background:#fff;color:#1E8E5A;font-weight:800;border-radius:${6 * s}px ${6 * s}px 0 0;box-shadow:0 -1px 0 #DADCE0 inset;border-bottom:${3 * s}px solid #1E8E5A">${n}</span>`
       : `<span style="padding:0 ${11 * s}px;display:inline-flex;align-items:center;color:#5F6368">${n}</span>`).join('');
-    const c = crop(k, r, 0, WIN_CHROME * s, sw, { z: 1 });
+    const c = content ? { html: content(sw, WIN_CHROME * s, sh - (WIN_CHROME + WIN_TABS) * s) } : crop(k, r, 0, WIN_CHROME * s, sw, { z: 1 });
     return `<div class="abs" style="inset:0;background:${nk ? '#240A1C' : '#fff'}"></div>${c.html}
     <div class="abs" style="left:0;top:0;width:${sw}px;height:${WIN_CHROME * s}px;background:#F9FBFD;z-index:3;font-family:Inter;border-bottom:1px solid #DADCE0">
       <div style="height:${38 * s}px;display:flex;align-items:center;gap:${10 * s}px;padding:0 ${14 * s}px">${gridIcon(26 * s)}
