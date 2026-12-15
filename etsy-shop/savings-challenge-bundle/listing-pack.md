@@ -5,47 +5,65 @@
 - **Photos (in this order):** `listing-photos/01-cover.jpg` … `12-download.jpg`
 - **Video:** `listing-videos/etsy-listing-video.mp4` (15 s, no sound)
 - **Shop section:** Budget & Money Planners
+- **Category:** Personal Finance Templates (see below)
 - **Price:** $3.99. Most first-page listings sell at $2 to $8. No fake "was" price.
 - **Type:** Digital download · Made by: I did · What is it: A finished product · When made: 2020–2026 (or "Made to order")
 
-## eRank research (US, Dec 2026)
+## eRank research (US, 15 Dec 2026)
 
-| Keyword | Searches/mo | Competition (KD) | Note |
+| Keyword | Searches/mo | Competition | Use it in |
 |---|---|---|---|
-| savings challenge | 2,388 | 74 | peaks Nov (5,720) and Jan |
-| savings challenges | 1,258 | 88 | |
-| cash envelopes | 883 | 84 | |
-| savings tracker | 788 | 93 | |
-| cash stuffing | 587 | 84 | |
-| money saving challenge | 239 | 99 | Dec/Jan peak |
-| saving challenge | 208 | – | |
-| savings challenge printable | 204 | – | |
-| sinking funds tracker | 196 | – | |
-| 100 envelope challenge | 120 | – | Jan 1,170 |
+| savings challenge | 2,388 (Nov peak 5,720) | 70,722 | title + tag |
+| savings challenges | 1,258 | 70,799 | tag |
+| budget binder | 1,109 | 55,515 | tag |
+| cash envelopes | 883 | 42,875 | tag |
+| savings tracker | 788 | 58,351 | title + tag |
+| cash stuffing | 587 | 28,677 | title + tag |
+| **2027 savings challenge** | **439** | low (new year) | **title start** + tag "2027 savings" |
+| savings challenge binder | 437 | – | tag "savings binder" |
+| 10k savings challenge | 293 | – | title + tag (we have a $10,000 page) |
+| money saving challenge | 239 (Dec/Jan peak) | 22,723 | tag "money saving" |
+| savings challenge printable | 204 | 30,997 | title ("Printable") |
+| 100 envelope challenge | 120 (Jan 1,170) | 4,346 | title + tag |
+| low income savings challenge | 108 (Jan 1,190) | 10,355 | title + tag |
+| a6 savings challenge | < 20 (Jan 60) | 27,577 | tag (A6 buyers filter by it) |
 
-**Timing:** this is the best season. Searches jump in late December and January (New Year goals), so list it now.
+Words with < 20 searches that we do NOT use as tags: "savings challenge bundle", "52 week savings challenge" (in the description only), "sinking funds".
 
-## What the best sellers do (from the 3 videos + top listings)
-1. **Cute, soft colours.** Pink and pastel, with each challenge drawn as little themed shapes (houses, planes, cups) instead of plain boxes.
-2. **Lots of choice in one bundle.** They sell many amounts ($50 to $50,000), so every budget finds one. The "low income" angle is a strong search word.
-3. **"What's included" collage** as photo 2, so buyers see the size of the bundle at once.
-4. **"How to play" in 3 steps** (pick, save, colour in).
-5. **A6 cash binder** shown as a flat-lay. The A6 size is a big buyer filter for cash stuffers.
-6. **Dated for the year (2027)** with real weeks and paydays.
-7. **Clear "instant download" and sizes** slides, plus a simple video showing pages.
+## Best sellers on page 1 for "savings challenge" (eRank)
 
-**What we do better:** 70 challenges in 75 pages; real 2027 Friday dates (2027 has 53 Fridays); every grid adds up exactly to its total (checked by the build script); clickable contents page; 3 sizes; trackers (thermometer, sinking funds, deposit log); a "My own challenge" page and a certificate. The video shows a real user colouring in cells while the total counts up.
+| Rank | Shop | Price | What it sells |
+|---|---|---|---|
+| 7 | PixelWrapsAZ | $3 | Kawaii bundle, 12 mini $45 trackers, low income |
+| 10 | MyColorfulDoodles | $5 | 34 × $1,000 trackers, A4/A5/A6. Grade A, ~32 sales est., 6.1% conversion |
+| 13 | PofiKidsStudio | ~$1.74 | 2027 Friday savings challenge |
+| 15 | DATASTRIVO | ~€5.38 | Bundle: 100 envelope + 52 week, Letter & A4 |
+| 18 | SassyBudgetsByChaka | $1.99 | 15 candy-themed challenges, low income. ~19 sales in 33 days |
+| 19 | MindfulMamaBudgets | $3 | 2027 biweekly $2,000 |
 
-## Title (137 characters)
-Savings Challenge Bundle 2027, Printable Savings Tracker, 100 Envelope Challenge, 52 Week Savings Challenge, Cash Stuffing A6, Low Income
+**What they have in common**
+- Category: **Paper & Party Supplies › Paper › Stationery › Design & Templates › Templates › Personal Finance Templates** (the newer top sellers) or Planner Templates.
+- Title: the main keyword first, then the number of challenges and sizes (A4, A5, A6, Letter), "Low Income", "Cash Stuffing", and "2027" for dated ones.
+- Tags: savings challenge, cash stuffing, budget binder, savings tracker, low income, sinking funds, money saving games.
+- Description: a short hook, then a "What's included" list with every challenge name, sizes, "how to use / download", and "personal use only". The grade-A listing ends with a keyword line.
+- Photos: 7 to 16 photos. A cute cover with the number of challenges, then single pages, sizes, and how to download.
+- Price: $2 to $5. Ours has many more pages (70 challenges, 3 sizes), so $3.99 stays fair and lower than the $5 bundles.
+
+## Category (choose in Etsy)
+Paper & Party Supplies › Paper › Stationery › Design & Templates › Templates › **Personal Finance Templates**
+
+Attributes: Digital file type PDF · Holiday: New Year's (optional) · Occasion: none.
+
+## Title (133 characters)
+2027 Savings Challenge Bundle, Printable Savings Tracker, 100 Envelope Challenge, 10k Savings Challenge, Cash Stuffing A6, Low Income
 
 ## 13 tags (all 20 characters or fewer)
-savings challenge · savings tracker · 100 envelope · 52 week challenge · cash stuffing · savings printable · money saving · low income savings · sinking funds · a6 savings challenge · cash envelopes · savings challenges · 2027 savings
+savings challenge · savings challenges · 2027 savings · savings tracker · cash stuffing · cash envelopes · budget binder · savings binder · 100 envelope · 10k savings · low income savings · a6 savings challenge · money saving
 
 ## Description
-Make saving fun in 2027: save a little, colour in a cell, and watch your goal fill up. 🎯
+2027 Savings Challenge Bundle: 70 printable savings challenges and savings trackers in one instant download. Save a little, colour in a cell, and watch your goal fill up. 🎯
 
-This Savings Challenge Bundle gives you 70 printable savings challenges and trackers in one instant download, in Letter, A4 and A6 (cash binder) sizes.
+From low income $50 challenges to a 10k savings challenge, a 100 envelope challenge and 52 week savings challenge with real 2027 dates. Made for cash stuffing, cash envelopes and your budget binder, in Letter, A4 and A6 sizes.
 
 ✦ WHAT'S INCLUDED (75 pages, each size)
 • 28 themed savings funds: Vacation, House Deposit, Wedding, Christmas, Car, Pet, Bubble Tea, Coffee, Emergency Fund and more
@@ -85,3 +103,5 @@ Designed, planned and tested by us, built with the help of AI tools.
 
 Questions? Send us a message. We're happy to help.
 The QuietWins Studio 💛
+
+savings challenge · 2027 savings challenge · savings tracker · cash stuffing · 100 envelope challenge · 52 week savings challenge · 10k savings challenge · low income savings challenge · a6 savings challenge · budget binder · money saving challenge
