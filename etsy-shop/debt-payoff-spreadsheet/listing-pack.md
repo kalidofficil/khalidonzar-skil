@@ -106,9 +106,26 @@ Questions? Send us a message. We usually reply within a day.
 
 - `Debt-Free-Payoff-Planner.zip` (contains the Blush and Night .xlsx files)
 
-## Photos
+## Photos (upload in this order, 10 max on Etsy: pick the first 10, keep the rest for Pinterest)
 
-1. `../shop-banner/thumbnails/thumb-debt.jpg`: the thumbnail, in brand style.
-2. `../shop-banner/shots/debt2-dash-full.png`: the full Dashboard (Blush).
-3. `../shop-banner/shots/debt2-dash-night.png`: the Dashboard in Night.
-4. `../shop-banner/shots/debt2-compare.png`: the Compare tab.
+All 3000 x 2250, in `listing-photos/` (`node make_listing_photos.js`, after `python3 make_shots.py`). Real screenshots of the spreadsheet; devices, stickers and backgrounds drawn in code. No AI images.
+
+| # | File | What it shows |
+|---|---|---|
+| 1 | `01-cover.jpg` | Cover: laptop dashboard, tablet, phone, Instant Download seal |
+| 2 | `02-debt-free-date.jpg` | The 5 number cards, "Apr 2030" sticker |
+| 3 | `03-dashboard.jpg` | Whole dashboard with 5 numbered callouts |
+| 4 | `04-charts.jpg` | 2 donuts + debt-left line chart |
+| 5 | `05-debt-cards.jpg` | A card for every debt, PAID OFF / FOCUS DEBT stickers |
+| 6 | `08-four-methods.jpg` | Snowball, Avalanche, Credit Score, Custom |
+| 7 | `09-compare.jpg` | Compare tab with charts, "saves $6,126" |
+| 8 | `12-payment-tracker.jpg` | Payment Tracker with ticks and payoff stickers |
+| 9 | `14-two-themes.jpg` | Blush and Night |
+| 10 | `18-how-it-works.jpg` | 3 steps, instant download, AI line |
+| extra | `06-milestones.jpg`, `07-this-month.jpg`, `10-which-method.jpg`, `11-my-debts.jpg`, `13-night-theme.jpg`, `15-devices.jpg`, `16-whats-inside.jpg`, `17-adhd-friendly.jpg` | Swap in any time, use as pins |
+
+## Videos
+
+In `listing-videos/` (`node make_listing_videos.js`):
+- `etsy-listing-video.mp4`: 1440 x 1080, 15 s, no sound. Upload it as the listing video.
+- `social-vertical-video.mp4`: 1080 x 1920, 15 s. For Pinterest, Instagram Reels, TikTok.
