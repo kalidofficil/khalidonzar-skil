@@ -4,6 +4,35 @@ import os, shutil, subprocess
 base='/home/user/khalidonzar-skil/etsy-shop/12-month-savings'
 R=f'{base}/READY-TO-LIST'
 CORE=['2027 savings','savings challenge','savings challenges','savings tracker','12 month savings','monthly savings','budget binder','cash envelopes','cash stuffing','low income savings','money saving']
+BLOOM_BODY='''
+
+PICK YOUR PACE
+Every flower comes in 4 goals, so you can grow at your own speed:
+🌸 $500 a month · 🌷 $250 a month · 🌼 $100 a month (gentle, low income friendly) · 🌿 Blank (write any amount, any currency)
+Mix them: $100 in a tight month, $500 when you can.
+
+IN YOUR DOWNLOAD
+• 51 printable cards: cover, "how it works", a full-year savings tracker, 48 flower cards
+• A6 PDF (105 × 148 mm) for budget binders and cash envelopes
+• A4 PDF and US Letter PDF, 4 cards per page with cut lines
+Every grid adds up exactly to its goal.
+
+HOW IT WORKS
+1. Print the flowers you want at 100% / "Actual size"
+2. Save some money → colour a cell
+3. Full card? Add the total to your year tracker
+
+No dates printed, so start in January 2027 or any month you like.
+
+GOOD TO KNOW
+• Instant digital download, nothing is shipped
+• Screen and print colours can differ slightly
+• Personal use only, please don't share or resell
+
+Designed, planned and tested by us, built with the help of AI tools.
+With love, The QuietWins Studio
+
+'''
 P={
  'critters':dict(folder='1-Kawaii-Critters',zip='Kawaii-Critters-12-Month-Savings-Challenge.zip',
   title='2027 Savings Challenge, 12 Month Savings Challenge Printable, Kawaii Savings Tracker, Monthly Savings A6 Binder, Cash Stuffing, Low Income',
@@ -11,10 +40,11 @@ P={
   hook='Save a little every month with a cute critter to cheer you on! This 2027 Savings Challenge has a new kawaii animal for every month: bear, cat, frog, bunny, chick, puppy, panda, hamster, owl, fox, reindeer and penguin. Colour one cell each time you save and watch the card fill up.',
   kw='2027 savings challenge, 12 month savings challenge, kawaii savings tracker, monthly savings challenge, a6 cash stuffing, low income savings challenge, budget binder insert'),
  'bloom':dict(folder='2-Bloom-Birth-Flower',zip='Bloom-Birth-Flower-12-Month-Savings-Challenge.zip',
-  title='2027 Savings Challenge, 12 Month Savings Challenge Printable, Birth Flower Savings Tracker, A6 Budget Binder, Cash Stuffing, Low Income',
-  tags=CORE+['birth flower','floral savings'],
-  hook="Grow your savings one flower at a time! Bloom is a 2027 Savings Challenge with each month's birth flower: carnation, violet, daffodil, daisy, lily of the valley, rose, larkspur, poppy, aster, marigold, chrysanthemum and poinsettia. Colour one flower cell each time you save.",
-  kw='2027 savings challenge, 12 month savings challenge, birth flower savings tracker, floral monthly savings challenge, a6 budget binder, cash stuffing, low income savings'),
+  title='Savings Challenge Binder Printable, Birth Flower Savings Challenges 2027, Floral Budget Binder Inserts, Cash Envelope Money Saving Tracker',
+  tags=['birth flower','birth month flower','floral savings','flower printable','savings challenges','savings binder','budget binder insert','cash envelope','savings printable','money challenge','savings 2027','savings goal tracker','a6 binder insert'],
+  body=BLOOM_BODY,
+  hook="Your birth month flower, now on a savings challenge binder page. Bloom gives every month its own flower card, so each time you set money aside you colour one petal cell and watch your savings blossom.\n\n12 BIRTH FLOWERS\nJan carnation · Feb violet · Mar daffodil · Apr daisy · May lily of the valley · Jun rose · Jul larkspur · Aug poppy · Sep aster · Oct marigold · Nov chrysanthemum · Dec poinsettia",
+  kw='Search words: savings challenge binder, savings challenges printable, birth flower printable, floral budget binder inserts, cash envelope tracker, money challenge, 2027 savings'),
  'treats':dict(folder='3-Sweet-Treats',zip='Sweet-Treats-12-Month-Savings-Challenge.zip',
   title='2027 Savings Challenge, 12 Month Savings Challenge Printable, Cute Savings Tracker, Monthly Savings A6 Binder, Cash Stuffing, Low Income',
   tags=CORE+['cute savings','dessert printable'],
@@ -83,7 +113,7 @@ DIGITAL FILE: upload only DIGITAL-FILE-upload-this/{p['zip']}
 
 DESCRIPTION (copy everything between the lines)
 --------------------------------------------------------------
-{p['hook']}{BODY}{p['kw']}
+{p['hook']}{p.get('body',BODY)}{p['kw']}
 --------------------------------------------------------------
 """
   open(f'{d}/LISTING.txt','w').write(txt)
