@@ -39,10 +39,10 @@ function scenes(k) {
       place(C[3 + 1], 490, 300, 520, { z: 12, used: 0.45 }) +
       `<svg style="position:absolute;left:905px;top:700px;z-index:40;transform:rotate(40deg);transform-origin:0 50%;filter:${shadow}" width="460" height="28" viewBox="0 0 460 28"><rect x="30" y="2" width="420" height="24" rx="12" fill="#F7F7F8"/><path d="M30 2 L0 14 L30 26Z" fill="#DADDE1"/><rect x="380" y="2" width="70" height="24" rx="12" fill="#E7E9EC"/></svg>` +
       leaf(1240, 700, 140, 20) + coin(230, 900, 50),
-    '15-meet-the-critters': desk(tone) + label(k, `Meet the 12 ${NOUN[k]}`, 'a new friend for every month') +
+    '15-meet-the-critters': desk(tone) + label(k, `Meet the 12 ${NOUN[k]}`, { critters: 'a new friend for every month', bloom: "each month's birth flower", treats: 'a new treat for every month' }[k]) +
       `<div style="position:absolute;left:0;right:0;top:250px;display:grid;grid-template-columns:repeat(6,190px);justify-content:center;gap:34px;z-index:10">${MONTHS.map((mn, m) => `<div style="background:#fff;border-radius:30px;padding:26px 8px 18px;text-align:center;box-shadow:0 14px 28px rgba(50,25,15,.14);border:5px solid ${M[m][1]};transform:rotate(${(m % 3 - 1) * 2}deg)"><div style="width:170px;height:170px;margin:0 auto 8px">${art(k, m)}</div><div style="font:600 30px Fredoka;color:${M[m][3]}">${mn}</div></div>`).join('')}</div>` +
       pencil(250, 1000, 480, -6, pc[0]) + coin(1220, 1010, 50) + coin(1300, 1050, 40),
-    '16-true-a6-size': desk(tone) + label(k, 'True A6 size', '105 × 148 mm (4.1 × 5.8 in), fits A6 binders and cash envelopes') +
+    '16-true-a6-size': desk(tone) + label(k, 'True A6 size', '105 × 148 mm (4.1 × 5.8 in), fits A6 binders and cash envelopes', 0, 22) +
       place(C[3 + 5], 520, 260, 420, { z: 10 }) +
       `<svg style="position:absolute;left:500px;top:200px;z-index:20" width="460" height="50"><path d="M20 25 H440 M20 12 V38 M440 12 V38" stroke="${OL}" stroke-width="4"/></svg><div style="position:absolute;left:500px;width:460px;top:178px;text-align:center;font:600 26px Fredoka;color:${OL};z-index:21;background:none">105 mm</div>
        <svg style="position:absolute;left:980px;top:255px;z-index:20" width="50" height="610"><path d="M25 8 V598 M12 8 H38 M12 598 H38" stroke="${OL}" stroke-width="4"/></svg><div style="position:absolute;left:1040px;top:540px;font:600 26px Fredoka;color:${OL};z-index:21">148 mm</div>` +
