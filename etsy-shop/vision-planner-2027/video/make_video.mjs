@@ -19,7 +19,8 @@ const browser = await chromium.launch();
 const app = await browser.newPage({ viewport: { width: AW, height: AH } });
 await app.addInitScript(() => { window.__qwManual = true; localStorage.clear(); });
 await app.goto('file://' + APP + '?date=2027-01-20');
-await app.evaluate(() => document.fonts.ready);
+await app.evaluate(() => { __qw.state().theme = 'rose'; __qw.paint(); return document.fonts.ready; });
+await app.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {})))); await app.waitForTimeout(1200);
 const rect = async (sel) => app.evaluate((s) => { const r = document.querySelector(s).getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, sel);
 
 const screens = []; // per output frame: file index
@@ -68,7 +69,7 @@ await flip(() => app.evaluate(() => __qw.go('year')));
 await hold(0.45);
 await clickAt('.nav .sw', 0.45);
 const CTA_AT = t + 0.15;
-await app.evaluate(() => { __qw.state().theme = 'sage'; __qw.paint(); });
+await app.evaluate(() => { __qw.state().theme = 'berry'; __qw.paint(); });
 await hold(0.8);
 await clickAt('.nav button:nth-child(3)', 0.45); await hold(0.2);
 await flip(() => app.evaluate(() => __qw.go('goals')));
@@ -95,17 +96,17 @@ function scene(W, H, L) {
   const hingeY = lidY + lidH;
   return `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}
   *{margin:0;padding:0;box-sizing:border-box}
-  body{width:${W}px;height:${H}px;overflow:hidden;background:#E7E2DC}
+  body{width:${W}px;height:${H}px;overflow:hidden;background:#FBD7E6}
   #cam{position:absolute;inset:-40px;transform-origin:50% 60%}
-  .wall{position:absolute;inset:0;background:radial-gradient(1200px 900px at 18% 18%,#F3F0EC 0,#EAE6E1 45%,#DCD6CF 100%)}
-  .wall::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 55%,rgba(60,45,35,.07))}
-  .desk{position:absolute;left:0;right:0;top:${L.deskY}px;bottom:0;background:linear-gradient(180deg,#F4F2EF,#EAE6E1 40%,#E2DDD7)}
-  .desk::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.9);box-shadow:0 -6px 18px rgba(80,60,45,.12)}
+  .wall{position:absolute;inset:0;background:radial-gradient(rgba(214,51,122,.16) 1.6px,transparent 1.8px) 0 0/30px 30px,radial-gradient(1200px 900px at 18% 18%,#FFE6F0 0,#FBD3E3 45%,#F3B9D0 100%)}
+  .wall::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 55%,rgba(150,30,90,.08))}
+  .desk{position:absolute;left:0;right:0;top:${L.deskY}px;bottom:0;background:linear-gradient(180deg,#FFF1F6,#FBE0EB 40%,#F5CCDD)}
+  .desk::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.9);box-shadow:0 -6px 18px rgba(150,30,90,.14)}
   .lamp{position:absolute;left:${L.lampX}px;top:0;width:340px;height:${L.deskY + 40}px;filter:blur(1.6px)}
   .shade{position:absolute;left:0;top:${L.shadeY}px;width:300px;height:${L.shadeH}px;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);
-    background:repeating-linear-gradient(90deg,#F5EEE2 0 9px,#E3D8C7 9px 12px,#F8F2E8 12px 20px);box-shadow:inset 0 -20px 30px rgba(120,90,60,.15)}
+    background:repeating-linear-gradient(90deg,#FFE3EE 0 9px,#F4A9C8 9px 12px,#FFEAF2 12px 20px);box-shadow:inset 0 -20px 30px rgba(180,40,100,.15)}
   .shade::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(0,0,0,.08))}
-  .glow{position:absolute;left:-120px;top:${L.shadeY - 120}px;width:560px;height:${L.shadeH + 360}px;background:radial-gradient(closest-side,rgba(255,236,200,.45),transparent)}
+  .glow{position:absolute;left:-120px;top:${L.shadeY - 120}px;width:560px;height:${L.shadeH + 360}px;background:radial-gradient(closest-side,rgba(255,210,230,.6),transparent)}
   .stem{position:absolute;left:146px;top:${L.shadeY + L.shadeH - 6}px;width:7px;height:${L.deskY - L.shadeY - L.shadeH + 18}px;background:linear-gradient(90deg,#8A6A3A,#E0C48A 45%,#9C7B45)}
   .base{position:absolute;left:84px;top:${L.deskY - 6}px;width:132px;height:30px;border-radius:50%;background:radial-gradient(ellipse at 40% 30%,#F1DBA6,#B48C4E 55%,#7C5C2D);box-shadow:0 10px 18px rgba(60,40,20,.25)}
   .lid{position:absolute;left:${lidX}px;top:${lidY}px;width:${lidW}px;height:${lidH}px;border-radius:${L.sw * 0.028}px ${L.sw * 0.028}px 6px 6px;background:#16171A;box-shadow:0 0 0 2px #2A2B2F,0 30px 60px -20px rgba(40,30,25,.45)}
@@ -125,17 +126,28 @@ function scene(W, H, L) {
   .keys div:first-child{flex:.6}
   .pad{position:absolute;left:31%;width:38%;top:56%;height:36%;border-radius:12px;background:linear-gradient(#C9CCD1,#BDC0C5);box-shadow:inset 0 0 0 1.5px #A6A9AF}
   .cur{position:absolute;left:0;top:0;width:${L.sw * 0.018}px;z-index:5;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
-  .ring{position:absolute;width:${L.sw * 0.05}px;height:${L.sw * 0.05}px;margin:-${L.sw * 0.025}px 0 0 -${L.sw * 0.025}px;border-radius:50%;background:rgba(120,120,120,.28);z-index:4;opacity:0}
-  .txt{position:absolute;left:0;right:0;top:${L.textY}px;text-align:center;color:#3A1626;z-index:10}
+  .ring{position:absolute;width:${L.sw * 0.05}px;height:${L.sw * 0.05}px;margin:-${L.sw * 0.025}px 0 0 -${L.sw * 0.025}px;border-radius:50%;background:rgba(214,51,122,.35);z-index:4;opacity:0}
+  .txt{position:absolute;left:0;right:0;top:${L.textY}px;text-align:center;color:#5A0F33;z-index:10}
   .txt .a{font:800 ${L.t1}px/1.12 Nunito;letter-spacing:-.005em}
-  .txt .b{font:600 italic ${L.t2}px/1.05 Fraunces;letter-spacing:-.025em;color:#C0506C;margin-top:${L.t1 * 0.2}px}
-  .txt .c{display:inline-block;margin-top:${L.t1 * 0.45}px;padding:${L.t1 * 0.28}px ${L.t1 * 0.6}px;border-radius:99px;background:#3A1626;color:#fff;font:800 ${L.t1 * 0.62}px Nunito;letter-spacing:.08em}
+  .txt .b{font:600 italic ${L.t2}px/1.05 Fraunces;letter-spacing:-.025em;color:#D6337A;margin-top:${L.t1 * 0.2}px}
+  .txt .c{display:inline-block;margin-top:${L.t1 * 0.45}px;padding:${L.t1 * 0.28}px ${L.t1 * 0.6}px;border-radius:99px;background:linear-gradient(135deg,#E2468A,#B5175E);box-shadow:0 0 0 4px #fff,0 14px 24px -12px rgba(120,20,70,.45);color:#fff;font:800 ${L.t1 * 0.62}px Nunito;letter-spacing:.08em}
   .txt.cta{opacity:0}
-  .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(40,30,25,.18));z-index:20;pointer-events:none}
+  .spk{position:absolute;z-index:9;width:var(--s);height:var(--s);transform-origin:50% 50%}
+  .tape{position:absolute;z-index:9;height:${L.sw * 0.04}px;opacity:.88;background:repeating-linear-gradient(45deg,#F59CC2 0 12px,#FFD6E7 12px 24px);box-shadow:0 4px 8px -4px rgba(120,20,70,.35)}
+  .hrt{position:absolute;z-index:9;filter:drop-shadow(0 6px 8px rgba(120,20,70,.3))}
+  .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(120,20,70,.16));z-index:20;pointer-events:none}
   #grain{position:absolute;inset:0;z-index:21;opacity:.07;mix-blend-mode:multiply;pointer-events:none}
   </style></head><body>
   <div id="cam"><div class="wall"></div><div class="lamp"><div class="glow"></div><div class="stem"></div><div class="shade"></div><div class="base"></div></div><div class="desk"></div>
   <div class="basek"><div class="keys"><div>${'<i></i>'.repeat(14)}</div><div>${'<i></i>'.repeat(13)}<i class="w2"></i></div><div><i class="w2"></i>${'<i></i>'.repeat(12)}<i></i></div><div><i class="w3"></i>${'<i></i>'.repeat(11)}<i class="w3"></i></div><div><i class="w3"></i>${'<i></i>'.repeat(10)}<i class="w3"></i></div><div><i></i><i></i><i></i><i class="w2"></i><i class="sp"></i><i class="w2"></i><i></i><i></i><i></i></div></div><div class="pad"></div></div>
+    <div class="tape" style="left:${lidX - L.sw * 0.04}px;top:${lidY - L.sw * 0.01}px;width:${L.sw * 0.17}px;transform:rotate(-28deg)"></div>
+  <div class="tape" style="left:${lidX + lidW - L.sw * 0.12}px;top:${lidY - L.sw * 0.015}px;width:${L.sw * 0.17}px;transform:rotate(26deg)"></div>
+  <div class="hrt" style="left:${lidX + lidW - L.sw * 0.03}px;top:${lidY + lidH * 0.62}px;width:${L.sw * 0.07}px;transform:rotate(14deg)"><svg viewBox="0 0 40 36"><path d="M20 35S2 23.5 2 12C2 6 6.5 2 11.5 2 15 2 18 4 20 7 22 4 25 2 28.5 2 33.5 2 38 6 38 12 38 23.5 20 35 20 35Z" fill="#F0609E" stroke="#fff" stroke-width="3"/></svg></div>
+  <div class="hrt" style="left:${lidX - L.sw * 0.05}px;top:${lidY + lidH * 0.8}px;width:${L.sw * 0.05}px;transform:rotate(-12deg)"><svg viewBox="0 0 40 36"><path d="M20 35S2 23.5 2 12C2 6 6.5 2 11.5 2 15 2 18 4 20 7 22 4 25 2 28.5 2 33.5 2 38 6 38 12 38 23.5 20 35 20 35Z" fill="#B5175E" stroke="#fff" stroke-width="3"/></svg></div>
+  <div class="spk" style="--s:${L.sw * 0.05}px;left:${W * 0.08}px;top:${L.textY - L.t1 * 0.6}px"><svg viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20 27 21.5 21.5 27 20 40 18.5 27 13 21.5 0 20 13 18.5 18.5 13 20 0Z" fill="#D6337A"/></svg></div>
+  <div class="spk" style="--s:${L.sw * 0.035}px;left:${W * 0.88}px;top:${L.textY + L.t1 * 0.4}px"><svg viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20 27 21.5 21.5 27 20 40 18.5 27 13 21.5 0 20 13 18.5 18.5 13 20 0Z" fill="#F0609E"/></svg></div>
+  <div class="spk" style="--s:${L.sw * 0.03}px;left:${W * 0.9}px;top:${lidY - L.sw * 0.08}px"><svg viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20 27 21.5 21.5 27 20 40 18.5 27 13 21.5 0 20 13 18.5 18.5 13 20 0Z" fill="#B5175E"/></svg></div>
+  <div class="spk" style="--s:${L.sw * 0.04}px;left:${W * 0.05}px;top:${lidY + lidH * 0.35}px"><svg viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20 27 21.5 21.5 27 20 40 18.5 27 13 21.5 0 20 13 18.5 18.5 13 20 0Z" fill="#F0609E"/></svg></div>
   <div class="lid"><div class="cam"></div><div class="scr" id="scr"><div class="chrome"><i></i><i></i><i></i><b></b></div><img id="img"><div class="glare"></div>
     <div class="ring" id="ring"></div><svg class="cur" id="cur" viewBox="0 0 12 18"><path d="M1 1v14l3.6-3.4 2.3 5.4 2.4-1-2.3-5.3H12z" fill="#fff" stroke="#111" stroke-width="1.1" stroke-linejoin="round"/></svg></div></div></div>
   <div class="txt hook" id="hook"><div class="a">${L.hook1}</div><div class="b">${L.hook2}</div></div>
@@ -152,6 +164,7 @@ function scene(W, H, L) {
       document.getElementById('cta').style.transform = 'translateY(' + (1 - ctaO) * 16 + 'px)';
       const cam = document.getElementById('cam');
       cam.style.transform = 'translate(' + (Math.sin(t * 0.9) * 6 + Math.sin(t * 2.3) * 1.5) + 'px,' + (Math.cos(t * 0.7) * 5 + Math.sin(t * 1.9) * 1.2) + 'px) rotate(' + (Math.sin(t * 0.5) * 0.25) + 'deg) scale(' + (1.03 + t * 0.002) + ')';
+      document.querySelectorAll('.spk').forEach((e, i) => { e.style.transform = 'scale(' + (0.75 + 0.3 * Math.sin(t * 4 + i * 1.7)) + ') rotate(' + (t * 20 + i * 30) + 'deg)'; });
       document.getElementById('tb').setAttribute('seed', String(Math.floor(t * 30) % 97));
       requestAnimationFrame(() => res());
     };
