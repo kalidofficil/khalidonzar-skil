@@ -1,0 +1,44 @@
+{
+ "dash": {
+  "src": "book-tracker/mockup-shots/b-dashboard.png",
+  "x0": 0,
+  "s": 0.7388404309902514,
+  "H": 2450
+ },
+ "lib": {
+  "src": "book-tracker/mockup-shots/b-library.png",
+  "x0": 0,
+  "s": 0.8,
+  "H": 1858
+ },
+ "shelves": {
+  "src": "book-tracker/mockup-shots/b-shelves.png",
+  "x0": 0,
+  "s": 0.5072208524128214,
+  "H": 1731
+ },
+ "gallery": {
+  "src": "book-tracker/mockup-shots/b-gallery.png",
+  "x0": 0,
+  "s": 0.5865580448065173,
+  "H": 1970
+ },
+ "challenge": {
+  "src": "book-tracker/mockup-shots/b-challenge.png",
+  "x0": 0,
+  "s": 0.633245382585752,
+  "H": 2706
+ },
+ "wrapped": {
+  "src": "book-tracker/mockup-shots/b-wrapped.png",
+  "x0": 0,
+  "s": 0.4987876688604087,
+  "H": 1682
+ },
+ "night": {
+  "src": "book-tracker/mockup-shots/n-shelves.png",
+  "x0": 0,
+  "s": 0.5072208524128214,
+  "H": 1731
+ }
+}

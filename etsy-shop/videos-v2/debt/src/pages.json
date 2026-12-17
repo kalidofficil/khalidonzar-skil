@@ -1,0 +1,38 @@
+{
+ "dash": {
+  "src": "debt-payoff-spreadsheet/mockup-shots/b-dashboard.png",
+  "x0": 0,
+  "s": 0.6474820143884892,
+  "H": 2182
+ },
+ "aval": {
+  "src": "debt-payoff-spreadsheet/mockup-shots/v-dashboard.png",
+  "x0": 0,
+  "s": 0.6474820143884892,
+  "H": 2182
+ },
+ "debts": {
+  "src": "debt-payoff-spreadsheet/mockup-shots/b-debts.png",
+  "x0": 0,
+  "s": 0.9,
+  "H": 1602
+ },
+ "compare": {
+  "src": "debt-payoff-spreadsheet/mockup-shots/s-compare.png",
+  "x0": 0,
+  "s": 0.5938144329896907,
+  "H": 2018
+ },
+ "tracker": {
+  "src": "debt-payoff-spreadsheet/mockup-shots/s-tracker.png",
+  "x0": 0,
+  "s": 0.6545454545454545,
+  "H": 1387
+ },
+ "night": {
+  "src": "debt-payoff-spreadsheet/mockup-shots/n-dashboard.png",
+  "x0": 0,
+  "s": 0.6474820143884892,
+  "H": 2182
+ }
+}
