@@ -1,0 +1,44 @@
+{
+ "dash": {
+  "src": "product-3/mockup-shots/a-dashboard.png",
+  "x0": 0,
+  "s": 0.537714712471994,
+  "H": 1436
+ },
+ "log": {
+  "src": "product-3/mockup-shots/a-log.png",
+  "x0": 0,
+  "s": 0.64,
+  "H": 1361
+ },
+ "jan": {
+  "src": "product-3/mockup-shots/a-jan.png",
+  "x0": 0,
+  "s": 0.547112462006079,
+  "H": 1446
+ },
+ "debt": {
+  "src": "product-3/mockup-shots/s-debt.png",
+  "x0": 0,
+  "s": 0.576,
+  "H": 1531
+ },
+ "goals": {
+  "src": "product-3/mockup-shots/s-goals.png",
+  "x0": 0,
+  "s": 0.576,
+  "H": 1421
+ },
+ "year": {
+  "src": "product-3/mockup-shots/s-year.png",
+  "x0": 0,
+  "s": 0.5811138014527845,
+  "H": 1530
+ },
+ "night": {
+  "src": "product-3/mockup-shots/n-dashboard.png",
+  "x0": 0,
+  "s": 0.537714712471994,
+  "H": 1436
+ }
+}

@@ -45,6 +45,7 @@ ${cfg.device === 'laptop' ? `#dev{border-radius:22px 22px 6px 6px;background:lin
 #scr{position:relative;width:${cfg.devW - cfg.bez * 2}px;height:${(cfg.devW - cfg.bez * 2) * SH / SW}px;border-radius:${cfg.devW * .018}px;overflow:hidden;background:#111}
 #plane{position:absolute;left:0;top:0;width:${SW}px;height:${SH}px;transform-origin:0 0;transform:scale(${(cfg.devW - cfg.bez * 2) / SW})}
 .pg{position:absolute;inset:0;width:${SW}px;height:${SH}px;opacity:0;object-fit:cover;object-position:${cfg.posX || '50%'} 0%}
+.ov{position:absolute;inset:0;opacity:0;pointer-events:none}
 .wr{position:absolute;overflow:hidden;width:0}
 .wr img{position:absolute;width:${SW}px;height:${SH}px}
 .tx{position:absolute;font:${cfg.textFont || '600 22px Hand'};color:${th.ink || '#4A2236'};white-space:nowrap;overflow:hidden;width:0;line-height:1.15}
@@ -61,7 +62,7 @@ ${cfg.device === 'laptop' ? `#dev{border-radius:22px 22px 6px 6px;background:lin
 </style></head><body>
 <div id="cam"><div class="mat"></div>${cfg.props || ''}
  <div id="dev"><div id="scr"><div id="plane">
-  ${Object.entries(pages).map(([k, s]) => `<img class="pg" id="p-${k}" src="${s}">`).join('')}
+  ${Object.entries(pages).map(([k, s]) => `<img class="pg" id="p-${k}" src="${s}">${cfg.overlays && cfg.overlays[k] ? `<div class="ov" id="o-${k}">${cfg.overlays[k]}</div>` : ''}`).join('')}
   <div id="ink"></div><div id="rips"></div><div id="pensh"></div><div id="pen"><div class="b"></div><div class="t"></div><div class="n"></div><svg width="${cfg.cursor || 34}" height="${(cfg.cursor || 34) * 1.4}" viewBox="0 0 20 28" style="position:absolute;left:12px;top:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))"><path d="M1 1 1 22 6.5 17 10.5 26.5 14 25 10 15.8 17.5 15.8Z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
  </div><div id="shine"></div></div></div>${cfg.device === 'laptop' ? `<div id="base" style="top:${cfg.devY + (cfg.devW - cfg.bez * 2) * SH / SW + cfg.bez * 2}px"></div>` : ''}</div>
 <div id="cap"></div><div id="end"></div>
@@ -76,15 +77,18 @@ E.forEach((e,i)=>{
   if(e.write){const [x,y,w,h]=e.write.box;e.el=Object.assign(document.createElement('div'),{className:'wr'});e.el.style.cssText+='left:'+x+'px;top:'+y+'px;height:'+h+'px';
     const im=document.createElement('img');im.src=PG[e.write.src];im.style.left=-x+'px';im.style.top=-y+'px';e.el.appendChild(im);ink.appendChild(e.el);e.pg=e.write.on||null}
   if(e.text){e.el=Object.assign(document.createElement('div'),{className:'tx',textContent:e.text});e.el.style.cssText+='left:'+e.at[0]+'px;top:'+(e.at[1]-(e.size||22)*1.05)+'px;font-size:'+(e.size||22)+'px'+(e.color?';color:'+e.color:'');ink.appendChild(e.el);
-    const m=document.createElement('span');m.style.cssText='font:'+getComputedStyle(e.el).font+';position:absolute;visibility:hidden';m.textContent=e.text;document.body.appendChild(m);e.tw=m.offsetWidth+4;m.remove()}
+}
   if(e.check){e.el=document.createElementNS('http://www.w3.org/2000/svg','svg');e.el.setAttribute('viewBox','0 0 24 24');e.el.setAttribute('width',e.size||22);e.el.setAttribute('height',e.size||22);
     e.el.style.cssText='position:absolute;left:'+(e.check[0]-(e.size||22)/2)+'px;top:'+(e.check[1]-(e.size||22)/2)+'px;overflow:visible';
     e.el.innerHTML='<path d="M3 13 9 19 21 5" fill="none" stroke="'+(e.color||'#4A2236')+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>';ink.appendChild(e.el)}
   if(e.tap){e.el=Object.assign(document.createElement('div'),{className:'rip'});rips.appendChild(e.el)}
   if(e.d==null)e.d=e.write||e.text?.6:e.check?.3:e.cam?1:0;
 });
+// text widths are measured once the web fonts are loaded (window.remeasure, called by renderVideo)
+function measure(){E.forEach(e=>{if(!e.text)return;const m=document.createElement('span');m.style.cssText='font:'+getComputedStyle(e.el).font+';position:absolute;visibility:hidden;white-space:nowrap';m.textContent=e.text;document.body.appendChild(m);e.tw=m.offsetWidth+4;m.remove()})}
 // stylus path: a list of [t, x, y, down]
-const P=[];const R=CFG.rest;P.push([0,R[0],R[1],0]);
+const P=[];const R=CFG.rest;
+function buildP(){P.length=0;P.push([0,R[0],R[1],0]);
 E.forEach(e=>{
   if(e.write){const [x,y,w,h]=e.write.box,by=y+h*.78;P.push([e.t-.22,x,by,0]);P.push([e.t,x,by,1]);P.push([e.t+e.d,x+w,by,1]);P.push([e.t+e.d+.12,x+w+6,by-8,0])}
   if(e.text){const by=e.at[1]-4;P.push([e.t-.22,e.at[0],by,0]);P.push([e.t,e.at[0],by,1]);P.push([e.t+e.d,e.at[0]+e.tw,by,1]);P.push([e.t+e.d+.12,e.at[0]+e.tw+6,by-8,0])}
@@ -92,7 +96,8 @@ E.forEach(e=>{
   if(e.tap){P.push([e.t-.35,e.tap[0]+10,e.tap[1]+10,0]);P.push([e.t,e.tap[0],e.tap[1],1]);P.push([e.t+.14,e.tap[0]+6,e.tap[1]+6,0])}
   if(e.penRest){P.push([e.t,e.penRest[0],e.penRest[1],0])}
 });
-P.sort((a,b)=>a[0]-b[0]);
+P.sort((a,b)=>a[0]-b[0]);}
+measure();buildP();window.remeasure=()=>{measure();buildP()};
 function penAt(t){let i=0;while(i<P.length-1&&P[i+1][0]<=t)i++;const a=P[i],b=P[Math.min(i+1,P.length-1)];if(a===b||t<=a[0])return a.slice(1);
   const k=(t-a[0])/(b[0]-a[0]);const lin=a[3]&&b[3];const f=lin?k:ease(k);
   // gentle handwriting wobble while down
@@ -111,6 +116,7 @@ window.render=function(t){
   for(const k of CFG.pages){const el=document.getElementById('p-'+k);el.style.opacity=0;el.style.zIndex=1}
   if(prev){const el=document.getElementById('p-'+prev.page);el.style.opacity=1;el.style.zIndex=1}
   if(cur){const el=document.getElementById('p-'+cur.page);el.style.opacity=ease((t-cur.t)/(cur.fade||.3));el.style.zIndex=2}
+  for(const k of CFG.pages){const o=document.getElementById('o-'+k);if(o){const p=document.getElementById('p-'+k);o.style.opacity=p.style.opacity;o.style.zIndex=p.style.zIndex}}
   const curPage=cur?cur.page:null;
   for(const k of CFG.pages){let y=0;for(const e of E){if(e.scroll===k&&t>=e.t){y=y+(e.to-y)*ease((t-e.t)/(e.d||1))}}document.getElementById('p-'+k).style.objectPosition='${cfg.posX || '50%'} '+y+'%'}
   E.forEach(e=>{
@@ -147,6 +153,7 @@ async function renderVideo(cfg, out, { still } = {}) {
   pg.on('pageerror', (e) => console.log('PAGEERR', e.message));
   await pg.setContent(html(cfg), { waitUntil: 'load' });
   await pg.evaluate(() => document.fonts.ready);
+  await pg.evaluate(() => window.remeasure());
   if (still) {
     for (const t of still) { await pg.evaluate((tt) => window.render(tt), t); await pg.screenshot({ path: out.replace(/\.mp4$/, `-t${t}.jpg`), type: 'jpeg', quality: 85 }); }
     await browser.close(); return;
