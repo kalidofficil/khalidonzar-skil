@@ -101,7 +101,7 @@ function scene(W, H, L) {
   .wall::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0) 55%,rgba(60,45,35,.07))}
   .desk{position:absolute;left:0;right:0;top:${L.deskY}px;bottom:0;background:linear-gradient(180deg,#F4F2EF,#EAE6E1 40%,#E2DDD7)}
   .desk::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.9);box-shadow:0 -6px 18px rgba(80,60,45,.12)}
-  .lamp{position:absolute;left:${L.lampX}px;top:0;width:340px;height:${L.deskY + 40}px}
+  .lamp{position:absolute;left:${L.lampX}px;top:0;width:340px;height:${L.deskY + 40}px;filter:blur(1.6px)}
   .shade{position:absolute;left:0;top:${L.shadeY}px;width:300px;height:${L.shadeH}px;clip-path:polygon(22% 0,78% 0,100% 100%,0 100%);
     background:repeating-linear-gradient(90deg,#F5EEE2 0 9px,#E3D8C7 9px 12px,#F8F2E8 12px 20px);box-shadow:inset 0 -20px 30px rgba(120,90,60,.15)}
   .shade::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(0,0,0,.08))}
@@ -126,9 +126,10 @@ function scene(W, H, L) {
   .pad{position:absolute;left:31%;width:38%;top:56%;height:36%;border-radius:12px;background:linear-gradient(#C9CCD1,#BDC0C5);box-shadow:inset 0 0 0 1.5px #A6A9AF}
   .cur{position:absolute;left:0;top:0;width:${L.sw * 0.018}px;z-index:5;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
   .ring{position:absolute;width:${L.sw * 0.05}px;height:${L.sw * 0.05}px;margin:-${L.sw * 0.025}px 0 0 -${L.sw * 0.025}px;border-radius:50%;background:rgba(120,120,120,.28);z-index:4;opacity:0}
-  .txt{position:absolute;left:0;right:0;top:${L.textY}px;text-align:center;color:#5A1430;z-index:10}
+  .txt{position:absolute;left:0;right:0;top:${L.textY}px;text-align:center;color:#3A1626;z-index:10}
   .txt .a{font:800 ${L.t1}px/1.12 Nunito;letter-spacing:-.005em}
-  .txt .b{font:600 ${L.t2}px/1.1 Fraunces;letter-spacing:-.02em;margin-top:${L.t1 * 0.18}px}
+  .txt .b{font:600 italic ${L.t2}px/1.05 Fraunces;letter-spacing:-.025em;color:#C0506C;margin-top:${L.t1 * 0.2}px}
+  .txt .c{display:inline-block;margin-top:${L.t1 * 0.45}px;padding:${L.t1 * 0.28}px ${L.t1 * 0.6}px;border-radius:99px;background:#3A1626;color:#fff;font:800 ${L.t1 * 0.62}px Nunito;letter-spacing:.08em}
   .txt.cta{opacity:0}
   .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(40,30,25,.18));z-index:20;pointer-events:none}
   #grain{position:absolute;inset:0;z-index:21;opacity:.07;mix-blend-mode:multiply;pointer-events:none}
@@ -138,7 +139,7 @@ function scene(W, H, L) {
   <div class="lid"><div class="cam"></div><div class="scr" id="scr"><div class="chrome"><i></i><i></i><i></i><b></b></div><img id="img"><div class="glare"></div>
     <div class="ring" id="ring"></div><svg class="cur" id="cur" viewBox="0 0 12 18"><path d="M1 1v14l3.6-3.4 2.3 5.4 2.4-1-2.3-5.3H12z" fill="#fff" stroke="#111" stroke-width="1.1" stroke-linejoin="round"/></svg></div></div></div>
   <div class="txt hook" id="hook"><div class="a">${L.hook1}</div><div class="b">${L.hook2}</div></div>
-  <div class="txt cta" id="cta"><div class="a">${L.cta1}</div><div class="b">${L.cta2}</div></div>
+  <div class="txt cta" id="cta"><div class="a">${L.cta1}</div><div class="b">${L.cta2}</div><div class="c">${L.cta3}</div></div>
   <div class="vig"></div><svg id="grain"><filter id="n"><feTurbulence id="tb" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
   <script>
   const K = ${L.sw} / ${AW}, BAR = ${bar};
@@ -159,10 +160,10 @@ function scene(W, H, L) {
   </script></body></html>`;
 }
 
-const COPY = { hook1: 'I wrote down every 2027 dream<br>and turned it into this', hook2: 'dreamy little planner', cta1: '2027 Vision Planner', cta2: 'on Etsy · QuietWinsMoney' };
+const COPY = { hook1: 'I wrote down every 2027 dream<br>and turned it into this', hook2: 'dreamy little planner', cta1: 'the 2027 digital planner', cta2: 'with a real vision board', cta3: 'ON ETSY · QUIETWINSMONEY' };
 const FORMATS = {
-  reel: { W: 1080, H: 1920, L: { sx: 82, sy: 1060, sw: 916, textY: 400, lampX: 830, shadeY: 640, shadeH: 230, deskY: 1640, t1: 44, t2: 70, ...COPY } },
-  square: { W: 1080, H: 1080, L: { sx: 104, sy: 300, sw: 872, textY: 70, lampX: 900, shadeY: 120, shadeH: 200, deskY: 860, t1: 34, t2: 54, ...COPY } }
+  reel: { W: 1080, H: 1920, L: { sx: 82, sy: 1060, sw: 916, textY: 380, lampX: 830, shadeY: 660, shadeH: 230, deskY: 1640, t1: 46, t2: 80, ...COPY } },
+  square: { W: 1080, H: 1080, L: { sx: 104, sy: 300, sw: 872, textY: 46, lampX: 900, shadeY: 150, shadeH: 200, deskY: 860, t1: 32, t2: 52, ...COPY } }
 };
 
 const lerp = (a, b, k) => a + (b - a) * k;
