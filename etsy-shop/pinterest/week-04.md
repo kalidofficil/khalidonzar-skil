@@ -64,7 +64,7 @@ One pin a day, **17:30 your UAE time** (8:30 am in New York, morning scroll). We
 - Alt text: White checklist titled New Year reset checklist with eight steps, two ticked, above a tablet showing a goals and birthdays page.
 
 ### Sat Dec 19 · 17:30
-**08-debt-free-2027-vision.jpg** · Board: Debt Free Journey · 2nd board: Debt Free Journey · Link: Debt Payoff Spreadsheet (https://www.etsy.com/listing/4640497519)
+**08-debt-free-2027-vision.jpg** · Board: Debt Free Journey · 2nd board: Budget Planner & Templates · Link: Debt Payoff Spreadsheet (https://www.etsy.com/listing/4640497519)
 - Research keyword: "debt free aesthetic" (Top 15 #8) · Type and style: inspirational vision board · dark
 - Title: Debt-Free 2027 Vision Board: Tiny Wins Add Up
 - Description: Make 2027 your debt-free year. A dark-theme debt payoff dashboard and payment tracker with payoff stickers, milestone stickers and a card for every debt. Every payment is one tiny win. Works in Google Sheets and Excel, night and blush themes.
@@ -109,7 +109,7 @@ One pin a day, **17:30 your UAE time** (8:30 am in New York, morning scroll). We
 - Alt text: Two tablets on a dark plum background, one with a dark 2027 year page and one with a pink day spread, with chips listing 343 pages and 5 colours.
 
 ### Thu Dec 24 · 17:30
-**12-reading-journal-prompts.jpg** · Board: Reading Journal Ideas · 2nd board: Reading Journal Ideas · Link: Digital Reading Journal (https://www.etsy.com/listing/4639988726)
+**12-reading-journal-prompts.jpg** · Board: Reading Journal Ideas · 2nd board: Digital Planner & GoodNotes · Link: Digital Reading Journal (https://www.etsy.com/listing/4639988726)
 - Research keyword: "reading journal prompts" (Top 15 #12) · Type and style: text list · navy and blush
 - Title: 12 Reading Journal Prompts for 2027
 - Description: 12 reading journal prompts to use after every book: which line do you want to remember, who would you give it to, what surprised you, which scene stayed with you, and more. Write your answers on the book review page of our digital reading journal. Save this list for your next read.
@@ -118,7 +118,7 @@ One pin a day, **17:30 your UAE time** (8:30 am in New York, morning scroll). We
 - Alt text: A white card listing twelve numbered reading journal prompts, with a small tablet showing a book review page.
 
 ### Sat Dec 26 · 17:30
-**05-budget-template-set-once.jpg** · Board: Budget Planner & Templates · 2nd board: Budget Planner & Templates · Link: Budget Spreadsheet 2027 (https://www.etsy.com/listing/4638227534)
+**05-budget-template-set-once.jpg** · Board: Budget Planner & Templates · 2nd board: Debt Free Journey · Link: Budget Spreadsheet 2027 (https://www.etsy.com/listing/4638227534)
 - Research keyword: "budget template" (Top 15 #5) · Type and style: process flow · sage
 - Title: Budget Template 2027: Type Each Bill Once, See the Whole Year
 - Description: Type each repeating bill, paycheck and saving once on the Recurring tab, and every date lands on the calendar, the month tabs and the dashboard by itself. 29 tabs, Google Sheets and Excel, sage and night themes. A calm budget template for 2027.
@@ -145,7 +145,7 @@ One pin a day, **17:30 your UAE time** (8:30 am in New York, morning scroll). We
 - Alt text: Tablet with a pink monthly habit tracker page titled Most days counts, and a card with three ticked starter habits.
 
 ### Fri Jan 1 · 17:30
-**14-save-6000-kawaii.jpg** · Board: Savings Challenge Printables · 2nd board: Savings Challenge Printables · Link: Kawaii Critters 12 Month Savings (https://www.etsy.com/listing/4641312921)
+**14-save-6000-kawaii.jpg** · Board: Savings Challenge Printables · 2nd board: Budget Planner & Templates · Link: Kawaii Critters 12 Month Savings (https://www.etsy.com/listing/4641312921)
 - Research keyword: "kawaii" (Top 15 #14) · Type and style: grid · sunny yellow
 - Title: Save $6,000 in 2027: Kawaii 12 Month Savings Challenge
 - Description: Save $500 a month and reach $6,000 in 2027, with one cute critter card for each month. Colour in a circle each time you save. Also in $250, $100 and blank cards for any amount. A6 printable savings challenge, fits a budget binder.
@@ -163,7 +163,7 @@ One pin a day, **17:30 your UAE time** (8:30 am in New York, morning scroll). We
 - Alt text: Laptop with a pink book tracker dashboard called My Cozy Library, and two cards below showing a TBR list and a series tracker.
 
 ### Tue Jan 5 · 17:30
-**11-google-sheets-budget-2027.jpg** · Board: Budget Planner & Templates · 2nd board: Budget Planner & Templates · Link: Budget Spreadsheet 2027 (https://www.etsy.com/listing/4638227534)
+**11-google-sheets-budget-2027.jpg** · Board: Budget Planner & Templates · 2nd board: Debt Free Journey · Link: Budget Spreadsheet 2027 (https://www.etsy.com/listing/4638227534)
 - Research keyword: "google sheets budget" (Top 15 #11) · Type and style: showcase · dark green, laptop
 - Title: Google Sheets Budget 2027 With a Dashboard That Fills Itself In
 - Description: A Google Sheets budget for 2027 (Excel too) with a dashboard that fills itself in from what you type: what you can spend this month, what is coming up, savings goals and charts. 29 tabs, 12 month tabs, sage and night themes.
