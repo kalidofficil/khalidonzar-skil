@@ -1,4 +1,4 @@
-2027 Digital Planner that turns your dreams into small daily steps. A real web app, not a PDF: a vision board with your own photos, dreams with milestones and steps, just 3 steps a day, a year view with streaks, and a monthly review. Opens in your browser on a laptop, Chromebook, iPad, tablet or phone.
+2027 Digital Planner that turns your dreams into small daily steps. An HTML planner app, not a PDF: a vision board with your own photos, dreams with milestones and steps, just 3 steps a day, a year view with streaks, and a monthly review. Opens in your browser on a laptop, Chromebook, iPad, tablet or phone.
 
 ━━━━━━━━━━━━━━━━━━━━
 WHY YOU'LL LOVE IT

@@ -1,28 +1,36 @@
 # 2027 Vision Planner (web app): new Etsy listing
 
-## Title (131 / 140)
-2027 Digital Planner Web App, Vision Board & Goal Planner, Dreams into Daily Steps, Life Planner for Laptop iPad & Phone, 5 Colours
+## Title v2 (136 / 140), 2026-12-18
+2027 Digital Planner, HTML Planner App with Vision Board, Goal Planner and Daily Steps, Life Planner for Phone and Laptop, Works Offline
 
-## 13 tags (all 20 characters or fewer)
-2027 digital planner, 2027 planner, digital planner, goal planner, life planner, new year planner, 2027 goal planner, digital vision board, vision board planner, 2027 vision board, planner web app, goal setting planner, productivity planner
+## 13 tags v2 (all 20 characters or fewer)
+2027 digital planner, html planner, 2027 planner, planner 2027, digital planner 2027, 2027 daily planner, digital vision board, goal planner, life planner, digital planner app, new year planner, 2027 goal planner, planner web app
 
-### Why (eRank, USA, pulled 2026-12-17)
-| Keyword | Avg searches / month | Competition | Note |
-|---|---|---|---|
-| 2027 digital planner | 661 (Nov 2026: 4,320) | 1,110 | KD 11. The main target: rising fast, few listings |
-| 2027 planner | 1,121 (Nov: 2,520) | 4,139 | KD 28 |
-| digital planner | 19,188 | 627,282 | Big and crowded, kept for reach |
-| life planner | 1,928 | 70,116 | |
-| goal planner | 772 (Nov: 1,190) | 101,765 | |
-| new year planner | 97 (Nov: 1,130) | 21,707 | Seasonal, now |
-| 2027 goal planner | 31 (Nov: 370) | 1,278 | New, small |
-| digital vision board | 208 (Dec 2025: 1,200) | 13,222 | Peaks in Dec–Jan |
-| vision board planner | 105 (Dec 2025: 1,200) | 11,260 | Peaks in December |
-| planner web app | 37 | 210 | Exact product type, very few listings |
-| productivity planner | 68 | 72,674 | |
-| 2027 vision board, goal setting planner | under 20 | | Exact match, small |
+### Why (eRank, USA, pulled 2026-12-17/18; measured data only)
+| Keyword | Avg searches / month | Competition | KD | Nov 2026 trend |
+|---|---|---|---|---|
+| 2027 digital planner | 661 | 1,110 | 11 | 4,320 |
+| html planner | 683 | 288 | 1 | 3,720 |
+| 2027 planner | 1,121 | 4,139 | 28 | 2,520 |
+| planner 2027 | 513 | 4,755 | 48 | 2,510 |
+| digital planner 2027 | 104 | 432 | 31 | 1,210 |
+| 2027 daily planner | 198 | 2,462 | 55 | 1,160 |
+| digital vision board | 208 | 13,222 | 90 | Dec 2025: 1,200 |
+| goal planner | 772 | 101,765 | 100 | 1,190 |
+| life planner | 1,928 | 70,116 | 78 | 1,210 |
+| digital planner app | 46 | 3,172 | 92 | 510 |
+| new year planner | 97 | 21,707 | 100 | 1,130 |
+| 2027 goal planner | 31 | 1,278 | 81 | 370 |
+| planner web app | 37 | 210 | 38 | - |
 
-These are eRank figures. "Nov 2026" is eRank's monthly trend number. This listing has no sales or traffic yet.
+Dropped (under 20 searches): 2027 vision board, vision board 2027, goal setting planner, 2027 life planner, life planner app, 2027 html planner. Also dropped: productivity planner (Nov 10), digital planner (627k listings, kept in the description only).
+
+Competitors (eRank top listings):
+- "2027 digital planner": almost all top 30 are GoodNotes PDFs. #12 is an HTML planner app at $17.99.
+- "html planner": the top 15 are all listings from the last few weeks, priced $6 to $100.
+- So "html planner" + "2027 digital planner" is the best chance for a top-10 spot. That is an estimate, not a promise.
+
+Do NOT claim: sync between devices, budget, habit tracker pages. The app has none of these.
 
 ## Photos (in this order)
 `listing-photos/01-cover.jpg` … `08-how-it-works.jpg` (3000 × 2250). All screens are real screenshots of the app.
