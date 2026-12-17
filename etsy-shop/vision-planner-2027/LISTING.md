@@ -1,7 +1,9 @@
 # 2027 Vision Planner (web app): new Etsy listing
 
-## Title v2 (136 / 140), 2026-12-18
-2027 Digital Planner, HTML Planner App with Vision Board, Goal Planner and Daily Steps, Life Planner for Phone and Laptop, Works Offline
+## Title v3 (92 / 140, 14 words), 2026-12-18
+2027 Digital Planner, HTML App with Vision Board & Goal Tracker, Daily Steps, Phone & Laptop
+
+Etsy's title tips say: 14 words or fewer, and don't repeat words like "planner" and "and". The tags cover the rest: html planner, goal planner, life planner.
 
 ## 13 tags v2 (all 20 characters or fewer)
 2027 digital planner, html planner, 2027 planner, planner 2027, digital planner 2027, 2027 daily planner, digital vision board, goal planner, life planner, digital planner app, new year planner, 2027 goal planner, planner web app
