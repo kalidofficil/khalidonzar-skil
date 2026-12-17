@@ -35,8 +35,8 @@ Every page shown is a real Plum Night page, made from the same file the buyer do
 - QuietWins-Planner-How-To-Start.pdf
 
 ## Settings
-- Type: Digital, Instant download. Who made it: I did. What is it: A finished product. When: 2020–2026 (made to order is not right for downloads).
-- Category: Paper & Party Supplies › Paper › Calendars & Planners (same as the main planner).
+- Type: Digital, Instant download. Who made it: I did. What is it: A finished product. When: the most recent year range Etsy offers.
+- Category: the same one as the main ADHD planner listing.
 - Colour attributes: Purple, Black.
 - Section: Digital Planners.
 - AI disclosure: keep it on (same as the other listings).
