@@ -367,8 +367,9 @@ function go(next, opts = {}) {
     : `<div class="leaf bwd">${pageHtml('l', old[0])}${pageHtml('r back', neu[1])}</div>${pageHtml('r', old[1])}`;
   book.appendChild(fl);
   const leaf = fl.querySelector('.leaf');
-  requestAnimationFrame(() => requestAnimationFrame(() => { leaf.style.transform = `rotateY(${fwd ? -180 : 180}deg)`; }));
   const end = () => { fl.remove(); flipping = false; };
+  if (window.__qwManual) { leaf.style.transition = 'none'; window.__qwFlip = { set: (k) => { leaf.style.transform = `rotateY(${(fwd ? -180 : 180) * k}deg)`; }, end }; return; }
+  requestAnimationFrame(() => requestAnimationFrame(() => { leaf.style.transform = `rotateY(${fwd ? -180 : 180}deg)`; }));
   leaf.addEventListener('transitionend', end, { once: true });
   setTimeout(() => flipping && end(), 1100);
 }
