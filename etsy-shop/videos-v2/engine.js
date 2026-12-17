@@ -42,6 +42,8 @@ body{width:${VW}px;height:${VH}px;overflow:hidden;background:${th.wall || 'linea
 ${cfg.device === 'laptop' ? `#dev{border-radius:22px 22px 6px 6px;background:linear-gradient(160deg,#3A353C,#141216)!important;box-shadow:0 0 0 2px rgba(255,255,255,.25) inset,0 60px 80px -40px rgba(0,0,0,.5)!important}
 #base{position:absolute;left:${(VW - cfg.devW * 1.14) / 2}px;width:${cfg.devW * 1.14}px;height:${cfg.devW * .034}px;border-radius:0 0 ${cfg.devW * .04}px ${cfg.devW * .04}px;background:linear-gradient(180deg,#F2EFF1,#D0CACE 55%,#9D969B);box-shadow:0 30px 40px -20px rgba(0,0,0,.45)}
 #pen .b,#pen .t,#pen .n,#pensh{display:none}#pen svg{display:block}` : '#pen svg{display:none}'}
+${cfg.device === 'paper' ? `#dev{border-radius:6px!important;padding:0!important;background:#fff!important;transform:rotate(${cfg.tilt ?? -1}deg);box-shadow:0 1px 0 #fff inset,0 40px 60px -30px rgba(70,40,20,.45),0 12px 20px -8px rgba(70,40,20,.25)!important}#scr{border-radius:4px!important;background:#fff!important}#shine{display:none}
+#pen .b{background:${cfg.penBody || 'linear-gradient(90deg,#E86E98,#F7A3C0 40%,#EE85AA 70%,#C9547E)'}!important}#pen .t{border-bottom-color:${cfg.penTip || '#3B2A33'}!important}` : ''}
 #scr{position:relative;width:${cfg.devW - cfg.bez * 2}px;height:${(cfg.devW - cfg.bez * 2) * SH / SW}px;border-radius:${cfg.devW * .018}px;overflow:hidden;background:#111}
 #plane{position:absolute;left:0;top:0;width:${SW}px;height:${SH}px;transform-origin:0 0;transform:scale(${(cfg.devW - cfg.bez * 2) / SW})}
 .pg{position:absolute;inset:0;width:${SW}px;height:${SH}px;opacity:0;object-fit:cover;object-position:${cfg.posX || '50%'} 0%}
@@ -131,8 +133,8 @@ window.render=function(t){
   });
   // pen
   const [px,py,down]=penAt(t),lift=(1-down)*26,pen=document.getElementById('pen'),sh=document.getElementById('pensh');
-  pen.style.transform=${cfg.device === 'laptop' ? `'translate('+(px-12)+'px,'+py+'px)'` : `'translate('+(px-12)+'px,'+(py-lift)+'px) rotate(-38deg)'`};
-  sh.style.transform='translate('+(px-12+18+lift*.9)+'px,'+(py+16+lift*.4)+'px) rotate(-38deg)';sh.style.opacity=.55-lift/90;
+  pen.style.transform=${cfg.device === 'laptop' ? `'translate('+(px-12)+'px,'+py+'px)'` : `'translate('+(px-12)+'px,'+(py-lift)+'px) rotate(-38deg) scale(${cfg.penScale || 1})'`};
+  sh.style.transform='translate('+(px-12+18+lift*.9)+'px,'+(py+16+lift*.4)+'px) rotate(-38deg) scale(${cfg.penScale || 1})';sh.style.opacity=.55-lift/90;
   // camera: zoom around a screen point
   const [z,cx,cy]=camAt(t);const sx=DX+cx*K,sy=DY+cy*K;
   camEl.style.transform='translate('+(${VW / 2}-sx*z)+'px,'+(${VH / 2 + (cfg.camY || 40)}-sy*z)+'px) scale('+z+')';
