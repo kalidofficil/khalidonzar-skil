@@ -52,3 +52,10 @@ You decide. The planner PDF is $6.99 and the money web apps are $10.99–$17.99.
 
 ## Description
 Paste everything in `description.txt`.
+
+## Category (eRank check, 2026-12-18, keyword "2027 digital planner", USA)
+- Use: **Paper & Party Supplies > Paper > Calendars & Planners** (taxonomy 354).
+  - Rank #1 (DigitalTayaShop) and rank #3 (Manifestable, ~20.4k views, 673 favourites, eRank estimate ~99 sales) are in this category.
+- Alternative: Paper & Party Supplies > Paper > Stationery > Design & Templates > Templates > Planner Templates.
+  - Rank #12 (an HTML planner web app, like ours) is in this one.
+- Only 3 listings were checked, so this is a small sample.
