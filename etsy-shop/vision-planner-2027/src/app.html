@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F6E1E9">
+<title>My 2027 Vision Planner · QuietWins</title>
+<style>
+/*FONTS*/
+:root{--bg1:#F7D9E5;--bg2:#FCEFF4;--paper:#FFFBF8;--paper2:#FBF3F0;--ink:#3E1F2F;--soft:#8C6A7C;--line:#EAD9DF;--accent:#B24B79;--accent2:#F3D3E0;--deep:#4E1A3B;--chip:#F6E8EE;--shadow:rgba(78,26,59,.22)}
+[data-theme=rose]{--bg1:#EFC0D1;--bg2:#F9E6EE;--accent:#A33A66;--accent2:#F0CADA;--deep:#5A1838}
+[data-theme=sage]{--bg1:#CFE0CC;--bg2:#EEF5EB;--paper:#FCFBF6;--paper2:#F4F3EA;--ink:#25332A;--soft:#6D7C70;--line:#DDE3D6;--accent:#4F7A5A;--accent2:#D7E6D6;--deep:#2F4A37;--chip:#EAF1E8;--shadow:rgba(37,51,42,.22)}
+[data-theme=berry]{--bg1:#E3B3C8;--bg2:#F5E3EB;--accent:#8E2A5B;--accent2:#EBC6D6;--deep:#4A1230}
+[data-theme=night]{--bg1:#3A1530;--bg2:#2A0E22;--paper:#3A1B33;--paper2:#33172D;--ink:#FFE9F1;--soft:#D9AFC2;--line:#57304D;--accent:#F0A9C6;--accent2:#5B2A4D;--deep:#FFE3EE;--chip:#4A2240;--shadow:rgba(0,0,0,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{background:var(--bg2)}
+body{font:600 15px/1.45 Nunito,system-ui,sans-serif;color:var(--ink);background:repeating-linear-gradient(-58deg,var(--bg1) 0 38px,var(--bg2) 38px 76px);background-attachment:fixed;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(1200px 700px at 30% 20%,rgba(255,255,255,.35),transparent 60%),radial-gradient(900px 700px at 90% 100%,rgba(0,0,0,.08),transparent 60%)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.script{font-family:Caveat,cursive;font-weight:600}
+.stage{min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px 24px 96px}
+.book{position:relative;width:min(1180px,100%);aspect-ratio:1.58;display:grid;grid-template-columns:1fr 1fr;perspective:2600px;filter:drop-shadow(0 30px 40px var(--shadow))}
+.page{position:relative;background:linear-gradient(90deg,var(--paper2),var(--paper) 7%);padding:34px 38px 30px;overflow:hidden;display:flex;flex-direction:column}
+.page.l{border-radius:10px 2px 2px 10px;background:linear-gradient(270deg,var(--paper2),var(--paper) 7%)}
+.page.r{border-radius:2px 10px 10px 2px}
+.page.l::after,.page.r::after{content:"";position:absolute;top:0;bottom:0;width:26px;pointer-events:none}
+.page.l::after{right:0;background:linear-gradient(90deg,transparent,rgba(0,0,0,.07))}
+.page.r::after{left:0;background:linear-gradient(270deg,transparent,rgba(0,0,0,.07))}
+.flip{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;pointer-events:none;z-index:20}
+.leaf{position:relative;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.45,.05,.3,1)}
+.leaf>.page{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.leaf>.back{transform:rotateY(180deg)}
+.leaf.fwd{grid-column:2;transform-origin:0 50%}
+.leaf.bwd{grid-column:1;transform-origin:100% 50%}
+.kicker{font:800 11px Nunito;letter-spacing:.2em;text-transform:uppercase;color:var(--soft)}
+h1.big{font-size:44px;line-height:1;color:var(--deep)}
+h2{font:600 26px/1.05 Fraunces,serif;color:var(--deep)}
+h3{font:800 12px Nunito;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin:16px 0 8px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.muted{color:var(--soft)}
+.small{font-size:12.5px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:var(--chip);font:800 12px Nunito;letter-spacing:.04em;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;background:var(--deep);color:var(--paper);font:800 12.5px Nunito;letter-spacing:.06em;text-transform:uppercase}
+[data-theme=night] .btn{color:#2E0F24}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.lnk{font:800 11.5px Nunito;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.in{width:100%;border:0;background:transparent;border-bottom:1.5px dashed var(--line);padding:4px 2px;outline:none}
+.in:focus{border-bottom-color:var(--accent)}
+textarea.in{resize:none;border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;line-height:1.5;background:repeating-linear-gradient(transparent 0 25px,var(--line) 25px 26px);background-position:0 9px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:8px;flex:1;min-height:0;margin-top:12px}
+.tile{position:relative;border-radius:10px;overflow:hidden;background:var(--chip);cursor:pointer}
+.tile img,.tile svg{width:100%;height:100%;object-fit:cover;display:block}
+.tile .cap::placeholder{color:rgba(255,255,255,.75)}
+.tile .cap{position:absolute;left:6px;bottom:6px;width:calc(100% - 12px);border:0;background:transparent;outline:none;padding:2px;font:800 10px Nunito;letter-spacing:.12em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.tile .chg,.photo .chg{position:absolute;right:8px;top:8px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.88);color:#3E1F2F;font:800 9.5px Nunito;letter-spacing:.1em;text-transform:uppercase;opacity:0;transition:.2s}
+.tile:hover .chg,.photo:hover .chg{opacity:1}
+.glist{display:flex;flex-direction:column;gap:2px}
+.gl{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.gl:hover{background:var(--chip)}
+.gl .n{font:600 13px Fraunces;color:var(--accent)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:9px}
+.date{font:600 64px/0.9 Fraunces,serif;color:var(--deep)}
+.step{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--chip);margin-bottom:9px}
+.step .thumb{width:46px;height:46px;border-radius:10px;overflow:hidden}
+.step .thumb svg,.step .thumb img{width:100%;height:100%;object-fit:cover}
+.ck{width:22px;height:22px;border-radius:7px;box-shadow:inset 0 0 0 2px var(--accent);display:grid;place-items:center;cursor:pointer;flex:none}
+.ck.on{background:var(--accent)}
+.ck.on::after{content:"";width:10px;height:6px;border:solid var(--paper);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.done .tt{text-decoration:line-through;color:var(--soft)}
+.photo{position:relative;border-radius:12px;overflow:hidden;height:38%;min-height:120px;background:var(--chip);cursor:pointer;flex:none}
+.photo img,.photo svg{width:100%;height:100%;object-fit:cover;display:block}
+.counter{display:flex;align-items:center;gap:8px;margin-top:6px}
+.counter button{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);font:800 16px Nunito}
+.counter .v{font:600 30px Fraunces;color:var(--deep);min-width:44px;text-align:center}
+.days{display:flex;gap:6px}
+.days button{width:28px;height:28px;border-radius:50%;font:800 11px Nunito;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--soft)}
+.days button.on{background:var(--deep);color:var(--paper);box-shadow:none}
+[data-theme=night] .days button.on{color:#2E0F24}
+.ms{padding:10px 0 4px;border-bottom:1px solid var(--line)}
+.ms-h{display:flex;align-items:center;gap:8px}
+.ms-h .in{font:800 14px Nunito}
+.ms-h select{border:0;background:var(--chip);border-radius:999px;padding:4px 8px;font:800 11px Nunito;color:var(--soft)}
+.st{display:grid;grid-template-columns:20px 1fr 58px 18px;gap:8px;align-items:center;padding:3px 0 3px 8px;font-size:13.5px}
+.st .ck{width:18px;height:18px;border-radius:6px}
+.st .min{font:800 11px Nunito;color:var(--soft);text-align:right;border:0;background:transparent;width:100%;outline:none}
+.x{color:var(--soft);font:800 14px Nunito;opacity:.5}
+.x:hover{opacity:1;color:var(--accent)}
+.scroll{overflow:auto;flex:1;min-height:0;margin-right:-10px;padding-right:10px;scrollbar-width:thin}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px;flex:1;min-height:0;margin-top:10px}
+.mo{border-top:1.5px solid var(--line);padding-top:6px;font-size:11.5px;line-height:1.35;overflow:hidden}
+.mo b{display:block;font:600 14px Fraunces;color:var(--deep);margin-bottom:3px}
+.mo .it{display:flex;gap:6px;margin:3px 0}
+.mo .it i{flex:none;width:7px;height:7px;border-radius:50%;margin-top:4px;background:var(--accent)}
+.dots{display:grid;grid-template-columns:28px repeat(31,1fr);gap:3px 3px;align-items:center;margin-top:8px}
+.dots span{font:800 9px Nunito;letter-spacing:.08em;color:var(--soft);text-transform:uppercase}
+.dots i{aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1.2px var(--line)}
+.dots i.on{background:var(--accent);box-shadow:none}
+.dots i.x0{visibility:hidden}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 6px}
+.stat{border-radius:14px;background:var(--chip);padding:12px 14px}
+.stat b{display:block;font:600 30px/1 Fraunces;color:var(--deep)}
+.stat span{font:800 10px Nunito;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.foot{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:12px;font:800 10.5px Nunito;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.foot button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--accent)}
+.nav{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:color-mix(in srgb,var(--paper) 92%,transparent);box-shadow:0 12px 30px -12px var(--shadow),0 0 0 1px var(--line);z-index:50;backdrop-filter:blur(8px)}
+.nav button{padding:9px 16px;border-radius:999px;font:800 11.5px Nunito;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.nav button.on{background:var(--deep);color:var(--paper)}
+[data-theme=night] .nav button.on{color:#2E0F24}
+.nav .sw{width:30px;height:30px;padding:0;margin-left:4px;border-radius:50%;background:conic-gradient(#E9A5C0 0 25%,#B24B79 0 50%,#8FB596 0 75%,#3A1B33 0)}
+.themes{display:flex;gap:10px;flex-wrap:wrap}
+.themes button{display:flex;flex-direction:column;align-items:center;gap:5px;font:800 10.5px Nunito;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.themes i{width:38px;height:38px;border-radius:50%;box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--line)}
+.themes .on i{box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--accent)}
+.goalcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;align-content:start}
+.gc{border-radius:14px;overflow:hidden;background:var(--chip);cursor:pointer;display:flex;flex-direction:column}
+.gc .im{height:128px}
+.gc .im svg,.gc .im img{width:100%;height:100%;object-fit:cover}
+.gc .b{padding:9px 11px 11px}
+.gc .t{font:600 15px/1.15 Fraunces;color:var(--deep)}
+.gc.add{align-items:center;justify-content:center;min-height:120px;box-shadow:inset 0 0 0 2px var(--line);background:transparent;color:var(--soft);font:800 12px Nunito;letter-spacing:.1em;text-transform:uppercase}
+.toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-80px);padding:10px 18px;border-radius:999px;background:var(--deep);color:var(--paper);font:800 13px Nunito;transition:.35s;z-index:99}
+.toast.show{transform:translate(-50%,0)}
+.banner{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:var(--accent2);font-size:12.5px;margin-bottom:10px}
+.word{font:600 34px/1 Caveat,cursive;color:var(--accent);border:0;background:transparent;outline:none;width:100%}
+@media (max-width:860px){
+  .stage{padding:12px 10px 90px;align-items:flex-start}
+  .book{aspect-ratio:auto;grid-template-columns:1fr;gap:10px;filter:none}
+  .page,.page.l,.page.r{border-radius:16px;min-height:auto;box-shadow:0 14px 30px -18px var(--shadow);padding:24px 20px}
+  .page::after{display:none}
+  .board{min-height:300px}
+  .scroll{overflow:visible}
+  .months{grid-template-columns:1fr 1fr}
+  .nav button{padding:9px 10px;letter-spacing:.06em;font-size:10.5px}
+  h1.big{font-size:36px}
+}
+@media print{.nav{display:none}}
+</style>
+</head>
+<body>
+<div class="stage"><div class="book" id="book"></div></div>
+<nav class="nav" id="nav"></nav>
+<div class="toast" id="toast"></div>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="restore" accept="application/json,.json" hidden>
+<script>
+(() => {
+'use strict';
+const KEY = 'qw-vision-2027';
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS = MONTHS.map((m) => m.slice(0, 3));
+const DAYN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const THEMES = [['blush','Blush','#F2BDD0'],['rose','Rose','#C9577F'],['sage','Sage','#9DBF9F'],['berry','Berry','#8E2A5B'],['night','Plum Night','linear-gradient(135deg,#5B2A4D 50%,#2A0E22 50%)']];
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const uid = () => Math.random().toString(36).slice(2, 9);
+const pad = (n) => String(n).padStart(2, '0');
+const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = () => { const q = new URLSearchParams(location.search).get('date'); return q ? new Date(q + 'T12:00') : new Date(); };
+
+// ---------- picture library (drawn in code, replaceable with your own photos) ----------
+const ART = {
+  travel: '<rect width="300" height="200" fill="#F6D7C9"/><circle cx="225" cy="58" r="26" fill="#FBE7B5"/><path d="M0 150q75-30 150 0t150 0v50H0z" fill="#E9B3A0"/><path d="M0 170q75-22 150 0t150 0v30H0z" fill="#D88E7D"/><path d="M58 78l70 14 30-22c6-4 13-2 9 4l-22 26 30 26-8 4-38-18-24 14-4-4 14-20-60-18z" fill="#fff"/><g fill="#fff" opacity=".9"><ellipse cx="70" cy="40" rx="26" ry="9"/><ellipse cx="180" cy="110" rx="22" ry="7"/></g>',
+  books: '<rect width="300" height="200" fill="#EFE3DA"/><rect x="0" y="150" width="300" height="50" fill="#D9C2B4"/><rect x="60" y="128" width="120" height="22" rx="3" fill="#B24B79"/><rect x="70" y="106" width="104" height="22" rx="3" fill="#E7A6C1"/><rect x="56" y="84" width="112" height="22" rx="3" fill="#4E1A3B"/><rect x="74" y="64" width="96" height="20" rx="3" fill="#F4D7B5"/><path d="M200 112h42v30a14 14 0 0 1-14 14h-14a14 14 0 0 1-14-14z" fill="#fff"/><path d="M242 120h6a8 8 0 0 1 0 16h-6" fill="none" stroke="#fff" stroke-width="5"/><path d="M212 100c-4-8 6-10 2-18M226 100c-4-8 6-10 2-18" stroke="#B9A196" stroke-width="3" fill="none" stroke-linecap="round"/>',
+  run: '<rect width="300" height="200" fill="#DCE8E0"/><path d="M0 200 120 90h60l120 110z" fill="#C3D6C8"/><path d="M130 200 145 90h10l15 110z" fill="#fff" opacity=".7"/><circle cx="62" cy="46" r="20" fill="#FBE7B5"/><path d="M168 132c10 0 22-4 30-12l8 6c10 8 26 10 40 12 8 1 10 12 2 14l-78 6c-8 0-12-6-10-12z" fill="#B24B79"/><path d="M168 152h88v6h-88z" fill="#fff"/><path d="M190 128l6 10M200 124l6 10M210 122l5 10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+  bake: '<rect width="300" height="200" fill="#F4E6D8"/><rect y="150" width="300" height="50" fill="#E2CBB6"/><ellipse cx="150" cy="140" rx="90" ry="14" fill="#fff"/><path d="M80 136c0-40 30-62 70-62s70 22 70 62z" fill="#D39B62"/><path d="M110 96l14 22M140 86l14 26M172 90l12 22" stroke="#F4D9B4" stroke-width="6" stroke-linecap="round"/><circle cx="240" cy="56" r="12" fill="#E7A6C1"/><circle cx="262" cy="70" r="8" fill="#B24B79"/>',
+  save: '<rect width="300" height="200" fill="#F3E0E8"/><rect y="160" width="300" height="40" fill="#E6C6D3"/><path d="M110 70h80v10c12 8 18 22 18 40v24a18 18 0 0 1-18 18h-80a18 18 0 0 1-18-18v-24c0-18 6-32 18-40z" fill="#fff" opacity=".85"/><rect x="104" y="58" width="92" height="16" rx="6" fill="#4E1A3B"/><g fill="#E8B54D"><ellipse cx="130" cy="150" rx="18" ry="6"/><ellipse cx="166" cy="150" rx="18" ry="6"/><ellipse cx="148" cy="140" rx="18" ry="6"/><ellipse cx="136" cy="130" rx="18" ry="6"/><ellipse cx="164" cy="122" rx="18" ry="6"/></g><path d="M222 50l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#B24B79"/>',
+  desk: '<rect width="300" height="200" fill="#EEE6E2"/><rect y="150" width="300" height="50" fill="#D8CBC4"/><rect x="88" y="70" width="124" height="78" rx="6" fill="#3E2A35"/><rect x="95" y="77" width="110" height="64" rx="3" fill="#F6D7E3"/><rect x="104" y="86" width="50" height="8" rx="4" fill="#B24B79"/><rect x="104" y="100" width="84" height="5" rx="2.5" fill="#fff"/><rect x="104" y="110" width="70" height="5" rx="2.5" fill="#fff"/><path d="M70 150h160l-10 8H80z" fill="#BFAEB6"/><path d="M246 150v-34" stroke="#6B8F72" stroke-width="3"/><ellipse cx="236" cy="116" rx="12" ry="6" fill="#8FB596" transform="rotate(-30 236 116)"/><ellipse cx="256" cy="108" rx="12" ry="6" fill="#8FB596" transform="rotate(30 256 108)"/><rect x="236" y="138" width="20" height="14" rx="3" fill="#E7A6C1"/>',
+  home: '<rect width="300" height="200" fill="#E7EEE6"/><rect y="162" width="300" height="38" fill="#CFDCCF"/><path d="M90 162V96l60-44 60 44v66z" fill="#fff"/><path d="M80 100l70-52 70 52" fill="none" stroke="#4E1A3B" stroke-width="8" stroke-linejoin="round"/><rect x="136" y="118" width="28" height="44" rx="3" fill="#B24B79"/><rect x="104" y="108" width="22" height="20" rx="2" fill="#F6D7E3"/><rect x="174" y="108" width="22" height="20" rx="2" fill="#F6D7E3"/><circle cx="56" cy="140" r="22" fill="#8FB596"/><rect x="54" y="150" width="4" height="14" fill="#6B8F72"/>',
+  calm: '<rect width="300" height="200" fill="#EADFEF"/><circle cx="150" cy="86" r="40" fill="#F6D7E3"/><path d="M0 150q50-26 100-8t100 0 100-6v64H0z" fill="#D7C4DE"/><path d="M0 172q60-18 120-4t120 0 60-6v38H0z" fill="#C2A9CB"/><path d="M118 132c10-14 22-20 32-20s22 6 32 20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'
+};
+const art = (k) => `<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${ART[k] || ART.calm}</svg>`;
+const pic = (v) => (v && v.startsWith('data:') ? `<img src="${v}" alt="">` : art(v));
+
+// ---------- data ----------
+const blank = () => ({ v: 1, theme: 'blush', weekStart: 1, sample: false, word: '', board: ['calm', 'desk', 'travel', 'books', 'run', 'home'], boardCap: ['', '', '', '', '', ''], goals: [], log: {}, reviews: {} });
+const g = (title, by, img, unit, target, value, days, why, ms) => ({ id: uid(), title, by, img, unit, target, value, days, why, ms: ms.map(([t, m, steps]) => ({ id: uid(), t, m, steps: steps.map(([s, min, done]) => ({ id: uid(), t: s, min, done: !!done, at: done ? done : null })) })) });
+function sample() {
+  const s = blank();
+  s.sample = true; s.word = 'gently, then boldly';
+  s.boardCap = ['slow mornings', 'my side project', 'Lisbon trip', '24 books', 'first 10K', 'a cosy home'];
+  s.goals = [
+    g('Launch my side project', 9, 'desk', 'steps', 12, 4, [0, 1, 0, 1, 0, 1, 0], 'So I can build something that is mine.', [
+      ['Pick one idea and write it down', 2, [['List 5 ideas I keep coming back to', 20, '2027-01-12'], ['Choose one and write one sentence about it', 15, '2027-01-14'], ['Tell one friend about it', 10, '2027-01-19']]],
+      ['A simple first version', 5, [['Sketch the first page on paper', 30, '2027-01-18'], ['Make a list of 3 things it must do', 15], ['Build version 1, ugly is fine', 60]]],
+      ['First 10 people try it', 7, [['Write a short message to share it', 20], ['Ask 10 people to try it', 30], ['Write down what they said', 20]]],
+      ['Make it official', 9, [['Pick a name and a colour', 30], ['Set a launch date', 10]]]]),
+    g('Read 24 books', 12, 'books', 'books', 24, 3, [1, 1, 1, 1, 1, 1, 1], 'Less scrolling, more stories.', [
+      ['6 books finished', 3, [['Read 10 pages after dinner', 20, '2027-01-11'], ['Pick the next book before this one ends', 10, '2027-01-20']]],
+      ['12 books finished', 6, [['Join the library app', 15], ['Try one audiobook on a walk', 30]]],
+      ['18 books finished', 9, [['Read one classic I always skipped', 30]]],
+      ['24 books finished', 12, [['Write my top 3 of the year', 20]]]]),
+    g('Run my first 10K', 10, 'run', 'km a week', 15, 6, [1, 0, 1, 0, 0, 1, 0], 'To feel strong in my own body.', [
+      ['Run 3 km without stopping', 3, [['Walk-run for 20 minutes', 20, '2027-01-13'], ['Buy comfy running shoes', 30, '2027-01-16'], ['Run 1 km, walk 1 km, twice', 25]]],
+      ['5 km and a race booked', 6, [['Find a 10K in October', 15], ['Run 5 km on a Saturday', 40]]],
+      ['10 km on the day', 10, [['Plan the route to the start', 10]]]]),
+    g('Save for the Lisbon trip', 8, 'travel', '$ saved', 1800, 450, [0, 0, 0, 0, 0, 1, 0], 'A week of sun, tiles and pastel de nata.', [
+      ['Trip fund opened', 1, [['Open a separate savings pot', 15, '2027-01-09'], ['Set an automatic $150 each month', 10, '2027-01-09']]],
+      ['Half way there', 4, [['Sell 3 things I no longer use', 40]]],
+      ['Flights and stay booked', 6, [['Compare 3 flight dates', 30], ['Book the stay', 20]]]]),
+    g('Bake my own bread', 5, 'bake', 'loaves', 10, 1, [1, 0, 0, 0, 0, 0, 0], 'Slow Sundays that smell good.', [
+      ['First loaf, any shape', 2, [['Buy flour, yeast and a tin', 20, '2027-01-17'], ['Bake one simple loaf', 90]]],
+      ['A loaf I am proud of', 5, [['Try one sourdough class', 60]]]])
+  ];
+  const t = today(); const days = ['2027-01-04', '2027-01-05', '2027-01-06', '2027-01-08', '2027-01-09', '2027-01-11', '2027-01-12', '2027-01-13', '2027-01-14', '2027-01-16', '2027-01-17', '2027-01-19', '2027-01-20'];
+  days.forEach((d) => { if (d <= iso(t)) s.log[d] = { show: true, note: '' }; });
+  s.reviews = { 0: { win: 'Started the trip fund and read 3 books.', worked: 'Small steps in the evening.', drop: 'Planning too much on Mondays.', next: 'Build version 1 of my project.' } };
+  return s;
+}
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+if (!S || S.v !== 1) S = sample();
+let saveT;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Storage is full. Try smaller photos.'); } }, 150); };
+
+// ---------- helpers on data ----------
+const allSteps = (gl) => gl.ms.flatMap((m) => m.steps);
+const pct = (gl) => Math.max(0, Math.min(100, Math.round((gl.value / (gl.target || 1)) * 100)));
+const stepPct = (gl) => { const a = allSteps(gl); return a.length ? Math.round((a.filter((x) => x.done).length / a.length) * 100) : 0; };
+function dayDone(d) { return !!(S.log[d]?.show) || S.goals.some((gl) => allSteps(gl).some((x) => x.at === d)); }
+function stats() {
+  const set = new Set(Object.keys(S.log).filter((d) => S.log[d].show));
+  S.goals.forEach((gl) => allSteps(gl).forEach((x) => x.at && set.add(x.at)));
+  const list = [...set].sort();
+  let best = 0, run = 0, prev = null;
+  list.forEach((d) => { const t = new Date(d + 'T12:00'); run = prev && (t - prev) / 864e5 === 1 ? run + 1 : 1; best = Math.max(best, run); prev = t; });
+  const min = S.goals.reduce((a, gl) => a + allSteps(gl).filter((x) => x.done).reduce((b, x) => b + (+x.min || 0), 0), 0);
+  return { days: list.length, best, hours: Math.round(min / 6) / 10 };
+}
+function todays3() {
+  const d = today(), wd = d.getDay(), key = iso(d);
+  const picked = [];
+  const pools = S.goals.map((gl) => ({ gl, steps: gl.ms.flatMap((m) => m.steps.map((x) => ({ x, m }))).filter(({ x }) => !x.done || x.at === key) }))
+    .sort((a, b) => (b.gl.days[wd] ? 1 : 0) - (a.gl.days[wd] ? 1 : 0));
+  for (let round = 0; picked.length < 3 && round < 3; round++) pools.forEach((p) => { if (picked.length < 3 && p.steps[round]) picked.push({ gl: p.gl, ...p.steps[round] }); });
+  return picked;
+}
+
+// ---------- views ----------
+let view = 'vision', goalIx = 0, reviewM = today().getMonth();
+const ORDER = ['vision', 'today', 'goals', 'goal', 'year', 'review'];
+const foot = (l, r = '') => `<div class="foot"><span>${l}</span><span class="sp"></span>${r}</div>`;
+const V = {
+  vision() {
+    const L = `<div class="script" style="font-size:30px;line-height:.8;color:var(--accent)">your</div>
+      <div class="row" style="align-items:flex-end"><h1 class="big serif">2027 vision</h1><span class="sp"></span><span class="kicker">QuietWins</span></div>
+      <input class="word" data-k="word" placeholder="my word for the year…" value="${esc(S.word)}" aria-label="Word of the year">
+      <div class="board">${S.board.map((b, i) => `<div class="tile" data-pic="board:${i}">${pic(b)}<span class="chg">Change picture</span><input class="cap" data-cap="${i}" value="${esc(S.boardCap[i])}" placeholder="add words" aria-label="Picture words"></div>`).join('')}</div>
+      ${foot('Tap a picture to use your own photo', `<button data-go="today">Today →</button>`)}`;
+    const R = `<div class="kicker">The dreams</div><h2 style="margin:6px 0 4px">This year I will…</h2>
+      ${S.sample ? `<div class="banner"><span>This is a sample plan so you can see how it works.</span><span class="sp"></span><button class="lnk" data-act="clear">Start fresh</button></div>` : ''}
+      <div class="glist scroll" style="flex:0 1 auto">${S.goals.map((gl, i) => `<div class="gl" data-goal="${i}"><span class="n">${pad(i + 1)}</span><div><div>${esc(gl.title) || '<span class=muted>Untitled dream</span>'}</div><div class="bar"><i style="width:${pct(gl)}%"></i></div></div><span class="small muted">by ${MS[(gl.by || 12) - 1]}</span></div>`).join('')}
+      ${S.goals.length < 8 ? `<div class="gl" data-act="addgoal"><span class="n">+</span><div class="muted">Add a dream</div><span></span></div>` : ''}</div>
+      ${(() => { const m0 = today().getMonth() + 1; const up = S.goals.flatMap((gl) => gl.ms.filter((m) => m.m >= m0 && !(m.steps.length && m.steps.every((x) => x.done))).map((m) => ({ gl, m }))).sort((a, b) => a.m.m - b.m.m).slice(0, 3); return up.length ? `<h3>Coming up</h3>${up.map(({ gl, m }) => `<div class="row small" style="padding:5px 0"><span class="pill" style="padding:4px 10px">${MS[m.m - 1]}</span><span>${esc(m.t)}</span><span class="sp"></span><span class="muted">${esc(gl.title)}</span></div>`).join('')}` : ''; })()}
+      <div class="row" style="margin-top:14px"><button class="btn" data-go="today">Plan today</button><button class="btn ghost" data-go="goals">See the steps</button></div>
+      ${foot('5 dreams is plenty · up to 8', `<button data-go="year">The year →</button>`)}`;
+    return [L, R];
+  },
+  today() {
+    const d = today(), key = iso(d), lg = S.log[key] || {};
+    const t3 = todays3();
+    const wk = [...Array(7)].map((_, k) => { const x = new Date(d); x.setDate(d.getDate() - ((d.getDay() - S.weekStart + 7) % 7) + k); return x; });
+    const L = `<div class="row"><div class="date">${pad(d.getDate())}</div><div><div class="serif" style="font-size:20px;color:var(--deep)">${MONTHS[d.getMonth()]}</div><div class="kicker">${DAYN[d.getDay()]} · ${d.getFullYear()}</div></div></div>
+      <h2 class="script" style="font-size:34px;color:var(--accent);margin:14px 0 2px">today's 3 small steps</h2>
+      <div class="small muted" style="margin-bottom:10px">Picked from your dreams. Just these three.</div>
+      <div class="scroll">${t3.length ? t3.map(({ gl, x }) => `<div class="step ${x.done ? 'done' : ''}"><span class="ck ${x.done ? 'on' : ''}" data-step="${x.id}" role="checkbox" aria-checked="${x.done}"></span><div><div class="kicker" style="font-size:9.5px">${esc(gl.title)} · ${+x.min || 0} min</div><div class="tt">${esc(x.t)}</div></div><div class="thumb">${pic(gl.img)}</div></div>`).join('')
+        : `<div class="muted">Add a step to a dream and it shows up here.</div>`}
+        ${(() => { const ids = new Set(t3.map((p) => p.x.id)); const nx = S.goals.flatMap((gl) => allSteps(gl).filter((x) => !x.done && !ids.has(x.id)).slice(0, 1).map((x) => ({ gl, x }))).slice(0, 3); return nx.length ? `<h3>Feeling good? Up next</h3>${nx.map(({ gl, x }) => `<div class="st" style="padding-left:0"><span class="ck" data-step="${x.id}"></span><span class="tt">${esc(x.t)}</span><span class="small muted" style="text-align:right">${+x.min || 0} min</span><span></span></div>`).join('')}` : ''; })()}</div>
+      ${foot(`${t3.filter((p) => p.x.done).length} of ${t3.length} done`, `<button data-act="show">${lg.show ? 'I showed up today ✓' : 'I showed up today'}</button>`)}`;
+    const R = `<div class="kicker">This week</div>
+      <div class="row" style="gap:6px;margin:10px 0 4px">${wk.map((x) => { const k = iso(x), on = dayDone(k); return `<div style="flex:1;text-align:center"><div class="kicker" style="font-size:9.5px">${DAYN[x.getDay()].slice(0, 2)}</div><div style="margin:6px auto 0;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 12px Nunito;${on ? 'background:var(--accent);color:var(--paper)' : 'box-shadow:inset 0 0 0 1.5px var(--line)'};${k === key ? 'outline:2px solid var(--deep);outline-offset:2px' : ''}">${x.getDate()}</div></div>`; }).join('')}</div>
+      <h3>Brain dump</h3><textarea class="in" rows="5" data-log="dump" placeholder="Everything that pops up. Sort it later.">${esc(lg.dump)}</textarea>
+      <h3>One line about today</h3><input class="in" data-log="note" placeholder="What went well?" value="${esc(lg.note)}">
+      <h3>Feeling</h3><div class="row">${['low', 'meh', 'okay', 'good', 'great'].map((e, i) => `<button class="pill" data-mood="${i}" style="${lg.mood === i ? 'background:var(--accent);color:var(--paper)' : ''}">${e}</button>`).join('')}</div>
+      ${foot('A small step still counts', `<button data-go="goals">All steps →</button>`)}`;
+    return [L, R];
+  },
+  goals() {
+    const L = `<div class="kicker">Dreams into steps</div><h2 style="margin:6px 0">My dreams</h2>
+      <div class="small muted">Each dream gets milestones, and each milestone gets small steps with minutes. Tap one to open it.</div>
+      <div class="goalcards scroll">${S.goals.slice(0, 4).map((gl, i) => card(gl, i)).join('')}</div>${foot('Page 1')}`;
+    const rest = S.goals.slice(4);
+    const R = `<div class="goalcards scroll" style="margin-top:0">${rest.map((gl, i) => card(gl, i + 4)).join('')}${S.goals.length < 8 ? '<button class="gc add" data-act="addgoal">+ Add a dream</button>' : ''}</div>
+      ${foot('Up to 8 dreams', `<button data-go="year">The year →</button>`)}`;
+    return [L, R];
+    function card(gl, i) { return `<div class="gc" data-goal="${i}"><div class="im">${pic(gl.img)}</div><div class="b"><div class="t">${esc(gl.title) || 'Untitled dream'}</div><div class="small muted">${gl.value} of ${gl.target} ${esc(gl.unit)} · by ${MS[(gl.by || 12) - 1]}</div><div class="bar"><i style="width:${pct(gl)}%"></i></div></div></div>`; }
+  },
+  goal() {
+    const gl = S.goals[goalIx];
+    if (!gl) { view = 'goals'; return V.goals(); }
+    const L = `<div class="row"><span class="kicker">Dream ${pad(goalIx + 1)}</span><span class="sp"></span><button class="lnk" data-act="delgoal">Remove</button></div>
+      <input class="in serif" style="font-size:24px;color:var(--deep);border:0;margin:4px 0 8px" data-g="title" value="${esc(gl.title)}" placeholder="Name your dream">
+      <div class="photo" data-pic="goal:${goalIx}">${pic(gl.img)}<span class="chg">Change picture</span></div>
+      <input class="in small" style="margin-top:10px" data-g="why" value="${esc(gl.why)}" placeholder="Why it matters to me…">
+      <div class="row" style="margin-top:12px;align-items:flex-end"><div><div class="kicker">Where I am</div><div class="counter"><button data-cnt="-1" aria-label="Minus">−</button><span class="v">${gl.value}</span><button data-cnt="1" aria-label="Plus">+</button><span class="muted small">of <input class="in" style="width:56px;display:inline;text-align:center" data-g="target" inputmode="numeric" value="${gl.target}"> <input class="in" style="width:80px;display:inline" data-g="unit" value="${esc(gl.unit)}"></span></div></div><span class="sp"></span>
+      <div style="text-align:right"><div class="kicker">By</div><select class="pill" data-g="by" style="border:0;margin-top:6px">${MS.map((m, i) => `<option value="${i + 1}" ${gl.by === i + 1 ? 'selected' : ''}>${m}</option>`).join('')}</select></div></div>
+      <div class="kicker" style="margin-top:14px">Days I work on it</div><div class="days" style="margin-top:6px">${[1, 2, 3, 4, 5, 6, 0].map((k) => `<button class="${gl.days[k] ? 'on' : ''}" data-day="${k}">${DAYN[k][0]}</button>`).join('')}</div>
+      ${foot(`<button data-act="prev">← Back</button>`, `${stepPct(gl)}% of steps done`)}`;
+    const R = `<div class="row"><span class="kicker">The steps</span><span class="sp"></span><span class="small muted">${allSteps(gl).length} steps</span></div>
+      <div class="scroll" style="margin-top:4px">${gl.ms.map((m) => `<div class="ms"><div class="ms-h"><input class="in" data-ms="${m.id}" value="${esc(m.t)}" placeholder="Milestone"><select data-msm="${m.id}" aria-label="Month">${MS.map((x, i) => `<option value="${i + 1}" ${m.m === i + 1 ? 'selected' : ''}>${x}</option>`).join('')}</select><button class="x" data-delms="${m.id}" title="Remove milestone">×</button></div>
+        ${m.steps.map((x) => `<div class="st ${x.done ? 'done' : ''}"><span class="ck ${x.done ? 'on' : ''}" data-step="${x.id}"></span><input class="in tt" style="border:0;padding:2px" data-st="${x.id}" value="${esc(x.t)}" placeholder="A small step"><span class="row" style="gap:2px"><input class="min" data-stm="${x.id}" inputmode="numeric" value="${+x.min || 0}"><span class="small muted">min</span></span><button class="x" data-delst="${x.id}" title="Remove step">×</button></div>`).join('')}
+        <button class="lnk" style="margin:4px 0 4px 36px" data-addst="${m.id}">+ add step</button></div>`).join('')}
+        <button class="lnk" style="margin-top:12px" data-act="addms">+ add milestone</button></div>
+      ${foot(`<button data-go="today">Today</button>`, `<button data-act="next">${goalIx < S.goals.length - 1 ? 'Next dream →' : 'All dreams →'}</button>`)}`;
+    return [L, R];
+  },
+  year() {
+    const st = stats(), y = 2027;
+    const L = `<div class="row"><h2 class="script" style="font-size:38px;color:var(--accent)">twelve months</h2><span class="sp"></span><span class="kicker">${y}</span></div>
+      <div class="months">${MONTHS.map((mn, i) => { const items = S.goals.flatMap((gl) => gl.ms.filter((m) => m.m === i + 1).map((m) => ({ gl, m }))); return `<div class="mo"><b>${mn}</b>${items.slice(0, 4).map(({ gl, m }) => `<div class="it" title="${esc(gl.title)}"><i style="opacity:${m.steps.every((x) => x.done) && m.steps.length ? 1 : .35}"></i><span>${esc(m.t)}</span></div>`).join('') || '<span class="muted">·</span>'}</div>`; }).join('')}</div>
+      ${foot('Milestones by month · full dot = done')}`;
+    const R = `<div class="kicker">Days I showed up</div>
+      <div class="dots">${MS.map((m, i) => { const n = new Date(y, i + 1, 0).getDate(); return `<span>${m}</span>${[...Array(31)].map((_, k) => `<i class="${k >= n ? 'x0' : ''} ${k < n && dayDone(`${y}-${pad(i + 1)}-${pad(k + 1)}`) ? 'on' : ''}"></i>`).join('')}`; }).join('')}</div>
+      <div class="stats"><div class="stat"><b>${st.days}</b><span>Days showed up</span></div><div class="stat"><b>${st.best}</b><span>Longest streak</span></div><div class="stat"><b>${st.hours}</b><span>Hours put in</span></div></div>
+      <div class="glist scroll">${S.goals.map((gl, i) => `<div class="gl" data-goal="${i}"><span class="n">${pad(i + 1)}</span><div>${esc(gl.title)}<div class="bar"><i style="width:${stepPct(gl)}%"></i></div></div><span class="small muted">${stepPct(gl)}%</span></div>`).join('')}</div>
+      ${foot('Hours come from the minutes on steps you tick', `<button data-go="review">Review →</button>`)}`;
+    return [L, R];
+  },
+  review() {
+    const r = S.reviews[reviewM] || {};
+    const q = [['win', 'My wins this month'], ['worked', 'What worked'], ['drop', 'What I will drop'], ['next', 'Next month, my one focus']];
+    const L = `<div class="kicker">Monthly review</div><div class="row" style="margin:6px 0 8px"><button class="x" style="font-size:20px" data-rm="-1" aria-label="Previous month">‹</button><h2 style="min-width:150px;text-align:center">${MONTHS[reviewM]}</h2><button class="x" style="font-size:20px" data-rm="1" aria-label="Next month">›</button></div>
+      <div class="scroll">${q.map(([k, t]) => `<h3>${t}</h3><textarea class="in" rows="2" data-rv="${k}">${esc(r[k])}</textarea>`).join('')}</div>${foot('Ten quiet minutes, once a month')}`;
+    const R = `<div class="kicker">Make it yours</div><h2 style="margin:6px 0 12px">Settings</h2>
+      <h3>Colour</h3><div class="themes">${THEMES.map(([k, n, c]) => `<button class="${S.theme === k ? 'on' : ''}" data-th="${k}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
+      <h3>Week starts on</h3><div class="row"><button class="pill" data-ws="1" style="${S.weekStart === 1 ? 'background:var(--deep);color:var(--paper)' : ''}">Monday</button><button class="pill" data-ws="0" style="${S.weekStart === 0 ? 'background:var(--deep);color:var(--paper)' : ''}">Sunday</button></div>
+      <h3>Your data</h3><div class="small muted" style="margin-bottom:8px">Everything stays in this browser on this device. Nothing is sent anywhere. Save a backup now and then.</div>
+      <div class="row" style="flex-wrap:wrap"><button class="btn" data-act="backup">Save backup</button><button class="btn ghost" data-act="restore">Restore</button><button class="btn ghost" data-act="${S.sample ? 'clear' : 'sample'}">${S.sample ? 'Clear sample' : 'Show sample'}</button><button class="btn ghost" data-act="print">Print</button></div>
+      ${foot('QuietWins 2027 Vision Planner', `<button data-go="vision">Back to vision</button>`)}`;
+    return [L, R];
+  }
+};
+
+// ---------- render + page flip ----------
+const book = $('#book'), nav = $('#nav');
+const pageHtml = (side, html) => `<section class="page ${side}">${html}</section>`;
+function paint() {
+  document.documentElement.dataset.theme = S.theme;
+  const [l, r] = V[view]();
+  book.innerHTML = pageHtml('l', l) + pageHtml('r', r);
+  const tab = view === 'goal' ? 'goals' : view;
+  nav.innerHTML = [['vision', 'Vision'], ['today', 'Today'], ['goals', 'Dreams'], ['year', 'Year'], ['review', 'Review']].map(([k, n]) => `<button class="${tab === k ? 'on' : ''}" data-go="${k}">${n}</button>`).join('') + '<button class="sw" data-act="theme" title="Change colour" aria-label="Change colour"></button>';
+}
+let flipping = false;
+function go(next, opts = {}) {
+  if (flipping) return;
+  const prev = view, prevGoal = goalIx;
+  if (next === prev && opts.goal === undefined) return;
+  const fwd = ORDER.indexOf(next) > ORDER.indexOf(prev) || (next === prev && opts.goal > prevGoal);
+  const old = V[prev]();
+  view = next; if (opts.goal !== undefined) goalIx = opts.goal;
+  const wide = matchMedia('(min-width:861px)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  paint();
+  if (!wide) { scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const neu = V[view]();
+  flipping = true;
+  const fl = document.createElement('div'); fl.className = 'flip';
+  fl.innerHTML = fwd
+    ? `${pageHtml('l', old[0])}<div class="leaf fwd">${pageHtml('r', old[1])}${pageHtml('l back', neu[0])}</div>`
+    : `<div class="leaf bwd">${pageHtml('l', old[0])}${pageHtml('r back', neu[1])}</div>${pageHtml('r', old[1])}`;
+  book.appendChild(fl);
+  const leaf = fl.querySelector('.leaf');
+  requestAnimationFrame(() => requestAnimationFrame(() => { leaf.style.transform = `rotateY(${fwd ? -180 : 180}deg)`; }));
+  const end = () => { fl.remove(); flipping = false; };
+  leaf.addEventListener('transitionend', end, { once: true });
+  setTimeout(() => flipping && end(), 1100);
+}
+window.__qw = { go, state: () => S, paint };
+
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
+const findStep = (id) => { for (const gl of S.goals) for (const m of gl.ms) { const x = m.steps.find((s) => s.id === id); if (x) return { gl, m, x }; } return {}; };
+const findMs = (id) => S.goals[goalIx].ms.find((m) => m.id === id);
+
+// ---------- pictures ----------
+let picTarget = null;
+$('#file').addEventListener('change', (e) => {
+  const f = e.target.files[0]; e.target.value = '';
+  if (!f || !picTarget) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const max = 900, k = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const data = c.toDataURL('image/jpeg', 0.8); URL.revokeObjectURL(url);
+    const [kind, i] = picTarget.split(':');
+    if (kind === 'board') S.board[+i] = data; else S.goals[+i].img = data;
+    save(); paint(); toast('Picture saved');
+  };
+  img.src = url;
+});
+function choosePic(t) {
+  picTarget = t;
+  $('#file').click();
+}
+
+// ---------- events ----------
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-go],[data-goal],[data-act],[data-step],[data-pic],[data-cnt],[data-day],[data-addst],[data-delst],[data-delms],[data-th],[data-ws],[data-rm],[data-mood]');
+  if (!t || e.target.matches('input,textarea,select')) return;
+  const d = t.dataset;
+  if (d.go) return go(d.go);
+  if (d.goal !== undefined) return go('goal', { goal: +d.goal });
+  if (d.pic) return choosePic(d.pic);
+  if (d.th) { S.theme = d.th; save(); return paint(); }
+  if (d.ws !== undefined) { S.weekStart = +d.ws; save(); return paint(); }
+  if (d.rm) { reviewM = (reviewM + +d.rm + 12) % 12; return paint(); }
+  if (d.mood !== undefined) { const k = iso(today()); S.log[k] = { ...(S.log[k] || {}), mood: +d.mood }; save(); return paint(); }
+  if (d.step) { const { x } = findStep(d.step); if (x) { x.done = !x.done; x.at = x.done ? iso(today()) : null; save(); paint(); if (x.done) toast('Nice. One small step done.'); } return; }
+  const gl = S.goals[goalIx];
+  if (d.cnt) { gl.value = Math.max(0, gl.value + +d.cnt); save(); return paint(); }
+  if (d.day) { gl.days[+d.day] = gl.days[+d.day] ? 0 : 1; save(); return paint(); }
+  if (d.addst) { findMs(d.addst).steps.push({ id: uid(), t: '', min: 15, done: false, at: null }); save(); paint(); const ins = book.querySelectorAll(`[data-st]`); ins[ins.length - 1]?.focus(); return; }
+  if (d.delst) { gl.ms.forEach((m) => { m.steps = m.steps.filter((x) => x.id !== d.delst); }); save(); return paint(); }
+  if (d.delms) { if (confirm('Remove this milestone and its steps?')) { gl.ms = gl.ms.filter((m) => m.id !== d.delms); save(); paint(); } return; }
+  switch (d.act) {
+    case 'addgoal': { if (S.goals.length >= 8) return; S.goals.push({ id: uid(), title: '', by: 12, img: Object.keys(ART)[S.goals.length % 8], unit: 'steps', target: 10, value: 0, days: [0, 1, 0, 1, 0, 1, 0], why: '', ms: [{ id: uid(), t: 'First milestone', m: 3, steps: [{ id: uid(), t: '', min: 15, done: false, at: null }] }] }); save(); return go('goal', { goal: S.goals.length - 1 }); }
+    case 'delgoal': if (confirm('Remove this dream and all its steps?')) { S.goals.splice(goalIx, 1); goalIx = 0; save(); go('goals'); } return;
+    case 'addms': gl.ms.push({ id: uid(), t: '', m: Math.min(12, (gl.ms.at(-1)?.m || 0) + 2), steps: [] }); save(); return paint();
+    case 'prev': return goalIx > 0 ? go('goal', { goal: goalIx - 1 }) : go('goals');
+    case 'next': return goalIx < S.goals.length - 1 ? go('goal', { goal: goalIx + 1 }) : go('goals');
+    case 'show': { const k = iso(today()); S.log[k] = { ...(S.log[k] || {}), show: !S.log[k]?.show }; save(); paint(); if (S.log[k].show) toast('Showing up is the win.'); return; }
+    case 'theme': { const i = THEMES.findIndex(([k]) => k === S.theme); S.theme = THEMES[(i + 1) % THEMES.length][0]; save(); return paint(); }
+    case 'clear': if (confirm('Clear the sample plan and start with an empty planner?')) { const th = S.theme; S = blank(); S.theme = th; S.goals = []; save(); view = 'vision'; paint(); toast('A fresh start. Add your first dream.'); } return;
+    case 'sample': if (confirm('Show the sample plan? Your own plan will be replaced, so save a backup first.')) { S = sample(); save(); paint(); } return;
+    case 'backup': { const b = new Blob([JSON.stringify(S)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `vision-planner-backup-${iso(new Date())}.json`; a.click(); toast('Backup saved'); return; }
+    case 'restore': return $('#restore').click();
+    case 'print': return print();
+  }
+});
+$('#restore').addEventListener('change', (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  f.text().then((txt) => { const n = JSON.parse(txt); if (n.v !== 1 || !Array.isArray(n.goals)) throw 0; S = n; save(); paint(); toast('Backup restored'); }).catch(() => toast('That file is not a planner backup.'));
+});
+document.addEventListener('input', (e) => {
+  const t = e.target, d = t.dataset;
+  if (d.k) S[d.k] = t.value;
+  else if (d.cap !== undefined) S.boardCap[+d.cap] = t.value.slice(0, 40);
+  else if (d.log) { const k = iso(today()); S.log[k] = { ...(S.log[k] || {}), [d.log]: t.value }; }
+  else if (d.rv) { S.reviews[reviewM] = { ...(S.reviews[reviewM] || {}), [d.rv]: t.value }; }
+  else if (d.g) { const gl = S.goals[goalIx]; gl[d.g] = ['target', 'by'].includes(d.g) ? Math.max(1, parseInt(t.value, 10) || 1) : t.value; if (d.g === 'by') paint(); }
+  else if (d.ms) findMs(d.ms).t = t.value;
+  else if (d.msm) { findMs(d.msm).m = +t.value; }
+  else if (d.st) findStep(d.st).x.t = t.value;
+  else if (d.stm) findStep(d.stm).x.min = Math.max(0, parseInt(t.value, 10) || 0);
+  else return;
+  save();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input,textarea,select')) return;
+  const tabs = ['vision', 'today', 'goals', 'year', 'review'];
+  const i = tabs.indexOf(view === 'goal' ? 'goals' : view);
+  if (e.key === 'ArrowRight' && i < 4) go(tabs[i + 1]);
+  if (e.key === 'ArrowLeft' && i > 0) go(tabs[i - 1]);
+});
+paint();
+})();
+</script>
+</body>
+</html>
