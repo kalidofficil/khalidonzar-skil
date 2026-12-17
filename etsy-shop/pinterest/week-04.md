@@ -40,6 +40,9 @@ One pin a day, **17:30 your UAE time** (8:30 am in New York, morning scroll). We
 | Sat Dec 19 | 17:30 | 08-debt-free-2027-vision.jpg |
 | Sun Dec 20 | 17:30 | 03-adhd-planner-setup.jpg |
 | Mon Dec 21 | 17:30 | 02-10-reading-journal-spreads.jpg |
+| Mon Dec 21 | 21:30 | 16-adhd-planner-2027-showcase.jpg (extra) |
+| Tue Dec 22 | 01:30 | 17-weekly-planner-2027-showcase.jpg (extra) |
+| Tue Dec 22 | 05:30 | 18-dark-mode-planner-2027-showcase.jpg (extra) |
 | Tue Dec 22 | 17:30 | 10-6-savings-challenges-january.jpg |
 | Wed Dec 23 | 17:30 | 04-2027-digital-planner-tour.jpg |
 | Thu Dec 24 | 17:30 | 12-reading-journal-prompts.jpg |
@@ -188,3 +191,34 @@ One pin a day, **17:30 your UAE time** (8:30 am in New York, morning scroll). We
 - Keywords: budget planner, budget planner app, budget app, money planner, paycheck budget, budget tracker, monthly budget
 - CTA on pin: See the money planner app
 - Alt text: Three phones showing a pink budget app: bills, a home screen with the amount left until payday, and a paycheck planner.
+
+## Monday extra: 3 planner showcase pins (Dec 21)
+
+Made by `make_monday_pins.js`. Layout: headline, 4 number tiles, the real planner on a tablet, 4 feature tiles and a button. Our own words, colours and pages; no "free" claim, because the planner is not free. All numbers come from the planner README (343 pages, about 10,400 links, 5 colours, 4 editions, bonus Dec 2026). The times below are UAE; all three land on Monday in New York.
+
+### Mon Dec 21 · 21:30 (12:30 pm Monday in New York)
+**16-adhd-planner-2027-showcase.jpg** · Board: ADHD Planner Ideas · 2nd board: Digital Planner & GoodNotes · Link: ADHD Digital Planner 2027 (https://www.etsy.com/listing/4639690279)
+- Research keyword: "adhd planner" (Top 15 #3) · Type: product showcase
+- Title: ADHD Planner 2027 for GoodNotes, iPad and Android
+- Description: An ADHD-friendly 2027 digital planner for GoodNotes, iPad and Android: every daily page starts with one thing, a brain dump and your top 3. 343 hyperlinked pages with about 10,400 links, 5 colours, dated and undated editions, Monday or Sunday start, and a bonus December 2026.
+- Keywords: adhd planner, adhd digital planner, digital planner 2027, goodnotes planner, brain dump, 2027 planner
+- CTA on pin: Shop the 2027 planner
+- Alt text: Cream pin titled ADHD Planner with four number tiles and a tablet showing a filled-in pink day spread, above four feature tiles.
+
+### Tue Dec 22 · 01:30 (4:30 pm Monday in New York)
+**17-weekly-planner-2027-showcase.jpg** · Board: Digital Planner & GoodNotes · 2nd board: ADHD Planner Ideas · Link: ADHD Digital Planner 2027 (https://www.etsy.com/listing/4639690279)
+- Research keyword: "digital planner" (Top 15 #4) · Type: product showcase
+- Title: Weekly Planner 2027: A Calm Week on Your iPad
+- Description: A calm weekly planner for 2027 on your iPad: this week's 3, a not-this-week list, one thing for each day, a brain dump and a wins box. Part of our 2027 digital planner with 343 hyperlinked pages in 5 colours, dated and undated.
+- Keywords: weekly planner, digital planner 2027, ipad planner, goodnotes planner, weekly planner template, 2027 planner
+- CTA on pin: See the weekly pages
+- Alt text: Pink pin titled Weekly Planner 2027 with a tablet showing a filled-in blush week page and four feature tiles.
+
+### Tue Dec 22 · 05:30 (8:30 pm Monday in New York)
+**18-dark-mode-planner-2027-showcase.jpg** · Board: Digital Planner & GoodNotes · 2nd board: ADHD Planner Ideas · Link: ADHD Digital Planner 2027 (https://www.etsy.com/listing/4639690279)
+- Research keyword: "digital planner" (Top 15 #4) · Type: product showcase
+- Title: Dark Mode Digital Planner 2027 (Plum Night)
+- Description: A dark mode digital planner for 2027: the Plum Night colour has the same pages as the light ones, easy on the eyes after dark. Hyperlinked tabs, dated and undated editions, and a brain dump on every daily page. Works in GoodNotes, Notability and other PDF apps.
+- Keywords: dark mode planner, digital planner 2027, dark digital planner, goodnotes planner, undated digital planner, 2027 planner
+- CTA on pin: Shop the dark planner
+- Alt text: Dark plum pin titled Dark Mode Planner 2027 with a tablet showing a dark day spread and four feature tiles.
