@@ -26,18 +26,57 @@ const L = (t, size = 22) => lead(t, SOFT, size);
 const dpill = (t, icon) => `<span style="display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.18);color:#FFF1F6;font:800 17px Nunito">${icon ? ic(icon, 19, PINK) : ''}${t}</span>`;
 const dark = { dark: true };
 
+// ---------- cover v2 kit: light tablet frame, stylus and stickers ----------
+function lightTablet(shot, x, y, w, { rot = 0, z = 3 } = {}) {
+  const bz = w * 0.034, sw = w - bz * 2, sc = sw / 1366, sh = 1024 * sc, h = sh + bz * 2;
+  const html = `<div style="${abs(x + w * 0.06, y + h - w * 0.02, `width:${w * 0.88}px;height:${w * 0.08}px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,6,22,.55),transparent);filter:blur(12px);transform:rotate(${rot}deg);z-index:${z - 1}`)}"></div>
+    <div style="${abs(x, y, `width:${w}px;height:${h}px;border-radius:${w * 0.05}px;transform:rotate(${rot}deg);z-index:${z};background:linear-gradient(145deg,#FFFFFF,#F6E3EC 45%,#E9C6D6);box-shadow:0 0 0 ${w * 0.004}px #E7A9C0,0 0 0 ${w * 0.009}px rgba(255,214,231,.55),0 46px 80px -34px rgba(20,4,15,.75)`)}">
+      <img src="${shot.src}" style="${abs(bz, bz, `width:${sw}px;height:${sh}px;border-radius:${w * 0.02}px;box-shadow:0 0 0 1.5px rgba(78,26,59,.25)`)}"></div>`;
+  return { html, pt: (px, py) => ({ x: x + bz + px * sc, y: y + bz + py * sc }), h, w };
+}
+/** Stylus lying with its tip at (x, y), body going down-right. */
+const stylus = (x, y, len, ang) => `<div style="${abs(x, y - 13, `width:${len}px;height:26px;z-index:14;transform-origin:0 50%;transform:rotate(${ang}deg);filter:drop-shadow(0 16px 14px rgba(20,4,15,.45))`)}">
+  <svg width="${len}" height="26" viewBox="0 0 ${len} 26"><defs><linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F7E6EE"/><stop offset="1" stop-color="#D9B3C5"/></linearGradient></defs>
+  <path d="M0 13 L40 4 H${len - 14} a9 9 0 0 1 9 9 a9 9 0 0 1 -9 9 H40 Z" fill="url(#sb)"/><path d="M0 13 L14 9.8 V16.2 Z" fill="#6B4A5C"/>
+  <rect x="${len * 0.62}" y="4" width="16" height="18" fill="#F0609E"/><rect x="${len * 0.62 + 22}" y="4" width="5" height="18" fill="#FFB3D1"/></svg></div>`;
+const SPARK = (x, y, s, c, r = 0) => `<svg style="${abs(x, y, `width:${s}px;height:${s}px;z-index:26;transform:rotate(${r}deg)`)}" viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20 27 21.5 21.5 27 20 40 18.5 27 13 21.5 0 20 13 18.5 18.5 13 20 0Z" fill="${c}"/></svg>`;
+const HEART = (x, y, s, c, r = 0) => `<svg style="${abs(x, y, `width:${s}px;height:${s}px;z-index:26;transform:rotate(${r}deg);filter:drop-shadow(0 6px 8px rgba(20,4,15,.35))`)}" viewBox="0 0 40 36"><path d="M20 35S2 23.5 2 12C2 6 6.5 2 11.5 2 15 2 18 4 20 7 22 4 25 2 28.5 2 33.5 2 38 6 38 12 38 23.5 20 35 20 35Z" fill="${c}" stroke="#fff" stroke-width="3"/></svg>`;
+const TAPE = (x, y, w, r) => `<div style="${abs(x, y, `width:${w}px;height:38px;z-index:27;transform:rotate(${r}deg);opacity:.9;background:repeating-linear-gradient(45deg,#F7A8C8 0 12px,#FFD6E7 12px 24px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 6px,#000 calc(100% - 6px),transparent 100%);box-shadow:0 4px 8px -4px rgba(20,4,15,.4)`)}"></div>`;
+const NOTE = (x, y, txt, r, w) => `<div style="${abs(x, y, `width:${w}px;z-index:28;transform:rotate(${r}deg);padding:26px 18px 18px;background:#FFF4F8;border-radius:6px;box-shadow:0 18px 26px -14px rgba(20,4,15,.6);text-align:center;font:600 33px/1.05 Caveat;color:#B5175E`)}">
+  <div style="position:absolute;left:50%;top:-14px;width:110px;height:30px;margin-left:-55px;transform:rotate(3deg);background:repeating-linear-gradient(45deg,#F7A8C8 0 10px,#FFD6E7 10px 20px);opacity:.9"></div>${txt}</div>`;
+const STAR = (l1, l2, x, y, s) => { const pts = []; for (let i = 0; i < 32; i++) { const a = Math.PI * i / 16, rr = i % 2 ? 41 : 50; pts.push((50 + rr * Math.cos(a)).toFixed(1) + ',' + (50 + rr * Math.sin(a)).toFixed(1)); }
+  return `<div style="${abs(x, y, `width:${s}px;height:${s}px;z-index:29;transform:rotate(-10deg);filter:drop-shadow(0 18px 22px rgba(20,4,15,.5))`)}"><svg viewBox="0 0 100 100" style="position:absolute;inset:0;width:100%;height:100%"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8EBE"/><stop offset="1" stop-color="#C21D6A"/></linearGradient></defs><polygon points="${pts.join(' ')}" fill="url(#sg)"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff" stroke-opacity=".6" stroke-dasharray="2 2.4" stroke-width="1"/></svg>
+  <div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff"><div><div style="font:600 ${s * .22}px/1 Fraunces;letter-spacing:-.03em">${l1}</div><div style="font:800 ${s * .072}px/1.15 Nunito;letter-spacing:.12em;text-transform:uppercase;margin-top:4px">${l2.replace(' ', '<br>')}</div></div></div></div>`; };
+
 const PHOTOS = {
   async '01-cover'() {
-    const day = await spread(T, DAY, { fill: FILL_DAY_DARK });
+    // v2: lighter plum background, a big light-frame tablet with the real filled daily spread,
+    // the real Plum Night cover behind it, a stylus circling "the one thing", and stickers.
+    const day = await spread(T, DAY, { fill: FILL_DAY_DARK, rects: { one: [DAY, 'The one thing'] } });
     const cover = await spread(T, 'cover');
-    const T1 = tablet(day, 520, 300, 940, { z: 5 });
-    const T2 = tablet(cover, 1010, 95, 420, { rot: 6, z: 3 });
-    return photo(`<div style="${abs(78, 92, 'width:470px;z-index:10')}">${K('Plum Night · dark mode')}
-        ${H1(`2027 ${E('Dark Mode')}<br>Digital<br>Planner`, 92)}
-        <div style="width:410px">${L('ADHD-friendly and hyperlinked, for GoodNotes, Notability and Android tablets.')}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px">${dpill('343 pages', 'book')}${dpill('Daily pages', 'sun')}${dpill('Dated + undated', 'calendar')}${dpill('Dark background', 'moon')}</div></div>
-      ${T2.html}${T1.html}
-      <div style="${abs(398, 846, `z-index:12;width:150px;height:150px;border-radius:50%;background:${PINK};color:${P.deep};display:grid;place-items:center;text-align:center;transform:rotate(-10deg);box-shadow:0 18px 30px -14px rgba(0,0,0,.6)`)}"><div><div style="font:600 40px/1 Fraunces">10k+</div><div style="font:800 14px/1.2 Nunito;letter-spacing:.06em;margin-top:6px">TAPPABLE<br>LINKS</div></div></div>`, dark);
+    const main = lightTablet(day, 548, 300, 900, { z: 6 });
+    const back = lightTablet(cover, 1030, 58, 410, { rot: 7, z: 3 });
+    const one = day.rects.one;
+    const c1 = main.pt(one.x - 6, one.y - 4), c2 = main.pt(one.x + one.w + 6, one.y + one.h + 4);
+    const ring = `<svg style="${abs(c1.x - 24, c1.y - 22, `width:${c2.x - c1.x + 48}px;height:${c2.y - c1.y + 44}px;z-index:12;overflow:visible`)}" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M8 52 C 6 14, 60 6, 92 22 C 104 34, 98 82, 56 92 C 22 98, 2 80, 10 44 C 14 30, 30 20, 48 16" fill="none" stroke="#FF8EBE" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round" style="stroke-width:5px"/></svg>`;
+    const tip = { x: c2.x + 6, y: c2.y + 14 };
+    const scribble = `<div style="${abs(640, 226, 'z-index:13;transform:rotate(-4deg);font:700 48px/1 Caveat;color:#FFC4DC;white-space:nowrap;text-shadow:0 2px 10px rgba(40,6,30,.5)')}">start here ♡</div>
+      <svg style="${abs(540, 262, 'width:120px;height:200px;z-index:13;overflow:visible')}" viewBox="0 0 120 200"><path d="M92 8 C 30 14, 14 70, 48 150 M30 136 L50 156 L64 130" fill="none" stroke="#FFC4DC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    return photo(`<div style="${abs(0, 0, `width:${W}px;height:${H}px;z-index:0;background:radial-gradient(760px 560px at 78% 18%,rgba(255,150,200,.38),transparent 62%),radial-gradient(620px 520px at 8% 92%,rgba(240,96,158,.30),transparent 60%),linear-gradient(150deg,#7C3068 0%,#5C2150 48%,#431839 100%)`)}"></div>
+      <div style="${abs(0, 0, `width:${W}px;height:${H}px;z-index:1;background-image:radial-gradient(rgba(255,214,231,.16) 1.6px,transparent 1.8px);background-size:30px 30px`)}"></div>
+      <div style="${abs(78, 86, 'width:470px;z-index:10')}">
+        <div style="display:inline-block;padding:11px 26px 11px 20px;background:linear-gradient(90deg,#FF8EBE,#F0609E);color:#4A0F33;font:800 16px Nunito;letter-spacing:.2em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%);box-shadow:0 10px 20px -10px rgba(0,0,0,.4)">Plum Night · dark mode</div>
+        <div style="font:600 96px/1 Fraunces;letter-spacing:-.03em;color:#FFF4F8;margin-top:22px">2027 <em style="font-style:italic;color:#FFB3D1">Dark<br>Mode</em><br>Digital<br>Planner</div>
+        <div style="font:600 22px/1.42 Nunito;color:#F7D9E6;margin-top:20px;width:420px">ADHD-friendly and hyperlinked, for GoodNotes, Notability and Android tablets.</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;width:450px">${['343 pages', 'Dated + undated', 'Daily pages', 'Easy on the eyes'].map((t) => `<span style="padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border:1.5px solid rgba(255,214,231,.45);color:#FFF4F8;font:800 17px Nunito"><span style="color:#FF8EBE">♥</span> ${t}</span>`).join('')}</div></div>
+      ${back.html}${main.html}${ring}${scribble}
+      ${stylus(tip.x, tip.y, 440, 48)}
+      ${STAR('10k+', 'tappable links', 432, 838, 196)}
+      ${NOTE(1196, 930, 'plan the day,<br>even at night ♡', 5, 240)}
+      ${TAPE(1062, 64, 150, -18)}${TAPE(1330, 118, 130, 24)}
+      ${HEART(512, 250, 50, '#F0609E', -12)}${HEART(1440, 520, 40, '#FF8EBE', 14)}
+      ${SPARK(92, 30, 30, '#FFB3D1')}${SPARK(980, 40, 26, '#FFD6E7', 20)}${SPARK(1460, 380, 22, '#FFB3D1')}${SPARK(500, 1040, 28, '#FFD6E7')}${SPARK(40, 720, 20, '#FF8EBE')}${SPARK(1000, 1060, 20, '#FFB3D1')}`, dark);
   },
 
   async '02-whats-inside'() {
