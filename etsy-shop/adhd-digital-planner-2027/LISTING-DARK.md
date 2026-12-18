@@ -36,7 +36,8 @@ Not used: black digital planner (competition 76,512), gothic/witchy planner (not
 Search counts above are eRank's figures. We have no sales or traffic data for this listing yet.
 
 ## Description
-Paste the whole text from `description-dark.txt`.
+Paste the whole text from `description-dark.txt`. Its first line (v3, 2026-12-18) leads with "2027 digital planner"
+(16.4k searches, High) and also holds goodnotes planner, undated digital planner, habit tracker and digital planner stickers.
 
 ## Photos (upload in this order)
 `listing-photos-dark/01-cover.jpg` … `10-how-it-works.jpg`, all 3000 × 2250 px.
@@ -62,15 +63,15 @@ You decide. This listing has 1 colour; the full planner (4639690279) has 5 colou
 Chosen: $4.99, so the 5-colour planner stays the better deal. Set it once and don't raise it before a sale.
 
 ## Alt text (one line per photo)
-01 2027 dark mode digital planner in Plum Night on a tablet, daily pages with sample handwriting
+01 2027 digital planner in dark mode (Plum Night) on a tablet, GoodNotes daily planner pages with sample handwriting
 02 What is inside the dark digital planner: 343 pages, 10,000+ links, 57 weekly spreads, 32 tools
 03 Dark mode daily planner page with one thing, time blocks, top 3, brain dump and one win
 04 Dark weekly planner spread with this week's 3, one thing per day, brain dump and wins
 05 Dark monthly calendar and 2027 year at a glance with tappable dates
 06 32 ADHD-friendly tools in plum dark mode: dopamine menu, brain dump, rough day plan, focus sessions
 07 Dark mode money pages: monthly budget, bills, subscriptions, savings and debt payoff
-08 5 planner covers and busy-brain sticker pages in Plum Night
-09 Dated 2027 and undated dark planner versions, Monday or Sunday start, for GoodNotes and Android apps
+08 5 planner covers and digital planner stickers in Plum Night dark mode
+09 Dated 2027 and undated digital planner versions in dark mode, Monday or Sunday start, for GoodNotes and Android
 10 How the dark digital planner works: download, open in your PDF app, tap and plan
 
 ## Video
