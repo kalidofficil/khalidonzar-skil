@@ -3,13 +3,15 @@
 Data: Etsy Marketplace Insights, Nov 17 - Dec 16, 2026 (recording 2). Live state: recording 4 (Dec 18).
 "Measured" = number read from Insights. "Not measured" = we have no Insights number for it.
 
+> Etsy rule: a title can use %, & or : only once each.
+
 ## Live now (Dec 18)
 - Title (140/140): Budget Spreadsheet 2027, Monthly Budget Planner Google Sheets Excel, Debt Payoff Tracker, Bill Tracker, Expense Tracker, ADHD Budget Planner
 - Category: Personal Finance Templates
 - Price: USD 17.99
 
-## New title (104 characters, 14 words)
-Budget Spreadsheet 2027 Google Sheets & Excel, Budget Tracker, Bill & Debt Payoff Tracker, Savings Goals
+## New title (v2: Etsy allows "&" only once; 102 characters, 14 words)
+Budget Spreadsheet 2027 Google Sheets & Excel, Budget Tracker, Bill Tracker, Debt Payoff, Savings Goals
 
 ## 13 tags (all 20 characters or fewer)
 | Tag | Searches (30 days) | Conversion | |

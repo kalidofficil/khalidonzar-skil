@@ -24,7 +24,7 @@ purple digital planner); Etsy does not accept them. Use this list instead.
 
 ## 3. Vision Planner (HTML app)
 Title:
-2027 Digital Planner, HTML Planner App, Vision Board & Goal Tracker, Phone & Laptop
+2027 Digital Planner, HTML Planner App, Vision Board, Goal Tracker, Phone & Laptop
 Tags:
 2027 digital planner, digital planner 2027, 2027 planner digital, html planner, 2027 planner, planner 2027, digital vision board, goal planner, life planner, digital planner app, new year planner, 2027 daily planner, planner web app
 Why: "html planner" (1.9k, +42.8%, only 9.1k results) is now an exact phrase in the title.
