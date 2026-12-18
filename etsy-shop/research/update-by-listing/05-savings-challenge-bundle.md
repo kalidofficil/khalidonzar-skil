@@ -9,13 +9,14 @@ Data: Etsy Marketplace Insights, Nov 17 - Dec 16, 2026. Live state: recording 4 
 - Category: Personal Finance Templates
 - Price: USD 3.99
 
-## New title (115 characters, 14 words)
-2027 Savings Challenge Bundle Printable, Money Saving Challenges, Sinking Funds Tracker, 100 Envelope, Cash Stuffing
+## New title (109 characters, 14 words)
+2027 Savings Challenge Printable, Money Saving Challenges, Sinking Funds Tracker, 100 Envelope, Cash Stuffing
 
 | Title part | Insights | |
 |---|---|---|
 | Savings Challenge | 7.1k, +28.1%, Low | kept first |
-| Printable | "savings challenge printable" 2.8k, Very low | kept |
+| Printable | "savings challenge printable" 2.8k, Very low | kept, now right after "Savings Challenge" |
+| Bundle | not measured | removed to stay at 14 words; "bundle" stays in the description |
 | Money Saving Challenges | 832, **High** | new: the best-converting savings phrase |
 | Sinking Funds Tracker | 3.1k, Low, 25.4k results | new (21 characters, too long for a tag); the bundle has one |
 | 100 Envelope, Cash Stuffing | not measured | kept (real pages) |
