@@ -9,7 +9,7 @@ Data: Etsy Marketplace Insights, Nov 17 - Dec 16, 2026 (recording 3). Live state
 - Category: not shown in the recording (the pack chose Paper > Calendars & Planners)
 - Price: USD 3.99
 
-## New title (101 characters, 14 words)
+## New title (102 characters, 14 words)
 Digital Reading Journal GoodNotes, Book Review Journal, Reading Tracker, Book Lover Gift, iPad Android
 
 | Title part | Insights | |
