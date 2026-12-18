@@ -44,7 +44,7 @@ Paste the whole text from `description-dark.txt`. Its first line (v3, 2026-12-18
 Every page shown is a real Plum Night page, made from the same file the buyer downloads. The handwriting is a sample showing the pages in use.
 
 ## Digital file to upload
-`release/QuietWins-Planner-Plum-Night.zip` (11.5 MB). It contains:
+`release/QuietWins-2027-Digital-Planner-Dark-Mode.zip` (11.5 MB, the same files as QuietWins-Planner-Plum-Night.zip, which stays for the 5-colour listing). It contains:
 - QuietWins-Planner-2027-Monday-Plum-Night.pdf
 - QuietWins-Planner-2027-Sunday-Plum-Night.pdf
 - QuietWins-Planner-Undated-Monday-Plum-Night.pdf
