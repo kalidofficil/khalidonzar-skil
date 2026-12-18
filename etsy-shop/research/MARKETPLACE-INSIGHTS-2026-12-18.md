@@ -132,3 +132,109 @@ Keep the two sources in separate columns. Nothing here is an estimate.
 
 ## Still to record
 Recording 2 (money) and recording 3 (books), see INSIGHTS-PLAN.md.
+
+---
+# Recording 2: money (same window, Nov 17 - Dec 16, 2026)
+
+## Main searches
+| Search term | Searches (30 days) | Change | Results | Conversion | Median purchase price |
+|---|---|---|---|---|---|
+| budget planner | 20.5k | -8.5% | 269.8k | Low | USD 2.70 - 3.30 |
+| budget spreadsheet | 17.1k | +10.9% | 110.6k | Very high | USD 1.80 - 2.20 |
+| savings challenge | 7.1k | +28.1% | 78.6k | Low | (not read) |
+| debt payoff tracker | 5.7k | +1.6% | 38.7k | Typical | (not read) |
+| adhd budget planner | 5.2k | -7.6% | 12.8k | Very low | (not read) |
+| savings tracker | 1.9k | +17.5% | 117.5k | Typical | USD 1.80 - 2.20 |
+| google sheets budget | 979 | -7.0% | 88k | High | (not read) |
+| budget app | 615 | -12.1% | 17k | Typical | (not read) |
+| debt snowball | 547 | -22.2% | 19.1k | High | (not read) |
+Not recorded: 12 month savings challenge.
+
+## Similar search terms (first page)
+| Term | Searches | Results | Conversion | Seen under |
+|---|---|---|---|---|
+| budget tracker | 4.9k | 254.3k | High | savings tracker |
+| wedding budget spreadsheet | 5.5k | 14.3k | Low | budget spreadsheet |
+| budget binder | 5k | 58.3k | Low | savings tracker |
+| budget planner printable | 4.5k | 143.9k | Low | budget spreadsheet |
+| savings challenges | 3.7k | 84.2k | Low | savings tracker |
+| savings challenge book | 3.4k-3.5k | 8.8k | Low | savings challenge |
+| debt payoff spreadsheet | 3.1k | 22.9k | High | google sheets budget |
+| sinking funds tracker | 3.1k-3.2k | 25.4k | Low | savings challenge |
+| debt snowball spreadsheet | 3k | 13k | Typical | google sheets budget |
+| savings challenge printable | 2.8k | 54.9k | Very low | savings challenge |
+| financial planner | 2.1k | 104.8k | Typical | google sheets budget |
+| bill tracker | 1.9k | 58.3k | High | budget app |
+| monthly budget planner | 1.8k | 95.6k | Typical | budget spreadsheet |
+| digital budget planner | 1.7k-1.8k | 121.6k | High | budget spreadsheet |
+| savings challenge tracker | 1.6k | 69.1k | Typical | budget app |
+| money saving challenge | 1.4k | 55.4k | Low | budget spreadsheet |
+| budget planner digital | 1.3k | 112.2k | High | budget spreadsheet |
+| budget template google sheets | 1.2k | 88.9k | Typical | budget spreadsheet |
+| debt payoff planner | 1.2k | 42k | Very low | budget spreadsheet |
+| net worth tracker | 1.1k | 10k | Very low | budget app |
+| adhd life planner | 995 | 14.8k | Low | adhd budget planner |
+| debt payoff tracker printable | 906 | 19.6k | Low | debt payoff tracker |
+| money saving challenges | 832-843 | 55.7k | High | debt snowball |
+| debt snowball tracker | 816 | 19.6k | High | debt snowball |
+| money saving binder | 682 | 26.3k | Very low | debt snowball |
+| personal finance organizer | 282 | 11.5k | Very low | debt snowball |
+| debt payoff planner printable | 261 | 17.8k | Very low | debt snowball |
+| personal finance tracker | 258 | 112.2k | Typical | debt snowball |
+| budgeting planner | 257 | 273.7k | Typical | debt snowball |
+| savings goal tracker | 226 | 55.9k | High | savings challenge |
+| sinking funds binder | 214 | 14.8k | High | savings challenge |
+| savings planner | 191 | 108.6k | Very low | savings challenge |
+| debt snowball calculator | 181 | 8.7k | Low | debt snowball |
+| budgeting binder | 160 | 55.7k | Very low | debt snowball |
+
+# Recording 3: books (same window)
+
+## Main searches
+| Search term | Searches (30 days) | Change | Results | Conversion | Median purchase price |
+|---|---|---|---|---|---|
+| reading journal | 24.8k | -15.5% | 85.3k | Typical | USD 13.50 - 16.50 |
+| book tracker | 12.2k | -9.7% | 102.4k | High | (not read) |
+| reading tracker | 3.3k | -5.1% | 55.6k | High | (not read) |
+| digital reading journal | 2.8k | +3.8% | 37.1k | High | (not read) |
+| reading log | 2.4k | -12.8% | 36.2k | Typical | USD 4.50 - 5.50 |
+
+## Similar search terms (first page)
+| Term | Searches | Results | Conversion |
+|---|---|---|---|
+| book lover gift | 174.7k-179.6k | 900k-920k | Typical |
+| bookish gifts | 45.7k | 618k | Low |
+| personalized journal | 28k | 160k | Very high |
+| book lover gift ideas | 23.6k | 277.1k | High |
+| travel journal | 23.1k | 107k | High |
+| journaling supplies | 17.9k | 1.5M | Low |
+| book club gifts | 15.4k | 316k | Typical |
+| custom journal | 14.9k | 271.5k | High |
+| bookish gift | 9.9k | 284.7k-289.3k | Very low |
+| book journal | 8.2k | 461.8k | High |
+| gift for book lover | 8.2k | 966.4k | Typical |
+| reader gift | 7.6k | 284.5k | Very low |
+| bookworm gift | 5.6k | 179k-181k | Very low |
+| reading gift | 5k | 416.2k | Very low |
+| reading journal printable | 3.4k | 42k | High |
+| digital notebook | 2.2k | 121.6k | Typical |
+| literary gifts | 2.1k | 413.1k | Low |
+| reading journal digital | 1.8k | 35.7k | Very high |
+| literary gift | 1.2k | 328.4k | Very low |
+| bookish accessories | 1.1k | 174k | Very low |
+| book review journal | 1.1k | 20.5k | Very high |
+| digital book journal | 1k | 118.7k | Very high |
+The similar-terms list under "reading log" showed the same rows as under "digital reading journal".
+
+## What recordings 2 and 3 say (our reading)
+- "budget spreadsheet" is the best money term: 17.1k, rising, Very high conversion.
+- Spreadsheet phrases with High conversion and few results: debt payoff spreadsheet (3.1k, 22.9k results),
+  debt snowball tracker (816, 19.6k), bill tracker (1.9k, High), budget tracker (4.9k, High).
+- "adhd budget planner": 5.2k searches, only 12.8k results, but Very low conversion.
+- "savings challenge" is rising (+28%) but converts Low; "money saving challenges" (832, High) converts better.
+- "book tracker" (12.2k, High) and "reading tracker" (3.3k, High) are strong. For the GoodNotes journal:
+  reading journal digital (1.8k, Very high), book review journal (1.1k, Very high, 20.5k results),
+  digital reading journal (2.8k, High).
+- Physical "reading journal" sells at USD 13.50 - 16.50 (median purchase price); our digital journal is USD 3.99.
+- Tags over 20 characters (debt payoff spreadsheet, debt snowball tracker, digital reading journal,
+  reading journal digital, savings challenge tracker) can only go in the title.
