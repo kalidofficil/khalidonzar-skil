@@ -73,4 +73,5 @@ Chosen: $4.99, so the 5-colour planner stays the better deal. Set it once and do
 10 How the dark digital planner works: download, open in your PDF app, tap and plan
 
 ## Video
-None for now: the main planner video shows all 5 colours, so it does not fit this listing.
+`listing-video/etsy-listing-video-dark.mp4`: 15 s, 1440 x 1080, no sound. Plum Night only, light tablet frame.
+Made with `node make_video.mjs dark`. Real Plum Night pages; the stylus taps real links and writes sample handwriting.

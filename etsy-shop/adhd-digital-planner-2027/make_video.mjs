@@ -1,6 +1,7 @@
 // Etsy listing video for the QuietWins Planner: 15 s, 1440 x 1080 (4:3), no sound (Etsy plays listing videos muted).
 //   node make_video.mjs          the video
 //   node make_video.mjs stills   a few still frames to check (listing-video/still-*.jpg)
+//   add 'dark' for the Dark Mode listing: Plum Night only, light tablet frame -> etsy-listing-video-dark.mp4
 // Output: listing-video/etsy-listing-video.mp4
 //
 // It plays like a real person using the planner in a note app: the real pages (same HTML as the PDF) run live
@@ -19,6 +20,8 @@ const HERE = fileURLToPath(new URL('./', import.meta.url));
 const OUT = HERE + 'listing-video/';
 mkdirSync(OUT, { recursive: true });
 const FPS = 30, T = 15;
+const DARK = process.argv.includes('dark');
+const ARGS = process.argv.slice(2).filter((a) => a !== 'dark');
 
 // ---------- the planner, cut down to the pages the video visits ----------
 function plannerDoc(theme, keep) {
@@ -37,8 +40,8 @@ function plannerDoc(theme, keep) {
     .hw{font-family:Caveat;font-weight:600;font-size:25px;line-height:1;color:${ink};margin-left:10px;white-space:nowrap;display:inline-block}`;
   return { doc: (parts[0] + body).replace('</style>', style + '</style>').replace('</body>', `<script>${HW_JS}</script></body>`), dayId };
 }
-const MAIN = plannerDoc('blush', ['cover', 'index', 'year', 'DAY', 'toolkit', 'dopamine']);
-const COLOURS = [['rose', 'Rose'], ['berry', 'Berry'], ['plum', 'Plum'], ['plumnight', 'Plum Night · dark mode']];
+const MAIN = plannerDoc(DARK ? 'plumnight' : 'blush', ['cover', 'index', 'year', 'DAY', 'toolkit', 'dopamine']);
+const COLOURS = DARK ? [] : [['rose', 'Rose'], ['berry', 'Berry'], ['plum', 'Plum'], ['plumnight', 'Plum Night · dark mode']];
 const OTHERS = COLOURS.map(([k]) => plannerDoc(k, ['dopamine']).doc);
 
 // ---------- the stage ----------
@@ -47,7 +50,7 @@ const B = 44, SW = 1366, SH = 1024, TBW = SW + B * 2, TBH = SH + B * 2;
 const BAR = 78, PS = (SH - BAR) / 1024, POX = (SW - 1366 * PS) / 2;
 const tool = (n, on) => `<span style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;${on ? `background:${P.blush};color:${P.rose}` : 'color:#7B6B74'}">${n}</span>`;
 const svg = (d, s = 20) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const APPBAR = `<div style="${abs(0, 0, `width:${SW}px;height:${BAR}px;background:#FBF8FA;border-bottom:1px solid #EADFE5;z-index:5;font-family:Nunito`)}">
+const APPBAR_LIGHT = `<div style="${abs(0, 0, `width:${SW}px;height:${BAR}px;background:#FBF8FA;border-bottom:1px solid #EADFE5;z-index:5;font-family:Nunito`)}">
   <div style="${abs(26, 6, 'font:800 13px Nunito;color:#3E2F37')}">9:41</div>
   <div style="${abs(SW - 76, 7, 'width:48px;height:13px;display:flex;gap:6px;align-items:center')}"><span style="width:24px;height:11px;border:1.6px solid #3E2F37;border-radius:3px;padding:1px"><span style="display:block;width:70%;height:100%;background:#3E2F37;border-radius:1px"></span></span></div>
   <div style="${abs(18, 28, 'display:flex;gap:6px;color:#7B6B74')}">${tool(svg('<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>'))}${tool(svg('<path d="m15 5-7 7 7 7"/>'))}${tool(svg('<path d="m9 5 7 7-7 7"/>'))}</div>
@@ -57,6 +60,7 @@ const APPBAR = `<div style="${abs(0, 0, `width:${SW}px;height:${BAR}px;backgroun
     <span style="width:1px;height:24px;background:#E3D6DC;margin:0 6px"></span>
     ${['#33264F', '#C2668D', '#7FA38E'].map((c, i) => `<span style="width:22px;height:22px;border-radius:50%;background:${c};${i ? '' : `box-shadow:0 0 0 3px #FBF8FA,0 0 0 5px ${c}`};margin:0 3px"></span>`).join('')}
   </div></div>`;
+const APPBAR = DARK ? APPBAR_LIGHT.replaceAll('#FBF8FA', '#2A0F23').replaceAll('#EADFE5', '#4B1E40').replaceAll('#3E2F37', '#F8E8EF').replaceAll('#7B6B74', '#CBA6B8').replaceAll('#E3D6DC', '#5A2B4C') : APPBAR_LIGHT;
 // Stylus, drawn lying along +x from its tip at (0,0); rotated so it points down-left, like it is held in a right hand.
 const PEN_LEN = 560;
 const penShape = (fill, stroke = 'none') => `<path d="M0 0 L44 -10 L${PEN_LEN - 16} -13 Q${PEN_LEN} -13 ${PEN_LEN} 0 Q${PEN_LEN} 13 ${PEN_LEN - 16} 13 L44 10 Z" fill="${fill}" stroke="${stroke}"/>`;
@@ -67,24 +71,31 @@ const PEN = `<svg width="${PEN_LEN + 20}" height="60" viewBox="-6 -30 ${PEN_LEN 
   <rect x="${PEN_LEN - 150}" y="-13" width="3" height="26" fill="rgba(0,0,0,.06)"/></svg>`;
 const PEN_SHADOW = `<svg width="${PEN_LEN + 20}" height="60" viewBox="-6 -30 ${PEN_LEN + 20} 60" style="position:absolute;left:-6px;top:-30px;overflow:visible">${penShape('rgba(46,15,36,.34)')}</svg>`;
 
-const CAPS = [
+const CAPS = DARK ? [
+  [0.35, 2.7, 'Plum Night · dark mode', `The ${em('dark mode')} 2027 planner`],
+  [2.7, 3.55, '10,000+ links', `Every date is ${em('one tap')} away.`],
+  [3.55, 8.65, 'A page for every day of 2027', `Write ${em('one thing.')} Tick it off.`],
+  [8.65, 10.9, 'Dopamine menu · Money · Habits', `${em('32 tools')} for real life.`],
+  [10.9, 13.15, 'Dated + undated', `Plan ${em('after dark.')}`],
+] : [
   [0.35, 2.7, 'Hyperlinked · 2027', `The ${em('ADHD-friendly')} planner`],
   [2.7, 3.55, '10,000+ links', `Every date is ${em('one tap')} away.`],
   [3.55, 8.65, 'A page for every day of 2027', `Write ${em('one thing.')} Tick it off.`],
   [8.65, 10.9, 'Dopamine menu · Money · Habits', `${em('32 tools')} for real life.`],
   [10.9, 13.15, 'All included', `${em('5 colours,')} with a dark mode.`],
 ];
-const STATS = [[343, '', 'pages'], [10000, '+', 'links'], [365, '', 'day pages'], [32, '', 'tools'], [5, '', 'colours']];
+const STATS = [[343, '', 'pages'], [10000, '+', 'links'], [365, '', 'day pages'], [32, '', 'tools'], DARK ? [4, '', 'versions'] : [5, '', 'colours']];
+const BG = DARK ? 'background:radial-gradient(760px 560px at 78% 18%,rgba(255,150,200,.38),transparent 62%),radial-gradient(620px 520px at 8% 92%,rgba(240,96,158,.30),transparent 60%),linear-gradient(150deg,#7C3068 0%,#5C2150 48%,#431839 100%)' : blobs(false);
 
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}*{box-sizing:border-box;margin:0;padding:0}
-body{width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:Nunito;${blobs(false)}}
+body{width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:Nunito;${BG}}
 #cam{position:absolute;inset:0;perspective:2600px;perspective-origin:50% 45%;z-index:3}
 #tab{position:absolute;left:0;top:0;width:${TBW}px;height:${TBH}px;transform-origin:0 0;transform-style:preserve-3d}
-#body{position:absolute;inset:0;border-radius:64px;background:linear-gradient(150deg,#5A4B54,#1E171B 26%,#130E11 64%,#4A3B44);box-shadow:0 0 0 2px rgba(255,255,255,.14) inset}
-#shadow{position:absolute;left:40px;top:60px;width:${TBW - 80}px;height:${TBH - 40}px;border-radius:70px;background:rgba(46,15,36,.42);filter:blur(38px);transform:translateZ(-1px)}
-#screen{position:absolute;left:${B}px;top:${B}px;width:${SW}px;height:${SH}px;border-radius:26px;overflow:hidden;background:#EDE8EB}
+#body{position:absolute;inset:0;border-radius:64px;${DARK ? 'background:linear-gradient(145deg,#FFFFFF,#F6E3EC 45%,#E9C6D6);box-shadow:0 0 0 5px #E7A9C0,0 0 0 11px rgba(255,214,231,.5)' : 'background:linear-gradient(150deg,#5A4B54,#1E171B 26%,#130E11 64%,#4A3B44);box-shadow:0 0 0 2px rgba(255,255,255,.14) inset'}}
+#shadow{position:absolute;left:40px;top:60px;width:${TBW - 80}px;height:${TBH - 40}px;border-radius:70px;background:${DARK ? 'rgba(20,4,15,.6)' : 'rgba(46,15,36,.42)'};filter:blur(38px);transform:translateZ(-1px)}
+#screen{position:absolute;left:${B}px;top:${B}px;width:${SW}px;height:${SH}px;border-radius:26px;overflow:hidden;background:${DARK ? '#250C1E' : '#EDE8EB'}}
 .pl{position:absolute;left:${POX}px;top:${BAR}px;width:1366px;height:1024px;border:0;transform:scale(${PS});transform-origin:0 0;background:#fff}
-#flash{position:absolute;left:${POX}px;top:${BAR}px;width:${1366 * PS}px;height:${1024 * PS}px;background:#fff;opacity:0;z-index:4;pointer-events:none}
+#flash{position:absolute;left:${POX}px;top:${BAR}px;width:${1366 * PS}px;height:${1024 * PS}px;background:${DARK ? '#4B1E40' : '#fff'};opacity:0;z-index:4;pointer-events:none}
 #tap{position:absolute;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;opacity:0;z-index:6;border:3px solid rgba(178,75,121,.75);background:rgba(178,75,121,.16)}
 #pen,#pens{position:absolute;left:0;top:0;width:0;height:0;z-index:8;transform-origin:0 0}
 #pens{z-index:7;filter:blur(7px)}
@@ -94,7 +105,7 @@ body{width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:Nu
 #end{position:absolute;inset:0;z-index:30;opacity:0;${blobs(true)};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .st{width:200px;padding:22px 10px;border-radius:24px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16)}
 .st b{display:block;font:600 52px/1 Fraunces;color:#FFF1F6}.st span{display:block;margin-top:8px;font:800 15px Nunito;letter-spacing:.14em;text-transform:uppercase;color:#F4C9DA}
-</style></head><body>${confetti(false)}
+</style></head><body>${confetti(DARK)}
 <div id="cam"><div id="tab"><div id="shadow"></div><div id="body"></div>
   <div id="screen">${APPBAR}
     <iframe class="pl" id="f0"></iframe>${OTHERS.map((_, i) => `<iframe class="pl" id="f${i + 1}" style="clip-path:circle(0px at 0 0)"></iframe>`).join('')}
@@ -103,10 +114,10 @@ body{width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:Nu
 </div></div>
 <div id="cap"><div class="k">${kick('')}</div><div class="t"></div></div>
 <div id="name"></div>
-${brandmark(false)}
+${brandmark(DARK)}
 <div id="end">
   ${kick('Digital download · instant access', '#F4C9DA')}
-  ${title(`QuietWins ${em('Planner', P.pink)} 2027`, 92, '#FFF1F6')}
+  ${title(DARK ? `2027 ${em('Dark Mode', P.pink)} Planner` : `QuietWins ${em('Planner', P.pink)} 2027`, 92, '#FFF1F6')}
   <div style="margin-top:42px;display:flex;gap:16px">${STATS.map(([n, s, l], i) => `<div class="st"><b id="n${i}">0</b><span>${l}</span></div>`).join('')}</div>
   <div style="margin-top:38px;font:600 22px Nunito;color:#E9C3D3">Dated & undated · Monday or Sunday start · GoodNotes · Notability · Xodo · Android · iPad</div>
   <div style="${abs(0, 1052, `width:${W}px;display:flex;justify-content:center;align-items:center;gap:10px;font:800 16px Nunito;letter-spacing:.2em;text-transform:uppercase;color:#F4C9DA`)}">
@@ -181,7 +192,7 @@ window.init = async () => {
   // the other colours, filled the same way, revealed in a circle from the tip of the stylus
   F.slice(1).forEach((f)=>{const d=f.contentDocument,w=f.contentWindow;
     w.HW.ck('#dopamine','Mains',['Bake something','Long walk + podcast'],[]);w.HW.ck('#dopamine','Sides',['Music while cleaning'],[]);w.HW.ck('#dopamine','Starters',['Dance to 1 song'],[]);});
-  REVEALS=[11.05,11.6,12.15,12.7].map((t,i)=>({t,i:i+1,o:pt(dance,1,.72)}));
+  REVEALS=[11.05,11.6,12.15,12.7].slice(0,F.length-1).map((t,i)=>({t,i:i+1,o:pt(dance,1,.72)}));
   show(null);
   window.CAMK=[ // t, zoom, focus x, focus y, tilt x, tilt y, rot z, lift y
     [0, .5, TBW/2, TBH/2, 52, 0, -8, 160],[1.25,.74,TBW/2,TBH/2+10,9,-7,-1.5,0],[3.2,.75,TBW/2,TBH/2+10,8,-6,-1.5,0],
@@ -240,15 +251,15 @@ const pg = await browser.newPage({ viewport: { width: W, height: H }, deviceScal
 await pg.setContent(html, { waitUntil: 'load' });
 await pg.evaluate(() => document.fonts.ready);
 await pg.evaluate(() => window.init());
-if (process.argv[2] === 'stills') {
-  const ts = process.argv.slice(3).map(Number);
+if (ARGS[0] === 'stills') {
+  const ts = ARGS.slice(1).map(Number);
   for (const t of ts.length ? ts : [0.6, 1.7, 2.4, 3.2, 4.4, 5.9, 7.1, 8.2, 9.1, 10.3, 11.3, 12.4, 13.0, 14.6]) {
     await pg.evaluate((x) => window.render(x), t);
-    await pg.screenshot({ path: `${OUT}still-${t.toFixed(2).replace('.', '_')}.jpg`, type: 'jpeg', quality: 80 });
+    await pg.screenshot({ path: `${OUT}${DARK ? 'dark-' : ''}still-${t.toFixed(2).replace('.', '_')}.jpg`, type: 'jpeg', quality: 80 });
   }
 } else {
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-    '-vf', 'scale=1440:1080:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-movflags', '+faststart', '-an', OUT + 'etsy-listing-video.mp4'], { stdio: ['pipe', 'inherit', 'inherit'] });
+    '-vf', 'scale=1440:1080:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-movflags', '+faststart', '-an', OUT + (DARK ? 'etsy-listing-video-dark.mp4' : 'etsy-listing-video.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   const N = Math.round(T * FPS);
   for (let i = 0; i < N; i++) {
     await pg.evaluate((x) => window.render(x), i / FPS);
