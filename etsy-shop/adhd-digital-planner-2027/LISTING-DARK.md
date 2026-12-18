@@ -1,13 +1,14 @@
 # 2027 Dark Mode Digital Planner (Plum Night): new Etsy listing
 
-## Title v2 (13 words, "planner" used once)
-Dark Mode Digital Planner 2027 + Undated, GoodNotes iPad & Android, ADHD-Friendly Plum Night
+## Title v3 (Marketplace Insights, 2026-12-18)
+2027 Digital Planner Dark Mode, Undated GoodNotes Planner, iPad & Android, ADHD-Friendly
 
-## 13 tags v2 (dark-mode terms only, so this listing does not compete with 4639690279)
-dark mode digital planner, dark mode planner, dark digital planner, dark planner, dark mode goodnotes, night mode planner, purple digital planner, dark aesthetic planner, dark theme planner, 2027 dark planner, undated planner, digital planner ipad, adhd dark planner
+## 13 tags v3 (all 20 characters or fewer)
+2027 digital planner, digital planner 2027, 2027 planner digital, goodnotes planner, undated planner, adhd digital planner, adhd planner digital, digital planner ipad, dark mode planner, dark digital planner, digital planner dark, dark planner, night planner
 
-The old v1 tags (2027 digital planner, adhd planner, 2027 planner, brain dump...) are already used by
-the 5-colour ADHD planner and the Vision Planner, so they were dropped here.
+v2 had 3 tags over 20 characters (dark mode digital planner, dark aesthetic planner, purple digital planner),
+which Etsy does not accept. Marketplace Insights: "dark mode planner" 213 searches in 30 days (-48.4%),
+Very low conversion; "2027 digital planner" 16.4k, High. See research/MARKETPLACE-INSIGHTS-2026-12-18.md.
 
 ### eRank re-check 2026-12-18 (USA)
 | Keyword | Avg searches / month | Competition | Trend |
