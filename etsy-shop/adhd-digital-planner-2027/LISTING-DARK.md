@@ -1,12 +1,27 @@
 # 2027 Dark Mode Digital Planner (Plum Night): new Etsy listing
 
-## Title (134 / 140)
-2027 Dark Mode Digital Planner, ADHD Digital Planner for GoodNotes iPad & Android, Dark Planner with Brain Dump, Undated Daily Planner
+## Title v2 (13 words, "planner" used once)
+Dark Mode Digital Planner 2027 + Undated, GoodNotes iPad & Android, ADHD-Friendly Plum Night
 
-## 13 tags (every tag 20 characters or fewer)
-2027 digital planner, dark mode planner, dark digital planner, adhd planner, adhd digital planner, goodnotes planner, 2027 planner, digital planner ipad, undated planner, brain dump, daily planner, 2027 daily planner, dopamine menu
+## 13 tags v2 (dark-mode terms only, so this listing does not compete with 4639690279)
+dark mode digital planner, dark mode planner, dark digital planner, dark planner, dark mode goodnotes, night mode planner, purple digital planner, dark aesthetic planner, dark theme planner, 2027 dark planner, undated planner, digital planner ipad, adhd dark planner
 
-### Why these tags (eRank USA, measured 2026-12-17)
+The old v1 tags (2027 digital planner, adhd planner, 2027 planner, brain dump...) are already used by
+the 5-colour ADHD planner and the Vision Planner, so they were dropped here.
+
+### eRank re-check 2026-12-18 (USA)
+| Keyword | Avg searches / month | Competition | Trend |
+|---|---|---|---|
+| dark mode digital planner | 114 | 2,307 | Aug 2026 210, Nov 2026 1,110 |
+| dark mode planner | 26 | 2,793 | Apr 160, Jul 110 |
+| dark planner | under 20 | 13,666 | Jan 2026 110 |
+| dark digital planner | under 20 | 6,543 | |
+| purple digital planner | under 20 | 20,041 | |
+| dark aesthetic planner | under 20 | 2,253 | |
+| dark mode goodnotes / night mode planner / dark theme planner | no data | 2,214 / 57 / 730 | |
+Not used: black digital planner (competition 76,512), gothic/witchy planner (not this style).
+
+### v1 research (eRank USA, measured 2026-12-17)
 | Keyword | Avg searches / month | Note |
 |---|---|---|
 | 2027 digital planner | (Nov 2026: 4,320) | KD 11, the main term |
@@ -43,4 +58,19 @@ Every page shown is a real Plum Night page, made from the same file the buyer do
 
 ## Price
 You decide. This listing has 1 colour; the full planner (4639690279) has 5 colours at $6.99.
-Suggestion: $4.99 to $5.99, so the 5-colour planner stays the better deal. Set it once and don't raise it before a sale.
+Chosen: $4.99, so the 5-colour planner stays the better deal. Set it once and don't raise it before a sale.
+
+## Alt text (one line per photo)
+01 2027 dark mode digital planner in Plum Night on a tablet, daily pages with sample handwriting
+02 What is inside the dark digital planner: 343 pages, 10,000+ links, 57 weekly spreads, 32 tools
+03 Dark mode daily planner page with one thing, time blocks, top 3, brain dump and one win
+04 Dark weekly planner spread with this week's 3, one thing per day, brain dump and wins
+05 Dark monthly calendar and 2027 year at a glance with tappable dates
+06 32 ADHD-friendly tools in plum dark mode: dopamine menu, brain dump, rough day plan, focus sessions
+07 Dark mode money pages: monthly budget, bills, subscriptions, savings and debt payoff
+08 5 planner covers and busy-brain sticker pages in Plum Night
+09 Dated 2027 and undated dark planner versions, Monday or Sunday start, for GoodNotes and Android apps
+10 How the dark digital planner works: download, open in your PDF app, tap and plan
+
+## Video
+None for now: the main planner video shows all 5 colours, so it does not fit this listing.
