@@ -9,7 +9,7 @@ Data: Etsy Marketplace Insights, Nov 17 - Dec 16, 2026. Live state: recording 4 
 - Category: Personal Finance Templates
 - Price: USD 2.99
 
-## New title (93 characters, 14 words)
+## New title (93 characters, 13 words)
 Birth Flower Savings Challenge Printable 2027, 12 Month Tracker, Floral Budget Binder Inserts
 
 Why: Etsy flagged "savings" and "binder" as repeated. Now each is used once. It starts with what makes it different (birth flower), keeps "Savings Challenge Printable" (2.8k) and "Budget Binder" (5k) as phrases, and does not copy the Critters title.
