@@ -9,8 +9,8 @@ Data: Etsy Marketplace Insights, Nov 17 - Dec 16, 2026 (recording 3). Live state
 - Category: not shown in the recording (the pack chose Paper > Calendars & Planners)
 - Price: USD 12.99
 
-## New title (103 characters, 14 words)
-Book Tracker Spreadsheet Google Sheets & Excel, Reading Tracker, Reading Log, TBR 2027, Book Lover Gift
+## New title (93 characters, 13 words)
+Book Tracker Spreadsheet Google Sheets & Excel, Reading Tracker, Reading Log, Book Lover Gift
 
 | Title part | Insights | |
 |---|---|---|
@@ -18,7 +18,7 @@ Book Tracker Spreadsheet Google Sheets & Excel, Reading Tracker, Reading Log, TB
 | Spreadsheet, Google Sheets & Excel | - | kept (what it is) |
 | Reading Tracker | 3.3k, **High** | new in title |
 | Reading Log | 2.4k, Typical | kept |
-| TBR 2027 | - | kept (real tab) |
+| TBR 2027 | - | removed to stay under 14 words; "tbr tracker" is a tag |
 | Book Lover Gift | 175k, Typical | new: replaces "Bookworm Gift" (5.6k, **Very low**) |
 | Digital ... Journal | - | removed: "reading journal" stays a tag; the journal keywords belong to the Reading Journal listing |
 
