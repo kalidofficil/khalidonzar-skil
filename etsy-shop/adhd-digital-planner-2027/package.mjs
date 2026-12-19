@@ -4,14 +4,14 @@ import { createRequire } from 'node:module';
 import { readFileSync, mkdirSync, statSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { THEMES, fileName } from './build.mjs';
+import { THEMES, fileName, PORTRAIT } from './build.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = fileURLToPath(new URL('./', import.meta.url));
 const FONT_DIR = HERE + '../adhd-budget-app/src/fonts/';
 const woff = (f) => `url(data:font/woff2;base64,${readFileSync(FONT_DIR + f).toString('base64')}) format('woff2')`;
 const T = THEMES.blush;
-const GUIDE = 'QuietWins-Planner-How-To-Start.pdf';
+const GUIDE = PORTRAIT ? 'QuietWins-Portrait-Planner-How-To-Start.pdf' : 'QuietWins-Planner-How-To-Start.pdf';
 
 const step = (n, t, d) => `<div class="st"><span>${n}</span><div><b>${t}</b><p>${d}</p></div></div>`;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -37,11 +37,16 @@ ul{padding-left:18px}.foot{position:absolute;bottom:.5in;left:.75in;right:.75in;
   <h1>Welcome. Let's get your<br>planner open in 2 minutes.</h1>
   <p>Thank you for your order. This planner is a hyperlinked PDF: tap a tab or a button and it jumps to that page. It works in any note-taking app that opens PDFs.</p>
   <h2>1. Pick your file</h2>
-  <p>Every download has the same 4 versions in your colour. Pick one:</p>
+  ${PORTRAIT ? `<p>Your order has 4 downloads: Light (Blush) and Dark (Plum Night), each with a Monday start and a Sunday start. Every download holds 2 planners. Pick one:</p>
+  <table><tr><th>File name has</th><th>Use it if</th></tr>
+    <tr><td><b>Portrait · 2027</b></td><td>You want dated pages for 2027, with a full page for every day</td></tr>
+    <tr><td><b>Portrait · Undated</b></td><td>You want to start any month, any year, and write the dates yourself</td></tr>
+    <tr><td><b>Monday / Sunday</b></td><td>The day your week starts</td></tr></table>
+  <p style="margin-top:8px">Hold your tablet upright (portrait). Every page is one full page.</p>` : `<p>Every download has the same 4 versions in your colour. Pick one:</p>
   <table><tr><th>File name has</th><th>Use it if</th></tr>
     <tr><td><b>2027 · Monday</b></td><td>You want dated pages for 2027 and your week starts on Monday</td></tr>
     <tr><td><b>2027 · Sunday</b></td><td>Dated pages for 2027, week starts on Sunday</td></tr>
-    <tr><td><b>Undated · Monday / Sunday</b></td><td>You want to start any month, any year, and write the dates yourself</td></tr></table>
+    <tr><td><b>Undated · Monday / Sunday</b></td><td>You want to start any month, any year, and write the dates yourself</td></tr></table>`}
   <p style="margin-top:8px">The 2027 versions include a free bonus December 2026, so you can start right away.</p>
   <h2>2. Open it in your app</h2>
   <div class="grid">
@@ -73,7 +78,7 @@ ul{padding-left:18px}.foot{position:absolute;bottom:.5in;left:.75in;right:.75in;
   <div class="foot">QuietWins Planner · For personal use. Please don't share or resell the files.</div>
 </section></body></html>`;
 
-const OUT = HERE + 'dist/', REL = HERE + 'release/';
+const OUT = HERE + (PORTRAIT ? 'dist-portrait/' : 'dist/'), REL = HERE + (PORTRAIT ? 'release-portrait/' : 'release/');
 mkdirSync(REL, { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage();
@@ -82,9 +87,13 @@ await page.pdf({ path: OUT + GUIDE, width: '8.5in', height: '11in', printBackgro
 await browser.close();
 console.log(GUIDE, statSync(OUT + GUIDE).size);
 
-for (const t of Object.keys(THEMES)) {
-  const zip = `${REL}QuietWins-Planner-${THEMES[t].name.replace(/\s+/g, '-')}.zip`;
-  const files = ['dated-mon', 'dated-sun', 'undated-mon', 'undated-sun'].map((e) => fileName(t, e)).concat(GUIDE);
+const SETS = PORTRAIT
+  ? [['blush', 'Light', 'mon', 'Monday'], ['blush', 'Light', 'sun', 'Sunday'], ['plumnight', 'Dark', 'mon', 'Monday'], ['plumnight', 'Dark', 'sun', 'Sunday']]
+      .map(([t, look, d, day]) => ({ zipName: `QuietWins-Portrait-Planner-2027-${look}-${day}-Start.zip`, files: [fileName(t, `dated-${d}`), fileName(t, `undated-${d}`)] }))
+  : Object.keys(THEMES).map((t) => ({ zipName: `QuietWins-Planner-${THEMES[t].name.replace(/\s+/g, '-')}.zip`, files: ['dated-mon', 'dated-sun', 'undated-mon', 'undated-sun'].map((e) => fileName(t, e)) }));
+for (const set of SETS) {
+  const zip = REL + set.zipName;
+  const files = set.files.concat(GUIDE);
   for (const f of files) if (!existsSync(OUT + f)) throw new Error('missing ' + f);
   if (existsSync(zip)) execFileSync('rm', [zip]);
   execFileSync('zip', ['-9', '-j', '-q', zip, ...files.map((f) => OUT + f)]);

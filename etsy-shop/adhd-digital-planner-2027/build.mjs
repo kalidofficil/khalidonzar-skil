@@ -14,10 +14,11 @@ import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = fileURLToPath(new URL('./', import.meta.url));
 const FONT_DIR = HERE + '../adhd-budget-app/src/fonts/';
-const OUT = HERE + 'dist/';
+export const PORTRAIT = process.env.PORTRAIT === '1';
+const OUT = HERE + (PORTRAIT ? 'dist-portrait/' : 'dist/');
 mkdirSync(OUT, { recursive: true });
 
-const PW = 1366, PH = 1024; // iPad landscape, 4:3
+const [PW, PH] = PORTRAIT ? [1024, 1366] : [1366, 1024]; // iPad 4:3, landscape spreads or portrait pages
 const woff = (f) => `url(data:font/woff2;base64,${readFileSync(FONT_DIR + f).toString('base64')}) format('woff2')`;
 const FONTS = `
 @font-face{font-family:Nunito;font-weight:400;src:${woff('nunito-latin-400-normal.woff2')}}
@@ -119,8 +120,15 @@ function spread(T, C, ed, { id, tab = -1, nav = '', left, right, foot = '', kind
   }).join('');
   const navItems = [['index', 'home', 'Start'], ['year', 'year', 'Year'], ['today', 'today', 'Today'], ['brain', 'brain', 'Brain dump'], ['toolkit', 'tools', 'Toolkit'], ['money', 'coin', 'Money'], ['notes', 'note', 'Notes']]
     .map(([h, ic, t]) => a(h, `${icon(I[ic], 16, 2)}<span>${t}</span>`, 'nv' + (nav === h ? ' on' : ''))).join('');
+  const navBar = `<div class="nav">${a('cover', `<span class="brandmark">${icon(I.sprout, 16, 2.2)}</span>`, 'nvlogo')}${navItems}<div class="nvsp"></div><span class="ed">${ed.dated ? '2027' : 'Undated'}</span></div>`;
+  if (PORTRAIT) {
+    // Portrait: each spread becomes two pages (left page, then right page), each with its own frame layer.
+    const one = (pid, side, html) => `<section class="pg" id="${pid}" data-k="${tab}|${nav}|${kind}|${side}"${kind ? ' data-s="1"' : ''}>
+    ${navBar}<div class="book"><div class="page ${side === 'L' ? 'l' : 'r'}">${html}</div></div><div class="tabs">${tabs}</div>${foot}</section>`;
+    return one(id, 'L', left) + one(`${id}-r`, 'R', right);
+  }
   return `<section class="pg" id="${id}" data-k="${tab}|${nav}|${kind}"${kind ? ' data-s="1"' : ''}>
-    <div class="nav">${a('cover', `<span class="brandmark">${icon(I.sprout, 16, 2.2)}</span>`, 'nvlogo')}${navItems}<div class="nvsp"></div><span class="ed">${ed.dated ? '2027' : 'Undated'}</span></div>
+    ${navBar}
     <div class="book"><div class="page l">${left}</div><div class="spine"></div><div class="page r">${right}</div></div>
     <div class="tabs">${tabs}</div>${foot}
   </section>`;
@@ -166,7 +174,7 @@ function altCovers(T, C, ed) {
     `<section class="pg cover" id="cover4"><div class="cv" style="background:${plum}"><div class="cvband" style="background:${pink};opacity:.9"></div><div class="cvin" style="color:#FBEAF1">
        <div class="cvk" style="color:${pink}">${icon(I.sparkle, 22, 2.2)} QuietWins Planner</div>
        <div class="cvt" style="font-size:76px;margin-top:40px">Calm days<br>ahead.</div>
-       <div class="cvy" style="font-size:120px;color:${pink};margin-top:30px">${yr}</div>${btn(`color:${plum}`)}</div></div>${note}</section>`,
+       <div class="cvy" style="font-size:120px;color:${pink};margin-top:30px">${yr}</div>${btn(T.dark ? `background:${pink};color:${plum}` : `color:${plum}`)}</div></div>${note}</section>`,
     `<section class="pg cover" id="cover5"><div class="cv" style="background:linear-gradient(90deg,${T.soft} 0 42%,${T.accent} 42%)"><div class="cvin" style="left:auto;right:90px;width:560px;text-align:right">
        <div class="cvk" style="justify-content:flex-end">QuietWins Planner ${icon(I.sprout, 22, 2.2)}</div>
        <div class="cvy" style="font-size:150px">${yr}</div><div class="cvt">My busy-brain<br>planner.</div>${btn()}</div>
@@ -680,6 +688,24 @@ a.dh{display:flex}.dn em{font-style:normal;font-size:11px;letter-spacing:.04em;t
 .cvfoot{position:absolute;right:50px;bottom:36px;color:${T.dark ? T.ink : '#fff'};opacity:.75;font-weight:800;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
 .cv{background:${T.dark ? `linear-gradient(140deg,${T.soft},${T.paper})` : `linear-gradient(140deg,${T.accent},${T.accent}dd)`}}
 ${T.dark ? `.cvin,.cvfoot{color:${T.ink}}.cvy{color:${T.accent}}` : ''}
+${PORTRAIT ? portraitCss(T) : ''}`;
+
+// Portrait layout: one page per PDF page. The page keeps its designed 666x930 box and is scaled up to fill
+// the 902x1260 paper area, so every page design stays the same, just bigger and easier to write on.
+const portraitCss = (T) => `
+.nav{right:88px;gap:4px}.nv{padding:0 10px;gap:5px;font-size:14px}.nvlogo{margin-right:2px}
+.book{left:30px;top:70px;width:902px;height:1260px;display:block}
+.page{width:666px;height:930px;flex:none;zoom:${(902 / 666).toFixed(4)};border-radius:15px!important}
+.tabs{top:82px;height:1236px}
+.cv{inset:70px 64px;border-radius:24px 36px 36px 24px}
+.cvin{left:110px;right:70px;top:230px}.cvy{font-size:170px;white-space:nowrap}.cvt{font-size:54px}
+#cover2 .cvin{left:60px!important;right:60px!important;top:260px!important}
+#cover3 .cvin{top:200px}
+#cover4 .cvin{top:220px}
+#cover5 .cv{background:linear-gradient(180deg,${T.soft} 0 40%,${T.accent} 40%)!important}
+#cover5 .cvin{left:90px!important;right:90px!important;width:auto!important;top:auto!important;bottom:110px;text-align:left!important}
+#cover5 .cvin .cvk{justify-content:flex-start!important}
+#cover5 .cv>div:last-child{top:90px!important;bottom:auto!important;left:90px!important;width:auto!important;gap:10px!important}
 `;
 
 export function buildHtml(themeKey, edKey) {
@@ -695,7 +721,7 @@ export function buildHtml(themeKey, edKey) {
   return { html: `<!doctype html><html><head><meta charset="utf-8"><style>${css(T)}</style></head><body>${pages.join('')}</body></html>`, count: pages.length };
 }
 
-export const fileName = (themeKey, edKey) => `QuietWins-Planner-${edKey.startsWith('dated') ? '2027' : 'Undated'}-${edKey.endsWith('mon') ? 'Monday' : 'Sunday'}-${THEMES[themeKey].name.replace(/\s+/g, '-')}.pdf`;
+export const fileName = (themeKey, edKey) => `QuietWins-Planner-${PORTRAIT ? 'Portrait-' : ''}${edKey.startsWith('dated') ? '2027' : 'Undated'}-${edKey.endsWith('mon') ? 'Monday' : 'Sunday'}-${THEMES[themeKey].name.replace(/\s+/g, '-')}.pdf`;
 
 // Layered render: the frame (desk, top bar, tabs, paper) repeats on every page, so it is drawn once per
 // variant and reused on every page as a shared PDF object; each page then only carries its own content.
