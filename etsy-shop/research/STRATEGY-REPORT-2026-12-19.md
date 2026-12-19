@@ -362,13 +362,13 @@ The scores are **our judgement from the data above**. 10 = best. Competition and
 | 3 | 2027 GoodNotes planner (season, ends Jan) | 10 | 8 | 3 | 5 | 10 (live) | 6 | **42** |
 | 4 | Ramadan Planner 2027 | 6 | 3 | 9 | 7 | 6 (engine exists) | 7 | **38** |
 | 5 | Undated GoodNotes planner (all year) | 6 | 8 | 4 | 5 | 9 (file exists) | 6 | **38** |
-| 6 | Digital planner stickers ($2.99-3.99 add-on) | 6 | 9 | 2 | 6 | 6 | 7 | **36** |
-| 7 | Book tracker spreadsheet (needs Goodreads import + book budget) | 7 | 8 | 2 | 7 | 9 (live) | 3 | **36** |
-| 8 | Budget spreadsheet | 9 | 10 | 3 | 3 | 9 (live) | 2 (price $1.80-2.20) | **36** |
-| 9 | Debt payoff spreadsheet | 5 | 8 | 6 | 5 | 9 (live) | 5 | **38** |
-| 10 | GoodNotes notebook (study / dark) | 6 | 6 | 3 | 4 | 5 | 6 | **30** |
-| 11 | HTML planner apps | 4 | 2 | 8 | 7 | 9 (live) | 3 | **33** |
-| 12 | ADHD-labelled planners | 8 | 3 | 4 | 5 | 9 | 4 | **33** |
+| 6 | Debt payoff spreadsheet | 5 | 8 | 6 | 5 | 9 (live) | 5 | **38** |
+| 7 | Digital planner stickers ($2.99-3.99 add-on) | 6 | 9 | 2 | 6 | 6 | 7 | **36** |
+| 8 | Book tracker spreadsheet (needs Goodreads import + book budget) | 7 | 8 | 2 | 7 | 9 (live) | 3 | **36** |
+| 9 | Budget spreadsheet | 9 | 10 | 3 | 3 | 9 (live) | 2 (price $1.80-2.20) | **36** |
+| 10 | HTML planner apps | 4 | 2 | 8 | 7 | 9 (live) | 3 | **33** |
+| 11 | ADHD-labelled planners | 8 | 3 | 4 | 5 | 9 | 4 | **33** |
+| 12 | GoodNotes notebook (study / dark) | 6 | 6 | 3 | 4 | 5 | 6 | **30** |
 | 13 | Savings challenge printables | 6 | 4 | 3 | 3 | 9 (live) | 4 | **29** |
 
 ### The top 3 and why
