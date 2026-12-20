@@ -37,6 +37,11 @@ def comp(scene, page, out, dim=1.0, glare=0.10):
     # remove green spill near the edge
     ring = (cv2.dilate(mm, np.ones((9, 9), np.uint8)) > 0) & (mm == 0)
     R[ring, 1] = np.minimum(R[ring, 1], (R[ring, 0] + R[ring, 2]) / 2)
+    # remove green reflection on the desk under the screen (only below the screen, inside its width)
+    x0, x1 = int(min(C[:, 0])) - 40, int(max(C[:, 0])) + 40; yb = int(max(C[:, 1])); y1 = min(S.shape[0], yb + int(.25 * S.shape[0]))
+    reg = R[yb:y1, max(0, x0):x1]; outm = mm[yb:y1, max(0, x0):x1] == 0
+    mx = np.maximum(reg[..., 0], reg[..., 2]); sp = (reg[..., 1] > mx + 6) & outm
+    reg[sp, 1] = mx[sp] + 2
     cv2.imwrite(D + out, np.clip(R, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
     print(out, C.round(1).tolist())
 if __name__ == '__main__':
