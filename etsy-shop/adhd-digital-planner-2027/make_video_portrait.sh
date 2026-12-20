@@ -1,10 +1,10 @@
 #!/bin/bash
 # Etsy listing video for the Portrait planner: ~13 s, 1440x1080, no sound. A slow zoom over 8 of the real
-# listing photos (listing-photos-portrait/, made by make_photos_portrait.mjs), joined with crossfades.
+# listing photos (listing-photos-portrait-final/: AI scenes with the real pages on screen + infographics), joined with crossfades.
 set -e
 cd "$(dirname "$0")"
-P=listing-photos-portrait
-FILES=(01-cover 03-daily-page 04-weekly 06-light-dark 05-month-year 07-toolkit 08-money 10-versions)
+P=listing-photos-portrait-final
+FILES=(01-thumbnail-2027-portrait 02-in-use-daily-page 05-dark-mode-month 03-whats-inside 06-light-and-dark 13-dark-cover 14-cozy-month 10-versions-and-apps)
 D=2.0; X=0.4; FPS=30
 IN=(); FIL=""
 for i in "${!FILES[@]}"; do

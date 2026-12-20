@@ -60,7 +60,7 @@ Upload from `listing-photos-portrait-final/`, in file-name order (`01-…` first
 - The handwriting is a sample showing the pages in use.
 
 ## Video
-`listing-video/etsy-listing-video-portrait.mp4`: 13 s, 1440 x 1080, no sound. A slow zoom over 8 of the listing photos (`./make_video_portrait.sh`).
+`listing-video/etsy-listing-video-portrait.mp4`: 13 s, 1440 x 1080, no sound, 5.8 MB. A slow zoom over 8 photos from `listing-photos-portrait-final/` (thumbnail, hand writing, dark month at night, what is inside, light & dark, dark cover, cozy month, versions). Rebuild: `./make_video_portrait.sh`.
 
 ## Settings
 - Type: Digital, Instant download. Who made it: I did. What is it: A finished product.
