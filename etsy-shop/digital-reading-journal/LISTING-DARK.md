@@ -52,28 +52,33 @@ Paste `description-dark.txt` as it is (6.2 KB). It keeps the AI line and the "di
 `release-dark/QuietWins-Reading-Journal-Plum-Night.pdf`, `-Midnight-Ink.pdf`, `-Forest-Night.pdf`, `-Espresso.pdf`
 Each has 256 pages and 7,142 links, all checked. The one external link is the shop link on the last page.
 
-## Photos (`listing-photos-dark/`, 3000 × 2250, upload in this order)
-All the pages shown are the real pages, rendered from the PDF. No AI images.
+## Photos (`listing-photos-dark-final/`, 18 photos, 3000 × 2250, upload in this order)
+All the pages shown are the real pages, rendered from the PDF. No AI images. `listing-photos-dark-final-order-sheet.jpg` shows the order.
+Photo 01 is the thumbnail. It was checked in Etsy's square crop: the title, badge, tablet and chips all stay inside.
 
 | # | File | Alt text |
 |---|---|---|
-| 1 | 01-cover.jpg | Dark mode digital reading journal on a tablet, laptop and phone, with bookish stickers |
-| 2 | 10-colours.jpg | The book review page in 4 dark colours: Plum Night, Midnight Ink, Forest Night, Espresso |
-| 3 | 02-whats-inside.jpg | What's inside the reading journal: 256 pages, 200 books, 100 moodboards, 7,100+ links |
-| 4 | 03-bookshelf.jpg | Hyperlinked bookshelf in Midnight Ink; each spine opens a book review page |
-| 5 | 04-review.jpg | Book review template in Espresso with rating, spice level, mood and tropes |
-| 6 | 05-moodboard.jpg | Book moodboard page in Forest Night, linked from each review |
-| 7 | 06-quick-log.jpg | Quick reading log in Plum Night, 4 short book reviews per spread |
-| 8 | 07-month-year.jpg | Monthly reading log and reading year tracker in dark mode |
-| 9 | 08-lists.jpg | TBR list, wishlist, library loans, series tracker, DNF list and book club notes |
-| 10 | 09-challenges.jpg | Reading challenges: book count goals, reading bingo, 50 prompts, classics and tropes |
-| 11 | 11-stickers.jpg | Dark mode bookish stickers for GoodNotes |
-| 12 | 12-how-it-works.jpg | How it works: download, open in GoodNotes or Notability, tap and read |
-
-Etsy shows 10 photos in search previews and allows up to 20 on the listing. Upload all 12.
+| 1 | 01-cover.jpg | Dark mode reading journal on a tablet, showing the hyperlinked bookshelf in Midnight Ink |
+| 2 | 02-colours.jpg | The book review page in 4 dark colours: Plum Night, Midnight Ink, Forest Night, Espresso |
+| 3 | 03-whats-inside.jpg | What's inside: 256 pages, 200 books, 100 moodboards, 7,100+ links |
+| 4 | 04-bookshelf.jpg | Hyperlinked bookshelf; each spine opens a book review page |
+| 5 | 05-review.jpg | Book review template in Espresso with rating, spice level, mood and tropes |
+| 6 | 06-night.jpg | Dark mode book review page, made for reading at night |
+| 7 | 07-moodboard.jpg | Book moodboard page in Forest Night, linked from each review |
+| 8 | 08-quick-log.jpg | Quick reading log in Plum Night, 4 short book reviews per spread |
+| 9 | 09-month-year.jpg | Monthly reading log and reading year tracker in dark mode |
+| 10 | 10-lists.jpg | TBR list, wishlist, library loans, series tracker, DNF list and book club notes |
+| 11 | 11-challenges.jpg | Reading challenges: book goals, reading bingo, 50 prompts, classics and tropes |
+| 12 | 12-tbr.jpg | 40-book TBR list, wishlist and library loan tracker |
+| 13 | 13-covers.jpg | The journal cover in 4 dark colours, with space for your name |
+| 14 | 14-wrap.jpg | Year in books wrap-up and favourite quotes pages |
+| 15 | 15-club.jpg | Book club pages: meeting notes, questions and discussion notes |
+| 16 | 16-stickers.jpg | Dark mode bookish stickers for GoodNotes |
+| 17 | 17-devices.jpg | Works on iPad, Android tablets and Chromebooks in GoodNotes, Notability, Xodo and more |
+| 18 | 18-how-it-works.jpg | How it works: download, open in your note app, tap and read |
 
 ## Video
-`listing-video/etsy-listing-video-dark.mp4`: 13.2 s, 1440 × 1080, no sound, 6.5 MB. It shows photos 01, 10, 03, 04, 05, 07, 09, 02.
+`listing-video/etsy-listing-video-dark.mp4`: 13.2 s, 1440 × 1080, no sound, 6.5 MB. It uses the new thumbnail and photos 06, 02, 04, 05, 07, 13, 11.
 
 ## Settings
 - Type: digital. Category: Paper & Party Supplies › Paper › Calendars & Planners (the same as the original).
@@ -83,5 +88,5 @@ Etsy shows 10 photos in search previews and allows up to 20 on the listing. Uplo
 
 ## How to rebuild
 - `node build.mjs dark` builds the 4 PDFs into `dist/`. Copy them to `release-dark/`.
-- `node make_photos_dark.mjs` makes the photos, and `./make_video_dark.sh` makes the video.
+- `node make_photos_dark.mjs` makes the photos (and the 18 in upload order in `listing-photos-dark-final/`), and `./make_video_dark.sh` makes the video.
 - Plain `node build.mjs` and `node make_photos.mjs` still make the original 5-colour listing, unchanged.

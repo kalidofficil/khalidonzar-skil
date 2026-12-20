@@ -4,7 +4,7 @@
 set -e
 cd "$(dirname "$0")"
 P=listing-photos-dark
-FILES=(01-cover 10-colours 03-bookshelf 04-review 05-moodboard 07-month-year 09-challenges 02-whats-inside)
+FILES=(01-cover 13-night 10-colours 03-bookshelf 04-review 05-moodboard 14-covers 09-challenges)
 D=2.0; X=0.4; FPS=30
 IN=(); FIL=""
 for i in "${!FILES[@]}"; do

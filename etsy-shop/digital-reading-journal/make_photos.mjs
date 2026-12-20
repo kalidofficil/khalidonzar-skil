@@ -363,6 +363,8 @@ const PHOTOS = {
   }
 };
 
+export { PHOTOS, shot, laptop, phone, bookStack, badge };
+
 export async function runPhotos(only = []) {
   mkdirSync(HERE + E.out, { recursive: true });
   const browser = await chromium.launch();
