@@ -11,8 +11,16 @@ import { tablet, card, callout, ic, kick, title, em, lead, pill, photo, abs, FON
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = fileURLToPath(new URL('./', import.meta.url));
-const OUT = HERE + 'listing-photos/';
-mkdirSync(OUT, { recursive: true });
+// Edition config. The defaults make the original 5-colour listing photos; make_photos_dark.mjs swaps them.
+export const E = { out: 'listing-photos/', th: {}, text: {} };
+const TH = (key, def) => E.th[key] ?? def;
+const TX = (key, def) => E.text[key] ?? def;
+const HW_INK = { midnight: '#F3DDB0', forest: '#DDF0D2', espresso: '#F6D6B4' };
+const SHELF_COLS = {
+  midnight: ['#E8C47E', '#8E9CC2', '#5C6F9E', '#CBD3EA', '#7FA58C', '#C98F6A'],
+  forest: ['#B5DBA5', '#7FAF8E', '#D9C48A', '#E7B7A0', '#5E8A6E', '#CFE2D3'],
+  espresso: ['#E6AA6E', '#B48D71', '#E7D4C4', '#9C6A4A', '#C9A46E', '#9DBFA6']
+};
 
 // ---------- handwriting helpers, run inside the page ----------
 export const HW_JS = `
@@ -40,7 +48,7 @@ let shotPage, cur = null;
 async function load(theme) {
   if (cur === theme) return;
   const { html } = buildHtml(theme);
-  const ink = THEMES[theme].dark ? '#FFE3EE' : '#33264F';
+  const ink = HW_INK[theme] ?? (THEMES[theme].dark ? '#FFE3EE' : '#33264F');
   const extra = `${FONTS}:root{--hw:${ink};--sb:${THEMES[theme].warm}}.hw{font-family:Caveat;font-weight:600;font-size:25px;line-height:1;color:${ink};margin-left:10px;white-space:nowrap}
     .cp.on{box-shadow:0 0 0 2.6px ${ink};transform:rotate(-2deg)}
     .sp span.hw{writing-mode:vertical-rl;transform:rotate(180deg);margin:6px 0 0;font-size:22px;max-height:74%;overflow:hidden;width:auto;height:auto;border:0;background:none;border-radius:0;display:block;color:inherit}
@@ -53,6 +61,8 @@ async function load(theme) {
 /** Screenshot one spread. fill: JS run in the page first. rects: {name: [selector, boxLabel?]}. */
 export async function spread(theme, id, { fill = '', rects = {} } = {}) {
   await load(theme);
+  // Dark Edition colours: sample ticks and year shades follow the theme (the original colours keep their values).
+  if (fill && HW_INK[theme]) fill = fill.replaceAll('#33264F', HW_INK[theme]).replace("'#F8E3EB'", `'${THEMES[theme].warm}'`).replace("'#F3CBD8'", `'${THEMES[theme].mid}'`);
   if (fill) await shotPage.evaluate(fill);
   const r = {};
   for (const [k, [sel, label]] of Object.entries(rects)) r[k] = await shotPage.evaluate(([s, l]) => HW.rect(s, l), [sel, label]);
@@ -83,8 +93,8 @@ const TITLES = ['Pride and Prejudice', 'Jane Eyre', 'Little Women', 'Emma', 'Dra
   'Wuthering Heights', 'Black Beauty', 'Sherlock Holmes', 'The Odyssey', 'North and South', 'Moby Dick', 'Little Princess', 'Kidnapped', 'Walden', 'Cranford', 'Ivanhoe', 'Rebecca of Sunnybrook'];
 export const FILL_SHELF = (theme) => {
   const T = THEMES[theme];
-  const cols = T.dark ? ['#9E4A78', '#C77A9F', '#7A3A62', '#E7A6C1', '#5E8A6E', '#B98A5A'] : ['#C2668D', '#E9A9C0', '#8E2F5E', '#F3CBD8', '#9DBFA6', '#E7C39A'];
-  const ink = T.dark ? '#2A0F22' : '#33264F';
+  const cols = SHELF_COLS[theme] ?? (T.dark ? ['#9E4A78', '#C77A9F', '#7A3A62', '#E7A6C1', '#5E8A6E', '#B98A5A'] : ['#C2668D', '#E9A9C0', '#8E2F5E', '#F3CBD8', '#9DBFA6', '#E7C39A']);
+  const ink = SHELF_COLS[theme] ? T.desk : T.dark ? '#2A0F22' : '#33264F';
   return TITLES.map((t, k) => `{ const s = document.querySelector('#shelf1 a.sp[href="#b-${k + 1}"]'); s.style.background='${cols[(k * 5) % cols.length]}'; const h = Object.assign(document.createElement('span'), { className: 'hw', textContent: ${JSON.stringify(t)} }); h.style.color='${['#8E2F5E', '#7A3A62', '#9E4A78'].includes(cols[(k * 5) % cols.length]) ? '#FFF1F6' : ink}'; s.insertBefore(h, s.querySelector('span')); }`).join('\n');
 };
 export const FILL_MONTH = `
@@ -198,9 +208,9 @@ const bookStack = (x, y, books, z = 8) => `<div style="${abs(x, y - books.length
 const PHOTOS = {
   async '01-cover'() {
     // Thumbnail: the title and the main tablet sit in the centre, so Etsy's square-ish crop never cuts them.
-    const sh = await spread('blush', 'shelf1', { fill: FILL_SHELF('blush') });
-    const mb = await spread('blush', 'mb-1', { fill: FILL_MOOD });
-    const q = await spread('rose', 'q-1', { fill: FILL_QUICK });
+    const sh = await spread(TH('01-shelf1', 'blush'), 'shelf1', { fill: FILL_SHELF(TH('01-shelf1', 'blush')) });
+    const mb = await spread(TH('01-mb-1', 'blush'), 'mb-1', { fill: FILL_MOOD });
+    const q = await spread(TH('01-q-1', 'rose'), 'q-1', { fill: FILL_QUICK });
     const fx = `<style>@font-face{font-family:Allura;src:url(data:font/woff2;base64,${readFileSync(HERE + 'fonts/allura-latin-400-normal.woff2').toString('base64')}) format('woff2')}
       @font-face{font-family:Corm;font-weight:600;src:url(data:font/woff2;base64,${readFileSync(HERE + 'fonts/cormorant-garamond-latin-600-normal.woff2').toString('base64')}) format('woff2')}</style>`;
     const T = tablet(mb, 450, 405, 650, { z: 6 });
@@ -222,9 +232,9 @@ const PHOTOS = {
       .stk.c{gap:2px;padding:10px 16px}.stk.t{border-radius:10px;padding:8px 22px 12px}.stk.r{width:86px;height:86px;justify-content:center;padding:0;border-radius:50%}.stk.sm{width:70px;height:70px}
       .stk svg{flex:none}</style>
       <div style="${abs(0, 48, `width:${W}px;text-align:center;z-index:10`)}">
-        <div style="font:800 17px Nunito;letter-spacing:.32em;text-transform:uppercase;color:#E9B4CB">Book tracker · Reading journal · Moodboards</div>
+        <div style="font:800 17px Nunito;letter-spacing:.32em;text-transform:uppercase;color:#E9B4CB">${TX('01-kick', 'Book tracker · Reading journal · Moodboards')}</div>
         <div style="font:400 158px/1 Allura;color:${P.pink};margin-top:14px;text-shadow:0 6px 30px rgba(242,167,194,.35)">Reading Journal</div>
-        <div style="font:600 54px/1 Corm;letter-spacing:.34em;text-transform:uppercase;color:#FFF1F6;margin-top:4px;padding-left:.34em">Book Tracker</div></div>
+        <div style="font:600 54px/1 Corm;letter-spacing:.34em;text-transform:uppercase;color:#FFF1F6;margin-top:4px;padding-left:.34em">${TX('01-sub', 'Book Tracker')}</div></div>
       ${laptop(sh, 40, 455, 560, { z: 4 })}
       ${T.html}
       ${phone(q, 1120, 430, 220, { z: 7, rot: 4, pos: '0% 0%' })}
@@ -232,22 +242,22 @@ const PHOTOS = {
       ${bookStack(1150, 930, [[290, '#8E2F5E', 'Pride & Prejudice'], [262, '#E3A3BB', 'Little Women'], [300, '#5E8A6E', 'Persuasion'], [240, '#C9A46E', 'Jane Eyre']], 8)}
       ${bookStack(-20, 1080, [[250, '#4E1A3B', 'Emma'], [280, '#F3CBD8', 'Heidi'], [236, '#B24B79', 'Dracula']], 8)}
       ${STK.map(([x, y, r, h]) => `<div style="${abs(x, y, `z-index:10;transform:rotate(${r}deg)`)}">${h}</div>`).join('')}
-      ${badge(1148, 205, '200', 'BOOKS TO<br>TRACK', 9)}
-      <div style="${abs(0, 1050, `width:${W}px;display:flex;justify-content:center;gap:10px;z-index:11`)}">${pill('256 pages', 'book')}${pill('7,100+ links', 'tap')}${pill('100 moodboards', 'heart')}${pill('5 colours', 'moon')}</div>`, { dark: true, mark: false });
+      ${badge(1148, 205, TX('01-badge', '200'), TX('01-badge2', 'BOOKS TO<br>TRACK'), 9)}
+      <div style="${abs(0, 1050, `width:${W}px;display:flex;justify-content:center;gap:10px;z-index:11`)}">${pill('256 pages', 'book')}${pill('7,100+ links', 'tap')}${pill('100 moodboards', 'heart')}${pill(TX('01-pill', '5 colours'), 'moon')}</div>`, { dark: true, mark: false });
   },
 
   async '02-whats-inside'() {
-    const idx = await spread('blush', 'index');
+    const idx = await spread(TH('02-index', 'blush'), 'index');
     const T1 = tablet(idx, 760, 330, 680);
-    const tiles = [['256', 'pages in every colour'], ['200', 'books: 100 full reviews + 100 quick reviews'], ['100', 'moodboard pages, one per review'], ['7,100+', 'links, every tab and spine tappable'], ['12', 'undated monthly reading logs'], ['5', 'challenges: prompts, goals, bingo, classics, tropes'], ['5', 'colours, including dark mode'], ['60+', 'bookish stickers']];
+    const tiles = [['256', 'pages in every colour'], ['200', 'books: 100 full reviews + 100 quick reviews'], ['100', 'moodboard pages, one per review'], ['7,100+', 'links, every tab and spine tappable'], ['12', 'undated monthly reading logs'], ['5', 'challenges: prompts, goals, bingo, classics, tropes'], TX('02-tile', ['5', 'colours, including dark mode']), ['60+', 'bookish stickers']];
     return shot(`<div style="${abs(80, 80, 'width:1340px;z-index:10')}">${kick('Everything you get')}${title(`One journal, ${em('all of this')} inside.`, 64)}</div>
       <div style="${abs(80, 260, 'width:640px;display:grid;grid-template-columns:1fr 1fr;gap:16px;z-index:10')}">${tiles.map(([n, t]) => `<div style="background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 14px 30px -20px rgba(46,15,36,.45)"><div style="font:600 42px/1 Fraunces;color:${P.rose}">${n}</div><div style="font:700 16.5px/1.35 Nunito;color:${P.plum};margin-top:8px">${t}</div></div>`).join('')}</div>
       ${T1.html}`);
   },
 
   async '03-bookshelf'() {
-    const sh = await spread('blush', 'shelf1', { fill: FILL_SHELF('blush'), rects: { sp: ['#shelf1 a.sp[href="#b-1"]'], deco: ['#shelf1 .deco'], tabs: ['#shelf1 .tabs'] } });
-    const rv = await spread('blush', 'b-1', { fill: FILL_REVIEW });
+    const sh = await spread(TH('03-shelf1', 'blush'), 'shelf1', { fill: FILL_SHELF(TH('03-shelf1', 'blush')), rects: { sp: ['#shelf1 a.sp[href="#b-1"]'], deco: ['#shelf1 .deco'], tabs: ['#shelf1 .tabs'] } });
+    const rv = await spread(TH('03-b-1', 'blush'), 'b-1', { fill: FILL_REVIEW });
     const T = tablet(sh, 70, 280, 860, { z: 4 });
     const r = sh.rects;
     const p = T.at(r.sp, 't');
@@ -258,7 +268,7 @@ const PHOTOS = {
   },
 
   async '04-review'() {
-    const rv = await spread('blush', 'b-1', { fill: FILL_REVIEW, rects: { cover: ['#b-1 .cvbox'], rating: ['#b-1', 'My rating'], spice: ['#b-1', 'Spice level'], mood: ['#b-1', 'The mood · circle any'], thoughts: ['#b-1', 'My thoughts'], quote: ['#b-1', 'Favourite character'], nav: ['#b-1 .mh .mnav'] } });
+    const rv = await spread(TH('04-b-1', 'blush'), 'b-1', { fill: FILL_REVIEW, rects: { cover: ['#b-1 .cvbox'], rating: ['#b-1', 'My rating'], spice: ['#b-1', 'Spice level'], mood: ['#b-1', 'The mood · circle any'], thoughts: ['#b-1', 'My thoughts'], quote: ['#b-1', 'Favourite character'], nav: ['#b-1 .mh .mnav'] } });
     const T = tablet(rv, 330, 255, 840);
     const r = rv.rects;
     return shot(`<div style="${abs(80, 70, 'width:1340px;text-align:center;z-index:10')}">${kick('A review page for every book')}${title(`Remember ${em('why')} you loved it.`, 60)}</div>
@@ -272,8 +282,8 @@ const PHOTOS = {
   },
 
   async '05-moodboard'() {
-    const mb = await spread('blush', 'mb-1', { fill: FILL_MOOD });
-    const rv = await spread('blush', 'b-1', { fill: FILL_REVIEW, rects: { pill: ['#b-1 .mh .mnav a:nth-child(2)'] } });
+    const mb = await spread(TH('05-mb-1', 'blush'), 'mb-1', { fill: FILL_MOOD });
+    const rv = await spread(TH('05-b-1', 'blush'), 'b-1', { fill: FILL_REVIEW, rects: { pill: ['#b-1 .mh .mnav a:nth-child(2)'] } });
     const T = tablet(mb, 520, 250, 930, { z: 4 });
     const C = card(rv, 70, 580, 440, { rot: -3, z: 6, label: 'Tap “Moodboard” on any review' });
     return shot(`<div style="${abs(80, 90, 'width:430px;z-index:10')}">${kick('New · moodboards')}${title(`Capture the ${em('feeling')} of a book.`, 58)}
@@ -282,7 +292,7 @@ const PHOTOS = {
   },
 
   async '06-quick-log'() {
-    const q = await spread('rose', 'q-1', { fill: FILL_QUICK, rects: { strip: ['#q-1 .qs'] } });
+    const q = await spread(TH('06-q-1', 'rose'), 'q-1', { fill: FILL_QUICK, rects: { strip: ['#q-1 .qs'] } });
     const T = tablet(q, 330, 300, 840);
     const r = q.rects;
     return shot(`<div style="${abs(80, 70, 'width:1340px;text-align:center;z-index:10')}">${kick('Quick log · books 101 to 200')}${title(`Short review? ${em('Four books a spread.')}`, 58)}</div>
@@ -294,8 +304,8 @@ const PHOTOS = {
   },
 
   async '07-month-year'() {
-    const mo = await spread('blush', 'm-1', { fill: FILL_MONTH });
-    const yr = await spread('blush', 'year', { fill: FILL_YEAR });
+    const mo = await spread(TH('07-m-1', 'blush'), 'm-1', { fill: FILL_MONTH });
+    const yr = await spread(TH('07-year', 'blush'), 'year', { fill: FILL_YEAR });
     const T1 = tablet(mo, 470, 300, 960, { z: 4 });
     const T2 = tablet(yr, 70, 580, 520, { rot: -4, z: 6 });
     return shot(`<div style="${abs(80, 80, 'width:620px;z-index:10')}">${kick('Monthly logs & your year')}${title(`Watch your ${em('reading year')} grow.`, 58)}
@@ -307,15 +317,15 @@ const PHOTOS = {
   async '08-lists'() {
     const ids = [['tbr', 'TBR · 40 lines', FILL_TBR], ['wish', 'Wishlist & library loans'], ['series', 'Series & genre tracker'], ['authors', 'Authors, DNF & rereads'], ['quotes', 'Favourite quotes'], ['club', 'Book club notes']];
     const shots = [];
-    for (const [id, , f] of ids) shots.push(await spread('blush', id, f ? { fill: f } : {}));
+    for (const [id, , f] of ids) shots.push(await spread(TH('08-lists', 'blush'), id, f ? { fill: f } : {}));
     return shot(`<div style="${abs(80, 70, 'width:1340px;text-align:center;z-index:10')}">${kick('Every list a reader needs')}${title(`Your TBR, ${em('finally')} in one place.`, 60)}</div>
       ${ids.map(([, label], i) => card(shots[i], 95 + (i % 3) * 445, 270 + Math.floor(i / 3) * 400, 420, { label })).join('')}`);
   },
 
   async '09-challenges'() {
-    const go = await spread('rose', 'goals', { fill: FILL_BINGO });
-    const ch = await spread('rose', 'challenge', { fill: FILL_CHALLENGE });
-    const cl = await spread('rose', 'classics', { fill: FILL_CLASSICS });
+    const go = await spread(TH('09-goals', 'rose'), 'goals', { fill: FILL_BINGO });
+    const ch = await spread(TH('09-challenge', 'rose'), 'challenge', { fill: FILL_CHALLENGE });
+    const cl = await spread(TH('09-classics', 'rose'), 'classics', { fill: FILL_CLASSICS });
     const T1 = tablet(go, 560, 230, 880, { z: 4 });
     return shot(`<div style="${abs(70, 80, 'width:500px;z-index:10')}">${kick('5 reading challenges')}${title(`Read wider, ${em('for fun.')}`, 54)}
         ${lead('Goals for 10, 25, 50 or 100 books, reading bingo, 50 prompts, 25 classics and a trope challenge.', P.muted, 19)}</div>
@@ -323,20 +333,20 @@ const PHOTOS = {
   },
 
   async '10-colours'() {
-    const keys = ['blush', 'rose', 'berry', 'plum', 'plumnight'];
+    const keys = TX('10-keys', ['blush', 'rose', 'berry', 'plum', 'plumnight']);
     const shots = [];
     for (const k of keys) shots.push(await spread(k, 'b-1', { fill: FILL_REVIEW }));
-    const pos = [[80, 300, 640], [780, 300, 640], [80, 760, 410], [545, 760, 410], [1010, 760, 410]];
-    return shot(`<div style="${abs(80, 70, 'width:1340px;text-align:center;z-index:10')}">${kick('All 5 colours included')}${title(`Pick a colour for ${em('your shelf.')}`, 60)}</div>
-      ${keys.map((k, i) => card(shots[i], pos[i][0], pos[i][1] - (i < 2 ? 70 : 0), pos[i][2], { label: THEMES[k].name + (THEMES[k].dark ? ' (dark mode)' : '') })).join('')}`, { mark: false });
+    const pos = TX('10-pos', [[80, 230, 640], [780, 230, 640], [80, 760, 410], [545, 760, 410], [1010, 760, 410]]);
+    return shot(`<div style="${abs(80, 70, 'width:1340px;text-align:center;z-index:10')}">${kick(TX('10-kick', 'All 5 colours included'))}${title(TX('10-title', `Pick a colour for ${em('your shelf.')}`), 60)}</div>
+      ${keys.map((k, i) => card(shots[i], pos[i][0], pos[i][1], pos[i][2], { label: THEMES[k].name + (THEMES[k].dark && !E.text['10-keys'] ? ' (dark mode)' : '') })).join('')}`, { mark: false });
   },
 
   async '11-stickers'() {
-    const st = await spread('blush', 'stickers');
-    const st2 = await spread('plumnight', 'stickers');
+    const st = await spread(TH('11-stickers', 'blush'), 'stickers');
+    const st2 = await spread(TH('11-stickers2', 'plumnight'), 'stickers');
     return shot(`<div style="${abs(80, 90, 'width:520px;z-index:10')}">${kick('Bookish stickers')}${title(`Make every page ${em('yours.')}`, 62)}
         ${lead('Currently reading, DNF, five stars, plot twist, month names, star ratings and cozy decor. Copy and paste with the lasso tool.')}</div>
-      ${card(st2, 120, 640, 470, { rot: -4, z: 4, label: 'Dark mode stickers' })}${tablet(st, 640, 230, 810).html}`);
+      ${card(st2, 120, 640, 470, { rot: -4, z: 4, label: TX('11-label', 'Dark mode stickers') })}${tablet(st, 640, 230, 810).html}`);
   },
 
   async '12-how-it-works'() {
@@ -348,23 +358,24 @@ const PHOTOS = {
         <div style="font:600 32px Fraunces;color:#FFF1F6;margin-top:22px">${t}</div><div style="font:600 19px/1.45 Nunito;color:#E9C3D3;margin-top:10px">${d}</div></div>`).join('')}</div>
       <div style="${abs(110, 735, 'width:1280px;text-align:center;z-index:10')}"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${apps.map((t) => pill(t, 'check')).join('')}</div></div>
       <div style="${abs(110, 840, 'width:1280px;display:grid;grid-template-columns:1fr 1fr;gap:28px;z-index:10;font:600 18px/1.5 Nunito;color:#E9C3D3')}">
-        <div><b style="color:#FFF1F6;font-weight:800">In the download:</b> 5 PDFs, one per colour (Blush, Rose, Berry, Plum, Plum Night). Each is the full 256-page journal.</div>
+        <div><b style="color:#FFF1F6;font-weight:800">In the download:</b> ${TX('12-files', '5 PDFs, one per colour (Blush, Rose, Berry, Plum, Plum Night). Each is the full 256-page journal.')}</div>
         <div><b style="color:#FFF1F6;font-weight:800">Good to know:</b> digital download, nothing is shipped. Landscape, undated, for iPad, Android tablets and Chromebooks. Personal use.</div></div>`, { dark: true });
   }
 };
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+export async function runPhotos(only = []) {
+  mkdirSync(HERE + E.out, { recursive: true });
   const browser = await chromium.launch();
   await initShots(browser);
   const out = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
-  const only = process.argv.slice(2);
   for (const [name, fn] of Object.entries(PHOTOS)) {
     if (only.length && !only.some((o) => name.startsWith(o))) continue;
     const html = await fn();
     await out.setContent(html, { waitUntil: 'load' });
     await out.evaluate(() => document.fonts.ready);
-    await out.screenshot({ path: `${OUT}${name}.jpg`, type: 'jpeg', quality: 90 });
+    await out.screenshot({ path: `${HERE + E.out}${name}.jpg`, type: 'jpeg', quality: 90 });
     console.log(name);
   }
   await browser.close();
 }
+if (process.argv[1] === fileURLToPath(import.meta.url)) await runPhotos(process.argv.slice(2));

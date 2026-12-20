@@ -17,3 +17,6 @@ series & genres, authors / DNF / rereads, 2 quote spreads, book club notes, year
 Colours: Blush, Rose, Berry, Plum, Plum Night (dark). Same palette as the QuietWins Planner.
 
 Our own design and text; competitors were used for research only. No AI images.
+
+Dark Edition (a separate listing): `node build.mjs dark` builds Plum Night, Midnight Ink, Forest Night and Espresso. Then run
+`node make_photos_dark.mjs` and `./make_video_dark.sh`. Listing text: `LISTING-DARK.md` and `description-dark.txt`. Files: `release-dark/`.
