@@ -124,8 +124,5 @@ PHOTOS['18-club'] = async () => {
 
 await runPhotos(process.argv.slice(2));
 
-// Final upload order (18 photos): listing-photos-dark-final/NN-name.jpg
-const ORDER = ['01-cover', '10-colours', '02-whats-inside', '03-bookshelf', '04-review', '13-night', '05-moodboard', '06-quick-log', '07-month-year', '08-lists', '09-challenges', '15-tbr', '14-covers', '16-wrap', '18-club', '11-stickers', '17-devices', '12-how-it-works'];
-const FIN = HERE + 'listing-photos-dark-final/';
-mkdirSync(FIN, { recursive: true });
-ORDER.forEach((n, i) => { try { copyFileSync(HERE + 'listing-photos-dark/' + n + '.jpg', FIN + String(i + 1).padStart(2, '0') + '-' + n.slice(3) + '.jpg'); } catch {} });
+// Final upload order (20 photos) is in make_final_dark.mjs
+await import(HERE + 'make_final_dark.mjs');

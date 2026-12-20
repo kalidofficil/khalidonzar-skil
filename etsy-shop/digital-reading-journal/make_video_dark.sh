@@ -1,10 +1,10 @@
 #!/bin/bash
-# Etsy listing video for the Reading Journal Dark Edition: ~13 s, 1440x1080, no sound. A slow zoom over 8 of the
+# Etsy listing video for the Reading Journal Dark Edition: ~16 s, 1440x1080, no sound. A slow zoom over 10 of the
 # listing photos (listing-photos-dark/, made from the real pages), joined with crossfades.
 set -e
 cd "$(dirname "$0")"
 P=listing-photos-dark
-FILES=(01-cover 13-night 10-colours 03-bookshelf 04-review 05-moodboard 14-covers 09-challenges)
+FILES=(19-cover-real 20-real-bed-review 10-colours 03-bookshelf 04-review 21-real-desk-moodboard 05-moodboard 22-real-window-night 14-covers 09-challenges)
 D=2.0; X=0.4; FPS=30
 IN=(); FIL=""
 for i in "${!FILES[@]}"; do

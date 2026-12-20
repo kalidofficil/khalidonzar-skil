@@ -46,47 +46,52 @@ reading journal, book tracker, reading tracker, book journal, reading log, book 
 | book lover gift | 6,938 | 853,702 | eRank 2026-12-20; gift searches |
 
 ## Description
-Paste `description-dark.txt` as it is (6.2 KB). It keeps the AI line and the "digital download" notes, and it points to the original 5-colour listing.
+Paste `description-dark.txt` as it is (7.1 KB). It keeps the AI lines (writing help and AI-made photo backgrounds) and the "digital download" notes, and it points to the original 5-colour listing.
 
 ## Files to upload (4 PDFs, about 3.2 MB each; no zip needed)
 `release-dark/QuietWins-Reading-Journal-Plum-Night.pdf`, `-Midnight-Ink.pdf`, `-Forest-Night.pdf`, `-Espresso.pdf`
 Each has 256 pages and 7,142 links, all checked. The one external link is the shop link on the last page.
 
-## Photos (`listing-photos-dark-final/`, 18 photos, 3000 × 2250, upload in this order)
-All the pages shown are the real pages, rendered from the PDF. No AI images. `listing-photos-dark-final-order-sheet.jpg` shows the order.
-Photo 01 is the thumbnail. It was checked in Etsy's square crop: the title, badge, tablet and chips all stay inside.
+## Photos (`listing-photos-dark-final/`, 20 photos, 3000 × 2250, upload in this order)
+`listing-photos-dark-final-order-sheet.jpg` shows the order.
+- 01 is the thumbnail: an AI-made emerald velvet scene with the real Midnight Ink bookshelf page on the screen, plus the title text and the gold "4 dark colours" badge. It was checked in Etsy's square crop: the title, badge and the whole tablet stay inside.
+- 05, 07 and 10 are AI-made scenes too (Higgsfield). The tablet screen was green and the real journal page was put on it in code (`../adhd-digital-planner-2027/listing-photos-portrait-ai/composite.py`, then `thumb-scenes/fix_spill.py` for the desk glow on 07). So every page you see is a real page from the files.
+- All other photos are made in code from the real pages. No AI.
+- Keep the AI disclosure on. The description already says: "Some listing photos use AI-made backgrounds; the journal pages on the screens are the real pages you download."
 
 | # | File | Alt text |
 |---|---|---|
-| 1 | 01-cover.jpg | Dark mode reading journal on a tablet, showing the hyperlinked bookshelf in Midnight Ink |
+| 1 | 01-thumbnail.jpg | Dark mode digital reading journal on a tablet on green velvet, showing the bookshelf page in Midnight Ink |
 | 2 | 02-colours.jpg | The book review page in 4 dark colours: Plum Night, Midnight Ink, Forest Night, Espresso |
 | 3 | 03-whats-inside.jpg | What's inside: 256 pages, 200 books, 100 moodboards, 7,100+ links |
 | 4 | 04-bookshelf.jpg | Hyperlinked bookshelf; each spine opens a book review page |
-| 5 | 05-review.jpg | Book review template in Espresso with rating, spice level, mood and tropes |
-| 6 | 06-night.jpg | Dark mode book review page, made for reading at night |
-| 7 | 07-moodboard.jpg | Book moodboard page in Forest Night, linked from each review |
-| 8 | 08-quick-log.jpg | Quick reading log in Plum Night, 4 short book reviews per spread |
-| 9 | 09-month-year.jpg | Monthly reading log and reading year tracker in dark mode |
-| 10 | 10-lists.jpg | TBR list, wishlist, library loans, series tracker, DNF list and book club notes |
-| 11 | 11-challenges.jpg | Reading challenges: book goals, reading bingo, 50 prompts, classics and tropes |
-| 12 | 12-tbr.jpg | 40-book TBR list, wishlist and library loan tracker |
-| 13 | 13-covers.jpg | The journal cover in 4 dark colours, with space for your name |
-| 14 | 14-wrap.jpg | Year in books wrap-up and favourite quotes pages |
-| 15 | 15-club.jpg | Book club pages: meeting notes, questions and discussion notes |
-| 16 | 16-stickers.jpg | Dark mode bookish stickers for GoodNotes |
-| 17 | 17-devices.jpg | Works on iPad, Android tablets and Chromebooks in GoodNotes, Notability, Xodo and more |
-| 18 | 18-how-it-works.jpg | How it works: download, open in your note app, tap and read |
+| 5 | 05-in-bed-review.jpg | Book review page in Espresso on a tablet in bed, with fairy lights and an open book |
+| 6 | 06-review.jpg | Book review template in Espresso with rating, spice level, mood and tropes |
+| 7 | 07-desk-moodboard.jpg | Book moodboard page in Plum Night on a tablet on a dark wooden desk with a lamp |
+| 8 | 08-moodboard.jpg | Book moodboard page in Forest Night, linked from each review |
+| 9 | 09-night.jpg | Dark mode book review page, made for reading at night |
+| 10 | 10-window-night.jpg | Book review page in Midnight Ink on a tablet by a rainy window at night |
+| 11 | 11-quick-log.jpg | Quick reading log in Plum Night, 4 short book reviews per spread |
+| 12 | 12-month-year.jpg | Monthly reading log and reading year tracker in dark mode |
+| 13 | 13-lists.jpg | TBR list, wishlist, library loans, series tracker, DNF list and book club notes |
+| 14 | 14-challenges.jpg | Reading challenges: book goals, reading bingo, 50 prompts, classics and tropes |
+| 15 | 15-tbr.jpg | 40-book TBR list, wishlist and library loan tracker |
+| 16 | 16-covers.jpg | The journal cover in 4 dark colours, with space for your name |
+| 17 | 17-wrap.jpg | Year in books wrap-up and favourite quotes pages |
+| 18 | 18-stickers.jpg | Dark mode bookish stickers for GoodNotes |
+| 19 | 19-devices.jpg | Works on iPad, Android tablets and Chromebooks in GoodNotes, Notability, Xodo and more |
+| 20 | 20-how-it-works.jpg | How it works: download, open in your note app, tap and read |
 
 ## Video
-`listing-video/etsy-listing-video-dark.mp4`: 13.2 s, 1440 × 1080, no sound, 6.5 MB. It uses the new thumbnail and photos 06, 02, 04, 05, 07, 13, 11.
+`listing-video/etsy-listing-video-dark.mp4`: 16.4 s, 1440 × 1080, no sound. It starts on the new thumbnail and uses photos 05, 02, 04, 06, 07, 08, 10, 16 and 14.
 
 ## Settings
 - Type: digital. Category: Paper & Party Supplies › Paper › Calendars & Planners (the same as the original).
 - Who made it: I did. What is it: a finished product.
 - Colours: Black, Blue. Section: the same section as the original Reading Journal.
-- Keep the AI line in the description.
+- Keep the AI lines in the description.
 
 ## How to rebuild
 - `node build.mjs dark` builds the 4 PDFs into `dist/`. Copy them to `release-dark/`.
-- `node make_photos_dark.mjs` makes the photos (and the 18 in upload order in `listing-photos-dark-final/`), and `./make_video_dark.sh` makes the video.
+- `node make_photos_dark.mjs` makes the photos, `node thumb-scenes/make_thumb.mjs` makes the thumbnail, and `node make_final_dark.mjs` puts the 20 in upload order in `listing-photos-dark-final/`, and `./make_video_dark.sh` makes the video.
 - Plain `node build.mjs` and `node make_photos.mjs` still make the original 5-colour listing, unchanged.
