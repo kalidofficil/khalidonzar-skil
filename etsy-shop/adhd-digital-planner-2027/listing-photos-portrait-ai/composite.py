@@ -1,0 +1,42 @@
+import cv2, numpy as np, sys
+D = '/tmp/claude-0/s/543757155411/scratchpad/hf/'
+def comp(scene, page, out, dim=1.0, glare=0.10):
+    S = cv2.imread(D + scene); P = cv2.imread(D + page)
+    hsv = cv2.cvtColor(S, cv2.COLOR_BGR2HSV)
+    m = cv2.inRange(hsv, (35, 80, 60), (90, 255, 255))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+    k = 1 + np.argmax(st[1:, cv2.CC_STAT_AREA]); m = np.where(lab == k, 255, 0).astype(np.uint8)
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
+    ys, xs = np.nonzero(m); pts = np.stack([xs, ys], 1).astype(np.float64)
+    s, d = pts.sum(1), pts[:, 0] - pts[:, 1]
+    c = [pts[s.argmin()], pts[d.argmax()], pts[s.argmax()], pts[d.argmin()]]  # TL TR BR BL
+    # refine: fit a line to each edge's boundary points (middle 70%), intersect
+    cnt = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0, :].astype(np.float64)
+    lines = []
+    for i in range(4):
+        a, b = c[i], c[(i + 1) % 4]; v = b - a; L = np.linalg.norm(v); u = v / L; nrm = np.array([-u[1], u[0]])
+        t = (cnt - a) @ u; dist = np.abs((cnt - a) @ nrm)
+        sel = cnt[(t > .15 * L) & (t < .85 * L) & (dist < 25)]
+        vx, vy, x0, y0 = cv2.fitLine(sel.astype(np.float32), cv2.DIST_L2, 0, .01, .01).ravel()
+        lines.append((np.array([x0, y0]), np.array([vx, vy])))
+    def inter(l1, l2):
+        (p, r), (q, s_) = l1, l2; A = np.array([r, -s_]).T; t = np.linalg.solve(A, q - p); return p + t[0] * r
+    C = np.array([inter(lines[3], lines[0]), inter(lines[0], lines[1]), inter(lines[1], lines[2]), inter(lines[2], lines[3])], np.float32)
+    h, w = P.shape[:2]
+    M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), C)
+    W = cv2.warpPerspective(P, M, (S.shape[1], S.shape[0]), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE)
+    mm = cv2.dilate(m, np.ones((5, 5), np.uint8))
+    alpha = cv2.GaussianBlur(mm, (5, 5), 0).astype(np.float32)[..., None] / 255
+    Wf = W.astype(np.float32) * dim
+    # soft diagonal glare across the screen
+    yy, xx = np.mgrid[0:S.shape[0], 0:S.shape[1]].astype(np.float32)
+    g = np.clip(1 - np.abs((xx - C[0][0]) * .6 + (yy - C[0][1]) - (C[2][1] - C[0][1]) * .35) / ((C[2][1] - C[0][1]) * .45), 0, 1)
+    Wf = Wf + 255 * glare * g[..., None] * (1 - Wf / 255)
+    R = S.astype(np.float32) * (1 - alpha) + Wf * alpha
+    # remove green spill near the edge
+    ring = (cv2.dilate(mm, np.ones((9, 9), np.uint8)) > 0) & (mm == 0)
+    R[ring, 1] = np.minimum(R[ring, 1], (R[ring, 0] + R[ring, 2]) / 2)
+    cv2.imwrite(D + out, np.clip(R, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
+    print(out, C.round(1).tolist())
+comp('s0.png', 'page_light.jpg', 'test-01-morning-light.jpg', 0.97, 0.10)
+comp('s1.png', 'page_dark.jpg', 'test-02-evening-dark.jpg', 0.92, 0.06)
