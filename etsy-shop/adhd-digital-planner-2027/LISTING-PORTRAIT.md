@@ -22,8 +22,17 @@ became 2 full pages. Made with `PORTRAIT=1 node build.mjs blush` / `plumnight`, 
   - We used this for research only. Our design, text and photos are our own.
 - **These numbers do not guarantee sales or rankings.**
 
-## Title (14 words, 104 characters, no % & :)
-2027 Portrait Digital Planner GoodNotes, Vertical iPad Planner, Dark Mode, Daily Weekly Monthly, Undated
+## Title (14 words, 105 characters, no % & :) — updated 2026-12-20
+2027 Portrait Digital Planner GoodNotes, Dark Mode Digital Planner, iPad Planner, Undated Digital Planner
+
+Old title: 2027 Portrait Digital Planner GoodNotes, Vertical iPad Planner, Dark Mode, Daily Weekly Monthly, Undated
+
+Why it changed (eRank, checked 2026-12-20; average monthly searches, Etsy):
+- Removed: "vertical planner" (under 20), "vertical ipad planner" (no data), "daily weekly monthly planner" (under 20).
+- Added as full phrases: "dark mode digital planner" (114 on average, 1,110 in Nov 2026, 2,307 competing listings) and "undated digital planner" (273).
+- Kept: "portrait digital planner" (95) and "digital planner goodnotes" (786).
+- These 4 phrases are 23–25 characters, too long for tags, so the title is the only place they can match in full.
+- "vertical planner" stays as a tag, so the word "vertical" still matches.
 
 ## 13 tags (all 20 characters or fewer)
 portrait planner, 2027 digital planner, vertical planner, digital planner 2027, goodnotes planner, ipad planner, dark mode planner, undated planner, daily planner 2027, hyperlinked planner, notability planner, adhd digital planner, android planner
