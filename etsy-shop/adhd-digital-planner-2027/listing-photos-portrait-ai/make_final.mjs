@@ -11,14 +11,17 @@ const { FONTS } = await import(PD + 'make_photos.mjs');
 const { chromium } = createRequire(PD + 'x.js')('playwright');
 const bg = 'data:image/jpeg;base64,' + readFileSync(AI + '03b-marble-cover.jpg').toString('base64');
 const chip = (t) => `<span style="display:inline-block;padding:10px 20px;border-radius:999px;background:#fff;color:#7A2D55;font:800 21px Nunito;box-shadow:0 6px 18px -8px rgba(78,26,59,.35);margin:0 8px 12px 0">${t}</span>`;
+// Etsy shows the thumbnail as a centre square (x 187-1312 of 1500) in the shop grid and the editor,
+// so the tablet and the title both sit inside that square; the 4:3 search view still looks full.
 const html = `<html><head><style>${FONTS} body{margin:0}</style></head><body>
-<div style="position:relative;width:1500px;height:1125px;overflow:hidden;background:url(${bg}) center/cover">
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,248,0) 67.5%,rgba(255,250,248,.8) 78%,rgba(255,250,248,.9))"></div>
-  <div style="position:absolute;left:1035px;top:120px;width:440px">
-    <div style="font:800 17px Nunito;letter-spacing:.2em;text-transform:uppercase;color:#B24B79">Upright iPad · GoodNotes</div>
-    <div style="font:600 170px/0.95 Fraunces;color:#4E1A3B;margin-top:14px">2027</div>
-    <div style="font:600 60px/1.02 Fraunces;color:#4E1A3B;margin-top:10px">Portrait<br><i style="color:#B24B79">Digital</i><br>Planner</div>
-    <div style="margin-top:34px">${chip('Light + Dark')}${chip('681 pages')}${chip('Hyperlinked')}${chip('Mon & Sun start')}${chip('+ Undated')}</div>
+<div style="position:relative;width:1500px;height:1125px;overflow:hidden;background:#F4EFEC">
+  <img src="${bg}" style="position:absolute;left:-280px;top:-60px;width:1780px;height:1335px">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,248,0) 61%,rgba(255,250,248,.85) 67%,rgba(255,250,248,.92))"></div>
+  <div style="position:absolute;left:930px;top:205px;width:370px">
+    <div style="font:800 15px Nunito;letter-spacing:.18em;text-transform:uppercase;color:#B24B79">GoodNotes · iPad</div>
+    <div style="font:600 150px/0.95 Fraunces;color:#4E1A3B;margin-top:12px">2027</div>
+    <div style="font:600 56px/1.02 Fraunces;color:#4E1A3B;margin-top:10px">Portrait<br><i style="color:#B24B79">Digital</i><br>Planner</div>
+    <div style="margin-top:30px">${chip('Light + Dark')}${chip('681 pages')}${chip('Hyperlinked')}${chip('+ Undated')}</div>
   </div>
 </div></body></html>`;
 const b = await chromium.launch();
