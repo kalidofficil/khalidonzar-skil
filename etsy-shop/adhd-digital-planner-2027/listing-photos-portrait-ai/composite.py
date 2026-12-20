@@ -1,5 +1,6 @@
 import cv2, numpy as np, sys
-D = '/tmp/claude-0/s/543757155411/scratchpad/hf/'
+import os
+D = ''
 def comp(scene, page, out, dim=1.0, glare=0.10):
     S = cv2.imread(D + scene); P = cv2.imread(D + page)
     hsv = cv2.cvtColor(S, cv2.COLOR_BGR2HSV)
@@ -38,5 +39,7 @@ def comp(scene, page, out, dim=1.0, glare=0.10):
     R[ring, 1] = np.minimum(R[ring, 1], (R[ring, 0] + R[ring, 2]) / 2)
     cv2.imwrite(D + out, np.clip(R, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
     print(out, C.round(1).tolist())
-comp('s0.png', 'page_light.jpg', 'test-01-morning-light.jpg', 0.97, 0.10)
-comp('s1.png', 'page_dark.jpg', 'test-02-evening-dark.jpg', 0.92, 0.06)
+if __name__ == '__main__':
+    # python3 composite.py SCENE.png PAGE.jpg OUT.jpg [dim 0-1] [glare 0-1]
+    a = sys.argv[1:]
+    comp(a[0], a[1], a[2], float(a[3]) if len(a) > 3 else 0.96, float(a[4]) if len(a) > 4 else 0.08)
