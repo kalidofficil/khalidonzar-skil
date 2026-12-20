@@ -15,9 +15,11 @@ def comp(scene, page, out, dim=1.0, glare=0.10):
         if len(q) == 4: break
     q = q[:, 0, :].astype(np.float64)
     q = q[np.argsort(np.arctan2(q[:, 1] - q[:, 1].mean(), q[:, 0] - q[:, 0].mean()))]  # clockwise on screen (y down)
-    # top = the shorter edge that is higher in the picture (the far edge); then TL, TR, BR, BL
+    # top = the shorter (portrait) or longer (landscape) edge that is higher in the picture (the far edge); then TL, TR, BR, BL
     L = [np.linalg.norm(q[(i + 1) % 4] - q[i]) for i in range(4)]
-    short = [i for i in range(4) if L[i] <= L[(i + 1) % 4]] or [0]
+    # a landscape page (wider than tall) sits on a landscape screen, so there the top is the LONGER edge
+    land = P.shape[1] > P.shape[0]
+    short = [i for i in range(4) if (L[i] >= L[(i + 1) % 4] if land else L[i] <= L[(i + 1) % 4])] or [0]
     i0 = min(short, key=lambda i: (q[i][1] + q[(i + 1) % 4][1]))
     c = [q[(i0 + k) % 4] for k in range(4)]
     cnt = cnt[:, 0, :].astype(np.float64)
