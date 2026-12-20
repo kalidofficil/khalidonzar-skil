@@ -10,18 +10,18 @@ for (const f of readdirSync(OUT)) if (f.endsWith('.jpg')) rmSync(OUT + f);
 const { FONTS } = await import(PD + 'make_photos.mjs');
 const { chromium } = createRequire(PD + 'x.js')('playwright');
 const bg = 'data:image/jpeg;base64,' + readFileSync(AI + '03b-marble-cover.jpg').toString('base64');
-const chip = (t) => `<span style="display:inline-block;padding:10px 20px;border-radius:999px;background:#fff;color:#7A2D55;font:800 21px Nunito;box-shadow:0 6px 18px -8px rgba(78,26,59,.35);margin:0 8px 12px 0">${t}</span>`;
-// Etsy shows the thumbnail as a centre square (x 187-1312 of 1500) in the shop grid and the editor,
-// so the tablet and the title both sit inside that square; the 4:3 search view still looks full.
+const chip = (t) => `<span style="display:inline-block;padding:12px 22px;border-radius:999px;background:#fff;color:#7A2D55;font:800 25px Nunito;box-shadow:0 6px 18px -8px rgba(78,26,59,.35);margin:0 8px 12px 0">${t}</span>`;
+// Etsy shows the thumbnail as a centre square (x 187-1312 of 1500) in the editor and shop grid, and as 4:3 elsewhere.
+// Everything that matters (whole tablet + title) sits inside that square with margin, in large type.
 const html = `<html><head><style>${FONTS} body{margin:0}</style></head><body>
-<div style="position:relative;width:1500px;height:1125px;overflow:hidden;background:#F4EFEC">
-  <img src="${bg}" style="position:absolute;left:-280px;top:-60px;width:1780px;height:1335px">
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,248,0) 61%,rgba(255,250,248,.85) 67%,rgba(255,250,248,.92))"></div>
-  <div style="position:absolute;left:930px;top:205px;width:370px">
-    <div style="font:800 15px Nunito;letter-spacing:.18em;text-transform:uppercase;color:#B24B79">GoodNotes · iPad</div>
-    <div style="font:600 150px/0.95 Fraunces;color:#4E1A3B;margin-top:12px">2027</div>
-    <div style="font:600 56px/1.02 Fraunces;color:#4E1A3B;margin-top:10px">Portrait<br><i style="color:#B24B79">Digital</i><br>Planner</div>
-    <div style="margin-top:30px">${chip('Light + Dark')}${chip('681 pages')}${chip('Hyperlinked')}${chip('+ Undated')}</div>
+<div style="position:relative;width:1500px;height:1125px;overflow:hidden;background:#F3EEEB">
+  <img src="${bg}" style="position:absolute;left:-205px;top:0;width:1500px;height:1125px">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,245,243,0) 53.6%,rgba(250,245,243,.9) 57.5%,#FAF5F3 70%)"></div>
+  <div style="position:absolute;left:828px;top:180px;width:460px">
+    <div style="font:800 19px Nunito;letter-spacing:.16em;text-transform:uppercase;color:#B24B79">GoodNotes · iPad</div>
+    <div style="font:600 182px/0.92 Fraunces;color:#4E1A3B;margin-top:10px;letter-spacing:-.01em">2027</div>
+    <div style="font:600 74px/1.0 Fraunces;color:#4E1A3B;margin-top:14px">Portrait<br><i style="color:#B24B79">Digital</i> Planner</div>
+    <div style="margin-top:34px">${chip('Light + Dark')}${chip('681 pages')}${chip('Hyperlinked')}${chip('+ Undated')}</div>
   </div>
 </div></body></html>`;
 const b = await chromium.launch();
