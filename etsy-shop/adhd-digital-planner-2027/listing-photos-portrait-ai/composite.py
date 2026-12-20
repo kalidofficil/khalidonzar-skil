@@ -8,17 +8,27 @@ def comp(scene, page, out, dim=1.0, glare=0.10):
     n, lab, st, _ = cv2.connectedComponentsWithStats(m)
     k = 1 + np.argmax(st[1:, cv2.CC_STAT_AREA]); m = np.where(lab == k, 255, 0).astype(np.uint8)
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8))
-    ys, xs = np.nonzero(m); pts = np.stack([xs, ys], 1).astype(np.float64)
-    s, d = pts.sum(1), pts[:, 0] - pts[:, 1]
-    c = [pts[s.argmin()], pts[d.argmax()], pts[s.argmax()], pts[d.argmin()]]  # TL TR BR BL
-    # refine: fit a line to each edge's boundary points (middle 70%), intersect
-    cnt = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0, :].astype(np.float64)
+    cnt = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)
+    hull = cv2.convexHull(cnt); peri = cv2.arcLength(hull, True)
+    for e in np.linspace(.01, .1, 40):
+        q = cv2.approxPolyDP(hull, e * peri, True)
+        if len(q) == 4: break
+    q = q[:, 0, :].astype(np.float64)
+    q = q[np.argsort(np.arctan2(q[:, 1] - q[:, 1].mean(), q[:, 0] - q[:, 0].mean()))]  # clockwise on screen (y down)
+    # top = the shorter edge that is higher in the picture (the far edge); then TL, TR, BR, BL
+    L = [np.linalg.norm(q[(i + 1) % 4] - q[i]) for i in range(4)]
+    short = [i for i in range(4) if L[i] <= L[(i + 1) % 4]] or [0]
+    i0 = min(short, key=lambda i: (q[i][1] + q[(i + 1) % 4][1]))
+    c = [q[(i0 + k) % 4] for k in range(4)]
+    cnt = cnt[:, 0, :].astype(np.float64)
     lines = []
     for i in range(4):
-        a, b = c[i], c[(i + 1) % 4]; v = b - a; L = np.linalg.norm(v); u = v / L; nrm = np.array([-u[1], u[0]])
+        a, b = c[i], c[(i + 1) % 4]; v = b - a; Ln = np.linalg.norm(v); u = v / Ln; nrm = np.array([-u[1], u[0]])
         t = (cnt - a) @ u; dist = np.abs((cnt - a) @ nrm)
-        sel = cnt[(t > .15 * L) & (t < .85 * L) & (dist < 25)]
-        vx, vy, x0, y0 = cv2.fitLine(sel.astype(np.float32), cv2.DIST_L2, 0, .01, .01).ravel()
+        sel = cnt[(t > .15 * Ln) & (t < .85 * Ln) & (dist < 25)]
+        vx, vy, x0, y0 = cv2.fitLine(sel.astype(np.float32), cv2.DIST_HUBER, 0, .01, .01).ravel()
+        n2 = np.array([-vy, vx]); keep = np.abs((sel - [x0, y0]) @ n2) < 4
+        if keep.sum() > 50: vx, vy, x0, y0 = cv2.fitLine(sel[keep].astype(np.float32), cv2.DIST_L2, 0, .01, .01).ravel()
         lines.append((np.array([x0, y0]), np.array([vx, vy])))
     def inter(l1, l2):
         (p, r), (q, s_) = l1, l2; A = np.array([r, -s_]).T; t = np.linalg.solve(A, q - p); return p + t[0] * r
