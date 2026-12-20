@@ -50,8 +50,14 @@ Each zip holds:
 
 `verify_links.py` found 0 broken links in all 8 PDFs.
 
-## Photos (upload in this order, 3000 x 2250)
-`listing-photos-portrait/01-cover.jpg` … `10-versions.jpg`. Every page shown is a real page from the files above. The handwriting is a sample showing the pages in use.
+## Photos (upload in this order)
+Upload from `listing-photos-portrait-final/`, in file-name order (`01-…` first).
+- 01 is the thumbnail: an AI-made desk scene with the real Blush cover on the screen, plus the title text.
+- 02, 05 and 13-19 are AI-made scenes (Higgsfield). The tablet screen was green and the real planner page was put on it in code (`listing-photos-portrait-ai/composite.py`). So every page you see is a real page from the files.
+- The other photos are the infographics from `listing-photos-portrait/`.
+- If the listing takes only 10 photos, upload 01-10. If it takes more, add 11-20 in order.
+- Keep the AI disclosure on. Suggested line for the description: "Some photos use AI-made backgrounds; the planner pages on the screens are the real pages you download."
+- The handwriting is a sample showing the pages in use.
 
 ## Video
 `listing-video/etsy-listing-video-portrait.mp4`: 13 s, 1440 x 1080, no sound. A slow zoom over 8 of the listing photos (`./make_video_portrait.sh`).
@@ -69,16 +75,26 @@ Suggested: **$6.99**. That matches the 5-colour landscape planner. The portrait 
 - Set the price once. Don't raise it before a sale.
 
 ## Alt text (one line per photo)
-01 2027 portrait digital planner on an upright iPad, light and dark mode daily pages with sample handwriting
-02 What is inside the portrait digital planner: 681 pages, 17,000+ links, a page for every day, 32 tools
-03 Portrait daily planner page with the one thing, time blocks, top 3, basics, brain dump and spent today
-04 Portrait weekly planner pages with this week's 3, one thing per day, brain dump and wins
-05 Portrait monthly calendar and 2027 year at a glance with tappable dates
+01 2027 portrait digital planner on an upright iPad on a marble desk with pink peonies, light and dark mode, GoodNotes
+02 Hand writing with a stylus on the portrait daily planner page in GoodNotes, sample handwriting
+03 What is inside the portrait digital planner: 681 pages, 17,000+ links, a page for every day, 32 tools
+04 Portrait daily planner page with the one thing, time blocks, top 3, basics, brain dump and spent today
+05 Dark mode portrait monthly calendar on an iPad at night by a window
 06 Light mode Blush and dark mode Plum Night portrait planner pages side by side
-07 ADHD-friendly toolkit and dopamine menu pages in the vertical iPad planner
-08 Money pages in the portrait planner: monthly budget, bills, savings tracker
-09 Portrait planner covers and digital planner stickers
+07 Portrait weekly planner pages with this week's 3, one thing per day, brain dump and wins
+08 Portrait monthly calendar and 2027 year at a glance with tappable dates
+09 ADHD-friendly toolkit and dopamine menu pages in the vertical iPad planner
 10 What you download: 4 zip files, light or dark, Monday or Sunday start, for GoodNotes and Android
+11 Money pages in the portrait planner: monthly budget, bills, savings tracker
+12 Portrait planner covers and digital planner stickers
+13 Dark mode cover of the 2027 portrait planner on an iPad on plum velvet with dried roses
+14 Portrait monthly planner page on an iPad lying on a cream knit blanket with a latte
+15 2027 year at a glance page on an iPad with pink tulips and tea
+16 Toolkit page of the portrait planner on an iPad in a cozy reading corner
+17 Monthly budget page of the portrait planner on an iPad on a light oak desk
+18 Portrait daily planner page on an upright iPad on a sunny wooden desk
+19 Dark mode daily page of the portrait planner on an iPad in warm evening lamp light
+20 2027 portrait digital planner on an upright iPad, light and dark mode daily pages with sample handwriting
 
 ## Other listings
 - The Vision Planner (HTML app) title starts with "2027 Digital Planner". Change its first words to "HTML Planner App" so it stops competing with our two GoodNotes planners and this one.
