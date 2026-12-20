@@ -54,29 +54,27 @@ const PHOTOS = {
     // the real Plum Night cover behind it, a stylus circling "the one thing", and stickers.
     const day = await spread(T, DAY, { fill: FILL_DAY_DARK, rects: { one: [DAY, 'The one thing'] } });
     const cover = await spread(T, 'cover');
-    const main = lightTablet(day, 548, 300, 900, { z: 6 });
-    const back = lightTablet(cover, 1030, 58, 410, { rot: 7, z: 3 });
+    // v3: everything inside Etsy's centre-square crop (x 187-1312): title on top, tablet centred below.
+    const main = lightTablet(day, 340, 350, 820, { z: 6 });
     const one = day.rects.one;
     const c1 = main.pt(one.x - 6, one.y - 4), c2 = main.pt(one.x + one.w + 6, one.y + one.h + 4);
     const ring = `<svg style="${abs(c1.x - 24, c1.y - 22, `width:${c2.x - c1.x + 48}px;height:${c2.y - c1.y + 44}px;z-index:12;overflow:visible`)}" viewBox="0 0 100 100" preserveAspectRatio="none">
       <path d="M8 52 C 6 14, 60 6, 92 22 C 104 34, 98 82, 56 92 C 22 98, 2 80, 10 44 C 14 30, 30 20, 48 16" fill="none" stroke="#FF8EBE" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round" style="stroke-width:5px"/></svg>`;
     const tip = { x: c2.x + 6, y: c2.y + 14 };
-    const scribble = `<div style="${abs(640, 226, 'z-index:13;transform:rotate(-4deg);font:700 48px/1 Caveat;color:#FFC4DC;white-space:nowrap;text-shadow:0 2px 10px rgba(40,6,30,.5)')}">start here ♡</div>
-      <svg style="${abs(540, 262, 'width:120px;height:200px;z-index:13;overflow:visible')}" viewBox="0 0 120 200"><path d="M92 8 C 30 14, 14 70, 48 150 M30 136 L50 156 L64 130" fill="none" stroke="#FFC4DC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-    return photo(`<div style="${abs(0, 0, `width:${W}px;height:${H}px;z-index:0;background:radial-gradient(760px 560px at 78% 18%,rgba(255,150,200,.38),transparent 62%),radial-gradient(620px 520px at 8% 92%,rgba(240,96,158,.30),transparent 60%),linear-gradient(150deg,#7C3068 0%,#5C2150 48%,#431839 100%)`)}"></div>
+    const scribble = `<div style="${abs(212, 330, 'z-index:13;transform:rotate(-6deg);font:700 44px/1 Caveat;color:#FFC4DC;white-space:nowrap;text-shadow:0 2px 10px rgba(40,6,30,.5)')}">start here ♡</div>
+      <svg style="${abs(250, 372, 'width:110px;height:120px;z-index:13;overflow:visible')}" viewBox="0 0 110 120"><path d="M20 6 C 30 60, 60 86, 100 96 M80 78 L102 97 L76 108" fill="none" stroke="#FFC4DC" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    return photo(`<div style="${abs(0, 0, `width:${W}px;height:${H}px;z-index:0;background:radial-gradient(760px 560px at 70% 18%,rgba(255,150,200,.36),transparent 62%),radial-gradient(620px 520px at 20% 92%,rgba(240,96,158,.30),transparent 60%),linear-gradient(150deg,#7C3068 0%,#5C2150 48%,#431839 100%)`)}"></div>
       <div style="${abs(0, 0, `width:${W}px;height:${H}px;z-index:1;background-image:radial-gradient(rgba(255,214,231,.16) 1.6px,transparent 1.8px);background-size:30px 30px`)}"></div>
-      <div style="${abs(78, 86, 'width:470px;z-index:10')}">
-        <div style="display:inline-block;padding:11px 26px 11px 20px;background:linear-gradient(90deg,#FF8EBE,#F0609E);color:#4A0F33;font:800 16px Nunito;letter-spacing:.2em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%);box-shadow:0 10px 20px -10px rgba(0,0,0,.4)">Plum Night · dark mode</div>
-        <div style="font:600 96px/1 Fraunces;letter-spacing:-.03em;color:#FFF4F8;margin-top:22px">2027 <em style="font-style:italic;color:#FFB3D1">Dark<br>Mode</em><br>Digital<br>Planner</div>
-        <div style="font:600 22px/1.42 Nunito;color:#F7D9E6;margin-top:20px;width:420px">ADHD-friendly and hyperlinked, for GoodNotes, Notability and Android tablets.</div>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;width:450px">${['343 pages', 'Dated + undated', 'Daily pages', 'Easy on the eyes'].map((t) => `<span style="padding:11px 18px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.08));border:1.5px solid rgba(255,214,231,.45);color:#FFF4F8;font:800 17px Nunito"><span style="color:#FF8EBE">♥</span> ${t}</span>`).join('')}</div></div>
-      ${back.html}${main.html}${ring}${scribble}
-      ${stylus(tip.x, tip.y, 440, 48)}
-      ${STAR('10k+', 'tappable links', 432, 838, 196)}
-      ${NOTE(1196, 930, 'plan the day,<br>even at night ♡', 5, 240)}
-      ${TAPE(1062, 64, 150, -18)}${TAPE(1330, 118, 130, 24)}
-      ${HEART(512, 250, 50, '#F0609E', -12)}${HEART(1440, 520, 40, '#FF8EBE', 14)}
-      ${SPARK(92, 30, 30, '#FFB3D1')}${SPARK(980, 40, 26, '#FFD6E7', 20)}${SPARK(1460, 380, 22, '#FFB3D1')}${SPARK(500, 1040, 28, '#FFD6E7')}${SPARK(40, 720, 20, '#FF8EBE')}${SPARK(1000, 1060, 20, '#FFB3D1')}`, dark);
+      <div style="${abs(0, 52, `width:${W}px;text-align:center;z-index:10`)}">
+        <div style="display:inline-block;padding:10px 24px;border-radius:999px;background:linear-gradient(90deg,#FF8EBE,#F0609E);color:#4A0F33;font:800 17px Nunito;letter-spacing:.2em;text-transform:uppercase;box-shadow:0 10px 20px -10px rgba(0,0,0,.4)">ADHD-friendly · GoodNotes · iPad</div>
+        <div style="font:600 104px/1 Fraunces;letter-spacing:-.03em;color:#FFF4F8;margin-top:20px">2027 <em style="font-style:italic;color:#FFB3D1">Dark Mode</em></div>
+        <div style="font:600 70px/1 Fraunces;letter-spacing:-.02em;color:#FFF4F8;margin-top:6px">Digital Planner</div></div>
+      ${main.html}${ring}${scribble}
+      ${stylus(tip.x, tip.y, 300, 40)}
+      ${STAR('10k+', 'tappable links', 222, 800, 172)}
+      <div style="${abs(0, 1000, `width:${W}px;display:flex;justify-content:center;gap:10px;z-index:30`)}">${['343 pages', 'Dated + undated', 'Daily pages', 'Easy on the eyes'].map((t) => `<span style="padding:11px 18px;border-radius:999px;background:rgba(74,15,51,.72);border:1.5px solid rgba(255,214,231,.45);color:#FFF4F8;font:800 18px Nunito"><span style="color:#FF8EBE">♥</span> ${t}</span>`).join('')}</div>
+      ${HEART(1200, 860, 44, '#FF8EBE', 14)}
+      ${SPARK(250, 60, 28, '#FFB3D1')}${SPARK(1230, 70, 26, '#FFD6E7', 20)}${SPARK(1260, 600, 22, '#FFB3D1')}${SPARK(60, 720, 20, '#FF8EBE')}${SPARK(1400, 900, 20, '#FFB3D1')}`, { dark: true, mark: false });
   },
 
   async '02-whats-inside'() {
