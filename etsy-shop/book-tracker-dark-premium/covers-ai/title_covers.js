@@ -37,11 +37,12 @@ const LAYOUTS = ['top', 'bottom', 'band'];
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 480, height: 720 }, deviceScaleFactor: 1 });
   for (let i = 0; i < BOOKS.length; i++) {
-    const f = path.join(src, String(i).padStart(2, '0') + '.png');
+    let f = path.join(src, String(i).padStart(2, '0') + '.png');
+    if (!fs.existsSync(f)) f = f.replace(/\.png$/, '.jpg');
     if (!fs.existsSync(f)) { console.log('missing', f); continue; }
     const [title, author, ed] = BOOKS[i];
     const lay = LAYOUTS[i % 3];
-    const art = 'data:image/png;base64,' + fs.readFileSync(f).toString('base64');
+    const art = 'data:image/' + (f.endsWith('.jpg') ? 'jpeg' : 'png') + ';base64,' + fs.readFileSync(f).toString('base64');
     const size = title.length > 26 ? 44 : title.length > 16 ? 52 : 62;
     const html = `<html><head><style>
 @font-face{font-family:Corm;font-weight:600;src:${b64('cormorant-garamond-latin-600-normal.woff2')}}
@@ -67,7 +68,7 @@ h1{font-weight:700;font-size:${size}px;line-height:1.02;letter-spacing:.5px}
 </body></html>`;
     await page.setContent(html);
     await page.evaluate(() => document.fonts.ready);
-    await page.screenshot({ path: path.join(out, String(i).padStart(2, '0') + '.png') });
+    await page.screenshot({ path: path.join(out, String(i).padStart(2, '0') + '.jpg'), type: 'jpeg', quality: 90 });
   }
   await browser.close();
   console.log('done');

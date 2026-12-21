@@ -23,10 +23,10 @@ def cuts(profile, n=3):
         if not w and s is None:
             s = i
         if w and s is not None:
-            if i - s > L * 0.15:
+            if i - s > L * 0.08:
                 spans.append((s, i))
             s = None
-    if s is not None and L - s > L * 0.15:
+    if s is not None and L - s > L * 0.08:
         spans.append((s, L))
     if len(spans) == n:
         return spans
@@ -62,15 +62,15 @@ def main(src, out):
         print(f.name, im.size, 'cols', cols, 'rows', rows)
         for (y0, y1) in rows:
             for (x0, x1) in cols:
-                inset = 6
+                inset = int((x1 - x0) * 0.035)
                 tile = im.crop((x0 + inset, y0 + inset, x1 - inset, y1 - inset))
-                to_23(tile).save(out / f'{ORDER[k]:02d}.png')
+                to_23(tile).save(out / f'{ORDER[k]:02d}.jpg', quality=92)
                 k += 1
     # 45 = Persuasion Collector's Edition: book 12's art, shifted hue
-    base = Image.open(out / '12.png').convert('RGB')
+    base = Image.open(out / '12.jpg').convert('RGB')
     h, s, v = base.convert('HSV').split()
     h = h.point(lambda x: (x + 40) % 256)
-    Image.merge('HSV', (h, s, v)).convert('RGB').save(out / '45.png')
+    Image.merge('HSV', (h, s, v)).convert('RGB').save(out / '45.jpg', quality=92)
     print('tiles', k + 1)
 
 

@@ -83,7 +83,7 @@ def main():
     tmp = os.path.join(OUT, 'tmp')
     os.makedirs(tmp, exist_ok=True)
     covers = {}
-    for f in glob.glob(os.path.join(os.environ.get('COVERS', os.path.join(HERE, 'covers')), '*.png')):
+    for f in glob.glob(os.path.join(os.environ.get('COVERS', os.path.join(HERE, 'covers')), '*.[pj][np]g')):
         covers[int(os.path.basename(f)[:2]) + 1] = Image.open(f).convert('RGB')
     meta = {}
     for theme, tag in RUN:

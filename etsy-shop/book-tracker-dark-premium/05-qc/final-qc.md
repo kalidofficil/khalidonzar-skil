@@ -37,3 +37,15 @@
 2. Optional: a 10 s screen recording of the Book Page dropdown, for the functionality scene.
 3. Optional: generate the Higgsfield lifestyle scene with the prompts in `03-video/storyboard.md`.
 4. Make the listing on Etsy by hand from `04-listing/listing-pack.md`.
+
+## v3 (2026-12-21): Nano Banana covers, stickers and lifestyle scenes
+
+- Covers: 34 single generations + 5 grids (for the other 12) → `covers-ai/` (split_grids.py, assemble_art.py, title_covers.js). 46/46 covers.
+- Stickers: 5 sheets → 46 transparent stickers (`stickers/cut_stickers.py`). In the Moonlit sheet: shelf decorations + 1–2 stickers by each page title. Checked no sticker covers a control (Dashboard and Year in Books moved left of "Year").
+- Scenes: 8 green-screen scenes; `scenes/composite.py` warps the REAL screenshot onto the screen. Used in photo 01 (new cover), 15 and 16.
+- Mood Board: Book of the month layout tightened, long collage titles shortened, page now portrait so nothing is cut.
+- Recalc: example 52,792 formulas, 0 errors; blank 0 errors.
+- Real Google Sheets (new upload): Mood Board = 4 books, 1,088 pages, 3.8, "Slow burn", The Secret Garden ★★★★½. Same as LibreOffice.
+- Drive files replaced: links.json + START-HERE.pdf point to the new copies. Old v1 files are still in Drive (not trashed).
+- Honesty: photos say the example covers are illustrations and the rooms are AI scenes; the listing says the same.
+- 18 listing photos (max 20), video 14.1 s.

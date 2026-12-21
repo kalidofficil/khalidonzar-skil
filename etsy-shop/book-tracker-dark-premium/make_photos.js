@@ -135,11 +135,22 @@ const arrowTo = (x1, y1, x2, y2, bend = 0.3) => {
 const feat = (x, y, w, items, size = 21) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;z-index:9;display:grid;gap:16px">` +
   items.map(([t, s]) => `<div style="display:flex;gap:14px;align-items:flex-start"><i style="flex:none;margin-top:9px;width:10px;height:10px;border-radius:50%;background:${GOLD};box-shadow:0 0 0 5px rgba(242,184,198,.15)"></i>
     <div><div style="font-size:${size}px;font-weight:600;color:${CREAM}">${t}</div>${s ? `<div style="font-size:${size - 3}px;color:${MUTED};margin-top:3px;line-height:1.35">${s}</div>` : ''}</div></div>`).join('') + '</div>';
-const AI = `<div class="abs" style="right:22px;bottom:12px;z-index:20;font-size:11px;color:rgba(169,166,181,.55)">Screens are the real spreadsheet with example books</div>`;
+const AI = `<div class="abs" style="right:22px;bottom:12px;z-index:20;font-size:11px;color:rgba(169,166,181,.55)">Screens are the real spreadsheet · example covers are illustrations, yours load from the ISBN</div>`;
+// lifestyle scenes: AI background (Nano Banana) with the REAL screenshot composited on the screen (scenes/composite.py)
+const scene = (f) => `<div class="abs" style="inset:0;background:url(data:image/jpeg;base64,${fs.readFileSync(path.join(HERE, 'scenes', 'out', f)).toString('base64')}) center/cover"></div>`;
+const AIS = `<div class="abs" style="right:18px;bottom:10px;z-index:20;font-size:12px;color:rgba(247,241,232,.8);text-shadow:0 1px 3px rgba(0,0,0,.6)">Background scene made with AI · real spreadsheet on screen · example covers are illustrations</div>`;
+const glass = (x, y, w, inner, al = 'center') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;z-index:9;text-align:${al};padding:26px 34px;border-radius:22px;
+  background:rgba(17,22,42,.78);backdrop-filter:blur(6px);border:1px solid rgba(242,184,198,.35);box-shadow:0 18px 50px rgba(0,0,0,.35)">${inner}</div>`;
 
 // ---- The photos -------------------------------------------------------------------------------
 const P = [
-  ['01-cover', () => night(1, 0.5) + moon(1335, 48, 96, 0.95) +
+  ['01-cover', () => scene('flatlay-dashboard.jpg') +
+    `<div class="abs" style="left:0;right:0;top:0;height:250px;z-index:8;background:linear-gradient(rgba(17,22,42,.88),rgba(17,22,42,.55) 60%,rgba(17,22,42,0))"></div>` +
+    `<div class="abs" style="left:0;right:0;top:34px;text-align:center;z-index:9"><div class="kick" style="justify-content:center">Dark mode · Google Sheets + Excel</div>
+      <h1 style="font-size:78px;margin-top:8px">Book Tracker <em>Spreadsheet</em></h1></div>` +
+    stamp(1150, 300, 160, 'fills in', 'auto', 'by itself', 10) + AIS],
+
+  ['01b-devices', () => night(1, 0.5) + moon(1335, 48, 96, 0.95) +
     `<div class="abs" style="left:0;right:0;top:58px;text-align:center;z-index:9"><div class="kick" style="justify-content:center">Dark mode · Google Sheets + Excel</div>
       <h1 style="font-size:96px;margin-top:14px">Book Tracker <em>Spreadsheet</em></h1></div>` +
     laptop(262, 300, 976, 'm-dashboard', 0, 0, 1) +
@@ -247,6 +258,12 @@ const P = [
     tablet(70, 470, 330, 'm-goals', 0, 0.12, 0.5, 1.3, 7, -4) +
     phone(1170, 440, 230, 'm-dashboard', 0, 0.0, 0.5, 8, 5) +
     chips(1010, [['▭', 'Computer'], ['▯', 'Tablet'], ['▮', 'Phone']])],
+
+  ['15-cozy-desk', () => scene('desk-shelves.jpg') +
+    glass(60, 60, 560, `<div class="kick">Your evening reading ritual</div><h2 style="font-size:54px;margin-top:10px">Log a book, watch your <em>shelves fill</em></h2>`, 'left') + AIS],
+
+  ['16-cozy-bed', () => scene('bed-gallery.jpg') +
+    glass(860, 70, 580, `<div class="kick">Cover gallery on your tablet</div><h2 style="font-size:54px;margin-top:10px">Every book you read, <em>beautifully displayed</em></h2>`, 'left') + AIS],
 ];
 
 (async () => {

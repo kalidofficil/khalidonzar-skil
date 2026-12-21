@@ -16,6 +16,7 @@ formatting only looks at cells on its own tab (Google Sheets needs that).
 """
 import argparse
 import datetime as dt
+from PIL import Image as PILImage
 import os
 import random
 
@@ -864,6 +865,11 @@ SLOTS = [L(5 + i) for i in range(20)] + [L(26 + i) for i in range(20)]
 DECOR_COLS = ['D', 'Y', 'AT']
 DECOR_SET = [('vase', 'frame', 'plant'), ('trailing', 'candle', 'cat'), ('stack', 'jar', 'teddy'), ('mug', 'globe', 'plant'),
              ('lamp', 'vase', 'stack')]
+DECOR_DIR = os.path.join(HERE, 'decor')
+if MOON:   # Moonlit edition: our cute watercolor stickers (Nano Banana, cut out by stickers/cut_stickers.py)
+    DECOR_DIR = os.path.join(HERE, '..', 'book-tracker-dark-premium', 'stickers', 'png')
+    DECOR_SET = [('tulips', 'candle', 'plant'), ('cat-books', 'lamp', 'bunny'), ('tea', 'bouquet', 'star-lamp'),
+                 ('mug', 'snail', 'armchair'), ('open-book', 'cookie', 'moon')]
 DECOR_IMG = []        # (sheet, col, first row, last row, image name): placed at the very end, once sizes are final
 CASE_TOP, CASE_BOT = 4, 81
 for r in range(CASE_TOP, CASE_BOT + 1):
@@ -1553,12 +1559,12 @@ if MOON:
     cover_style(mb, 'B10', merge='C17', size=12)
     mb['B10'] = cover(p, big=True)
     put(mb, 'D10', f'=IF({p}="","Finish a book this month to crown it here ♡",{ix("title", p)})',
-        Font(name=HEAD, size=15, bold=True, italic=True, color=P['title']), al=Alignment(vertical='top', wrap_text=True, indent=1), merge='E12')
-    put(mb, 'D13', f'=IF({p}="","","by "&{ix("author", p)})', font(10, color=P['muted'], italic=True), al=Alignment(indent=1, vertical='center'), merge='E13')
-    put(mb, 'D14', f'=IF({p}="","",{stars(ix("rating", p))})', font(13, True, P['brand']), al=Alignment(indent=1, vertical='center'), merge='E14')
-    put(mb, 'D15', f'=IF({p}="","",{ix("genre", p)}&IF({ix("trope", p)}="",""," · "&{ix("trope", p)}))', font(9.5), al=Alignment(indent=1, vertical='center', wrap_text=True), merge='E15')
-    put(mb, 'D16', f'=IF({p}="","",IF({ix("quote", p)}="","","“"&{ix("quote", p)}&"”"))',
-        Font(name=HEAD, size=9.5, italic=True, color=P['skyInk']), al=Alignment(indent=1, vertical='top', wrap_text=True), merge='E17')
+        Font(name=HEAD, size=16, bold=True, italic=True, color=P['title']), al=Alignment(vertical='bottom', wrap_text=True, indent=1), merge='E10')
+    put(mb, 'D11', f'=IF({p}="","","by "&{ix("author", p)})', font(10, color=P['muted'], italic=True), al=Alignment(indent=1, vertical='center'), merge='E11')
+    put(mb, 'D13', f'=IF({p}="","",{stars(ix("rating", p))})', font(14, True, P['brand']), al=Alignment(indent=1, vertical='center'), merge='E13')
+    put(mb, 'D14', f'=IF({p}="","",{ix("genre", p)}&IF({ix("trope", p)}="",""," · "&{ix("trope", p)}))', font(9.5), al=Alignment(indent=1, vertical='top', wrap_text=True), merge='E14')
+    put(mb, 'D15', f'=IF({p}="","",IF({ix("quote", p)}="","","“"&{ix("quote", p)}&"”"))',
+        Font(name=HEAD, size=10, italic=True, color=P['skyInk']), al=Alignment(indent=1, vertical='top', wrap_text=True), merge='E17')
     # Everything finished this month: 8 covers
     band(mb, 9, '="Everything I finished · "&COUNT(' + er('mb') + ')&" books"', 'G', 'M')
     slots = ['G', 'I', 'K', 'M']
@@ -1569,14 +1575,13 @@ if MOON:
             q = f'{col}${rt + 1}'
             cover_style(mb, f'{col}{rc}', size=8)
             mb[f'{col}{rc}'] = cover(q)
-            put(mb, f'{col}{rt}', f'=IF({q}="","",{ix("title", q)})', font(8, True), al=CENTER)
+            put(mb, f'{col}{rt}', f'=IF({q}="","",IF(LEN({ix("title", q)})>30,LEFT({ix("title", q)},28)&"…",{ix("title", q)}))', font(8, True), al=CENTER)
             mb[f'{col}{rt + 1}'].font = Font(color=P['bg'], size=6)
         mb.row_dimensions[rc].height = 96
         mb.row_dimensions[rt].height = 28
         mb.row_dimensions[rt + 1].height = 6
-    for r in (12, 13):
-        mb.row_dimensions[r].height = mb.row_dimensions[r].height or 18
-    mb.row_dimensions[16].height = mb.row_dimensions[17].height = 34
+    mb.row_dimensions[13].height = 24
+    mb.row_dimensions[17].height = 30
     # My reading mood
     band(mb, 19, 'My reading mood', 'B', 'M')
     put(mb, 'B20', 'Pick your mood', font(9.5, True, P['muted']), al=Alignment(vertical='center', indent=1), merge='C20')
@@ -1600,7 +1605,7 @@ wb._sheets = [wb[n] for n in ORDER]
 wb.active = 1
 for ws in wb.worksheets:
     ws.sheet_view.tabSelected = ws.title == 'Dashboard'
-    ws.page_setup.orientation = 'portrait' if ws.title in ('Start Here', 'Setup', 'Challenge') else 'landscape'
+    ws.page_setup.orientation = 'portrait' if ws.title in ('Start Here', 'Setup', 'Challenge', 'Mood Board') else 'landscape'
     ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.page_setup.fitToWidth, ws.page_setup.fitToHeight = 1, (1 if args.shots else 0)
     ws.print_options.horizontalCentered = True
@@ -1653,23 +1658,72 @@ for i, n in enumerate(ORDER[:NVIS]):
         ch.anchor.ext.height = int(ch.anchor.ext.height * k)
 
 # Shelf decorations: our own drawings, standing on the plank, centred in their slot
+AREAS_LAST = {'Start Here': 'D', 'Setup': 'M', 'Library': LC['review'], 'Dashboard': 'R', 'Gallery': 'R', 'Book Page': 'M',
+              'Series': 'M', 'TBR & Wishlist': 'R', 'Reading Habit': 'AL', 'Challenge': 'G', 'Calendar': 'I', 'Year in Books': 'R',
+              'Monthly Goals': 'AF', 'Mood Board': 'M'}
 for ws, col, r1, r2, name in DECOR_IMG:
     bw = col_px(ws, col)
     bh = sum(row_px(ws, r) for r in range(r1, r2 + 1))
-    h = bh * 0.92
-    w = h * 0.8
+    src = os.path.join(DECOR_DIR, name + '.png')
+    with PILImage.open(src) as im_:
+        ar = im_.width / im_.height
+    h = bh * (0.80 if MOON else 0.92)
+    w = h * (ar if MOON else 0.8)
     if w > bw * 0.94:
         w = bw * 0.94
-        h = w / 0.8
+        h = w / (ar if MOON else 0.8)
     off, rr = bh - h - 1, r1
     while off > row_px(ws, rr) and rr < r2:
         off -= row_px(ws, rr)
         rr += 1
-    img = XLImage(os.path.join(HERE, 'decor', name + '.png'))
+    img = XLImage(src)
     img.width, img.height = int(w), int(h)
     img.anchor = OneCellAnchor(_from=AnchorMarker(col=CI(col) - 1, colOff=int((bw - w) / 2 * EMU), row=rr - 1, rowOff=int(off * EMU)),
                                ext=XDRPositiveSize2D(int(w * EMU), int(h * EMU)))
     ws.add_image(img)
+
+
+def sticker(ws, name, x, y, hgt):
+    """A sticker floating over the sheet: x from the right edge of `last` column if negative, y in px from the top."""
+    src = os.path.join(DECOR_DIR, name + '.png')
+    with PILImage.open(src) as im_:
+        w = hgt * im_.width / im_.height
+    c = 1
+    while x > col_px(ws, L(c)):
+        x -= col_px(ws, L(c))
+        c += 1
+    r = 1
+    while y > row_px(ws, r):
+        y -= row_px(ws, r)
+        r += 1
+    img = XLImage(src)
+    img.width, img.height = int(w), int(hgt)
+    img.anchor = OneCellAnchor(_from=AnchorMarker(col=c - 1, colOff=int(x * EMU), row=r - 1, rowOff=int(y * EMU)),
+                               ext=XDRPositiveSize2D(int(w * EMU), int(hgt * EMU)))
+    ws.add_image(img)
+
+
+def width_to(ws, last):
+    return sum(col_px(ws, L(c)) for c in range(1, CI(last) + 1))
+
+
+if MOON:   # a few stickers in the top-right corner of each page, by the title
+    TOP_STICK = {'Start Here': [('cat-books', 92)], 'Dashboard': [('moon', 96), ('sparkles', 56)], 'Library': [('open-book', 80)],
+                 'Gallery': [('star-lamp', 92)], 'Book Page': [('glasses', 60), ('bookmark', 92)], 'Series': [('bookcase', 92)],
+                 'TBR & Wishlist': [('letter', 72), ('cookie', 64)], 'Reading Habit': [('shooting-star', 80)],
+                 'Monthly Goals': [('cloud-moon', 84)], 'Mood Board': [('bouquet', 96), ('mood-sleepy', 70)],
+                 'Challenge': [('balloon', 92)], 'Calendar': [('tea', 80)], 'Year in Books': [('moon-wreath', 100), ('sparkles', 50)],
+                 'Setup': [('plant', 84)]}
+    for n, items in TOP_STICK.items():
+        ws = wb[n]
+        last = {'Dashboard': 'N', 'Year in Books': 'N', 'Library': 'M'}.get(n, AREAS_LAST[n])
+        x = width_to(ws, last) - 24
+        for name, hgt in items:
+            with PILImage.open(os.path.join(DECOR_DIR, name + '.png')) as im_:
+                w = hgt * im_.width / im_.height
+            x -= w
+            sticker(ws, name, x, 10 + (110 - hgt) / 2, hgt)
+            x -= 12
 
 AREAS = {'Start Here': 'A1:D40', 'Setup': 'A1:M33', 'Library': f'A1:{LC["review"]}24', 'Dashboard': 'A1:R66', 'Shelves': 'B1:AV81',
          'Gallery': 'A1:R27', 'Book Page': 'A1:M33', 'Series': 'A1:M22', 'TBR & Wishlist': 'A1:R34', 'Reading Habit': 'A1:AL23',

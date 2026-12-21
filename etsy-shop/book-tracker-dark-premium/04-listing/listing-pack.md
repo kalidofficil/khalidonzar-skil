@@ -21,7 +21,7 @@ book tracker · reading tracker · reading log · book spreadsheet · dark mode 
 
 The Moonlit Library is a dark mode book tracker for Google Sheets (and Excel). You type each book once in one table. The dashboard, bookshelves, cover gallery, monthly goals and every other tab fill in by themselves.
 
-🌙 **WHAT'S INSIDE: 14 connected tabs**
+🌙 **WHAT'S INSIDE: 15 connected tabs**
 • Dashboard: 8 live stats (books, pages, audiobook hours, average rating, goal, reading now, TBR, wishlist), 5 charts, currently reading with progress, last finished, up next, highlights
 • Library: the one table you fill in. Status, stars, spice, progress and days to read are automatic
 • Bookshelves: 5 shelves. Choose what each one shows (read this year, favorites, TBR, a genre…). Spines take your genre colors
@@ -31,10 +31,14 @@ The Moonlit Library is a dark mode book tracker for Google Sheets (and Excel). Y
 • TBR & Wishlist: a "pick my next read" jar, your TBR pile with covers, and a wishlist with prices and release-date countdowns
 • Reading Habit: pages per day, streaks and a color map of your year
 • Monthly Goals (new): a book goal and a page goal for each month. The moon fills up as you read 🌑🌓🌕
+• Monthly Mood Board (new): pick a month and see the books you finished, your book of the month, your top mood or trope, a mood picker and a note to yourself
 • Reading Challenge: 24 prompts that tick themselves
 • Calendar: covers on the day you finished each book
 • Year in Books: your reading year, wrapped
 • Setup: year, goal, daily pages, currency, your own genres, tropes and formats
+
+🎀 **CUTE BY DESIGN**
+Deep navy, dusty blue, lavender, cream and blush pink, with little watercolor stickers on the shelves and pages (a sleepy cat on books, candles, tea, a moon…).
 
 📚 **COVERS, AUTOMATICALLY**
 Type the ISBN and the cover appears (from Open Library, a free book catalog). Or paste any cover image link.
@@ -53,8 +57,8 @@ Half-star ratings · spice 0–5 · tropes and moods · physical, ebook, Kindle 
 
 ❗ **PLEASE NOTE**
 • This is a digital download. Nothing is shipped.
-• The example books are public-domain classics with covers drawn by our shop.
-• The screens in the photos are the real spreadsheet with example books. The rooms and devices are drawings.
+• The example books are public-domain classics. In the photos they wear cover illustrations we made for our shop with AI. In your copy, covers come from the ISBN or a cover link you paste; a book without one shows a title card.
+• The screens in the photos are the real spreadsheet. The cozy room scenes were made with AI; the stickers were made with AI and are part of the file.
 • For personal use only.
 
 Designed, planned and tested by The QuietWins Studio, built with the help of AI tools. Questions? Send us a message: we're happy to help. 🌙
