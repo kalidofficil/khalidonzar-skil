@@ -55,10 +55,13 @@ function night(seed = 1, glowX = 0.82) {
     const x = (i * 263 + seed * 97) % W, y = (i * 137 + seed * 53) % H, s = 1 + ((i * 7) % 3) * 0.6, o = 0.15 + ((i * 13) % 10) / 30;
     stars += `<i class="abs" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:#fff;opacity:${o}"></i>`;
   }
-  return `<div class="abs" style="inset:0;background:
-    radial-gradient(700px 520px at ${glowX * 100}% 8%, rgba(169,200,236,.22), transparent 65%), radial-gradient(600px 500px at 95% 90%, rgba(201,184,240,.18), transparent 60%),
-    radial-gradient(900px 700px at 8% 105%, rgba(242,184,198,.20), transparent 60%),
-    linear-gradient(165deg, ${NAVY}, ${INK} 70%)"></div>${stars}`;
+  // the A5 library room, softly blurred and dimmed, so every photo shares the thumbnail's room
+  const offY = [700, 820, 560, 900, 760][seed % 5];
+  return `<div class="abs" style="inset:-40px;background:url(${imgB64(path.join(HERE, 'scenes', 'src', 'a5-library-desk.jpg'))}) 0 -${offY}px/${W + 80}px auto no-repeat;filter:blur(9px) saturate(1.15)"></div>
+    <div class="abs" style="inset:0;background:
+    radial-gradient(700px 520px at ${glowX * 100}% 8%, rgba(169,200,236,.16), transparent 65%), radial-gradient(600px 500px at 95% 90%, rgba(201,184,240,.12), transparent 60%),
+    radial-gradient(900px 700px at 8% 105%, rgba(242,184,198,.14), transparent 60%),
+    linear-gradient(165deg, rgba(28,36,72,.72), rgba(19,26,51,.83) 70%)"></div>${stars}`;
 }
 // A soft glowing moon (CSS only).
 const moon = (x, y, d, o = 1) => `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;border-radius:50%;opacity:${o};
@@ -135,7 +138,7 @@ const arrowTo = (x1, y1, x2, y2, bend = 0.3) => {
 const feat = (x, y, w, items, size = 21) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;z-index:9;display:grid;gap:16px">` +
   items.map(([t, s]) => `<div style="display:flex;gap:14px;align-items:flex-start"><i style="flex:none;margin-top:9px;width:10px;height:10px;border-radius:50%;background:${GOLD};box-shadow:0 0 0 5px rgba(242,184,198,.15)"></i>
     <div><div style="font-size:${size}px;font-weight:600;color:${CREAM}">${t}</div>${s ? `<div style="font-size:${size - 3}px;color:${MUTED};margin-top:3px;line-height:1.35">${s}</div>` : ''}</div></div>`).join('') + '</div>';
-const AI = `<div class="abs" style="right:22px;bottom:12px;z-index:20;font-size:11px;color:rgba(169,166,181,.55)">Screens are the real spreadsheet · example covers are illustrations, yours load from the ISBN</div>`;
+const AI = `<div class="abs" style="right:22px;bottom:12px;z-index:20;font-size:11px;color:rgba(169,166,181,.55)">Screens are the real spreadsheet · background room made with AI · example covers are illustrations, yours load from the ISBN</div>`;
 // lifestyle scenes: AI background (Nano Banana) with the REAL screenshot composited on the screen (scenes/composite.py)
 const scene = (f) => `<div class="abs" style="inset:0;background:url(data:image/jpeg;base64,${fs.readFileSync(path.join(HERE, 'scenes', 'out', f)).toString('base64')}) center/cover"></div>`;
 const AIS = `<div class="abs" style="right:18px;bottom:10px;z-index:20;font-size:12px;color:rgba(247,241,232,.8);text-shadow:0 1px 3px rgba(0,0,0,.6)">Background scene made with AI · real spreadsheet on screen · example covers are illustrations</div>`;
