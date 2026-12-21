@@ -63,14 +63,14 @@ if args.theme == 'blush':
              plum='7A5BB0', wall='F1E8F7', wood='C9A08A', woodDark='A57D69', woodLight='DDBCA6', cover='E2D2F4',
              coverInk='5B3F96', lbl='FFFFFF', bar='A3506B', grey='C9B9BE', today='F9C9D4')
     CHART = ['C76B8A', '9C7FD6', 'E8A0B4', '7FB3CC', 'C9B6E8', 'E3B76B', 'F2A58A', 'B58DB6']
-elif MOON:
-    P = dict(bg='12141D', card='1B1E2B', ink='F3EEE4', muted='A9A6B5', line='2C3042', brand='E6C27A', brandInk='F2D9A0',
-             title='E6C27A', input='1B1E2B', auto='171A26', head='E6C27A', headInk='12141D',
-             rose='3A2630', roseInk='F0B4C0', mint='1F3634', mintInk='9FD8CF', sand='3A3220', sandInk='F2D9A0',
-             lav='2B2944', lavInk='C9C0F2', sky='1E2D40', skyInk='9CC4E8', peach='3A2A24', peachInk='F2BFA0',
-             plum='8FA9D8', wall='181B27', wood='3B3346', woodDark='2A2433', woodLight='4E4459', cover='3A3352',
-             coverInk='E6C27A', lbl='12141D', bar='E6C27A', grey='4A4D5E', today='4A3A20')
-    CHART = ['E6C27A', '8FA9D8', 'D99AA8', '7FB5B5', 'B4A2D8', 'D08C6E', 'A9C4A0', 'E8D9B5']
+elif MOON:   # deep navy, dusty blue, soft lavender, warm cream, blush pink
+    P = dict(bg='151B30', card='1D2440', ink='F7F1E8', muted='B3B7CE', line='2B3454', brand='F2B8C6', brandInk='F8D3DC',
+             title='F2B8C6', input='1D2440', auto='182039', head='C9B8F0', headInk='151B30',
+             rose='4A3050', roseInk='F8C6D3', mint='243F55', mintInk='A9D2E8', sand='433A3E', sandInk='F5E1C8',
+             lav='352F5C', lavInk='D8CCF8', sky='22385C', skyInk='A9C8EC', peach='4A3542', peachInk='F6C9B8',
+             plum='A9C8EC', wall='1A2140', wood='3A3D63', woodDark='2A2D4C', woodLight='4C5080', cover='3B3466',
+             coverInk='F5E1C8', lbl='151B30', bar='F2B8C6', grey='4A4F6E', today='5A3E5E')
+    CHART = ['F2B8C6', 'A9C8EC', 'C9B8F0', 'F5E1C8', '8FB0DA', 'E7A1B8', 'B9D3E6', 'D9C2EC']
 else:
     P = dict(bg='1E1928', card='2A2337', ink='F5EEF6', muted='C0B1C9', line='3D3350', brand='F2A7BC', brandInk='F7C6D3',
              title='F2A7BC', input='2A2337', auto='241E30', head='B9A6EE', headInk='1E1928',
@@ -83,9 +83,9 @@ SPINES = ['E8A0B4', 'C9B6E8', 'A9CBE0', 'A8D8C6', 'F3D08E', 'F4B9A0', 'B79BDC', 
 SPINE_DARK = ['C76B8A', '9C7FD6', '7FA8C4', '7DB8A2', 'D9AE5E', 'D98F72', '8E6CC0', 'D99AAE']   # headband / stripes
 SPINE_INK = '3A2834'
 if MOON:   # jewel tones by candlelight
-    SPINES = ['D99AA8', '8FAACB', 'E3C27E', 'A9C4A0', 'B4A2D8', 'D08C6E', '7FB5B5', 'E8D9B5']
-    SPINE_DARK = ['B06F7F', '5F7FA6', 'BE9A4E', '7F9C76', '8A76B8', 'A86448', '548C8C', 'C2AF84']
-    SPINE_INK = '1B1D2A'
+    SPINES = ['F2B8C6', 'A9C8EC', 'D3C4F2', 'F5E1C8', 'B9DCD8', 'F6C9B8', '9FB4E6', 'E6C3E0']
+    SPINE_DARK = ['D98BA0', '7FA3CF', 'A792DA', 'DCC09A', '86B8B2', 'DFA28C', '7189CF', 'C998C2']
+    SPINE_INK = '1D2440'
 HEAD, BODY = 'Georgia', 'Arial'
 
 R0, R1 = 7, 1006            # Library data rows
@@ -179,7 +179,13 @@ def band(ws, row, text, c1, c2, bg=None, ink=None, size=13, height=28):
     """Section heading strip. Without a colour, strips take turns: rose, then lavender."""
     if bg is None:
         n = BANDS[ws.title] = BANDS.get(ws.title, -1) + 1
-        bg, ink = (P['rose'], P['brandInk']) if n % 2 == 0 else (P['lav'], P['lavInk'])
+        if MOON:
+            bg, ink = [(P['rose'], P['roseInk']), (P['sky'], P['skyInk']), (P['lav'], P['lavInk']), (P['sand'], P['sandInk'])][n % 4]
+        else:
+            bg, ink = (P['rose'], P['brandInk']) if n % 2 == 0 else (P['lav'], P['lavInk'])
+    if MOON and isinstance(text, str):
+        g = ['❀ ', '☾ ', '✦ ', '♡ '][BANDS.get(ws.title, 0) % 4]
+        text = f'="{g}"&' + text[1:] if text.startswith('=') else g + text
     put(ws, f'{c1}{row}', text, Font(name=HEAD, size=size, bold=True, italic=True, color=ink or P['brandInk']),
         bg, Alignment(vertical='center', indent=1), merge=f'{c2}{row}')
     ws.row_dimensions[row].height = height
@@ -354,7 +360,7 @@ EN = {}
 for i, k in enumerate(['has', 'fyear', 'status', 'dash', 'gal', 'sh0', 'sh1', 'sh2', 'sh3', 'sh4', 'readidx', 'jar', 'wish',
                        'lastfin', 'ser', 'serkey', 'wrap', 'wrapcov', 'days', 'tbridx', 'fast', 'long', 'short', 'wfav',
                        'dfav', 'dauth', 'wauth', 'wspice', 'rate', 'dpages', 'dhours', 'wpages', 'whours', 'dmonth',
-                       'wmonth', 'color', 'height', 'quoteidx']):
+                       'wmonth', 'color', 'height', 'quoteidx'] + (['mb', 'mbr'] if MOON else [])):
     EN[k] = L(i + 1)
 
 
@@ -660,6 +666,10 @@ for r in range(R0, R1 + 1):
         'height': f'=7+MOD(ROW()*7,3)',
         'quoteidx': f'=IF({lb("quote")}="","",COUNTIF(Library!${LC["quote"]}${R0}:{LC["quote"]}{r},"?*"))',
     }
+    if MOON:   # Mood Board: books finished in the chosen month and year
+        row['mb'] = (f"=IF(AND(C{r}=\"Read\",B{r}&\"\"='Mood Board'!$F$4&\"\",ISNUMBER({lb('finish')})),"
+                     f"IF(MONTH({lb('finish')})=IFERROR(MATCH('Mood Board'!$C$4,{LST['month']},0),0),{lb('finish')}*10000+ROW(),\"\"),\"\")")
+        row['mbr'] = f'=IF({E("mb")}="","",(10-2*{E("rate")})*1000000000+{E("mb")})'
     for k, v in row.items():
         en[E(k)] = v
 # Reading Habit day by day (366 rows), to the right of the book columns
@@ -1148,8 +1158,8 @@ for i in range(20):
         put(tb, f'{a}{r}', v, ff, P['card'], LEFT if a in 'CGN' else CENTER, merge=f'{b}{r}' if a != b else None, border=True)
     tb.row_dimensions[r].height = 58
 
-HEAT_HI = {'blush': 'C76B8A', 'night': 'E58AA6', 'moonlit': 'E6C27A'}[args.theme]
-HEAT_LO = {'blush': 'F4C5D1', 'night': '7A4560', 'moonlit': '5A4A2A'}[args.theme]
+HEAT_HI = {'blush': 'C76B8A', 'night': 'E58AA6', 'moonlit': 'F2B8C6'}[args.theme]
+HEAT_LO = {'blush': 'F4C5D1', 'night': '7A4560', 'moonlit': '4A4A7A'}[args.theme]
 # =================================================================================================
 # Reading Habit
 # =================================================================================================
@@ -1494,11 +1504,90 @@ if MOON:
         font(9.5, color=P['muted'], italic=True), al=LEFT, merge=f'{c_pm}24')
     mg.row_dimensions[23].height = mg.row_dimensions[24].height = 22
 
+
+# =================================================================================================
+# Mood Board (Moonlit edition): one month of reading on one page
+# =================================================================================================
+if MOON:
+    MOODS = ['Cozy ☕', 'Swoony 💕', 'Spooky 🕯️', 'Teary 🥲', 'Adventurous 🧭', 'Dreamy 🌙', 'Thrilled ⚡', 'Peaceful 🌿', 'Curious 🔎', 'Cheerful 🌸']
+    for i, v in enumerate(MOODS):
+        ls[f'Q{i + 2}'] = v
+    ls['Q1'] = 'Moods'
+    mb = sheet('Mood Board', P['plum'], [2.5, 10.5, 10.5, 15, 15, 4, 11, 4, 11, 4, 11, 4, 11, 2.5], rows=30)
+    title(mb, 'Monthly Mood Board', 'Pick a month: the books you finished, your book of the month and your reading mood, on one page.')
+    for lab, c, val, lst, merge in (('Month', 'B', 'September' if not args.empty else MONTHS[0], LST['month'], 'D4'),
+                                    ('Year', 'E', YEAR, LST['year'], 'H4')):
+        put(mb, f'{c}4', lab, font(9.5, True, P['muted']), al=Alignment(horizontal='right', vertical='center', indent=1))
+        cc = L(CI(c) + 1)
+        put(mb, f'{cc}4', val, font(11, True, P['brandInk']), P['rose'], CENTER, merge=merge, border=True)
+        dv_list(mb, lst, f'{cc}4')
+    mb.row_dimensions[4].height = 26
+    M = "IFERROR(MATCH($C$4,%s,0),0)" % LST['month']
+    tiles = [('B', 'D', 'Books finished', f'=COUNT({er("mb")})', '0', 'rose'),
+             ('E', 'G', 'Pages', f'=SUMIF({er("mb")},">0",{rng("pages")})', '#,##0', 'sky'),
+             ('H', 'J', 'Average rating', f'=IFERROR(ROUND(SUMIF({er("mb")},">0",{er("rate")})/COUNT({er("mb")}),1),"–")', '0.0', 'lav'),
+             ('K', 'M', 'Top mood / trope', '=IF(MAX($Q$40:$Q$1039)=0,"–",INDEX(' + rng('trope') + ',MATCH(MAX($Q$40:$Q$1039),$Q$40:$Q$1039,0)))', '@', 'sand')]
+    for a, b, lab, val, fmt, colr in tiles:
+        put(mb, f'{a}6', lab, font(9, True, P[colr + 'Ink']), P[colr], CENTER, merge=f'{b}6')
+        put(mb, f'{a}7', val, Font(name=HEAD, size=18, bold=True, color=P[colr + 'Ink']), P[colr], CENTER, fmt, merge=f'{b}7')
+    mb.row_dimensions[6].height, mb.row_dimensions[7].height = 20, 34
+    # helper: trope score for the top mood (hidden column Q, rows 40.. line up with the Library)
+    for i in range(NB):
+        r = 40 + i
+        lr = R0 + i
+        mb[f'Q{r}'] = (f'=IF(OR(Engine!{EN["mb"]}{lr}="",Library!{LC["trope"]}{lr}=""),0,'
+                       f'COUNTIFS({rng("trope")},Library!{LC["trope"]}{lr},{er("mb")},">0")*10000+1000-{i})')
+    mb.column_dimensions['Q'].hidden = True
+    # Book of the month
+    band(mb, 9, 'Book of the month', 'B', 'E')
+    mb['P10'] = f'=IFERROR(MATCH(SMALL({er("mbr")},1),{er("mbr")},0),"")'
+    mb.column_dimensions['P'].hidden = True
+    p = '$P$10'
+    cover_style(mb, 'B10', merge='C17', size=12)
+    mb['B10'] = cover(p, big=True)
+    put(mb, 'D10', f'=IF({p}="","Finish a book this month to crown it here ♡",{ix("title", p)})',
+        Font(name=HEAD, size=15, bold=True, italic=True, color=P['title']), al=Alignment(vertical='top', wrap_text=True, indent=1), merge='E12')
+    put(mb, 'D13', f'=IF({p}="","","by "&{ix("author", p)})', font(10, color=P['muted'], italic=True), al=Alignment(indent=1, vertical='center'), merge='E13')
+    put(mb, 'D14', f'=IF({p}="","",{stars(ix("rating", p))})', font(13, True, P['brand']), al=Alignment(indent=1, vertical='center'), merge='E14')
+    put(mb, 'D15', f'=IF({p}="","",{ix("genre", p)}&IF({ix("trope", p)}="",""," · "&{ix("trope", p)}))', font(9.5), al=Alignment(indent=1, vertical='center', wrap_text=True), merge='E15')
+    put(mb, 'D16', f'=IF({p}="","",IF({ix("quote", p)}="","","“"&{ix("quote", p)}&"”"))',
+        Font(name=HEAD, size=9.5, italic=True, color=P['skyInk']), al=Alignment(indent=1, vertical='top', wrap_text=True), merge='E17')
+    # Everything finished this month: 8 covers
+    band(mb, 9, '="Everything I finished · "&COUNT(' + er('mb') + ')&" books"', 'G', 'M')
+    slots = ['G', 'I', 'K', 'M']
+    for blk, (rc, rt) in enumerate(((10, 11), (14, 15))):
+        for j, col in enumerate(slots):
+            n = blk * 4 + j + 1
+            mb[f'{col}{rt + 1}'] = pos_small('mb', n)
+            q = f'{col}${rt + 1}'
+            cover_style(mb, f'{col}{rc}', size=8)
+            mb[f'{col}{rc}'] = cover(q)
+            put(mb, f'{col}{rt}', f'=IF({q}="","",{ix("title", q)})', font(8, True), al=CENTER)
+            mb[f'{col}{rt + 1}'].font = Font(color=P['bg'], size=6)
+        mb.row_dimensions[rc].height = 96
+        mb.row_dimensions[rt].height = 28
+        mb.row_dimensions[rt + 1].height = 6
+    for r in (12, 13):
+        mb.row_dimensions[r].height = mb.row_dimensions[r].height or 18
+    mb.row_dimensions[16].height = mb.row_dimensions[17].height = 34
+    # My reading mood
+    band(mb, 19, 'My reading mood', 'B', 'M')
+    put(mb, 'B20', 'Pick your mood', font(9.5, True, P['muted']), al=Alignment(vertical='center', indent=1), merge='C20')
+    put(mb, 'D20', ('Dreamy 🌙' if not args.empty else None), font(11, True, P['lavInk']), P['lav'], CENTER, merge='E20', border=True)
+    dv_list(mb, 'Lists!$Q$2:$Q$11', 'D20', strict=False)
+    put(mb, 'B21', '=IF($D$20="","🌙",TRIM(MID($D$20,FIND(" ",$D$20&" ")+1,9)))', font(54), al=CENTER, merge='E25')
+    put(mb, 'G20', 'My month in a few words', font(9.5, True, P['muted']), al=Alignment(vertical='center', indent=1), merge='M20')
+    put(mb, 'G21', ('Foggy evenings, tea and gothic heroines. Finally finished Jane Eyre and cried at the end.' if not args.empty else None),
+        Font(name=HEAD, size=12, italic=True, color=P['ink']), P['card'], Alignment(vertical='top', wrap_text=True, indent=1), merge='M25', border=True)
+    for r in range(20, 26):
+        mb.row_dimensions[r].height = 24
+
 # ---- Tab order, print setup ------------------------------------------------------------------
 ORDER = ['Start Here', 'Dashboard', 'Library', 'Shelves', 'Gallery', 'Book Page', 'Series', 'TBR & Wishlist', 'Reading Habit',
          'Challenge', 'Calendar', 'Year in Books', 'Setup', 'Lists', 'Engine', 'ChartData']
 if MOON:
     ORDER.insert(9, 'Monthly Goals')
+    ORDER.insert(10, 'Mood Board')
 NVIS = len(ORDER) - 3
 wb._sheets = [wb[n] for n in ORDER]
 wb.active = 1
@@ -1577,7 +1666,7 @@ for ws, col, r1, r2, name in DECOR_IMG:
 
 AREAS = {'Start Here': 'A1:D40', 'Setup': 'A1:M33', 'Library': f'A1:{LC["review"]}24', 'Dashboard': 'A1:R66', 'Shelves': 'B1:AV81',
          'Gallery': 'A1:R27', 'Book Page': 'A1:M33', 'Series': 'A1:M22', 'TBR & Wishlist': 'A1:R34', 'Reading Habit': 'A1:AL23',
-         'Challenge': 'A1:G29', 'Calendar': 'A1:I30', 'Year in Books': 'A1:R40', 'Monthly Goals': 'A1:AF24'}
+         'Challenge': 'A1:G29', 'Calendar': 'A1:I30', 'Year in Books': 'A1:R40', 'Monthly Goals': 'A1:AF24', 'Mood Board': 'A1:N26'}
 if args.shots:
     for n, a in AREAS.items():
         wb[n].print_area = a

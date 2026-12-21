@@ -24,8 +24,8 @@ const FONTS = path.join(HERE, '..', 'book-tracker', 'fonts');
 const b64 = (f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(FONTS, f)).toString('base64')}) format('woff2')`;
 
 // ---- Moonlit design tokens ------------------------------------------------------------------
-const INK = '#0E1018', NAVY = '#151826', CARD = '#1B1E2B', CREAM = '#F3EEE4', MUTED = '#A9A6B5';
-const GOLD = '#E6C27A', GOLDL = '#F2D9A0', MOONB = '#8FA9D8', ROSE = '#E7A3B2', SAGE = '#A9C4A0';
+const INK = '#11162A', NAVY = '#1C2545', CARD = '#1D2440', CREAM = '#F7F1E8', MUTED = '#B3B7CE';
+const GOLD = '#F2B8C6', GOLDL = '#F8D3DC', MOONB = '#A9C8EC', ROSE = '#F2B8C6', SAGE = '#C9B8F0', LAV = '#C9B8F0';
 
 const CSS = `
 @font-face{font-family:Corm;font-weight:500;src:${b64('cormorant-garamond-latin-500-normal.woff2')}}
@@ -42,8 +42,8 @@ h1 em,h2 em{font-style:italic;font-weight:500;color:${GOLD}}
 .kick:before{content:'';width:34px;height:1.5px;background:${GOLD};opacity:.7}
 .lead{font-size:23px;line-height:1.4;color:${MUTED}}
 .chip{display:inline-flex;align-items:center;gap:11px;padding:12px 20px;border-radius:999px;font-size:19px;font-weight:500;color:${CREAM};
-  background:rgba(255,255,255,.05);border:1.5px solid rgba(230,194,122,.28);backdrop-filter:blur(6px)}
-.chip b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(230,194,122,.16);color:${GOLD};font-size:16px}
+  background:rgba(255,255,255,.05);border:1.5px solid rgba(242,184,198,.28);backdrop-filter:blur(6px)}
+.chip b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(242,184,198,.16);color:${GOLD};font-size:16px}
 .shot{background-repeat:no-repeat;overflow:hidden}
 .note{font-family:Corm,serif;font-style:italic;font-weight:600;font-size:36px;line-height:1.05;color:${GOLDL}}
 `;
@@ -56,8 +56,8 @@ function night(seed = 1, glowX = 0.82) {
     stars += `<i class="abs" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px;border-radius:50%;background:#fff;opacity:${o}"></i>`;
   }
   return `<div class="abs" style="inset:0;background:
-    radial-gradient(700px 520px at ${glowX * 100}% 8%, rgba(143,169,216,.20), transparent 65%),
-    radial-gradient(900px 700px at 8% 105%, rgba(230,194,122,.20), transparent 60%),
+    radial-gradient(700px 520px at ${glowX * 100}% 8%, rgba(169,200,236,.22), transparent 65%), radial-gradient(600px 500px at 95% 90%, rgba(201,184,240,.18), transparent 60%),
+    radial-gradient(900px 700px at 8% 105%, rgba(242,184,198,.20), transparent 60%),
     linear-gradient(165deg, ${NAVY}, ${INK} 70%)"></div>${stars}`;
 }
 // A soft glowing moon (CSS only).
@@ -109,7 +109,7 @@ function phone(x, y, w, k, fx = 0, fy = 0, fw = 1, z = 7, rot = 0) {
 }
 // Framed card around a crop.
 const frame = (x, y, inner, z = 5, rot = 0) => `<div class="abs" style="left:${x}px;top:${y}px;z-index:${z};transform:rotate(${rot}deg);padding:10px;border-radius:18px;
-  background:${CARD};border:1.5px solid rgba(230,194,122,.25);box-shadow:0 34px 70px -22px rgba(0,0,0,.85)"><div style="border-radius:10px;overflow:hidden">${inner}</div></div>`;
+  background:${CARD};border:1.5px solid rgba(242,184,198,.25);box-shadow:0 34px 70px -22px rgba(0,0,0,.85)"><div style="border-radius:10px;overflow:hidden">${inner}</div></div>`;
 const head = (x, y, w, kick, t, lead = '', size = 74, align = 'left') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;z-index:9;text-align:${align}">
   ${kick ? `<div class="kick" style="margin-bottom:18px">${kick}</div>` : ''}<h2 style="font-size:${size}px">${t}</h2>
   ${lead ? `<p class="lead" style="margin-top:18px">${lead}</p>` : ''}</div>`;
@@ -117,7 +117,7 @@ const chips = (y, items, x = 0, w = W, z = 9) => `<div class="abs" style="left:$
   items.map(([i, t]) => `<span class="chip"><b>${i}</b>${t}</span>`).join('') + '</div>';
 // Round stamp badge.
 const stamp = (x, y, d, top, big, bottom, rot = -10) => `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;z-index:12;transform:rotate(${rot}deg);
-  border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6E3B4,${GOLD} 55%,#B48F48);color:${INK};display:grid;place-items:center;text-align:center;
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#FDE7EC,${GOLD} 55%,#C98BA0);color:${INK};display:grid;place-items:center;text-align:center;
   box-shadow:0 20px 40px -12px rgba(0,0,0,.7),inset 0 0 0 6px rgba(14,16,24,.12),inset 0 0 0 9px rgba(255,255,255,.25)">
   <div><div style="font-size:${d * 0.085}px;font-weight:700;letter-spacing:2px;text-transform:uppercase">${top}</div>
   <div style="font-family:Corm,serif;font-weight:700;font-size:${d * 0.3}px;line-height:.9">${big}</div>
@@ -133,7 +133,7 @@ const arrowTo = (x1, y1, x2, y2, bend = 0.3) => {
 };
 // Feature row with gold dot.
 const feat = (x, y, w, items, size = 21) => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;z-index:9;display:grid;gap:16px">` +
-  items.map(([t, s]) => `<div style="display:flex;gap:14px;align-items:flex-start"><i style="flex:none;margin-top:9px;width:10px;height:10px;border-radius:50%;background:${GOLD};box-shadow:0 0 0 5px rgba(230,194,122,.15)"></i>
+  items.map(([t, s]) => `<div style="display:flex;gap:14px;align-items:flex-start"><i style="flex:none;margin-top:9px;width:10px;height:10px;border-radius:50%;background:${GOLD};box-shadow:0 0 0 5px rgba(242,184,198,.15)"></i>
     <div><div style="font-size:${size}px;font-weight:600;color:${CREAM}">${t}</div>${s ? `<div style="font-size:${size - 3}px;color:${MUTED};margin-top:3px;line-height:1.35">${s}</div>` : ''}</div></div>`).join('') + '</div>';
 const AI = `<div class="abs" style="right:22px;bottom:12px;z-index:20;font-size:11px;color:rgba(169,166,181,.55)">Screens are the real spreadsheet with example books</div>`;
 
@@ -171,6 +171,11 @@ const P = [
     [['🌑', '0%'], ['🌓', '50%'], ['🌕', 'goal reached']].map(([e, t]) => `<div><div style="font-size:64px;line-height:1">${e}</div><div class="note" style="font-size:30px">${t}</div></div>`).join('') + '</div>' +
     foot('A book goal and a page goal for every month') + AI],
 
+  ['05b-mood-board', () => night(15, 0.7) + brand() +
+    head(70, 150, 440, 'New · Mood board', 'Your reading month, <em>on one page</em>', 'Pick a month: the books you finished, your book of the month, your top trope and your reading mood.', 62) +
+    frame(560, 70, shot('m-mood', 0, 0, 1, 1, 880), 5) +
+    chips(900, [['♡', 'Book of the month'], ['❀', 'Mood picker'], ['✎', 'Month in words']], 40, 480) + AI],
+
   ['06-book-series', () => night(6) + brand() +
     head(70, 140, 1360, '', 'A page for every book, a tracker for every <em>series</em>', '', 58, 'center') +
     frame(70, 290, shot('m-bookpage', 0, 0.02, 1, 0.75, 760), 5, -1.2) +
@@ -198,18 +203,18 @@ const P = [
     head(70, 150, 1360, 'How it works', 'Fill in <em>one</em> table. Everything else updates.', '', 66, 'center') +
     frame(70, 320, shot('m-library', 0, 0.0, 0.5, 0.42, 760), 6) +
     `<div class="abs" style="left:900px;top:300px;width:540px;z-index:9;display:grid;grid-template-columns:1fr 1fr;gap:14px">` +
-    ['Dashboard', 'Bookshelves', 'Cover Gallery', 'Book Page', 'Series', 'TBR & Wishlist', 'Reading Habit', 'Monthly Goals', 'Challenge', 'Calendar', 'Year in Books', 'Setup']
-      .map((t) => `<div style="padding:15px 18px;border-radius:14px;background:${CARD};border:1.5px solid rgba(230,194,122,.22);font-size:19px;font-weight:600;display:flex;gap:10px;align-items:center"><span style="color:${GOLD}">✓</span>${t}</div>`).join('') + '</div>' +
+    ['Dashboard', 'Bookshelves', 'Cover Gallery', 'Book Page', 'Series', 'TBR & Wishlist', 'Reading Habit', 'Monthly Goals', 'Challenge', 'Calendar', 'Year in Books', 'Mood Board']
+      .map((t) => `<div style="padding:15px 18px;border-radius:14px;background:${CARD};border:1.5px solid rgba(242,184,198,.22);font-size:19px;font-weight:600;display:flex;gap:10px;align-items:center"><span style="color:${GOLD}">✓</span>${t}</div>`).join('') + '</div>' +
     arrowTo(840, 520, 900, 520, 0) + foot('Status, stars, spice, progress and days to read are automatic') + AI],
 
   ['11-features', () => night(11, 0.5) +
-    `<div class="abs" style="left:0;right:0;top:70px;text-align:center;z-index:9"><div class="kick" style="justify-content:center">Everything inside</div><h2 style="font-size:70px;margin-top:14px">14 tabs, <em>all connected</em></h2></div>` +
+    `<div class="abs" style="left:0;right:0;top:70px;text-align:center;z-index:9"><div class="kick" style="justify-content:center">Everything inside</div><h2 style="font-size:70px;margin-top:14px">15 tabs, <em>all connected</em></h2></div>` +
     `<div class="abs" style="left:110px;top:270px;width:1280px;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);gap:18px">` +
     [['★', 'Dashboard', '8 stats + 5 charts'], ['▤', 'Bookshelves', '5 smart shelves'], ['▦', 'Cover Gallery', 'filters + 6 sorts'], ['✎', 'Book Page', 'review + quote'],
-      ['⋯', 'Series Tracker', 'next up, progress'], ['◍', 'TBR Jar', 'random next read'], ['$', 'Wishlist', 'prices + releases'], ['◐', 'Monthly Goals', 'books + pages'],
+      ['⋯', 'Series Tracker', 'next up, progress'], ['◍', 'TBR Jar', 'random next read'], ['❀', 'Mood Board', 'your month on a page'], ['◐', 'Monthly Goals', 'books + pages'],
       ['▥', 'Reading Habit', 'streaks + heatmap'], ['✓', 'Challenge', '24 prompts'], ['▣', 'Calendar', 'covers by day'], ['✦', 'Year in Books', 'your wrap-up']]
-      .map(([i, t, s]) => `<div style="padding:24px 22px;border-radius:18px;background:${CARD};border:1.5px solid rgba(230,194,122,.18)">
-        <div style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(230,194,122,.14);color:${GOLD};font-size:22px;margin-bottom:14px">${i}</div>
+      .map(([i, t, s]) => `<div style="padding:24px 22px;border-radius:18px;background:${CARD};border:1.5px solid rgba(242,184,198,.18)">
+        <div style="width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(242,184,198,.14);color:${GOLD};font-size:22px;margin-bottom:14px">${i}</div>
         <div style="font-family:Corm,serif;font-size:31px;font-weight:700">${t}</div><div style="font-size:17px;color:${MUTED};margin-top:4px">${s}</div></div>`).join('') + '</div>' +
     chips(930, [['½', 'Half-star ratings'], ['🌶', 'Spice 0–5'], ['♥', 'Tropes & moods'], ['🎧', 'Audiobook hours'], ['∞', 'Any year 2024–2032']])],
 
@@ -218,7 +223,7 @@ const P = [
     `<div class="abs" style="left:760px;top:150px;width:680px;z-index:9;display:grid;gap:18px">` +
     [['Google Sheets: with example books', 'see how it all looks, then clear it'], ['Google Sheets: blank', 'start fresh with your own books'],
       ['Excel files (.xlsx)', 'example + blank, for Microsoft 365'], ['START-HERE PDF', 'copy links + 4-step guide']]
-      .map(([t, s], i) => `<div style="display:flex;gap:20px;align-items:center;padding:22px 26px;border-radius:18px;background:${CARD};border:1.5px solid rgba(230,194,122,.22)">
+      .map(([t, s], i) => `<div style="display:flex;gap:20px;align-items:center;padding:22px 26px;border-radius:18px;background:${CARD};border:1.5px solid rgba(242,184,198,.22)">
         <div style="flex:none;width:58px;height:58px;border-radius:14px;display:grid;place-items:center;background:${i < 2 ? 'rgba(169,196,160,.16)' : i === 2 ? 'rgba(143,169,216,.16)' : 'rgba(231,163,178,.16)'};
           color:${i < 2 ? SAGE : i === 2 ? MOONB : ROSE};font-weight:800;font-size:16px">${i < 2 ? 'SHEET' : i === 2 ? 'XLSX' : 'PDF'}</div>
         <div><div style="font-size:23px;font-weight:600">${t}</div><div style="font-size:18px;color:${MUTED};margin-top:4px">${s}</div></div></div>`).join('') + '</div>' +
@@ -229,10 +234,10 @@ const P = [
     `<div class="abs" style="left:90px;top:280px;width:1320px;z-index:9;display:grid;grid-template-columns:repeat(4,1fr);gap:22px">` +
     [['1', 'Download', 'Open the START-HERE PDF from your Etsy purchases.'], ['2', 'Make a copy', 'Click a link. Google Sheets makes your own copy (free Google account).'],
       ['3', 'Allow covers', 'Click "Allow access" once so covers can load from the ISBN.'], ['4', 'Add books', 'Type in the Library tab. Every other tab fills in.']]
-      .map(([n, t, s]) => `<div style="padding:30px 26px;border-radius:20px;background:${CARD};border:1.5px solid rgba(230,194,122,.2);min-height:330px">
+      .map(([n, t, s]) => `<div style="padding:30px 26px;border-radius:20px;background:${CARD};border:1.5px solid rgba(242,184,198,.2);min-height:330px">
         <div style="font-family:Corm,serif;font-size:78px;font-weight:700;color:${GOLD};line-height:.8">${n}</div>
         <div style="font-family:Corm,serif;font-size:34px;font-weight:700;margin-top:18px">${t}</div><div style="font-size:19px;color:${MUTED};margin-top:10px;line-height:1.45">${s}</div></div>`).join('') + '</div>' +
-    `<div class="abs" style="left:90px;top:720px;width:1320px;z-index:9;padding:28px 34px;border-radius:20px;background:rgba(230,194,122,.08);border:1.5px solid rgba(230,194,122,.3);display:grid;grid-template-columns:repeat(3,1fr);gap:28px">` +
+    `<div class="abs" style="left:90px;top:720px;width:1320px;z-index:9;padding:28px 34px;border-radius:20px;background:rgba(242,184,198,.08);border:1.5px solid rgba(242,184,198,.3);display:grid;grid-template-columns:repeat(3,1fr);gap:28px">` +
     [['Works on', 'Computer, tablet and phone (Google Sheets app)'], ['Also opens in', 'Excel for Microsoft 365 (covers need the IMAGE function)'], ['You need', 'A free Google account. No app or subscription.']]
       .map(([t, s]) => `<div><div style="font-size:15px;letter-spacing:3px;text-transform:uppercase;color:${GOLD};font-weight:700">${t}</div><div style="font-size:20px;margin-top:8px;line-height:1.4">${s}</div></div>`).join('') + '</div>'],
 

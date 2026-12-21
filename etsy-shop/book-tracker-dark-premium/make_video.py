@@ -28,11 +28,11 @@ CARD = """<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Corm;font-weight:600;src:url(file://%(f)s/cormorant-garamond-latin-600-normal.woff2)}
 @font-face{font-family:Corm;font-weight:500;font-style:italic;src:url(file://%(f)s/cormorant-garamond-latin-500-italic.woff2)}
 *{margin:0;padding:0}body{width:1440px;height:1080px;overflow:hidden;font-family:Inter,sans-serif;color:#F3EEE4;
-background:radial-gradient(700px 520px at 78%% 12%%,rgba(143,169,216,.22),transparent 65%%),radial-gradient(900px 700px at 8%% 105%%,rgba(230,194,122,.2),transparent 60%%),linear-gradient(165deg,#151826,#0E1018 70%%);
+background:radial-gradient(700px 520px at 78%% 12%%,rgba(143,169,216,.22),transparent 65%%),radial-gradient(900px 700px at 8%% 105%%,rgba(242,184,198,.2),transparent 60%%),linear-gradient(165deg,#1C2545,#11162A 70%%);
 display:grid;place-items:center;text-align:center}
 .moon{position:absolute;left:%(mx)spx;top:%(my)spx;width:%(md)spx;height:%(md)spx;border-radius:50%%;background:radial-gradient(circle at 38%% 35%%,#FFF6DE,#F2D9A0 45%%,#CDAA66);box-shadow:0 0 90px 24px rgba(242,217,160,.3)}
-h1{font-family:Corm,serif;font-weight:600;font-size:%(size)spx;line-height:1}h1 em{font-style:italic;font-weight:500;color:#E6C27A}
-p{margin-top:28px;font-size:26px;letter-spacing:5px;text-transform:uppercase;color:#E6C27A}
+h1{font-family:Corm,serif;font-weight:600;font-size:%(size)spx;line-height:1}h1 em{font-style:italic;font-weight:500;color:#F2B8C6}
+p{margin-top:28px;font-size:26px;letter-spacing:5px;text-transform:uppercase;color:#F2B8C6}
 </style></head><body><div class="moon"></div><div><h1>%(t)s</h1><p>%(s)s</p></div></body></html>"""
 
 

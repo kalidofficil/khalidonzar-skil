@@ -30,7 +30,7 @@ TABS = [('start', 'My'), ('dashboard', 'My'), ('library', 'Library'), ('shelves'
         ('bookpage', 'Book'), ('series', 'Series'), ('tbr', 'TBR'), ('habit', 'Reading'), ('challenge', 'Reading'),
         ('calendar', 'Reading'), ('wrapped', 'Your'), ('setup', 'Setup')]
 THEMES = {'blush': dict(bg=(0xFB, 0xF4, 0xF2), cover=(0xE2, 0xD2, 0xF4)), 'night': dict(bg=(0x1E, 0x19, 0x28), cover=(0x43, 0x34, 0x5A)),
-          'moonlit': dict(bg=(0x12, 0x14, 0x1D), cover=(0x3A, 0x33, 0x52))}
+          'moonlit': dict(bg=(0x15, 0x1B, 0x30), cover=(0x3B, 0x34, 0x66))}
 RUN = [t.split(':') for t in os.environ.get('THEMES', 'blush:b,night:n').split(',')]   # e.g. THEMES=moonlit:m
 
 
@@ -88,7 +88,7 @@ def main():
     meta = {}
     for theme, tag in RUN:
         T = THEMES[theme]
-        tabs = TABS[:9] + [('goals', 'Monthly')] + TABS[9:] if theme == 'moonlit' else TABS
+        tabs = TABS[:9] + [('goals', 'Monthly'), ('mood', 'Monthly')] + TABS[9:] if theme == 'moonlit' else TABS
         x = os.path.join(tmp, tag + '.xlsx')
         run('python3', os.path.join(HERE, 'build_tracker.py'), '--theme', theme, '--today', '2027-10-20', '--shots', '--out', x)
         r = subprocess.run(['python3', RECALC, x, '300'], capture_output=True, text=True).stdout

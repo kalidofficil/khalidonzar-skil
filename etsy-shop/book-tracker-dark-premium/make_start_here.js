@@ -25,18 +25,18 @@ const CSS = `
 html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:Inter,'Liberation Sans',sans-serif;color:#F3EEE4;font-size:13px;line-height:1.55}
 .page{width:8.5in;height:11in;padding:.5in .7in;position:relative;overflow:hidden;page-break-after:always;
-  background:radial-gradient(600px 420px at 90% 0%,rgba(143,169,216,.18),transparent 65%),radial-gradient(700px 500px at 0% 100%,rgba(230,194,122,.14),transparent 60%),linear-gradient(165deg,#151826,#0E1018 70%)}
+  background:radial-gradient(600px 420px at 90% 0%,rgba(143,169,216,.18),transparent 65%),radial-gradient(700px 500px at 0% 100%,rgba(242,184,198,.14),transparent 60%),linear-gradient(165deg,#1C2545,#11162A 70%)}
 .page:last-child{page-break-after:auto}
 h1{font-family:Corm,serif;font-weight:600;font-size:54px;line-height:.95}
-h1 em,h2 em{font-style:italic;font-weight:500;color:#E6C27A}
+h1 em,h2 em{font-style:italic;font-weight:500;color:#F2B8C6}
 h2{font-family:Corm,serif;font-weight:700;font-size:26px;margin:16px 0 6px}
-.kick{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#E6C27A;font-weight:700}
+.kick{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#F2B8C6;font-weight:700}
 .lead{color:#A9A6B5;font-size:14px;margin-top:12px}
-.btn{display:block;margin:9px 0;padding:12px 18px;border-radius:14px;background:#1B1E2B;border:1.5px solid rgba(230,194,122,.35);text-decoration:none;color:#F3EEE4}
+.btn{display:block;margin:9px 0;padding:12px 18px;border-radius:14px;background:#1D2440;border:1.5px solid rgba(242,184,198,.35);text-decoration:none;color:#F3EEE4}
 .btn b{display:block;font-family:Corm,serif;font-size:22px}
-.btn span{display:block;color:#E6C27A;font-size:10.5px;word-break:break-all;margin-top:4px}
-.step{display:flex;gap:16px;margin:8px 0;padding:10px 16px;border-radius:14px;background:#1B1E2B;border:1px solid #2C3042}
-.step .n{flex:none;font-family:Corm,serif;font-size:40px;font-weight:700;color:#E6C27A;line-height:.9;width:28px}
+.btn span{display:block;color:#F2B8C6;font-size:10.5px;word-break:break-all;margin-top:4px}
+.step{display:flex;gap:16px;margin:8px 0;padding:10px 16px;border-radius:14px;background:#1D2440;border:1px solid #2C3042}
+.step .n{flex:none;font-family:Corm,serif;font-size:40px;font-weight:700;color:#F2B8C6;line-height:.9;width:28px}
 .step b{font-size:14px}
 .step p{color:#C9C6D3;font-size:12.5px;margin-top:2px}
 ul{margin:6px 0 0 18px;color:#C9C6D3}
