@@ -170,15 +170,15 @@ const P = [
       <div style="display:inline-block;padding:8px 22px;border-radius:99px;background:${GOLD};color:${INK};font-weight:800;font-size:16px;letter-spacing:4px">DARK MODE · GOOGLE SHEETS + EXCEL</div>
       <h1 style="font-size:124px;margin-top:10px;line-height:.9;text-shadow:0 6px 30px rgba(0,0,0,.6)">Book Tracker <em style="font-size:96px">Spreadsheet</em></h1>
       <div style="margin-top:14px;font-size:22px;font-weight:600;color:${CREAM};letter-spacing:.5px;text-shadow:0 2px 10px rgba(0,0,0,.7)">
-        <b style="color:${GOLD}">Dashboard</b> | Bookshelves | Cover Gallery | Mood Board | Goals | TBR | Series</div></div>` +
-    monitor(30, 320, 590, 'm-shelves', 0, 0, 1, 4) +
-    monitor(880, 320, 590, 'm-gallery', 0, 0, 1, 4) +
-    laptop(330, 420, 840, 'm-dashboard', 0, 0, 1, 6) +
-    badge(1200, 600, 150, '#FFB8D4', INK, '🌶️', 'spice +', '½ stars', 8) +
-    badge(1295, 765, 150, '#A8D4FF', INK, '🖼️', 'covers', 'from isbn', -6) +
-    badge(1230, 930, 135, '#C3A8FF', INK, '🌙', 'mood', 'board', 6) +
-    badge(70, 640, 140, '#FFE09A', INK, '🎯', 'monthly', 'goals', -8) +
-    stk('cat-books', 60, 860, 190, -4) + stk('tea', 1075, 975, 105, 0) + stk('sparkles', 1390, 250, 70, 0) + stk('moon', 1350, 16, 110, 8) + stk('tulips', 1395, 1000, 100, 0, 3) +
+        <b style="color:${GOLD}">Bookshelves</b> | <b style="color:${MOONB}">Cover Gallery</b> | Dashboard | Mood Board | Goals | TBR | Series</div></div>` +
+    monitor(22, 300, 735, 'm-shelves', 0, 0, 1, 4) +
+    monitor(743, 300, 735, 'm-gallery', 0, 0, 1, 4) +
+    phone(668, 640, 164, 'm-dashboard', 0, 0, 0.5, 8, 0) +
+    badge(40, 800, 140, '#FFE09A', INK, '🎯', 'monthly', 'goals', -8) +
+    badge(205, 875, 132, '#FFB8D4', INK, '🌶️', 'spice +', '½ stars', 6) +
+    badge(1170, 860, 140, '#A8D4FF', INK, '🖼️', 'covers', 'from isbn', -6) +
+    badge(1330, 800, 130, '#C3A8FF', INK, '🌙', 'mood', 'board', 6) +
+    stk('cat-books', 400, 880, 150, -4) + stk('tea', 960, 905, 110, 0) + stk('sparkles', 1400, 240, 66, 0) + stk('moon', 1350, 16, 110, 8) +
     `<div class="abs" style="left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:14px;z-index:12">` +
       pill('Physical', '#FFB8D4', INK) + pill('Ebook', '#FFE09A', INK) + pill('Kindle', '#8FF0D4', INK) + pill('Audiobook', '#A8D4FF', INK) + `</div>` + AI],
 
