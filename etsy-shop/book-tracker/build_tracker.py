@@ -64,14 +64,14 @@ if args.theme == 'blush':
              plum='7A5BB0', wall='F1E8F7', wood='C9A08A', woodDark='A57D69', woodLight='DDBCA6', cover='E2D2F4',
              coverInk='5B3F96', lbl='FFFFFF', bar='A3506B', grey='C9B9BE', today='F9C9D4')
     CHART = ['C76B8A', '9C7FD6', 'E8A0B4', '7FB3CC', 'C9B6E8', 'E3B76B', 'F2A58A', 'B58DB6']
-elif MOON:   # deep navy, dusty blue, soft lavender, warm cream, blush pink
-    P = dict(bg='151B30', card='1D2440', ink='F7F1E8', muted='B3B7CE', line='2B3454', brand='F2B8C6', brandInk='F8D3DC',
-             title='F2B8C6', input='1D2440', auto='182039', head='C9B8F0', headInk='151B30',
-             rose='4A3050', roseInk='F8C6D3', mint='243F55', mintInk='A9D2E8', sand='433A3E', sandInk='F5E1C8',
-             lav='352F5C', lavInk='D8CCF8', sky='22385C', skyInk='A9C8EC', peach='4A3542', peachInk='F6C9B8',
-             plum='A9C8EC', wall='1A2140', wood='3A3D63', woodDark='2A2D4C', woodLight='4C5080', cover='3B3466',
-             coverInk='F5E1C8', lbl='151B30', bar='F2B8C6', grey='4A4F6E', today='5A3E5E')
-    CHART = ['F2B8C6', 'A9C8EC', 'C9B8F0', 'F5E1C8', '8FB0DA', 'E7A1B8', 'B9D3E6', 'D9C2EC']
+elif MOON:   # deep navy, dusty blue, soft lavender, warm cream, blush pink: v3, brighter jewel tones
+    P = dict(bg='131A33', card='1C2448', ink='FBF6EE', muted='B9BEDA', line='26305C', brand='FF9EC4', brandInk='FFC9DD',
+             title='FF9EC4', input='1C2448', auto='172040', head='C3A8FF', headInk='131A33',
+             rose='5C2654', roseInk='FFB8D4', mint='17505A', mintInk='8FF0D4', sand='5A4424', sandInk='FFE09A',
+             lav='3F3290', lavInk='D9CCFF', sky='1B4683', skyInk='A8D4FF', peach='633036', peachInk='FFC2AE',
+             plum='A8D4FF', wall='18204A', wood='3A3F78', woodDark='282C5C', woodLight='5058A0', cover='3B3466',
+             coverInk='FFE09A', lbl='131A33', bar='FF9EC4', grey='4A5078', today='6A3570')
+    CHART = ['FF9EC4', '8EC5FF', 'C3A8FF', 'FFD98A', '7FE0C3', 'FFAA8F', 'A0E3FF', 'E8B3FF']
 else:
     P = dict(bg='1E1928', card='2A2337', ink='F5EEF6', muted='C0B1C9', line='3D3350', brand='F2A7BC', brandInk='F7C6D3',
              title='F2A7BC', input='2A2337', auto='241E30', head='B9A6EE', headInk='1E1928',
@@ -84,8 +84,8 @@ SPINES = ['E8A0B4', 'C9B6E8', 'A9CBE0', 'A8D8C6', 'F3D08E', 'F4B9A0', 'B79BDC', 
 SPINE_DARK = ['C76B8A', '9C7FD6', '7FA8C4', '7DB8A2', 'D9AE5E', 'D98F72', '8E6CC0', 'D99AAE']   # headband / stripes
 SPINE_INK = '3A2834'
 if MOON:   # jewel tones by candlelight
-    SPINES = ['F2B8C6', 'A9C8EC', 'D3C4F2', 'F5E1C8', 'B9DCD8', 'F6C9B8', '9FB4E6', 'E6C3E0']
-    SPINE_DARK = ['D98BA0', '7FA3CF', 'A792DA', 'DCC09A', '86B8B2', 'DFA28C', '7189CF', 'C998C2']
+    SPINES = ['FF9EC4', '8EC5FF', 'C3A8FF', 'FFE08F', '86E8C8', 'FFB49E', '9DAEFF', 'F5B0EA']
+    SPINE_DARK = ['E86A9C', '5A9EEB', '9C79F0', 'E8BE4F', '4FC9A2', 'EE8466', '6C7FE8', 'D97ACB']
     SPINE_INK = '1D2440'
 HEAD, BODY = 'Georgia', 'Arial'
 
@@ -765,8 +765,11 @@ cards = [
     ('To be read', f'=COUNTIF({er("status")},"TBR")', '0', '="on your TBR"', 'sand'),
     ('Wishlist', f'=COUNTIF({er("status")},"Wishlist")', '0', '="books to buy"', 'lav'),
 ]
+ICONS = ['📚 ', '📄 ', '🎧 ', '⭐ ', '🎯 ', '📖 ', '🗂 ', '🛍 ']
 for i, (lab, val, fmt, sub, colr) in enumerate(cards):
     a, b = L(2 + 2 * i), L(3 + 2 * i)
+    if MOON:
+        lab = ICONS[i] + lab
     put(db, f'{a}4', lab, font(9.5, True, P[colr + 'Ink']), P[colr], CENTER, merge=f'{b}4')
     put(db, f'{a}5', val, Font(name=HEAD, size=24, bold=True, color=P[colr + 'Ink']), P[colr], CENTER, fmt, merge=f'{b}5')
     sub = sub.replace('{n}', '"&' + nread + '&"')
@@ -1164,8 +1167,8 @@ for i in range(20):
         put(tb, f'{a}{r}', v, ff, P['card'], LEFT if a in 'CGN' else CENTER, merge=f'{b}{r}' if a != b else None, border=True)
     tb.row_dimensions[r].height = 58
 
-HEAT_HI = {'blush': 'C76B8A', 'night': 'E58AA6', 'moonlit': 'F2B8C6'}[args.theme]
-HEAT_LO = {'blush': 'F4C5D1', 'night': '7A4560', 'moonlit': '4A4A7A'}[args.theme]
+HEAT_HI = {'blush': 'C76B8A', 'night': 'E58AA6', 'moonlit': 'FF9EC4'}[args.theme]
+HEAT_LO = {'blush': 'F4C5D1', 'night': '7A4560', 'moonlit': '4C4A96'}[args.theme]
 # =================================================================================================
 # Reading Habit
 # =================================================================================================

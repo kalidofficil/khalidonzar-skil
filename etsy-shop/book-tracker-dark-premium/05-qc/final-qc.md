@@ -49,3 +49,11 @@
 - Drive files replaced: links.json + START-HERE.pdf point to the new copies. Old v1 files are still in Drive (not trashed).
 - Honesty: photos say the example covers are illustrations and the rooms are AI scenes; the listing says the same.
 - 18 listing photos (max 20), video 14.1 s.
+
+## v4 (2026-12-21): brighter colors + new thumbnail
+
+- Moonlit palette v3: brighter jewel tiles, vivid charts and spines (pink, sky, lavender, butter, mint). Stat tiles have icons.
+- make_shots: boxes are found on the clean page before any cover is pasted (fixes 2 missed covers on Dashboard and 1 in Gallery). Dashboard 19/19, Gallery 40/40.
+- New thumbnail 01-cover: blurred cozy room (our AI scene), laptop + 2 monitors with real screens, round badges, our stickers, format pills. Our own layout and words (no competitor text or images). Old covers kept as 01b and 01c.
+- 19 photos, video 14.1 s. Recalc 0 errors (example + blank). Google Sheets check: Dashboard tiles 21 / 9,898 / 59.7 / 4.2 / 40% / 3 / 10 / 4.
+- Drive: new copies uploaded and shared; the v3 copies from earlier today were trashed. links.json + START-HERE updated.

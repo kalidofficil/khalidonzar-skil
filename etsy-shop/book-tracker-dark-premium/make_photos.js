@@ -142,9 +142,47 @@ const AIS = `<div class="abs" style="right:18px;bottom:10px;z-index:20;font-size
 const glass = (x, y, w, inner, al = 'center') => `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;z-index:9;text-align:${al};padding:26px 34px;border-radius:22px;
   background:rgba(17,22,42,.78);backdrop-filter:blur(6px);border:1px solid rgba(242,184,198,.35);box-shadow:0 18px 50px rgba(0,0,0,.35)">${inner}</div>`;
 
+
+// ---- Thumbnail kit (v4): blurred cozy room, monitors, round badges, our stickers -------------------
+const imgB64 = (f, t = 'jpeg') => `data:image/${t};base64,${fs.readFileSync(f).toString('base64')}`;
+const blurRoom = (f) => `<div class="abs" style="inset:-30px;background:url(${imgB64(path.join(HERE, 'scenes', 'out', f))}) center/cover;filter:blur(5px) brightness(.8) saturate(1.3)"></div>
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(19,26,51,0) 35%,rgba(10,12,28,.55) 100%)"></div>
+  <div class="abs" style="left:0;right:0;bottom:0;height:300px;background:linear-gradient(rgba(60,36,30,0),rgba(70,42,34,.55));"></div>`;
+const stk = (name, x, y, h, rot = 0, z = 14) => `<img class="abs" src="${imgB64(path.join(HERE, 'stickers', 'png', name + '.png'), 'png')}" style="left:${x}px;top:${y}px;height:${h}px;z-index:${z};transform:rotate(${rot}deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))">`;
+function monitor(x, y, w, k, fx = 0, fy = 0, fw = 1, z = 4) {
+  const sw = w - 20, sh = sw * 0.6;
+  return `<div class="abs" style="left:${x}px;top:${y}px;width:${w}px;z-index:${z}">
+    <div style="padding:10px 10px 14px;border-radius:14px;background:linear-gradient(#20243A,#151828);box-shadow:0 0 0 1.5px #3A3F5A inset,0 40px 70px -24px rgba(0,0,0,.85)">
+      <div style="border-radius:5px;overflow:hidden">${fillShot(k, fx, fy, fw, sw, sh)}</div></div>
+    <div style="margin:0 auto;width:${w * 0.1}px;height:${w * 0.09}px;background:linear-gradient(90deg,#2A2E44,#3C4160,#2A2E44)"></div>
+    <div style="margin:0 auto;width:${w * 0.34}px;height:10px;border-radius:8px;background:#2E3350;box-shadow:0 16px 26px -8px rgba(0,0,0,.8)"></div></div>`;
+}
+const badge = (x, y, d, bg, ink, icon, top, bottom, rot = 0) => `<div class="abs" style="left:${x}px;top:${y}px;width:${d}px;height:${d}px;z-index:13;transform:rotate(${rot}deg);
+  border-radius:50%;background:${bg};color:${ink};display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  box-shadow:0 0 0 5px rgba(255,255,255,.85),0 18px 34px -10px rgba(0,0,0,.6);font-weight:800;letter-spacing:1.5px;text-transform:uppercase;line-height:1.05">
+  <div style="font-size:${d * 0.075}px">${top}</div><div style="font-size:${d * 0.3}px;margin:4px 0;letter-spacing:0">${icon}</div><div style="font-size:${d * 0.075}px">${bottom}</div></div>`;
+const pill = (t, bg, ink) => `<span style="padding:11px 24px;border-radius:99px;background:${bg};color:${ink};font-weight:800;font-size:19px;letter-spacing:2px;text-transform:uppercase;box-shadow:0 10px 22px -8px rgba(0,0,0,.6)">${t}</span>`;
+
 // ---- The photos -------------------------------------------------------------------------------
 const P = [
-  ['01-cover', () => scene('flatlay-dashboard.jpg') +
+  ['01-cover', () => blurRoom('desk-shelves.jpg') +
+    `<div class="abs" style="left:0;right:0;top:34px;text-align:center;z-index:9">
+      <div style="display:inline-block;padding:8px 22px;border-radius:99px;background:${GOLD};color:${INK};font-weight:800;font-size:16px;letter-spacing:4px">DARK MODE · GOOGLE SHEETS + EXCEL</div>
+      <h1 style="font-size:124px;margin-top:10px;line-height:.9;text-shadow:0 6px 30px rgba(0,0,0,.6)">Book Tracker <em style="font-size:96px">Spreadsheet</em></h1>
+      <div style="margin-top:14px;font-size:22px;font-weight:600;color:${CREAM};letter-spacing:.5px;text-shadow:0 2px 10px rgba(0,0,0,.7)">
+        <b style="color:${GOLD}">Dashboard</b> | Bookshelves | Cover Gallery | Mood Board | Goals | TBR | Series</div></div>` +
+    monitor(30, 320, 590, 'm-shelves', 0, 0, 1, 4) +
+    monitor(880, 320, 590, 'm-gallery', 0, 0, 1, 4) +
+    laptop(330, 420, 840, 'm-dashboard', 0, 0, 1, 6) +
+    badge(1200, 600, 150, '#FFB8D4', INK, '🌶️', 'spice +', '½ stars', 8) +
+    badge(1295, 765, 150, '#A8D4FF', INK, '🖼️', 'covers', 'from isbn', -6) +
+    badge(1230, 930, 135, '#C3A8FF', INK, '🌙', 'mood', 'board', 6) +
+    badge(70, 640, 140, '#FFE09A', INK, '🎯', 'monthly', 'goals', -8) +
+    stk('cat-books', 60, 860, 190, -4) + stk('tea', 1075, 975, 105, 0) + stk('sparkles', 1390, 250, 70, 0) + stk('moon', 1350, 16, 110, 8) + stk('tulips', 1395, 1000, 100, 0, 3) +
+    `<div class="abs" style="left:0;right:0;bottom:34px;display:flex;justify-content:center;gap:14px;z-index:12">` +
+      pill('Physical', '#FFB8D4', INK) + pill('Ebook', '#FFE09A', INK) + pill('Kindle', '#8FF0D4', INK) + pill('Audiobook', '#A8D4FF', INK) + `</div>` + AI],
+
+  ['01c-cozy-flatlay', () => scene('flatlay-dashboard.jpg') +
     `<div class="abs" style="left:0;right:0;top:0;height:250px;z-index:8;background:linear-gradient(rgba(17,22,42,.88),rgba(17,22,42,.55) 60%,rgba(17,22,42,0))"></div>` +
     `<div class="abs" style="left:0;right:0;top:34px;text-align:center;z-index:9"><div class="kick" style="justify-content:center">Dark mode · Google Sheets + Excel</div>
       <h1 style="font-size:78px;margin-top:8px">Book Tracker <em>Spreadsheet</em></h1></div>` +

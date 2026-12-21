@@ -30,7 +30,7 @@ TABS = [('start', 'My'), ('dashboard', 'My'), ('library', 'Library'), ('shelves'
         ('bookpage', 'Book'), ('series', 'Series'), ('tbr', 'TBR'), ('habit', 'Reading'), ('challenge', 'Reading'),
         ('calendar', 'Reading'), ('wrapped', 'Your'), ('setup', 'Setup')]
 THEMES = {'blush': dict(bg=(0xFB, 0xF4, 0xF2), cover=(0xE2, 0xD2, 0xF4)), 'night': dict(bg=(0x1E, 0x19, 0x28), cover=(0x43, 0x34, 0x5A)),
-          'moonlit': dict(bg=(0x15, 0x1B, 0x30), cover=(0x3B, 0x34, 0x66))}
+          'moonlit': dict(bg=(0x13, 0x1A, 0x33), cover=(0x3B, 0x34, 0x66))}
 RUN = [t.split(':') for t in os.environ.get('THEMES', 'blush:b,night:n').split(',')]   # e.g. THEMES=moonlit:m
 
 
@@ -114,11 +114,14 @@ def main():
                     marks.append((int(m.group(1)), a, b, c, d))
                 elif t == '⟦' and i + 2 < len(ws_) and ws_[i + 1][0].isdigit() and ws_[i + 2][0] == '⟧':
                     marks.append((int(ws_[i + 1][0]), a, min(b, ws_[i + 2][2]), ws_[i + 2][3], max(d, ws_[i + 2][4])))
-            for pos, a, b, c, d in marks:
-                box = cover_box(im, a * K, b * K, c * K, d * K, T['cover'])
+            clean = im.copy()   # find every box on the untouched page first, then paste
+            boxes = [(pos, cover_box(clean, a * K, b * K, c * K, d * K, T['cover'])) for pos, a, b, c, d in marks]
+            for pos, box in boxes:
                 if box and pos in covers:
                     paste_cover(im, box, covers[pos], T['bg'])
                     done += 1
+                elif os.environ.get('DEBUG'):
+                    print('    miss', name, pos, box, pos in covers)
             bb = ImageChops.difference(im, Image.new('RGB', im.size, 'white')).point(lambda v: 255 if v > 8 else 0).getbbox()
             im = im.crop(bb)
             fn = f'{tag}-{name}.png'
