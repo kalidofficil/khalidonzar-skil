@@ -148,6 +148,10 @@ const imgB64 = (f, t = 'jpeg') => `data:image/${t};base64,${fs.readFileSync(f).t
 const blurRoom = (f) => `<div class="abs" style="inset:-30px;background:url(${imgB64(path.join(HERE, 'scenes', 'out', f))}) center/cover;filter:blur(5px) brightness(.8) saturate(1.3)"></div>
   <div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(19,26,51,0) 35%,rgba(10,12,28,.55) 100%)"></div>
   <div class="abs" style="left:0;right:0;bottom:0;height:300px;background:linear-gradient(rgba(60,36,30,0),rgba(70,42,34,.55));"></div>`;
+// Sharp AI room background (portrait source, cover-fit by width, shifted up so the desk sits low).
+const room = (f, offY, w = W) => `<div class="abs" style="inset:0;background:url(${imgB64(path.join(HERE, 'scenes', 'src', f))}) 0 -${offY}px/${w}px auto no-repeat;filter:brightness(.92) saturate(1.1)"></div>
+  <div class="abs" style="left:0;right:0;top:0;height:330px;background:linear-gradient(rgba(12,16,34,.82),rgba(12,16,34,.45) 65%,rgba(12,16,34,0))"></div>
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(19,26,51,0) 50%,rgba(10,12,28,.45) 100%)"></div>`;
 const stk = (name, x, y, h, rot = 0, z = 14) => `<img class="abs" src="${imgB64(path.join(HERE, 'stickers', 'png', name + '.png'), 'png')}" style="left:${x}px;top:${y}px;height:${h}px;z-index:${z};transform:rotate(${rot}deg);filter:drop-shadow(0 10px 14px rgba(0,0,0,.45))">`;
 function monitor(x, y, w, k, fx = 0, fy = 0, fw = 1, z = 4) {
   const sw = w - 20, sh = sw * 0.6;
@@ -165,7 +169,7 @@ const pill = (t, bg, ink) => `<span style="padding:11px 24px;border-radius:99px;
 
 // ---- The photos -------------------------------------------------------------------------------
 const P = [
-  ['01-cover', () => blurRoom('desk-shelves.jpg') +
+  ['01-cover', () => room('a5-library-desk.jpg', 800) +
     `<div class="abs" style="left:0;right:0;top:34px;text-align:center;z-index:9">
       <div style="display:inline-block;padding:8px 22px;border-radius:99px;background:${GOLD};color:${INK};font-weight:800;font-size:16px;letter-spacing:4px">DARK MODE · GOOGLE SHEETS + EXCEL</div>
       <h1 style="font-size:124px;margin-top:10px;line-height:.9;text-shadow:0 6px 30px rgba(0,0,0,.6)">Book Tracker <em style="font-size:96px">Spreadsheet</em></h1>
