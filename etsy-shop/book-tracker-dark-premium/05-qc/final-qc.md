@@ -1,0 +1,39 @@
+# Final QC: Moonlit Library vs the example competitor (21 Dec 2026)
+
+## Function tests (done)
+| Test | Result |
+|---|---|
+| LibreOffice full recalc, example file | 49,755 formulas, **0 errors** (the IMAGE covers are only computed by Sheets/Excel) |
+| LibreOffice full recalc, blank file | 0 errors |
+| **Real Google Sheets** (uploaded with conversion, values read back through the Sheets API) | Monthly Goals: Jan 2 of 3 = 67% 🌓, Feb 3 of 3 = 100% 🌕, year 21 of 36 = 58%. Pages 9,898. Dashboard "currently reading" progress lines are correct. Blank file shows all zeros and 🌑, with no errors |
+| Covers in Google Sheets | They need the one-time "Allow access" click (read through the API, the covers show the title fallback, as expected). **Open the example link once and check the covers load** |
+| Copy links | Both files are shared "anyone with the link can view". The /copy links are in `links.json` and START-HERE.pdf |
+| Page check of every tab | 14 tabs rendered, covers placed (shots/) |
+
+## Against the competitor
+| | Evelibrary (example) | Moonlit Library |
+|---|---|---|
+| Format | Google Sheets | Google Sheets + Excel |
+| Visible tabs | 9 | 14 |
+| Covers | paste a link | **ISBN → cover automatically**, or paste a link |
+| Bookshelf | 1 cubby grid | 5 filterable shelves, colored by genre |
+| Monthly goals | yes (tulip) | yes, books + pages (moon phases) |
+| TBR picker, habit heatmap, challenge, calendar, wrap-up | no / not shown | yes |
+| Languages | 4 | English only (gap) |
+| Gift voucher | yes | no (possible add-on) |
+| Reviews | many | 0 (new): the main risk |
+| Visual identity | navy + pink, script font, cozy room | ink + candle gold + moon blue, Cormorant serif, moon motif: original |
+| Video | real Sheets screen recording + mockups | real screens + motion. The real click recording is a to-do (see storyboard) |
+
+## Honesty checks
+- No fake numbers: every number in the photos comes from the example data.
+- No fake buttons: every feature shown exists and was tested.
+- No competitor text, images or layout were copied.
+- No AI images in the photos. The optional Higgsfield scene is AI and will be disclosed.
+- No discount claims. Price suggestion only.
+
+## Open items for the user
+1. Open the example /copy link once: click "Allow access" and check the covers.
+2. Optional: a 10 s screen recording of the Book Page dropdown, for the functionality scene.
+3. Optional: generate the Higgsfield lifestyle scene with the prompts in `03-video/storyboard.md`.
+4. Make the listing on Etsy by hand from `04-listing/listing-pack.md`.

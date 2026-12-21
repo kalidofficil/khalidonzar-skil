@@ -29,7 +29,9 @@ K = DPI / 72.0
 TABS = [('start', 'My'), ('dashboard', 'My'), ('library', 'Library'), ('shelves', 'Bookshelves'), ('gallery', 'Cover'),
         ('bookpage', 'Book'), ('series', 'Series'), ('tbr', 'TBR'), ('habit', 'Reading'), ('challenge', 'Reading'),
         ('calendar', 'Reading'), ('wrapped', 'Your'), ('setup', 'Setup')]
-THEMES = {'blush': dict(bg=(0xFB, 0xF4, 0xF2), cover=(0xE2, 0xD2, 0xF4)), 'night': dict(bg=(0x1E, 0x19, 0x28), cover=(0x43, 0x34, 0x5A))}
+THEMES = {'blush': dict(bg=(0xFB, 0xF4, 0xF2), cover=(0xE2, 0xD2, 0xF4)), 'night': dict(bg=(0x1E, 0x19, 0x28), cover=(0x43, 0x34, 0x5A)),
+          'moonlit': dict(bg=(0x12, 0x14, 0x1D), cover=(0x3A, 0x33, 0x52))}
+RUN = [t.split(':') for t in os.environ.get('THEMES', 'blush:b,night:n').split(',')]   # e.g. THEMES=moonlit:m
 
 
 def run(*a):
@@ -84,8 +86,9 @@ def main():
     for f in glob.glob(os.path.join(HERE, 'covers', '*.png')):
         covers[int(os.path.basename(f)[:2]) + 1] = Image.open(f).convert('RGB')
     meta = {}
-    for theme, tag in (('blush', 'b'), ('night', 'n')):
+    for theme, tag in RUN:
         T = THEMES[theme]
+        tabs = TABS[:9] + [('goals', 'Monthly')] + TABS[9:] if theme == 'moonlit' else TABS
         x = os.path.join(tmp, tag + '.xlsx')
         run('python3', os.path.join(HERE, 'build_tracker.py'), '--theme', theme, '--today', '2027-10-20', '--shots', '--out', x)
         r = subprocess.run(['python3', RECALC, x, '300'], capture_output=True, text=True).stdout
@@ -94,9 +97,9 @@ def main():
         run('soffice', '--headless', '--convert-to', 'pdf', '--outdir', tmp, x)
         pdf = os.path.join(tmp, tag + '.pdf')
         n = int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', pdf], capture_output=True, text=True).stdout).group(1))
-        if n != len(TABS):
-            sys.exit(f'expected {len(TABS)} pages, got {n}')
-        for p, (name, first) in enumerate(TABS, start=1):
+        if n != len(tabs):
+            sys.exit(f'expected {len(tabs)} pages, got {n}')
+        for p, (name, first) in enumerate(tabs, start=1):
             ws_ = words(pdf, p)
             if not any(w[0].startswith(first) for w in (ws_[:40] if name != "shelves" else ws_)):
                 sys.exit(f'page map is off: {name} p{p} starts "{ws_[0][0] if ws_ else ""}"')
@@ -123,6 +126,9 @@ def main():
             wl = [[t, round(a * K - bb[0]), round(b * K - bb[1]), round((c - a) * K), round((d - b) * K)] for t, a, b, c, d in ws_ if '⟦' not in t and '⟧' not in t]
             meta[f'{tag}-{name}'] = {'file': fn, 'w': im.width, 'h': im.height, 'words': wl}
             print(' ', fn, im.width, 'x', im.height, f'{done} covers')
+    old = os.path.join(OUT, 'shots.json')
+    if os.path.exists(old):
+        meta = {**json.load(open(old)), **meta}
     with open(os.path.join(OUT, 'shots.json'), 'w') as f:
         json.dump(meta, f)
     for f in os.listdir(tmp):

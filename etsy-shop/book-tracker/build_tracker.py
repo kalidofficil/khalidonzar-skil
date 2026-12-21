@@ -41,14 +41,15 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
-ap.add_argument('--theme', choices=['blush', 'night'], default='blush')
+ap.add_argument('--theme', choices=['blush', 'night', 'moonlit'], default='blush')
 ap.add_argument('--today', help='pretend today is YYYY-MM-DD (mockups and tests only)')
 ap.add_argument('--empty', action='store_true', help='blank buyer copy: lists only, no books')
 ap.add_argument('--shots', action='store_true', help='cover cells show a marker, one printed page per tab')
 ap.add_argument('--out')
 ap.add_argument('--books-json', help='also write the example books (title, author, genre) to this JSON file')
 args = ap.parse_args()
-NAME = 'Cozy-Library-Book-Tracker'
+MOON = args.theme == 'moonlit'      # premium dark edition: own name, candle-gold palette, Monthly Goals tab
+NAME = 'Moonlit-Library-Book-Tracker' if MOON else 'Cozy-Library-Book-Tracker'
 OUT = args.out or os.path.join(HERE, NAME + ('-Night' if args.theme == 'night' else '') + ('-Blank' if args.empty else '') + '.xlsx')
 YEAR = 2027
 TODAY = dt.date.fromisoformat(args.today) if args.today else None
@@ -62,6 +63,14 @@ if args.theme == 'blush':
              plum='7A5BB0', wall='F1E8F7', wood='C9A08A', woodDark='A57D69', woodLight='DDBCA6', cover='E2D2F4',
              coverInk='5B3F96', lbl='FFFFFF', bar='A3506B', grey='C9B9BE', today='F9C9D4')
     CHART = ['C76B8A', '9C7FD6', 'E8A0B4', '7FB3CC', 'C9B6E8', 'E3B76B', 'F2A58A', 'B58DB6']
+elif MOON:
+    P = dict(bg='12141D', card='1B1E2B', ink='F3EEE4', muted='A9A6B5', line='2C3042', brand='E6C27A', brandInk='F2D9A0',
+             title='E6C27A', input='1B1E2B', auto='171A26', head='E6C27A', headInk='12141D',
+             rose='3A2630', roseInk='F0B4C0', mint='1F3634', mintInk='9FD8CF', sand='3A3220', sandInk='F2D9A0',
+             lav='2B2944', lavInk='C9C0F2', sky='1E2D40', skyInk='9CC4E8', peach='3A2A24', peachInk='F2BFA0',
+             plum='8FA9D8', wall='181B27', wood='3B3346', woodDark='2A2433', woodLight='4E4459', cover='3A3352',
+             coverInk='E6C27A', lbl='12141D', bar='E6C27A', grey='4A4D5E', today='4A3A20')
+    CHART = ['E6C27A', '8FA9D8', 'D99AA8', '7FB5B5', 'B4A2D8', 'D08C6E', 'A9C4A0', 'E8D9B5']
 else:
     P = dict(bg='1E1928', card='2A2337', ink='F5EEF6', muted='C0B1C9', line='3D3350', brand='F2A7BC', brandInk='F7C6D3',
              title='F2A7BC', input='2A2337', auto='241E30', head='B9A6EE', headInk='1E1928',
@@ -73,6 +82,10 @@ else:
 SPINES = ['E8A0B4', 'C9B6E8', 'A9CBE0', 'A8D8C6', 'F3D08E', 'F4B9A0', 'B79BDC', 'F6C6D0']
 SPINE_DARK = ['C76B8A', '9C7FD6', '7FA8C4', '7DB8A2', 'D9AE5E', 'D98F72', '8E6CC0', 'D99AAE']   # headband / stripes
 SPINE_INK = '3A2834'
+if MOON:   # jewel tones by candlelight
+    SPINES = ['D99AA8', '8FAACB', 'E3C27E', 'A9C4A0', 'B4A2D8', 'D08C6E', '7FB5B5', 'E8D9B5']
+    SPINE_DARK = ['B06F7F', '5F7FA6', 'BE9A4E', '7F9C76', '8A76B8', 'A86448', '548C8C', 'C2AF84']
+    SPINE_INK = '1B1D2A'
 HEAD, BODY = 'Georgia', 'Arial'
 
 R0, R1 = 7, 1006            # Library data rows
@@ -424,7 +437,7 @@ steps = [
     ('1', 'Make it yours', 'Open Setup. Name your library, pick the year, set your reading goal and your daily pages. Edit the genre and trope lists if you like.'),
     ('2', 'Add your books', 'Open Library. One row per book: title and author, then whatever you want (genre, format, dates, rating, spice, quote, review). Grey columns fill in by themselves.'),
     ('3', 'Covers', 'Type the ISBN (on the back of the book, or on its store page) and the cover appears. Or paste a link to any cover image in "Cover image link". The first time, Google Sheets shows a button "Allow access" at the top of the cover cells: click it once.'),
-    ('4', 'Enjoy the view', 'Dashboard, Shelves, Gallery, Book Page, Series, TBR & Wishlist, Calendar and Year in Books all update as you type. Change the dropdowns at the top of each tab to filter and sort.'),
+    ('4', 'Enjoy the view', 'Dashboard, Shelves, Gallery, Book Page, Series, TBR & Wishlist, ' + ('Monthly Goals, ' if MOON else '') + 'Calendar and Year in Books all update as you type. Change the dropdowns at the top of each tab to filter and sort.'),
 ]
 r = 4
 for n, head, text in steps:
@@ -476,7 +489,7 @@ settings = [(4, 'Tracker year', YEAR, '0', 'Used by Shelves, Reading Habit, Chal
             (5, 'Reading goal (books)', 52, '0', 'How many books you want to read this year'),
             (6, 'Daily pages goal', 25, '0', 'For the Reading Habit color map'),
             (7, 'Currency symbol', '$', '@', 'For prices on the wishlist'),
-            (8, 'Library name', 'My Cozy Library', '@', 'Shown at the top of Start Here and the Dashboard')]
+            (8, 'Library name', ('My Moonlit Library' if MOON else 'My Cozy Library'), '@', 'Shown at the top of Start Here and the Dashboard')]
 for row, lab, val, fmt, hint in settings:
     put(se, f'B{row}', lab, font(10.5, True), P['card'], LEFT, border=True)
     put(se, f'C{row}', val, font(11, True, P['brandInk']), P['card'], CENTER, fmt=fmt, border=True)
@@ -1135,6 +1148,8 @@ for i in range(20):
         put(tb, f'{a}{r}', v, ff, P['card'], LEFT if a in 'CGN' else CENTER, merge=f'{b}{r}' if a != b else None, border=True)
     tb.row_dimensions[r].height = 58
 
+HEAT_HI = {'blush': 'C76B8A', 'night': 'E58AA6', 'moonlit': 'E6C27A'}[args.theme]
+HEAT_LO = {'blush': 'F4C5D1', 'night': '7A4560', 'moonlit': '5A4A2A'}[args.theme]
 # =================================================================================================
 # Reading Habit
 # =================================================================================================
@@ -1175,12 +1190,12 @@ for m in range(12):
 grid = 'D9:AH20'
 cf(hb, grid, 'DAY(DATE($AM$2,ROW()-8,COLUMN()-3))<>COLUMN()-3', P['bg'], P['bg'])
 cf(hb, grid, f'DATE($AM$2,ROW()-8,COLUMN()-3)=$AM$1', None, P['brandInk'], True)
-cf(hb, grid, 'AND(ISNUMBER(D9),D9>=$AN$2)', 'C76B8A' if args.theme == 'blush' else 'E58AA6', 'FFFFFF', True)
-cf(hb, grid, 'AND(ISNUMBER(D9),D9>0)', 'F4C5D1' if args.theme == 'blush' else '7A4560')
+cf(hb, grid, 'AND(ISNUMBER(D9),D9>=$AN$2)', HEAT_HI, '12141D' if MOON else 'FFFFFF', True)
+cf(hb, grid, 'AND(ISNUMBER(D9),D9>0)', HEAT_LO)
 put(hb, 'B22', 'Color key:', font(9, True, P['muted']))
-put(hb, 'D22', None, bg='F4C5D1' if args.theme == 'blush' else '7A4560', merge='E22')
+put(hb, 'D22', None, bg=HEAT_LO, merge='E22')
 put(hb, 'F22', 'some reading', font(9, color=P['muted']), merge='J22')
-put(hb, 'K22', None, bg='C76B8A' if args.theme == 'blush' else 'E58AA6', merge='L22')
+put(hb, 'K22', None, bg=HEAT_HI, merge='L22')
 put(hb, 'M22', 'daily goal reached', font(9, color=P['muted']), merge='R22')
 for c in (L(4 + d) for d in range(31)):
     for r in range(9, 21):
@@ -1418,9 +1433,73 @@ if not args.empty:
 else:
     bp['C4'] = None
 
+
+# =================================================================================================
+# Monthly Goals (Moonlit edition): a book goal and a page goal for each month, the moon fills up
+# =================================================================================================
+if MOON:
+    BARN = 10
+    W = [2.5, 14, 9, 9, 7.5] + [2.4] * BARN + [6, 3, 10, 10, 7.5] + [2.4] * BARN + [6, 2.5]
+    mg = sheet('Monthly Goals', P['brand'], W, rows=30)
+    title(mg, 'Monthly Goals', 'Set a book goal and a page goal for each month. The moon grows as you read: full moon = goal reached.')
+    BS, BE = L(6), L(5 + BARN)            # book bar F..O
+    PS, PE = L(23), L(22 + BARN)          # page bar W..AF? (computed below)
+    c_bg, c_bd, c_bp, c_bm = 'C', 'D', 'E', L(6 + BARN)           # goal, read, %, moon
+    c_pg, c_pd, c_pp = L(8 + BARN), L(9 + BARN), L(10 + BARN)
+    PS, PE, c_pm = L(11 + BARN), L(10 + 2 * BARN), L(11 + 2 * BARN)
+    MOONS = '"🌑","🌒","🌓","🌔","🌕"'
+    def moon(pct):
+        return f'=IF({pct}="","",CHOOSE(MIN(5,INT({pct}*4)+1),{MOONS}))'
+    # summary tiles
+    tiles = [('B', 'D', 'Year', f'={DY}', '0', 'sand'),
+             ('E', L(5 + 4), 'Books read', f'=SUM({c_bd}8:{c_bd}19)', '0', 'rose'),
+             (L(6 + 4), c_bm, 'Book goals met', f'=COUNTIF({c_bm}8:{c_bm}19,"🌕")&" of 12"', '@', 'lav'),
+             (c_pg, c_pp, 'Pages read', f'=SUM({c_pd}8:{c_pd}19)', '#,##0', 'sky'),
+             (PS, c_pm, 'Page goals met', f'=COUNTIF({c_pm}8:{c_pm}19,"🌕")&" of 12"', '@', 'mint')]
+    for a, b, lab, val, fmt, colr in tiles:
+        put(mg, f'{a}4', lab, font(9, True, P[colr + 'Ink']), P[colr], CENTER, merge=f'{b}4')
+        put(mg, f'{a}5', val, Font(name=HEAD, size=18, bold=True, color=P[colr + 'Ink']), P[colr], CENTER, fmt, merge=f'{b}5')
+    mg.row_dimensions[4].height, mg.row_dimensions[5].height = 20, 34
+    heads = [('B', 'B', 'Month'), (c_bg, c_bg, 'Book goal'), (c_bd, c_bd, 'Books read'), (c_bp, c_bp, '%'),
+             (BS, BE, 'Books progress'), (c_bm, c_bm, 'Moon'),
+             (c_pg, c_pg, 'Page goal'), (c_pd, c_pd, 'Pages read'), (c_pp, c_pp, '%'), (PS, PE, 'Pages progress'), (c_pm, c_pm, 'Moon')]
+    for a, b, h in heads:
+        put(mg, f'{a}7', h, font(9.5, True, P['headInk']), P['head'], CENTER, merge=None if a == b else f'{b}7', border=True)
+    mg.row_dimensions[7].height = 24
+    for m in range(12):
+        r = 8 + m
+        put(mg, f'B{r}', MONTHS[m], font(10.5, True, P['brandInk']), P['card'], Alignment(vertical='center', indent=1), border=True)
+        put(mg, f'{c_bg}{r}', 3, font(11, True), P['input'], CENTER, '0', border=True)
+        put(mg, f'{c_bd}{r}', f'=ChartData!B{2 + m}', font(11, True), P['auto'], CENTER, '0', border=True)
+        put(mg, f'{c_bp}{r}', f'=IF(N({c_bg}{r})=0,"",{c_bd}{r}/{c_bg}{r})', font(10, True, P['brandInk']), P['auto'], CENTER, '0%', border=True)
+        put(mg, f'{c_bm}{r}', moon(f'{c_bp}{r}'), font(16), P['auto'], CENTER, border=True)
+        put(mg, f'{c_pg}{r}', 1000, font(11, True), P['input'], CENTER, '#,##0', border=True)
+        put(mg, f'{c_pd}{r}', f'=ChartData!C{2 + m}', font(11, True), P['auto'], CENTER, '#,##0', border=True)
+        put(mg, f'{c_pp}{r}', f'=IF(N({c_pg}{r})=0,"",{c_pd}{r}/{c_pg}{r})', font(10, True, P['brandInk']), P['auto'], CENTER, '0%', border=True)
+        put(mg, f'{c_pm}{r}', moon(f'{c_pp}{r}'), font(16), P['auto'], CENTER, border=True)
+        for j in range(BARN):
+            for col, pc, lit in ((L(6 + j), c_bp, P['brand']), (L(11 + BARN + j), c_pp, P['plum'])):
+                put(mg, f'{col}{r}', None, bg=P['card'])
+                cf(mg, f'{col}{r}', f'AND(${pc}{r}<>"",${pc}{r}>={(j + 0.5) / BARN:.2f})', lit)
+        mg.row_dimensions[r].height = 28
+    put(mg, 'B21', 'Year', font(10.5, True, P['headInk']), P['head'], Alignment(vertical='center', indent=1), border=True)
+    for c, f_, fmt in ((c_bg, f'=SUM({c_bg}8:{c_bg}19)', '0'), (c_bd, f'=SUM({c_bd}8:{c_bd}19)', '0'),
+                       (c_bp, f'=IF({c_bg}21=0,"",{c_bd}21/{c_bg}21)', '0%'), (c_bm, moon(f'{c_bp}21'), '@'),
+                       (c_pg, f'=SUM({c_pg}8:{c_pg}19)', '#,##0'), (c_pd, f'=SUM({c_pd}8:{c_pd}19)', '#,##0'),
+                       (c_pp, f'=IF({c_pg}21=0,"",{c_pd}21/{c_pg}21)', '0%'), (c_pm, moon(f'{c_pp}21'), '@')):
+        put(mg, f'{c}21', f_, font(16 if 'CHOOSE' in f_ else 11, True, P['headInk']), P['head'], CENTER, fmt, border=True)
+    mg.row_dimensions[21].height = 28
+    put(mg, 'B23', 'How it works: type your own numbers in the Book goal and Page goal columns. "Books read" and "Pages read" count the books you finished each month '
+        '(year = the year picked on the Dashboard). 🌑 0%  🌒 25%  🌓 50%  🌔 75%  🌕 100%: goal reached.',
+        font(9.5, color=P['muted'], italic=True), al=LEFT, merge=f'{c_pm}24')
+    mg.row_dimensions[23].height = mg.row_dimensions[24].height = 22
+
 # ---- Tab order, print setup ------------------------------------------------------------------
 ORDER = ['Start Here', 'Dashboard', 'Library', 'Shelves', 'Gallery', 'Book Page', 'Series', 'TBR & Wishlist', 'Reading Habit',
          'Challenge', 'Calendar', 'Year in Books', 'Setup', 'Lists', 'Engine', 'ChartData']
+if MOON:
+    ORDER.insert(9, 'Monthly Goals')
+NVIS = len(ORDER) - 3
 wb._sheets = [wb[n] for n in ORDER]
 wb.active = 1
 for ws in wb.worksheets:
@@ -1449,7 +1528,7 @@ def row_px(ws, r):
     return (ws.row_dimensions[r].height or 15) * 4 / 3
 
 
-for i, n in enumerate(ORDER[:13]):
+for i, n in enumerate(ORDER[:NVIS]):
     ws = wb[n]
     ws.sheet_properties.tabColor = P['brand'] if i % 2 == 0 else P['plum']
     last = 1
@@ -1498,7 +1577,7 @@ for ws, col, r1, r2, name in DECOR_IMG:
 
 AREAS = {'Start Here': 'A1:D40', 'Setup': 'A1:M33', 'Library': f'A1:{LC["review"]}24', 'Dashboard': 'A1:R66', 'Shelves': 'B1:AV81',
          'Gallery': 'A1:R27', 'Book Page': 'A1:M33', 'Series': 'A1:M22', 'TBR & Wishlist': 'A1:R34', 'Reading Habit': 'A1:AL23',
-         'Challenge': 'A1:G29', 'Calendar': 'A1:I30', 'Year in Books': 'A1:R40'}
+         'Challenge': 'A1:G29', 'Calendar': 'A1:I30', 'Year in Books': 'A1:R40', 'Monthly Goals': 'A1:AF24'}
 if args.shots:
     for n, a in AREAS.items():
         wb[n].print_area = a
