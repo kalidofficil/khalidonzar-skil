@@ -1,15 +1,41 @@
 # Etsy listing pack: Moonlit Library Book Tracker (dark mode)
 
-## Title (14 words, 98 characters)
-Book Tracker Spreadsheet Dark Mode, Google Sheets Excel Reading Log, Bookshelf, TBR, Series Tracker
+## Title (13 words, 94 characters)
+Book Tracker Spreadsheet Dark Mode, Digital Reading Journal, Reading Log, Google Sheets Excel
 
 ## 13 tags (each ≤ 20 characters)
-book tracker · reading tracker · reading log · book spreadsheet · dark mode tracker · reading journal · tbr tracker · series tracker · digital bookshelf · book lover gift · reading goal · book review sheet · google sheets book
+book tracker · reading tracker · reading journal · book journal · reading log · google sheets · book lover gift · spreadsheet template · book review template · reading planner · bookish gift · book log · reading spreadsheet
 
-(eRank: "book tracker spreadsheet" 794 searches/mo, KD 50, is covered by the title. "book tracker" 1,906 and "reading tracker" 1,713 are covered by tags.)
+## Keyword data (eRank, USA, Etsy, checked 2026-12-21)
+Measured average monthly searches / keyword difficulty:
+
+| Keyword | Searches | KD | Where |
+|---|---|---|---|
+| book tracker spreadsheet | 794 | 50 | title (first words) |
+| digital reading journal | 888 | 77 | title |
+| reading journal | 2,518 | 74 | title + tag |
+| book tracker | 1,906 | 84 | title + tag |
+| reading tracker | 1,713 | 77 | tag |
+| book journal | 1,617 | 100 | tag |
+| reading log | 1,168 | 76 | title + tag |
+| google sheets | 2,694 | 100 | title + tag |
+| book lover gift | 6,938 | 100 | tag |
+| spreadsheet template | 1,381 | 100 | tag |
+| book review template | 434 | 77 | tag |
+| book log | 205 | 100 | tag |
+| bookish gift | 211 | 100 | tag |
+| reading planner | 113 | 100 | tag |
+| reading spreadsheet | 54 | 54 | tag |
+
+Left out because eRank shows under 20 searches/month: tbr tracker, series tracker, digital bookshelf, book spreadsheet, book tracker excel, book tracker digital, tbr list, book series tracker. "dark mode book tracker" has no search data; "Dark Mode" stays in the title because it is what makes this listing different.
+
+## Category (from the top listings for "book tracker spreadsheet")
+**Paper & Party Supplies › Paper › Stationery › Design & Templates › Templates › Planner Templates**
+
+eRank listing data, 2026-12-21: the oldest listing in the top 15 (eRank estimate: 4,840 sales, 2,522 favorites) is in "…Design & Templates › Templates". Ranks 3 and 10 are in "…Templates › Planner Templates". One new listing (rank 2) is in "Calendars & Planners". Sales figures for other shops are eRank estimates, not Etsy numbers.
 
 ## Settings
-- Type: Digital download. Category: Paper & Party Supplies › Paper › Calendars & Planners (the same as the live Cozy Library).
+- Type: Digital download. Category: see above (Planner Templates).
 - Price (suggestion): **$12.99**, no sale at launch.
 - Files to upload to Etsy: `buyer/START-HERE.pdf`, `buyer/Moonlit-Library-Book-Tracker.xlsx`, `buyer/Moonlit-Library-Book-Tracker-Blank.xlsx`.
 - Photos: `listing-photos/` in order, `01-cover` first (19 photos). Video: `listing-video/moonlit-shelves-fill.mp4` (shelves fill with the real spines and covers; made by `03-video/make_shelf_video.py`). Backup video: `listing-video/moonlit-book-tracker.mp4`.
@@ -19,7 +45,9 @@ book tracker · reading tracker · reading log · book spreadsheet · dark mode 
 
 **Your books deserve a beautiful home. ✨🌙**
 
-The Moonlit Library is a dark mode book tracker for Google Sheets (and Excel). You type each book once in one table. The dashboard, bookshelves, cover gallery, monthly goals and every other tab fill in by themselves.
+The Moonlit Library is a dark mode book tracker spreadsheet for Google Sheets and Excel: a digital reading journal, reading log and reading tracker in one file. You type each book once in one table. The dashboard, bookshelves, cover gallery, monthly goals and every other tab fill in by themselves.
+
+Log a book and watch your shelves fill with colorful spines, your cover gallery grow, and the moon fill up as you reach your monthly goal.
 
 🌙 **WHAT'S INSIDE: 15 connected tabs**
 • Dashboard: 8 live stats (books, pages, audiobook hours, average rating, goal, reading now, TBR, wishlist), 5 charts, currently reading with progress, last finished, up next, highlights
