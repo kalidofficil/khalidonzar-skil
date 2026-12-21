@@ -1,10 +1,12 @@
 # Etsy listing pack: Moonlit Library Book Tracker (dark mode)
 
-## Title (13 words, 93 characters)
-Book Tracker Spreadsheet Dark Mode, Digital Reading Journal, Reading Log, Google Sheets Excel
+## Title (13 words, 99 characters)
+Book Tracker Spreadsheet Google Sheets Excel, Digital Reading Journal, Reading Tracker, Reading Log
+
+Why this order: the phrase with the best search-to-competition balance ("book tracker spreadsheet", 794 searches, KD 50) comes first, then the platforms buyers type ("google sheets" 2,694, "excel" 4,742), then the three biggest reader phrases (reading journal 2,518 / digital reading journal 888, reading tracker 1,713, reading log 1,168). "Dark mode" left the title: eRank shows under 20 searches a month for "dark mode" and no data for "dark mode book tracker". The thumbnail already says DARK MODE, and the description does too.
 
 ## 13 tags (each ≤ 20 characters)
-book tracker · reading tracker · reading journal · book journal · reading log · google sheets · book lover gift · spreadsheet template · book review template · reading planner · bookish gift · book log · reading spreadsheet
+book tracker · reading tracker · reading journal · book journal · reading log · google sheets · book lover gift · spreadsheet template · book review template · reading planner · bookish gift · book log · excel template
 
 ## Keyword data (eRank, USA, Etsy, checked 2026-12-21)
 Measured average monthly searches / keyword difficulty:
@@ -12,10 +14,12 @@ Measured average monthly searches / keyword difficulty:
 | Keyword | Searches | KD | Where |
 |---|---|---|---|
 | book tracker spreadsheet | 794 | 50 | title (first words) |
+| excel | 4,742 | 92 | title |
+| excel template | 1,630 | 100 | tag |
 | digital reading journal | 888 | 77 | title |
 | reading journal | 2,518 | 74 | title + tag |
 | book tracker | 1,906 | 84 | title + tag |
-| reading tracker | 1,713 | 77 | tag |
+| reading tracker | 1,713 | 77 | title + tag |
 | book journal | 1,617 | 100 | tag |
 | reading log | 1,168 | 76 | title + tag |
 | google sheets | 2,694 | 100 | title + tag |
@@ -25,9 +29,9 @@ Measured average monthly searches / keyword difficulty:
 | book log | 205 | 100 | tag |
 | bookish gift | 211 | 100 | tag |
 | reading planner | 113 | 100 | tag |
-| reading spreadsheet | 54 | 54 | tag |
+| reading spreadsheet | 54 | 54 | (swapped out for excel template) |
 
-Left out because eRank shows under 20 searches/month: tbr tracker, series tracker, digital bookshelf, book spreadsheet, book tracker excel, book tracker digital, tbr list, book series tracker. "dark mode book tracker" has no search data; "Dark Mode" stays in the title because it is what makes this listing different.
+Left out because eRank shows under 20 searches/month: tbr tracker, series tracker, digital bookshelf, book spreadsheet, book tracker excel, book tracker digital, tbr list, book series tracker. "dark mode" (under 20) and "dark mode book tracker" (no data) are not in the title or tags; dark mode is shown in the thumbnail and description.
 
 ## Category (from the top listings for "book tracker spreadsheet")
 **Paper & Party Supplies › Paper › Stationery › Design & Templates › Templates › Planner Templates**
