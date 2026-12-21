@@ -1413,6 +1413,11 @@ if args.books_json:
     with open(args.books_json, 'w') as fh:
         json.dump([dict(title=b[0], author=b[1], genre=b[5], trope=b[6]) for b in BOOKS], fh, indent=1)
 if not args.empty:
+    PDC = {}
+    _pdf = os.path.join(HERE, '..', 'book-tracker-dark-premium', 'covers-pd', 'pd_covers.json')
+    if MOON and os.path.exists(_pdf):
+        import json as _json
+        PDC = _json.load(open(_pdf))
     for i, b in enumerate(BOOKS):
         r = R0 + i
         for k, v in zip(KEYS, b):
@@ -1424,6 +1429,8 @@ if not args.empty:
                 v = dt.datetime(v.year, v.month, v.day)
             lib[f'{LC[k]}{r}'] = v
         lib[f'{LC["link"]}{r}'] = 'yourfavoritebookshop.com' if b[10] == 'Want to buy' else None
+        if MOON and str(i) in PDC:   # a real public-domain vintage cover (Wikimedia Commons)
+            lib[f'{LC["clink"]}{r}'] = PDC[str(i)]['img']
     # Reading Habit: pages per day up to "today" (or Oct 20 2027)
     rnd = random.Random(7)
     end = min(TODAY or D(2027, 10, 20), D(2027, 12, 31))
