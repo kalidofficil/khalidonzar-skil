@@ -1,6 +1,6 @@
 # Etsy listing pack: Moonlit Library Book Tracker (dark mode)
 
-## Title (13 words, 94 characters)
+## Title (13 words, 93 characters)
 Book Tracker Spreadsheet Dark Mode, Digital Reading Journal, Reading Log, Google Sheets Excel
 
 ## 13 tags (each ≤ 20 characters)
