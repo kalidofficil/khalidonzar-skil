@@ -38,6 +38,12 @@ Aesthetic home library corner at night, a cream bookshelf full of pastel and nav
 
 ---
 
+
+**A5. Thumbnail background (4:3), no devices**
+```
+Cozy home library at night, photographed straight on, a warm wooden desk in the foreground running across the whole bottom of the frame, completely empty and clear in the middle, behind it tall dark navy bookshelves full of books softly out of focus, a lit candle and a small pink peony vase at the far left and far right edges, warm fairy-light bokeh, a window with a deep blue night sky and a crescent moon, rich warm glow, shallow depth of field, cinematic, photorealistic, no people, no laptop, no screens, no text
+```
+
 ## B. Sticker sheets (1:1): cute decorations for the app and the photos
 
 **B1 · Reading stickers**
