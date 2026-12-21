@@ -12,7 +12,7 @@ book tracker · reading tracker · reading log · book spreadsheet · dark mode 
 - Type: Digital download. Category: Paper & Party Supplies › Paper › Calendars & Planners (the same as the live Cozy Library).
 - Price (suggestion): **$12.99**, no sale at launch.
 - Files to upload to Etsy: `buyer/START-HERE.pdf`, `buyer/Moonlit-Library-Book-Tracker.xlsx`, `buyer/Moonlit-Library-Book-Tracker-Blank.xlsx`.
-- Photos: `listing-photos/01…14` in order. Video: `listing-video/moonlit-book-tracker.mp4`.
+- Photos: `listing-photos/` in order, `01-cover` first (19 photos). Video: `listing-video/moonlit-shelves-fill.mp4` (shelves fill with the real spines and covers; made by `03-video/make_shelf_video.py`). Backup video: `listing-video/moonlit-book-tracker.mp4`.
 - Creation: "I did" + "with the help of AI tools" (keep the AI disclosure as on our other listings).
 
 ## Description
