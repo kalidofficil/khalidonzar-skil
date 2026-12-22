@@ -108,15 +108,24 @@ function pages() {
   const ex = (o) => { if (SAMPLE) S = o; };
 
   // 1 cover (3 designs; the other two are at the end)
-  const cover = (v) => `<div class="cover cv${v}">
-    <div class="cv-top">QuietWins</div>
-    ${v === 1 ? `<div class="shelfart">${Array.from({ length: 13 }, (_, i) => `<i style="height:${[78, 92, 70, 100, 84, 64, 96, 74, 88, 68, 98, 80, 72][i]}%;background:var(--sp${i % 5});transform:${i === 9 ? 'rotate(8deg)' : 'none'}"></i>`).join('')}</div>` : v === 2
-      ? `<div class="stackart">${[[300, 0, -3], [250, 2, 2], [330, 4, -1], [280, 1, 3], [230, 3, -2]].map(([w, c, r]) => `<i style="width:${w}px;background:var(--sp${c});transform:rotate(${r}deg)"></i>`).join('')}</div>`
-      : `<div class="openart">${svg(P.book, 150, 0.9)}<span class="m1">${svg(P.moon, 34, 1.4)}</span><span class="s1">${svg(P.spark, 22, 1.4)}</span><span class="s2">${svg(P.spark, 16, 1.4)}</span></div>`}
-    <h1>Book Review<br><em>Journal</em></h1>
-    <p class="cv-sub">${REVIEWS} full reviews · ${QUICK * 2} quick reviews · monthly logs · reading challenges · book bingo · TBR · year in review</p>
-    <div class="belongs"><span>this journal belongs to</span><b></b></div>
-    <div class="cv-year"><span>reading year</span><b></b></div></div>`;
+  // book spines for the cover art (our own drawing)
+  const spines = (hs, off = 0) => hs.map((h, i) => `<i style="height:${h}%;background:var(--sp${(i + off) % 5})${i === hs.length - 1 ? ';transform:rotate(9deg);transform-origin:bottom left' : ''}"></i>`).join('');
+  const orn = `<div class="orn"><b></b>${svg(P.spark, 14, 1.4, 'currentColor')}<b></b></div>`;
+  const cover = (v) => `<div class="cover cv${v}"><div class="cv-in">
+    <div class="cv-top"><div class="orn"><b></b><span>QuietWins</span><b></b></div></div>
+    ${v === 1 ? `<div class="arch">
+        <span class="moon">${svg(P.moon, 30, 1.3)}</span><span class="st1">${svg(P.spark, 16, 1.3, 'currentColor')}</span><span class="st2">${svg(P.spark, 11, 1.3, 'currentColor')}</span>
+        <div class="shelf s1">${spines([74, 88, 66, 94, 80, 70])}<span class="plant">${svg(P.leaf, 44, 1.3)}<em></em></span></div>
+        <div class="shelf s2"><span class="stack"><i></i><i></i><i></i></span>${spines([90, 70, 84, 96, 76, 86, 68], 2)}</div></div>`
+      : v === 2
+      ? `<div class="arch a2"><span class="moon">${svg(P.moon, 30, 1.3)}</span><span class="st1">${svg(P.spark, 16, 1.3, 'currentColor')}</span><span class="st2">${svg(P.spark, 11, 1.3, 'currentColor')}</span><div class="stackart">${[[250, 0, -3], [210, 2, 2], [270, 4, -1], [230, 1, 3], [200, 3, -2], [240, 0, 1]].map(([w, c, r]) => `<i style="width:${w}px;background:var(--sp${c});transform:rotate(${r}deg)"></i>`).join('')}</div></div>`
+      : `<div class="arch a3"><span class="st1">${svg(P.spark, 16, 1.3, 'currentColor')}</span><span class="st2">${svg(P.spark, 11, 1.3, 'currentColor')}</span><div class="openart">${svg(P.book, 190, 0.8)}<span class="m1">${svg(P.moon, 36, 1.3)}</span></div></div>`}
+    <div class="cv-title"><small>Book Review</small><h1>Journal</h1></div>
+    ${orn}
+    <p class="cv-sub">A year of stories, one review at a time</p>
+    <div class="cv-fields"><div class="belongs"><span>This journal belongs to</span><b></b></div>
+    <div class="cv-year"><span>Reading year</span><b></b></div></div>
+    <div class="cv-foot">${REVIEWS} full reviews · ${QUICK * 2} quick reviews · reading challenges · year in review</div></div></div>`;
   add(cover(1), 'cover');
 
   // 2 contents + how to use
@@ -285,9 +294,6 @@ function html(t, s) {
   .ph{border-bottom:1px solid var(--acc)}
   .ph h2{font-size:33px;letter-spacing:.2px}
   .kick{color:var(--acc);letter-spacing:3.6px}
-  .cover{border:0;border-radius:0;background:var(--soft);outline:1.4px solid var(--acc);outline-offset:-10px;box-shadow:inset 0 0 0 16px var(--soft),inset 0 0 0 17px var(--acc)}
-  .cover h1{letter-spacing:1px}
-  .cv-top{letter-spacing:8px}
   .lined,.card,.chal,.ccard,.qcard,.scard,.tcard,.quick,.tbl,.bc,.mo,.dotgrid,.cover-box{border-radius:4px!important}
   .th{letter-spacing:2px}` : ''}
   h1,h2{font-family:Fraunces,serif;font-weight:600;letter-spacing:-.3px}
@@ -321,17 +327,48 @@ function html(t, s) {
   .pf{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.6px;padding-top:4px}
   .pf a{display:inline-flex;gap:4px;align-items:center;color:var(--acc)}
   /* cover */
-  .cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;border:2px solid var(--line);border-radius:28px;padding:40px;background:var(--soft)}
   .cv-top{font-size:13px;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--acc)}
-  .cover h1{font-size:76px;line-height:.95}
+  .page:has(.cover){padding:0!important;background-image:none!important}
+  .page:has(.cover):before,.page:has(.cover):after{display:none}
+  .cover{flex:1;display:flex;padding:26px;background:var(--soft);color:var(--ink)}
+  .cv-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:46px 56px 34px;border:1.6px solid var(--acc);outline:.8px solid var(--acc);outline-offset:-8px;position:relative}
+  .cv-in:before,.cv-in:after{content:'';position:absolute;width:60px;height:60px;border:1.6px solid var(--acc)}
+  .cv-in:before{top:14px;left:14px;border-right:0;border-bottom:0}.cv-in:after{bottom:14px;right:14px;border-left:0;border-top:0}
+  .orn{display:flex;align-items:center;gap:12px;color:var(--acc)}.orn b{width:70px;height:1.4px;background:var(--acc)}
+  .cv-top .orn span,.cv-top span{font-size:13px;font-weight:800;letter-spacing:7px;text-transform:uppercase;color:var(--acc)}
+  .cv-top .orn b{width:46px}
+  .arch{position:relative;width:400px;height:350px;border:2px solid var(--acc);border-radius:200px 200px 6px 6px;outline:1px solid var(--acc);outline-offset:6px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 34px 18px;gap:16px;background:linear-gradient(180deg,transparent 30%,rgba(255,255,255,.06))}
+  .arch .moon{position:absolute;top:52px;left:50%;margin-left:-15px;color:var(--acc)}
+  .arch .st1{position:absolute;top:86px;left:98px;color:var(--acc)}.arch .st2{position:absolute;top:70px;right:110px;color:var(--acc)}
+  .shelf{display:flex;align-items:flex-end;gap:4px;height:96px;padding:0 8px;border-bottom:7px solid var(--acc);position:relative}
+  .shelf i{width:26px;border:1.4px solid var(--acc);border-bottom:0;border-radius:4px 4px 0 0;position:relative}
+  .shelf i:before,.shelf i:after{content:'';position:absolute;left:3px;right:3px;height:2px;background:var(--acc);opacity:.85}
+  .shelf i:before{top:14%}.shelf i:after{top:22%}
+  .plant{margin-left:auto;align-self:flex-end;display:flex;flex-direction:column;align-items:center;color:var(--acc)}
+  .plant em{display:block;width:30px;height:26px;border:1.4px solid var(--acc);border-top-width:4px;border-radius:0 0 8px 8px;margin-top:-6px}
+  .stack{display:flex;flex-direction:column;gap:3px;margin-right:10px}.stack i{display:block;width:64px;height:13px;border:1.4px solid var(--acc);border-radius:3px;background:var(--sp1)}
+  .stack i:nth-child(2){width:56px;margin-left:5px;background:var(--sp3)}.stack i:before,.stack i:after{display:none}
+  .cv-title{display:flex;flex-direction:column;align-items:center;line-height:1}
+  .cv-title small{font-family:Fraunces,serif;font-weight:600;font-size:30px;letter-spacing:9px;text-transform:uppercase;color:var(--ink);margin-bottom:-2px}
+  .cv-title h1{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:118px;line-height:1.02;color:var(--acc);letter-spacing:-1px}
+  .cv-sub{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:20px;color:var(--muted)}
+  .cv-fields{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%}
+  .belongs,.cv-year{display:flex;flex-direction:column;align-items:center;gap:6px;width:420px}
+  .belongs span,.cv-year span{font-size:11.5px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--muted)}
+  .belongs b,.cv-year b{width:100%;border-bottom:1.4px solid var(--acc);height:28px}.cv-year{width:200px}
+  .cv-foot{font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted)}
+  .arch.a2{justify-content:flex-end;align-items:center;padding-bottom:26px}.arch.a3{justify-content:center;align-items:center;padding:0}
+  .arch .stackart i{height:34px}
+  .arch .openart{height:auto}.arch .openart .m1{top:-30px;right:-8px}
   .stackart{display:flex;flex-direction:column;align-items:center;gap:5px;padding-bottom:6px;border-bottom:7px solid var(--acc)}
   .stackart i{display:block;height:30px;border:1.6px solid var(--acc);border-radius:5px}
   .openart{position:relative;color:var(--acc);height:160px;display:grid;place-items:center}
   .openart span{position:absolute}.openart .m1{top:-6px;right:-30px}.openart .s1{top:10px;left:-30px}.openart .s2{bottom:30px;right:-44px}
   .cv3{background:var(--paper)}
-  ${T.coverBg ? `.cover{background:${T.coverBg}!important;color:${T.coverInk};box-shadow:inset 0 0 0 16px ${T.coverBg},inset 0 0 0 17px var(--acc)!important}
-  .cover h1{color:${T.coverInk}}.cover .cv-sub,.cover .belongs span,.cover .cv-year span{color:${T.coverInk};opacity:.75}
-  .cover .shelfart i{border-color:var(--acc)}.cover .stackart i{border-color:var(--acc)}.cover .openart{color:var(--acc)}` : ''}
+  ${T.coverBg ? `.cover{background:${T.coverBg}!important;box-shadow:none!important;outline:0!important}
+  .cover .cv-title small{color:${T.coverInk}}.cover .cv-sub,.cover .belongs span,.cover .cv-year span,.cover .cv-foot{color:${T.coverInk};opacity:.78}
+  .cover .cv-title h1{color:#D2AE68;text-shadow:0 1.5px 0 #7E6128,0 0 18px rgba(210,174,104,.18)}
+  .cover .arch{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,.07))}` : ''}
   .lead{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:-4px}
   .c100{flex:1;display:flex;align-items:center}.c100 .cgr{width:100%}
   .cgr{display:grid;gap:8px}
@@ -348,12 +385,8 @@ function html(t, s) {
   .seasons{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
   .dotgrid{flex:1;border:1.4px solid var(--line);border-radius:14px;background-image:radial-gradient(circle,var(--line) 1.7px,transparent 2px);background-size:24px 24px;background-position:center}
   .cover-box.big{width:190px;height:262px}
-  .cv-sub{font-size:15px;color:var(--muted);font-weight:700;max-width:520px}
   .shelfart{display:flex;align-items:flex-end;gap:5px;height:150px;padding:0 14px;border-bottom:7px solid var(--acc);border-radius:2px}
   .shelfart i{width:26px;border:1.6px solid var(--acc);border-bottom:0;border-radius:5px 5px 0 0;transform-origin:bottom left}
-  .belongs,.cv-year{display:flex;flex-direction:column;align-items:center;gap:6px;width:420px}
-  .belongs span,.cv-year span{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
-  .belongs b,.cv-year b{width:100%;border-bottom:1.6px solid var(--acc);height:30px}.cv-year{width:200px}
   /* contents */
   .two{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;flex:1}
   .toc{display:flex;flex-direction:column;justify-content:space-between}
@@ -417,7 +450,7 @@ function html(t, s) {
   .lt{color:${T.ink}}.lt svg{color:var(--acc)}
   .cover{border-radius:0!important}
   .toc a svg{color:var(--acc)}.key{background:var(--box)}`; })() : ''}
-  </style></head><body>${ps.map((p, i) => `<section class="page"${p.id && !p.body.includes(`id="${p.id}"`) ? ` id="${p.id}"` : ''}>${p.body}${i ? foot(i + 1) : ''}</section>`).join('')}</body></html>`;
+  </style></head><body>${ps.map((p, i) => `<section class="page"${p.id && !p.body.includes(`id="${p.id}"`) ? ` id="${p.id}"` : ''}>${p.body}${i && !p.body.includes('class="cover cv') ? foot(i + 1) : ''}</section>`).join('')}</body></html>`;
 }
 
 const args = process.argv.slice(2);

@@ -44,10 +44,10 @@ const tag = (x, y, small, big, dark = '') => `<div class="tag ${dark}" style="le
 
 const PHOTOS = [
   ['L1-luxury-marble', () => `<div class="bg" style="background-image:url(${bg(0)})"></div>` +
-    sheet(img('iv', 1), 430, 150, 440, -6, 5) + sheet(img('iv', 24), 760, 190, 470, 5, 6) +
-    tag(460, 960, 'Luxury edition included', 'Emerald &amp; <i>Gold</i>')],
+    sheet(img('iv', 1), 300, 150, 450, -5, 5) + sheet(img('iv', 24), 800, 200, 440, 5, 6) +
+    tag(330, 965, 'Luxury edition included', 'Emerald &amp; <i>Gold</i>')],
   ['L2-luxury-noir', () => `<div class="bg" style="background-image:url(${bg(1)})"></div>` +
-    sheet(img('no', 1), 200, 250, 400, -5, 5) + sheet(img('no', 9), 560, 260, 420, 4, 6) +
+    sheet(img('no', 1), 150, 250, 410, -5, 5) + sheet(img('no', 9), 610, 265, 410, 4, 6) +
     tag(170, 70, 'Luxury edition included', 'Navy &amp; <i>Gold</i>', 'dark')],
   ['L3-luxury-linen', () => `<div class="bg" style="background-image:url(${bg(2)})"></div>` +
     sheet(img('iv', 5), 300, 290, 460, -3, 5) + sheet(img('iv', 12), 745, 285, 460, 2, 6) + tag(590, 110, '', 'Reading <i>challenges</i>')],

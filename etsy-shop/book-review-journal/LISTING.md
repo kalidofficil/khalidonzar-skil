@@ -10,7 +10,7 @@ Upload these 5 files from `release/` (PDFs about 1.7 MB each, zip about 6.7 MB):
 4. `QuietWins-Book-Review-Journal-Night-US-Letter.pdf`
 5. `QuietWins-Book-Review-Journal-LUXURY-Edition.zip` (Emerald & Gold + Navy & Gold, each Letter/A4/A5)
 
-Checked: 93 pages in each file (all 10 PDFs, Luxury included), right page size, 114 internal links each work (contents ⇄ sections). The only "broken" link is the shop link on the last page, and that is just because it points to a website.
+Checked: 93 pages in each file (all 10 PDFs, Luxury included), right page size, 112 internal links each work (contents ⇄ sections; the 3 cover pages have no footer on purpose). The only "broken" link is the shop link on the last page, and that is just because it points to a website.
 
 ## Title (12 words)
 Book Review Journal Printable, Reading Log & Book Club Journal, A5 A4 Letter
