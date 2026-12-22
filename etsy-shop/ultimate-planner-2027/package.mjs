@@ -47,7 +47,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}td,th{
     <tr><td><b>Portrait · Sunday</b></td><td>Upright, week starts on Sunday</td></tr>
     <tr><td><b>Landscape · Monday</b></td><td>You hold your tablet sideways, week starts on Monday</td></tr>
     <tr><td><b>Landscape · Sunday</b></td><td>Sideways, week starts on Sunday</td></tr></table>
-  <p style="margin-top:8px">The 5th download has the ${STICKERS.length} stickers as transparent PNG files, in all 3 colourways, to add to your app's sticker library.</p>
+  <p style="margin-top:8px">The 5th download has the ${STICKERS.length} stickers as transparent PNG files, in all 3 colourways, to add to your app's sticker library. It also has a Bonus-Luxe folder with 5 luxe covers (portrait and landscape) and 8 photo stickers.</p>
   <h2>2. Open it in your app</h2>
   <div class="grid">
     <div class="card"><b>iPad</b><p>Unzip the download in the Files app (tap the zip). Then in GoodNotes, Notability or Noteshelf tap <b>+</b> › <b>Import</b> and choose the PDF.</p></div>

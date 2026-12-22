@@ -104,7 +104,7 @@ const PHOTOS = {
       ${kick(150, 230, 'QuietWins · Digital planner')}
       ${title(150, 310, `The Ultimate<br>${em('2027')} Planner`, 178)}
       ${lead(156, 720, 'Hyperlinked for GoodNotes & Notability. Portrait and landscape, light and dark.', 820)}
-      ${pills(150, 1000, ['770 pages', '3 colourways', '236 stickers'], false, 'width:820px')}
+      ${pills(150, 1000, ['760+ pages', '3 colourways', '236 stickers'], false, 'width:820px')}
       ${seal(170, 1280, '14', 'months<br>Nov 2026 – Dec 2027')}
       <div style="${abs(560, 1340, 'z-index:12')}">${bow(260, C.lilac, C.navy)}</div>`,
   },

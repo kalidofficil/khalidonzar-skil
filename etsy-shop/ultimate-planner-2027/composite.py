@@ -40,6 +40,8 @@ def order(pts):
 def place(scene, page, q):
     h, w = scene.shape[:2]
     q = order(q)
+    c = q.mean(0)  # grow the quad a little so the page covers the green right up to the bezel
+    q = c + (q - c) * 1.012
     e = lambda a, b: np.linalg.norm(q[a] - q[b])
     screen_landscape = (e(0, 1) + e(2, 3)) > (e(1, 2) + e(3, 0))
     ph, pw = page.shape[:2]
@@ -58,10 +60,10 @@ def place(scene, page, q):
 
 def despill(img, region):
     """Remove the green fringe left around the screens."""
-    ring = cv2.dilate(region, np.ones((7, 7), np.uint8)) & ~cv2.erode(region, np.ones((3, 3), np.uint8))
+    ring = cv2.dilate(region, np.ones((25, 25), np.uint8))
     b, g, r = [c.astype(np.int16) for c in cv2.split(img)]
     lim = np.maximum(b, r)
-    g2 = np.where((ring > 0) & (g > lim), lim, g)
+    g2 = np.where((ring > 0) & (g > lim + 12), lim, g)
     return cv2.merge([b, g2, r]).clip(0, 255).astype(np.uint8)
 
 

@@ -8,11 +8,11 @@ Made by `node package.mjs`. They go in `release/`, which is not committed.
 
 | File | Size |
 |---|---|
-| QuietWins-Ultimate-2027-Planner-Portrait-Monday.zip | 17.2 MB |
-| QuietWins-Ultimate-2027-Planner-Portrait-Sunday.zip | 17.2 MB |
-| QuietWins-Ultimate-2027-Planner-Landscape-Monday.zip | 17.2 MB |
-| QuietWins-Ultimate-2027-Planner-Landscape-Sunday.zip | 17.2 MB |
-| QuietWins-Ultimate-2027-Stickers-PNG.zip | 7.2 MB |
+| QuietWins-Ultimate-2027-Planner-Portrait-Monday.zip | 19.3 MB |
+| QuietWins-Ultimate-2027-Planner-Portrait-Sunday.zip | 19.3 MB |
+| QuietWins-Ultimate-2027-Planner-Landscape-Monday.zip | 19.3 MB |
+| QuietWins-Ultimate-2027-Planner-Landscape-Sunday.zip | 19.3 MB |
+| QuietWins-Ultimate-2027-Stickers-PNG.zip | 16.9 MB |
 
 Each planner zip holds 3 PDFs (Moonlit Lilac, Rosé Pearl, Midnight dark mode) plus the START-HERE guide.
 
@@ -22,48 +22,35 @@ Each planner zip holds 3 PDFs (Moonlit Lilac, Rosé Pearl, Midnight dark mode) p
 - 426 daily pages. 62 weekly pages (Monday start) or 61 (Sunday start).
 - 14 months, Nov 2026 to Dec 2027.
 - 236 stickers in 16 packs. 708 PNGs (236 × 3 colourways).
-- 8 covers. 12 notebooks. 10 templates.
+- 8 covers. 12 notebooks. 10 templates. 38 life pages.
+- Bonus in the sticker zip: 5 luxe covers (portrait + landscape JPG) and 8 luxe photo stickers (PNG). Their art was made with AI (Higgsfield Nano Banana); the label and planner are ours.
 
-## Photos (`listing-photos/`, 3000 × 2250)
+## Photos (20, 3000 × 2250)
 
-Every screen shows a real page of the planner. There are no AI images in these photos.
+Every screen shows a real page of the planner. The `listing-photos-luxe/` photos use AI-made scenes (Higgsfield Nano Banana) with real pages composited onto the screens by `composite.py`; each one says so in a small line at the bottom. `listing-photos/` has no AI images. Old photos 01, 03, 05 and 14 are replaced by the luxe ones.
 
-Upload them in this order:
+Upload them in this order, with this alt text:
 
-1. 01-thumbnail
-2. 03-hyperlinked
-3. 04-colourways
-4. 02-whats-inside
-5. 06-monthly
-6. 07-weekly
-7. 08-daily
-8. 09-year
-9. 10-life
-10. 05-portrait-landscape
-11. 12-stickers
-12. 13-covers
-13. 11-notes
-14. 14-dark-mode
-15. 15-compatibility
-
-Rebuild them with `node make_photos.mjs`.
-
-**Alt text, one line per photo**
-1. 2027 digital planner on a tablet, lilac home page with a navy bow cover
-2. Hyperlinked digital planner daily page with side tabs for every month
-3. Monthly calendar in three colourways: lilac, rose and dark mode
-4. Overview of planner sections: dashboard, year, months, weeks, days, notes, stickers
-5. Seven monthly pages: calendar, goals, habit tracker, mood, budget, memories, reset
-6. Landscape weekly planner and weekly reset with meal plan and grocery list
-7. Daily planner page with an hourly schedule, top 3 and to do list
-8. Yearly goals, vision board, year in pixels and 90-day challenge pages
-9. Life dashboard with budget, savings, self-care, cleaning and trip planner pages
-10. The same weekly page in portrait and landscape layouts
-11. Digital planner stickers: labels, sticky notes, flowers, bows and script words
-12. Eight digital planner covers with bows, gingham, flowers and stars
-13. Digital notebooks and templates: Cornell, meeting notes and brain dump
-14. Dark mode digital planner on a tablet at night
-15. What you receive: five downloads and the apps the planner works with
+1. `listing-photos-luxe/01-luxe-hero.jpg`: Luxury 2027 digital planner on a tablet with satin, peonies and pastel notebooks, showing 760+ pages, 26k links and 236 stickers
+2. `listing-photos/02-whats-inside.jpg`: Overview of planner sections: dashboard, year, months, weeks, days, life, notes, stickers
+3. `listing-photos-luxe/03-luxe-home.jpg`: Hyperlinked digital planner home page on a tablet next to pastel notebooks and peonies
+4. `listing-photos-luxe/02-luxe-duo.jpg`: Portrait monthly calendar and landscape home page on two tablets on lilac marble
+5. `listing-photos/04-colourways.jpg`: Monthly calendar in three colourways: lilac, rose and dark mode
+6. `listing-photos-luxe/06-luxe-vanity.jpg`: Rose pearl monthly calendar on a tablet on a vanity with pink roses and pearls
+7. `listing-photos/06-monthly.jpg`: Seven monthly pages: calendar, goals, habit tracker, mood, budget, memories, reset
+8. `listing-photos-luxe/04-luxe-week.jpg`: Landscape weekly planner page on a tablet in a lavender flat lay with coffee and macarons
+9. `listing-photos/07-weekly.jpg`: Landscape weekly planner and weekly reset with meal plan and grocery list
+10. `listing-photos/08-daily.jpg`: Daily planner page with an hourly schedule, top 3, to do list and add-to-calendar buttons
+11. `listing-photos-luxe/05-luxe-night.jpg`: Dark mode daily planner page on a tablet on navy satin pillows at night
+12. `listing-photos/09-year.jpg`: Yearly goals, vision board, year in pixels and 90-day challenge pages
+13. `listing-photos-luxe/07-luxe-life.jpg`: Daily page and life dashboard on two tablets on marble with sweet peas
+14. `listing-photos/10-life.jpg`: Life dashboard with budget, savings, self-care, cleaning and trip planner pages
+15. `listing-photos/11-notes.jpg`: Digital notebooks and templates: Cornell, meeting notes and brain dump
+16. `listing-photos/12-stickers.jpg`: 236 digital planner stickers: labels, dates, moods, habits, flowers, bows and words
+17. `listing-photos-luxe/09-luxe-stickers.jpg`: Bonus luxe photo stickers: camera, tea cup, roller skate, clock, cupcake, perfume, phone, succulent
+18. `listing-photos/13-covers.jpg`: Eight digital planner covers with bows, gingham, flowers and stars
+19. `listing-photos-luxe/08-luxe-covers.jpg`: Five bonus luxe covers: lilac marble, hydrangea, toile, pearl quilted, velvet night
+20. `listing-photos/15-compatibility.jpg`: What you receive: five downloads and the apps the planner works with
 
 ## Video (`listing-video/ultimate-2027-listing-video.mp4`)
 
@@ -82,7 +69,7 @@ Record the real PDF in GoodNotes on a tablet:
 | 6–8 s | Tap the week chip: the week page opens. |
 | 8–10 s | Open the sticker book. Lasso a bow sticker and drop it on the page. |
 | 10–12 s | Swipe through the covers page, then the dark mode version. |
-| 12–14 s | Hold on Home with the text "770 pages · 3 colourways". |
+| 12–14 s | Hold on Home with the text "760+ pages · 3 colourways". |
 
 ## Title (138 characters)
 
@@ -135,6 +122,7 @@ eRank figures were measured on 2026-12-22 (US). "Avg searches" is eRank's monthl
 > • Notes: 12 notebooks (lined and dot grid) and 10 templates (lined, dot, grid, blank, Cornell, to do, meeting notes, undated week, undated day, brain dump)
 > • Sticker book: 236 stickers in 16 packs (now with dates 1–31, months & days, mood & weather, habits and big moments), inside the planner and as transparent PNGs in all 3 colourways
 > • 8 covers to choose from
+> • BONUS: 5 luxe covers (portrait & landscape) and 8 luxe photo stickers
 >
 > ✦ HOW IT WORKS
 > 1. Download a zip on a computer or tablet and unzip it.
@@ -146,7 +134,7 @@ eRank figures were measured on 2026-12-22 (US). "Avg searches" is eRank's monthl
 > • You need a tablet and a note-taking app that keeps PDF links. A stylus is recommended.
 > • Colours can look slightly different on each screen.
 > • For personal use only. Please don't share or resell the files.
-> • Made by The QuietWins Studio with the help of AI tools for design and production. Every photo shows the real planner pages.
+> • Made by The QuietWins Studio with the help of AI tools for design and production. Every photo shows the real planner pages. The luxe covers, photo stickers and photo scenes were made with AI image tools.
 >
 > Questions? Send us a message. We are happy to help.
 
