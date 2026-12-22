@@ -39,25 +39,29 @@ Skipped because eRank shows under 20 searches: book review printable, book revie
 "reading journal printable" (232 searches) is 25 characters, too long for a tag, so it is in the title words instead.
 
 ## Photos (upload in this order) and alt text
-Photos L1–L4 use AI backgrounds from Higgsfield (6 credits); the pages on them are the real ones. Keep the AI line in the description.
+Photos L1–L4 and T1–T4 use AI backgrounds from Higgsfield (6 + 6 credits); photo 1 (T1) is the thumbnail; the pages on them are the real ones. Keep the AI line in the description.
 | # | File | Alt text |
 |---|---|---|
-| 1 | listing-photos/L1-luxury-marble.jpg | Luxury book review journal in emerald green and gold on white marble with peonies, a gold pen and a candle |
-| 2 | listing-photos/L2-luxury-noir.jpg | Navy and gold book review journal cover and book bingo page on black velvet with roses and a brass lamp |
-| 3 | listing-photos/01-cover.jpg | Printable book review journal pages with a filled-in review, quick reviews and colour-in bookshelf, 93 pages, 30 full reviews |
-| 4 | listing-photos/02-whats-inside.jpg | Overview of the 93-page book review journal: contents, goals, bookshelf, reading log, reviews, quotes, TBR, series, year in review |
-| 5 | listing-photos/03-full-review.jpg | Full book review page with stars, spice level, moods, what I loved, favourite character, best quote and final thoughts |
-| 6 | listing-photos/04-quick-nonfiction.jpg | Quick review page with 2 short reviews and a non-fiction notes page for books you learn from |
-| 7 | listing-photos/05-shelf-log.jpg | Colour-in bookshelf with 50 spines next to a 50-book reading log with star ratings |
-| 8 | listing-photos/06-more-pages.jpg | Favourite quotes, character notes, did not finish, TBR pile, series tracker and book club notes pages |
-| 9 | listing-photos/06b-challenges.jpg | 100-book reading challenge, book bingo card with reading prompts and a monthly reading log page |
-| 10 | listing-photos/06c-trackers.jpg | Library book tracker, audiobook and podcast tracker, seasonal TBR, favourite authors, books to buy and extra covers |
-| 11 | listing-photos/L3-luxury-linen.jpg | 100-book reading challenge and monthly reading log in emerald and gold on cream linen with ranunculus and coffee |
-| 12 | listing-photos/L4-luxury-nook.jpg | Luxury book review journal pages on a walnut desk in a cozy reading room with a pink velvet armchair |
-| 13 | listing-photos/07-year-in-review.jpg | Top 10 books, book of the year and year in review pages for looking back on your reading year |
-| 14 | listing-photos/08-night-tablet.jpg | Night version of the book review journal on a tablet, dark pages with pink lines for GoodNotes |
-| 15 | listing-photos/09-sizes.jpg | The same review page printed in US Letter, A4 and A5 sizes |
-| 16 | listing-photos/10-how-it-works.jpg | How it works: download 5 files, print or open on a tablet, review every book you read |
+| 1 | listing-photos/T1-thumb-velvet.jpg | Luxury book review journal in emerald and gold on green velvet with a candle, gold leaf and a gold pen, 93 pages |
+| 2 | listing-photos/L1-luxury-marble.jpg | Luxury book review journal in emerald green and gold on white marble with peonies, a gold pen and a candle |
+| 3 | listing-photos/L2-luxury-noir.jpg | Navy and gold book review journal cover and book bingo page on black velvet with roses and a brass lamp |
+| 4 | listing-photos/01-cover.jpg | Printable book review journal pages with a filled-in review, quick reviews and colour-in bookshelf, 93 pages, 30 full reviews |
+| 5 | listing-photos/02-whats-inside.jpg | Overview of the 93-page book review journal: contents, goals, bookshelf, reading log, reviews, quotes, TBR, series, year in review |
+| 6 | listing-photos/03-full-review.jpg | Full book review page with stars, spice level, moods, what I loved, favourite character, best quote and final thoughts |
+| 7 | listing-photos/04-quick-nonfiction.jpg | Quick review page with 2 short reviews and a non-fiction notes page for books you learn from |
+| 8 | listing-photos/05-shelf-log.jpg | Colour-in bookshelf with 50 spines next to a 50-book reading log with star ratings |
+| 9 | listing-photos/06-more-pages.jpg | Favourite quotes, character notes, did not finish, TBR pile, series tracker and book club notes pages |
+| 10 | listing-photos/06b-challenges.jpg | 100-book reading challenge, book bingo card with reading prompts and a monthly reading log page |
+| 11 | listing-photos/06c-trackers.jpg | Library book tracker, audiobook and podcast tracker, seasonal TBR, favourite authors, books to buy and extra covers |
+| 12 | listing-photos/T4-thumb-leather.jpg | Emerald book review journal cover with 100-book challenge and review page on a leather desk pad with coffee |
+| 13 | listing-photos/L3-luxury-linen.jpg | 100-book reading challenge and monthly reading log in emerald and gold on cream linen with ranunculus and coffee |
+| 14 | listing-photos/T3-thumb-marble.jpg | Two luxury book review journal covers, navy and gold and emerald and gold, on black marble with roses |
+| 15 | listing-photos/L4-luxury-nook.jpg | Luxury book review journal pages on a walnut desk in a cozy reading room with a pink velvet armchair |
+| 16 | listing-photos/T2-thumb-library.jpg | Navy and emerald book review journal covers on a walnut desk in a cosy library with a brass lamp |
+| 17 | listing-photos/07-year-in-review.jpg | Top 10 books, book of the year and year in review pages for looking back on your reading year |
+| 18 | listing-photos/08-night-tablet.jpg | Night version of the book review journal on a tablet, dark pages with pink lines for GoodNotes |
+| 19 | listing-photos/09-sizes.jpg | The same review page printed in US Letter, A4 and A5 sizes |
+| 20 | listing-photos/10-how-it-works.jpg | How it works: download 5 files, print or open on a tablet, review every book you read |
 
 Video: `listing-video/book-review-journal.mp4` (13 s, no sound; real pages, 3 shots use the AI Luxury backgrounds).
 
@@ -66,7 +70,7 @@ Video: `listing-video/book-review-journal.mp4` (13 s, no sound; real pages, 3 sh
 - Category: Paper & Party Supplies › Paper › Calendars & Planners (same as our other reading journals).
 - Colours: Pink, White. Section: the reading / book section.
 - Description: copy `description.txt`.
-- AI: the journal pages are CSS/SVG (no AI). Only the 4 Luxury photo backgrounds are AI (Higgsfield), and the description says so. Example handwriting uses public-domain classics only (Austen, Burnett, Shelley, Alcott, Brontë).
+- AI: the journal pages are CSS/SVG (no AI). Only the 8 Luxury photo backgrounds (L1–L4, T1–T4) are AI (Higgsfield), and the description says so. Example handwriting uses public-domain classics only (Austen, Burnett, Shelley, Alcott, Brontë).
 - Etsy 'How it was made': tick that AI was used for the listing photos if Etsy asks.
 
 ## How to rebuild
