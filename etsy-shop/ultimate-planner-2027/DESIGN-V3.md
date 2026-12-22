@@ -62,6 +62,8 @@ with lavender, pink and gold lights).
 | Little quotes, sticker words | Pinyon Script | handwritten accent |
 | Cover year | Italiana | elegant numerals |
 
+Marketing photos only: Playfair Display (big titles) and Dancing Script (brush script), used on the main thumbnail.
+
 All fonts are open licence (SIL OFL); licence files are in `fonts/`.
 
 ## 4. Cute details (functional first)

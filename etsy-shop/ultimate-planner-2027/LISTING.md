@@ -32,7 +32,7 @@ Every screen shows a real page of the planner. The `listing-photos-luxe/` photos
 
 Upload them in this order, with this alt text. v3 uses the new pastel AI scenes (`listing-photos-v3/`, made by `make_v3.mjs`); the older luxe photos and photos 10, 11, 12 and 13 are kept in the repo but not uploaded.
 
-1. `listing-photos-v3/01-v3-hero.jpg`: Cute pastel 2027 digital planner home page on a tablet on a pedestal with pink bows and peonies, 775+ pages, 302 stickers, 3 colours
+1. `listing-photos-v3/01-v3-hero.jpg`: The Ultimate 2027 Planner, cute pastel digital planner on two tablets with bows and peonies: daily, weekly, monthly, life pages, 302 stickers, dark mode, calendar links
 2. `listing-photos/02-whats-inside.jpg`: Overview of planner sections: dashboard, year, months, weeks, days, life, notes, stickers
 3. `listing-photos/00b-v3-sections.jpg`: Colour-coded planner sections: gold year, lavender months, blue weeks, pink days, mauve life pages
 4. `listing-photos-v3/02-v3-desk.jpg`: Hyperlinked digital planner home page on a tablet in a pastel flat lay with iced latte, sweet peas and washi tape

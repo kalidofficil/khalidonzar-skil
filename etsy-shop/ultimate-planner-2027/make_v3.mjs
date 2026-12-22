@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url';
 import { FONTS, buildHtml, fileName } from './build.mjs';
 import { STICKERS } from './stickers.mjs';
 import { star4, moon } from './art.mjs';
-import { illoSticker, PAL } from './illus.mjs';
+import { illoSticker, illo, PAL } from './illus.mjs';
+import { readFileSync } from 'node:fs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = fileURLToPath(new URL('./', import.meta.url));
@@ -128,10 +129,45 @@ const note = (dark, t = 'Scene styled with AI · the screens show real pages of 
 const port = (k, x) => img(V3 + k + '.jpg', x, 0, 1688, H);
 const sq = (k, pos = 'center') => img(V3 + k + '.jpg', 0, 0, W, H, `object-position:${pos}`);
 const nStk = STICKERS.length;
+const fontB64 = (f) => readFileSync(HERE + 'fonts/' + f).toString('base64');
+const PFONTS = [['Play', 'playfair-display-latin-500-normal.woff2', 500, 'normal'], ['Play', 'playfair-display-latin-500-italic.woff2', 500, 'italic'], ['Play', 'playfair-display-latin-600-normal.woff2', 600, 'normal'], ['Brush', 'dancing-script-latin-700-normal.woff2', 700, 'normal']]
+  .map(([fam, f, w, st]) => `@font-face{font-family:'${fam}';font-weight:${w};font-style:${st};src:url(data:font/woff2;base64,${fontB64(f)}) format('woff2')}`).join('');
+// round badge with text around the edge and a drawn illustration in the middle
+const ring = (x, y, d, bg, fg, text, ic) => {
+  const r = d / 2, tr = r - 34;
+  return `<div style="${abs(x, y, `width:${d}px;height:${d}px;z-index:9;filter:drop-shadow(0 22px 26px rgba(38,49,90,.35))`)}"><svg viewBox="0 0 ${d} ${d}" width="${d}" height="${d}"><defs><path id="rp${x}${y}" d="M${r} ${r}m-${tr} 0a${tr} ${tr} 0 1 1 ${tr * 2} 0a${tr} ${tr} 0 1 1 -${tr * 2} 0"/></defs>
+    <circle cx="${r}" cy="${r}" r="${r - 4}" fill="${bg}" stroke="#FFFFFF" stroke-width="8"/><circle cx="${r}" cy="${r}" r="${r - 62}" fill="none" stroke="${fg}" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 8"/>
+    <text font-family="Round" font-weight="700" font-size="27" letter-spacing="3.2" fill="${fg}"><textPath href="#rp${x}${y}" startOffset="0">${text}</textPath></text>
+    <g transform="translate(${r - 62} ${r - 62}) scale(${124 / 64})">${illo(ic, PAL.light, 'die')}${illo(ic, PAL.light)}</g></svg></div>`;
+};
+// hand-drawn doodles in white with a soft glow
+const doodle = (d, x, y, w, h, col = '#FFFFFF', sw = 6) => `<svg style="${abs(x, y, 'z-index:7;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,255,255,.9))')}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const spark = (x, y, s, col = '#FFFFFF') => doodle(`M${s / 2} 0Q${s * .56} ${s * .44} ${s} ${s / 2}Q${s * .56} ${s * .56} ${s / 2} ${s}Q${s * .44} ${s * .56} 0 ${s / 2}Q${s * .44} ${s * .44} ${s / 2} 0Z`, x, y, s, s, col, 5);
+const heartD = (x, y, s, col = '#FFFFFF') => doodle(`M${s / 2} ${s * .9}C${s * .1} ${s * .6} 0 ${s * .35} ${s * .12} ${s * .18}C${s * .26} 0 ${s * .46} ${s * .08} ${s / 2} ${s * .28}C${s * .54} ${s * .08} ${s * .74} 0 ${s * .88} ${s * .18}C${s} ${s * .35} ${s * .9} ${s * .6} ${s / 2} ${s * .9}Z`, x, y, s, s, col, 5);
+const tabletCss = (src, x, y, w, rot) => { const bz = w * .045, sw = w - 2 * bz, sh = sw * 4 / 3; return `<div style="${abs(x, y, `width:${w}px;height:${sh + 2 * bz}px;border-radius:${w * .06}px;background:#1B1E2B;transform:rotate(${rot}deg);z-index:6;box-shadow:0 0 0 2px rgba(255,255,255,.18) inset,0 50px 80px -30px rgba(38,49,90,.6)`)}"><img src="file://${src}" style="${abs(bz, bz, `width:${sw}px;height:${sh}px;border-radius:${w * .025}px`)}"></div>`; };
+const glow = 'text-shadow:0 0 18px rgba(255,255,255,.95),0 0 46px rgba(255,255,255,.75),0 0 90px rgba(255,255,255,.55)';
 const PASTEL = 'linear-gradient(160deg,#F6F0FD 0,#FBEFF4 60%,#FDF3F6 100%)';
 
 const PH = {
-  '01-v3-hero': () => `${sq('stage', 'center 45%')}
+  '01-v3-hero': () => `${sq('stage', 'center 22%')}
+    <div style="${abs(0, 40, `width:${W}px;text-align:center;z-index:8`)}">
+      <div style="display:inline-block;transform:translate(-430px,0) rotate(-5deg);font:700 200px/1 Brush;color:#D86F96;${glow}">The Ultimate</div>
+      <div style="margin-top:-70px;font:500 330px/1 Play;letter-spacing:-4px;color:${C.navy};${glow}">2027 Planner</div>
+    </div>
+    ${doodle('M20 34C300 12 650 4 960 20', 1340, 478, 1000, 56, '#E58AAD', 9)}
+    <div style="${abs(0, 560, `width:${W}px;text-align:center;font:700 50px Round;color:${C.navy};z-index:8;${glow}`)}"><span style="color:#D86F96">Daily · Weekly · Monthly</span> | Life pages | ${nStk} stickers | Calendar links</div>
+    <div style="${abs(2330, 70, 'z-index:9;display:flex;align-items:center;gap:22px;padding:18px 22px 18px 38px;border-radius:999px;background:rgba(255,255,255,.88);border:4px solid #fff;box-shadow:0 18px 30px -16px rgba(38,49,90,.45)')}"><span style="font:700 34px/1.05 Round;letter-spacing:.12em;color:${C.navy}">DARK<br>MODE</span><span style="position:relative;width:170px;height:78px;border-radius:999px;background:${C.lilac}"><b style="position:absolute;left:24px;top:20px;font:700 32px Round;color:#fff">ON</b><i style="position:absolute;right:8px;top:8px;width:62px;height:62px;border-radius:50%;background:#fff"></i></span></div>
+    ${doodle('M10 10C60 70 120 110 200 120M200 120l-40-30M200 120l-48 12', 2560, 250, 220, 140, '#FFFFFF', 7)}
+    ${spark(470, 150, 70)}${spark(560, 70, 40)}${heartD(2140, 80, 70)}${heartD(2230, 30, 44)}${spark(2850, 420, 60, '#E3C68E')}
+    ${tabletCss(PG + 'rose-P-d20270314.png', 560, 900, 720, -7)}
+    <div style="${abs(420, 1500, `width:300px;height:300px;border-radius:50%;background:#D86F96;border:8px solid #fff;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 24px 40px -18px rgba(38,49,90,.5)`)}"><b style="font:700 32px/1.15 Round;letter-spacing:.08em;color:#fff">START<br>NOW</b><span style="font:700 22px/1.3 Round;letter-spacing:.06em;color:#fff;margin-top:8px">NOV & DEC 2026<br>INCLUDED</span></div>
+    ${ring(2620, 700, 300, C.navy, '#F1ECF8', 'HYPERLINKED · 26,000+ LINKS · ', 'calendar')}
+    ${ring(2620, 1020, 300, '#F4B8CB', C.navy, `${nStk} STICKERS · PNG FILES · `, 'bow')}
+    ${ring(2620, 1340, 300, '#C9B9EC', C.navy, '3 COLOURWAYS · DARK MODE · ', 'moon')}
+    ${ring(2620, 1660, 300, '#B4D0EE', C.navy, '775+ PAGES · 2 LAYOUTS · ', 'sparkles')}
+    <div style="${abs(0, 2010, `width:${W}px;display:flex;justify-content:center;gap:26px;z-index:9`)}">${[['Portrait + landscape', '#E4D9F7'], ['Mon or Sun start', '#F6E7C8'], ['+ Google & Outlook', '#F8D3DF'], ['426 daily pages', '#D6E6F7']].map(([t, b]) => `<span style="padding:20px 40px;border-radius:999px;background:${b};border:4px solid #fff;font:700 36px Round;letter-spacing:.06em;text-transform:uppercase;color:${C.navy};box-shadow:0 16px 30px -18px rgba(38,49,90,.45)">${t}</span>`).join('')}</div>
+    ${note(false)}`,
+  '12-v3-hero-classic': () => `${sq('stage', 'center 45%')}
     <div style="${abs(400, 230, 'width:1300px;z-index:5')}">${kick('Digital planner · GoodNotes')}${title(`2027<br>${em('Planner')}`, 260)}
       ${script('cute, colour-coded & hyperlinked')}
       <div style="display:flex;gap:30px;margin-top:56px">${badge('775+', 'pages', C.lilac)}${badge(nStk, 'stickers', C.pink)}${badge('3', 'colours', C.blue)}</div>
@@ -161,7 +197,7 @@ const pg = await browser.newPage({ viewport: { width: W, height: H } });
 const want = process.argv.slice(2);
 for (const [k, fn] of Object.entries(PH)) {
   if (want.length && !want.some((w) => k.startsWith(w))) continue;
-  await shot(pg, `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}*{margin:0;padding:0;box-sizing:border-box}body{width:${W}px;height:${H}px;position:relative;overflow:hidden;font-family:Jost}</style></head><body>${fn()}</body></html>`, `${OUT}${k}.jpg`);
+  await shot(pg, `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}${PFONTS}*{margin:0;padding:0;box-sizing:border-box}body{width:${W}px;height:${H}px;position:relative;overflow:hidden;font-family:Jost}</style></head><body>${fn()}</body></html>`, `${OUT}${k}.jpg`);
   console.log(k);
 }
 await browser.close();
