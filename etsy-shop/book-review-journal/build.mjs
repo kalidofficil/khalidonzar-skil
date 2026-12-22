@@ -100,19 +100,24 @@ function pages() {
   const add = (body, id = '') => { out.push({ body, id }); S = null; };
   const ex = (o) => { if (SAMPLE) S = o; };
 
-  // 1 cover
-  add(`<div class="cover">
+  // 1 cover (3 designs; the other two are at the end)
+  const cover = (v) => `<div class="cover cv${v}">
     <div class="cv-top">QuietWins</div>
-    <div class="shelfart">${Array.from({ length: 13 }, (_, i) => `<i style="height:${[78, 92, 70, 100, 84, 64, 96, 74, 88, 68, 98, 80, 72][i]}%;background:var(--sp${i % 5});transform:${i === 9 ? 'rotate(8deg)' : 'none'}"></i>`).join('')}</div>
+    ${v === 1 ? `<div class="shelfart">${Array.from({ length: 13 }, (_, i) => `<i style="height:${[78, 92, 70, 100, 84, 64, 96, 74, 88, 68, 98, 80, 72][i]}%;background:var(--sp${i % 5});transform:${i === 9 ? 'rotate(8deg)' : 'none'}"></i>`).join('')}</div>` : v === 2
+      ? `<div class="stackart">${[[300, 0, -3], [250, 2, 2], [330, 4, -1], [280, 1, 3], [230, 3, -2]].map(([w, c, r]) => `<i style="width:${w}px;background:var(--sp${c});transform:rotate(${r}deg)"></i>`).join('')}</div>`
+      : `<div class="openart">${svg(P.book, 150, 0.9)}<span class="m1">${svg(P.moon, 34, 1.4)}</span><span class="s1">${svg(P.spark, 22, 1.4)}</span><span class="s2">${svg(P.spark, 16, 1.4)}</span></div>`}
     <h1>Book Review<br><em>Journal</em></h1>
-    <p class="cv-sub">${REVIEWS} full reviews · ${QUICK * 2} quick reviews · reading log · quotes · TBR · year in review</p>
+    <p class="cv-sub">${REVIEWS} full reviews · ${QUICK * 2} quick reviews · monthly logs · reading challenges · book bingo · TBR · year in review</p>
     <div class="belongs"><span>this journal belongs to</span><b></b></div>
-    <div class="cv-year"><span>reading year</span><b></b></div></div>`, 'cover');
+    <div class="cv-year"><span>reading year</span><b></b></div></div>`;
+  add(cover(1), 'cover');
 
   // 2 contents + how to use
-  const toc = [['Reading goals & year at a glance', 'goals'], ['Colour-in bookshelf (50 books)', 'shelf'], ['Reading log', 'log'], [`Full book reviews (${REVIEWS})`, 'r1'],
-    [`Quick reviews (${QUICK * 2})`, 'q1'], [`Non-fiction notes (${NONFIC})`, 'n1'], ['Character notes', 'chars'], ['Favourite quotes', 'quotes'], ['Did not finish', 'dnf'],
-    ['TBR & wishlist', 'tbr'], ['Series tracker', 'series'], ['Book club notes', 'club'], ['My top 10 books', 'top10'], ['Year in review', 'wrap'], ['Notes', 'notes']];
+  const toc = [['Reading goals & year at a glance', 'goals'], ['Colour-in bookshelf (50 books)', 'shelf'], ['Reading challenges & book bingo', 'chal'], ['Reading log (50 books)', 'log'],
+    ['Monthly reading log (12 months)', 'm1'], [`Full book reviews (${REVIEWS})`, 'r1'], [`Quick reviews (${QUICK * 2})`, 'q1'], [`Non-fiction notes (${NONFIC})`, 'n1'],
+    ['Character notes', 'chars'], ['Favourite quotes', 'quotes'], ['Favourite authors', 'authors'], ['Did not finish', 'dnf'], ['TBR, wishlist & seasonal TBR', 'tbr'],
+    ['Books to buy', 'buy'], ['Library & audiobook trackers', 'lib'], ['Series tracker', 'series'], ['Book club notes', 'club'], ['My top 10 & book of the year', 'top10'],
+    ['Year in review', 'wrap'], ['Notes & dot grid', 'notes'], ['Extra covers', 'covers']];
   add(head('Start here', 'Contents & <em>how to use</em>', 'contents') + `<div class="two">
     <div class="toc">${toc.map(([t, id]) => `<a href="#${id}"><span>${t}</span><i></i>${svg('<path d="m9.5 6 6 6-6 6"/>', 14, 2)}</a>`).join('')}</div>
     <div class="how">
@@ -141,9 +146,35 @@ function pages() {
       return `<div class="sp" style="height:${h}%${SAMPLE && n <= 14 ? `;background:var(--sp${n % 5})` : ''}"><span>${n}</span></div>`;
     }).join('')}</div>`).join('')}</div>` + frow(field('Books finished'), field('Favourite spine colour'), field('Goal reached on')));
 
+  // reading challenges
+  const circ = (n, cols, fill = 0) => `<div class="cgr" style="grid-template-columns:repeat(${cols},1fr)">${Array.from({ length: n }, (_, i) => `<i class="cc${SAMPLE && i < fill ? ' on' : ''}">${i + 1}</i>`).join('')}</div>`;
+  add(head('Reading challenge', '100-book <em>challenge</em>', 'chal') + `<p class="lead">Colour one circle for every book you finish. Any book counts.</p>` +
+    `<div class="c100">${circ(100, 10, 14)}</div>` + frow(field('Started on'), field('Finished on'), field('Reward', 1.2)));
+  add(head('Reading challenge', 'Pick your <em>goal</em>') + `<p class="lead">Choose one, or do them in order: 12, then 25, then 50.</p>` +
+    [[12, 'One book a month'], [25, 'Twenty-five this year'], [50, 'Fifty-book year']].map(([n, t]) => `<div class="chal"><div class="lt">${svg(P.star, 15, 1.8)}${n} books · ${t}</div>${circ(n, 13)}</div>`).join('') +
+    `<div class="chal" style="flex:1"><div class="lt">${svg(P.spark, 15, 1.8)}My own goal</div>${frow(field('Goal'), field('By', 0.5))}${frow(field('Why it matters to me'))}</div>`);
+  add(head('Reading challenge', 'Alphabet <em>challenge</em>') + `<p class="lead">Read a book whose title (or author) starts with each letter.</p>` +
+    table([['', '40px', (r) => `<span class="num big">${String.fromCharCode(65 + r)}</span>`], ['Title', '2fr'], ['Author', '1.3fr'], ['Done', '58px', () => box('')]], 26));
+  add(head('Reading challenge', 'Read around <em>the world</em>') + `<p class="lead">One book set in, or written by someone from, each place you pick.</p>` +
+    table([['Country / place', '1.3fr'], ['Title', '1.8fr'], ['Author', '1.3fr'], ['Done', '58px', () => box('')]], 24));
+  const BINGO = ['a classic', 'under 200 pages', 'over 500 pages', 'a debut novel', 'set in another country', 'a re-read', 'a friend picked it', 'it has a map', 'an audiobook', 'non-fiction',
+    'book 1 of a series', 'a blue cover', 'FREE<br>any book', 'poetry', 'it made me cry', 'a mystery', 'a book club pick', 'a translated book', 'older than me', 'a love story',
+    'from a library', 'a fantasy world', 'a new-to-me author', 'one-day read', 'a book gift'];
+  const BMARK = ['a classic', 'a re-read', 'an audiobook', 'from a library', 'a love story', 'it made me cry'];
+  add(head('Reading challenge', 'Book <em>bingo</em>', 'bingo') + `<p class="lead">Cross off a square when a book fits it. Five in a row is a bingo.</p>` +
+    `<div class="bingo">${BINGO.map((t, i) => `<div class="bc${i === 12 ? ' free' : ''}${SAMPLE && BMARK.includes(t) ? ' on' : ''}">${t}</div>`).join('')}</div>` + frow(field('Bingo on'), field('Prize for me', 1.3)));
+
   // 5-6 reading log (2 x 25)
   for (let p = 0; p < 2; p++) add(head('Reading log', `Books <em>${p * 25 + 1}–${p * 25 + 25}</em>`, p === 0 ? 'log' : '') +
     table([['#', '34px', (r) => `<span class="num">${p * 25 + r + 1}</span>`], ['Title', '2.2fr', (r) => LOGX(p, r, 0)], ['Author', '1.4fr', (r) => LOGX(p, r, 1)], ['Finished', '0.9fr', (r) => LOGX(p, r, 2)], ['Rating', '108px', (r) => stars(5, 15, SAMPLE && !p && LOG_EX[r] ? LOG_EX[r][3] : 0)], ['Review', '58px', () => '<span class="pg">p.</span>']], 25));
+
+  // monthly reading log (12)
+  const MX = [['Pride and Prejudice', 'Jane Austen', 'Print', 5], ['The Secret Garden', 'F. H. Burnett', 'Ebook', 4], ['Frankenstein', 'Mary Shelley', 'Audio', 3]];
+  for (let m = 0; m < 12; m++) { const sx = SAMPLE && m === 0; add(head('Monthly reading log', `<em>${M[m]}</em>`, `m${m + 1}`) +
+    frow(field('Books this month'), field('Pages', 0.6), field('Goal', 0.6)) +
+    table([['Title', '2fr', (r) => (sx && MX[r] ? hw(MX[r][0]) : '')], ['Author', '1.3fr', (r) => (sx && MX[r] ? hw(MX[r][1]) : '')], ['Format', '0.8fr', (r) => (sx && MX[r] ? hw(MX[r][2]) : '')],
+      ['Rating', '108px', (r) => stars(5, 15, sx && MX[r] ? MX[r][3] : 0)]], 12) +
+    `<div class="grow2" style="flex:.55">${lined('Book of the month', 1, 'star')}${lined('Next month I want to read', 1, 'leaf')}</div>`); }
 
   // full reviews
   for (let i = 1; i <= REVIEWS; i++) { if (i === 1) ex(REVIEW1); add(`<div class="ph rv" id="r${i}"><div><div class="kick">Book review</div><h2>No. <em>${i}</em></h2></div><div class="rate">${stars(5, 24, S?.stars || 0)}<div class="sp-row">spice ${peppers(5, 19, S?.spice || 0)}</div></div></div>
@@ -175,12 +206,24 @@ function pages() {
   // quotes
   for (let p = 0; p < 2; p++) add(head('Favourite quotes', `Words I want to <em>keep</em>`, p === 0 ? 'quotes' : '') + `<div class="qgrid">${Array.from({ length: 6 }, () => `<div class="qcard">${svg(P.quote, 22, 1.6)}<div class="ruled"></div>${frow(field('from'), field('p.', 0.3))}</div>`).join('')}</div>`);
 
+  // favourite authors
+  add(head('Favourite authors', 'Authors I <em>love</em>', 'authors') + table([['Author', '1.4fr'], ['Favourite book by them', '1.8fr'], ['Books read', '0.7fr'], ['Want to read next', '1.6fr']], 22));
+
   // dnf
   add(head('Did not finish', 'Books I <em>let go</em>', 'dnf') + table([['Title', '2fr'], ['Author', '1.3fr'], ['Stopped at', '0.8fr'], ['Why I stopped', '2.2fr'], ['Try again?', '84px', () => box('')]], 18));
 
   // tbr + wishlist
   add(head('To be read', 'My <em>TBR</em> pile', 'tbr') + table([['', '30px', () => box('')], ['Title', '2fr'], ['Author', '1.3fr'], ['Recommended by', '1.3fr'], ['Own it?', '70px', () => box('')]], 28));
   add(head('Wishlist', 'Books I <em>want</em>', '') + table([['', '30px', () => box('')], ['Title', '2fr'], ['Author', '1.3fr'], ['Release / where', '1.3fr'], ['Price', '70px']], 28));
+
+  // seasonal tbr
+  add(head('To be read', 'Seasonal <em>TBR</em>') + `<div class="seasons">${[['Spring', 'leaf'], ['Summer', 'spark'], ['Autumn', 'cup'], ['Winter', 'moon']].map(([t, ic]) => lined(t, 1, ic)).join('')}</div>`);
+  // books to buy
+  add(head('Shopping list', 'Books to <em>buy</em>', 'buy') + table([['', '30px', () => box('')], ['Title', '2fr'], ['Author', '1.3fr'], ['Format', '0.8fr'], ['Where', '1fr'], ['Price', '70px']], 26));
+  // library
+  add(head('Library tracker', 'Borrowed <em>books</em>', 'lib') + table([['Title', '2fr'], ['Library', '1.1fr'], ['Borrowed', '0.8fr'], ['Due', '0.8fr'], ['Returned', '74px', () => box('')]], 24));
+  // audiobooks & podcasts
+  add(head('Listening tracker', 'Audiobooks & <em>podcasts</em>') + table([['Title / episode', '2fr'], ['Narrator / host', '1.3fr'], ['Length', '0.7fr'], ['Finished', '0.8fr'], ['Rating', '108px', () => stars(5, 15)]], 24));
 
   // series
   add(head('Series tracker', 'Series I am <em>reading</em>', 'series') + `<div class="sgrid">${Array.from({ length: 8 }, () => `<div class="scard">${frow(field('Series'), field('Author', 0.8))}<div class="dots">${Array.from({ length: 10 }, (_, i) => `<i>${i + 1}</i>`).join('')}</div><div class="chips">${['reading', 'waiting for next', 'finished'].map(box).join('')}</div></div>`).join('')}</div>`);
@@ -193,6 +236,11 @@ function pages() {
   // top 10
   add(head('The best of my year', 'My top <em>10</em> books', 'top10') + `<div class="top">${Array.from({ length: 10 }, (_, i) => `<div class="tcard"><span class="tn">${i + 1}</span><div class="tf">${frow(field('Title'), field('Author', 0.7))}${frow(field('Why it made the list'))}</div></div>`).join('')}</div>`);
 
+  // book of the year
+  add(head('The best of my year', 'Book of <em>the year</em>') + `<div class="rtop"><div class="cover-box big"><span>draw or stick<br>the cover</span></div><div class="rfields">
+      ${frow(field('Title'))}${frow(field('Author'))}${frow(field('Genre'), field('Read in', 0.6))}<div class="rate" style="align-items:flex-start">${stars(5, 26)}</div></div></div>` +
+    lined('Why this book won', 1, 'star') + `<div class="grow2">${lined('A moment I will remember', 1, 'heart')}${lined('Who I would give it to', 1, 'book')}</div>` + lined('Runners-up', 0.6, 'spark'));
+
   // year in review
   add(head('Year in review', 'My reading <em>year</em>', 'wrap') + `<div class="stats">${['Books read', 'Pages read', 'Favourite genre', 'Most read author', 'Five-star books', 'Books I did not finish'].map((t) => `<div class="stat"><small>${t}</small><b></b></div>`).join('')}</div>` +
     `<div class="grow2">${lined('Best book', 0.5, 'star')}${lined('Biggest surprise', 0.5, 'spark')}</div><div class="grow2">${lined('Book that made me cry', 0.5, 'tear')}${lined('Favourite character', 0.5, 'heart')}</div>` +
@@ -200,6 +248,9 @@ function pages() {
 
   // notes + thank you
   for (let p = 0; p < 2; p++) add(head('Notes', 'Notes & <em>lists</em>', p === 0 ? 'notes' : '') + lined('', 1));
+  for (let p = 0; p < 2; p++) add(head('Notes', 'Dot <em>grid</em>') + `<div class="dotgrid"></div>`);
+  add(cover(2), 'covers');
+  add(cover(3));
   add(`<div class="thanks">${svg(P.moon, 46, 1.4)}<h2>Thank you for <em>reading with us</em></h2>
     <p>Happy reading! If you want to see your shelves fill up by themselves, our book tracker spreadsheet does the counting for you.</p>
     <a href="${SHOP_URL}">Visit QuietWinsMoney on Etsy</a>
@@ -254,6 +305,27 @@ function html(t, s) {
   .cover{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;border:2px solid var(--line);border-radius:28px;padding:40px;background:var(--soft)}
   .cv-top{font-size:13px;font-weight:800;letter-spacing:5px;text-transform:uppercase;color:var(--acc)}
   .cover h1{font-size:76px;line-height:.95}
+  .stackart{display:flex;flex-direction:column;align-items:center;gap:5px;padding-bottom:6px;border-bottom:7px solid var(--acc)}
+  .stackart i{display:block;height:30px;border:1.6px solid var(--acc);border-radius:5px}
+  .openart{position:relative;color:var(--acc);height:160px;display:grid;place-items:center}
+  .openart span{position:absolute}.openart .m1{top:-6px;right:-30px}.openart .s1{top:10px;left:-30px}.openart .s2{bottom:30px;right:-44px}
+  .cv3{background:var(--paper)}
+  .lead{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:-4px}
+  .c100{flex:1;display:flex;align-items:center}.c100 .cgr{width:100%}
+  .cgr{display:grid;gap:8px}
+  .cc{aspect-ratio:1;border:1.6px solid var(--acc);border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:var(--muted)}
+  .cc.on{background:var(--sp1);color:var(--ink)}
+  .chal{border:1.4px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+  .chal .cc{font-size:11px}
+  .num.big{font-family:Fraunces,serif;font-size:17px}
+  .bingo{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(5,1fr);gap:8px}
+  .bc{border:1.4px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:14px;font-weight:700;line-height:1.25}
+  .bc.free{background:var(--soft);color:var(--acc);font-family:Fraunces,serif;font-size:18px}
+  .bc.on{background:var(--soft);border-color:var(--acc);position:relative}
+  .bc.on:after{content:'';position:absolute;inset:16%;border:3px solid var(--acc);border-radius:50%;opacity:.55}
+  .seasons{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+  .dotgrid{flex:1;border:1.4px solid var(--line);border-radius:14px;background-image:radial-gradient(circle,var(--line) 1.7px,transparent 2px);background-size:24px 24px;background-position:center}
+  .cover-box.big{width:190px;height:262px}
   .cv-sub{font-size:15px;color:var(--muted);font-weight:700;max-width:520px}
   .shelfart{display:flex;align-items:flex-end;gap:5px;height:150px;padding:0 14px;border-bottom:7px solid var(--acc);border-radius:2px}
   .shelfart i{width:26px;border:1.6px solid var(--acc);border-bottom:0;border-radius:5px 5px 0 0;transform-origin:bottom left}
@@ -263,7 +335,7 @@ function html(t, s) {
   /* contents */
   .two{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;flex:1}
   .toc{display:flex;flex-direction:column;justify-content:space-between}
-  .toc a{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:7px 2px;border-bottom:1px solid var(--line)}
+  .toc a{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;padding:4px 2px;border-bottom:1px solid var(--line)}
   .toc a i{flex:1}.toc a svg{color:var(--acc)}
   .how{display:flex;flex-direction:column;gap:10px}
   .card{border:1.4px solid var(--line);border-radius:14px;padding:10px 14px}.card b{font-size:14px;color:var(--acc)}.card p{font-size:13px;line-height:1.4;margin-top:2px}

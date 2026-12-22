@@ -20,8 +20,8 @@ const PDF = {
   s: 'samples/QuietWins-Book-Review-Journal-Printable-US-Letter.pdf', sn: 'samples/QuietWins-Book-Review-Journal-Night-US-Letter.pdf',
   b: 'dist/QuietWins-Book-Review-Journal-Printable-US-Letter.pdf', a4: 'dist/QuietWins-Book-Review-Journal-Printable-A4.pdf', a5: 'dist/QuietWins-Book-Review-Journal-Printable-A5.pdf'
 };
-const NEED = [['s', 1], ['s', 2], ['s', 3], ['s', 4], ['s', 5], ['s', 7], ['s', 37], ['b', 47], ['b', 51], ['b', 53], ['b', 55], ['b', 56], ['b', 58], ['b', 59], ['b', 62], ['b', 63], ['b', 6], ['b', 64],
-  ['sn', 1], ['sn', 7], ['sn', 37], ['a4', 7], ['a5', 7], ['b', 7]];
+const NEED = [['s', 1], ['s', 2], ['s', 5], ['s', 6], ['s', 9], ['s', 12], ['b', 85], ['b', 76], ['b', 78], ['b', 79], ['b', 92], ['s', 3], ['s', 4], ['s', 10], ['s', 24], ['s', 54], ['b', 64], ['b', 68], ['b', 70], ['b', 73], ['b', 74], ['b', 80], ['b', 81], ['b', 84], ['b', 86], ['b', 11], ['b', 87],
+  ['sn', 1], ['sn', 24], ['sn', 54], ['a4', 24], ['a5', 24], ['b', 24]];
 const img = (k, p) => {
   const f = `${SHOTS}${k}-${p}.png`;
   if (!existsSync(f)) execFileSync('pdftoppm', ['-r', '150', '-png', '-singlefile', '-f', String(p), '-l', String(p), HERE + PDF[k], f.slice(0, -4)]);
@@ -70,47 +70,56 @@ const thumb = (src, label, x, y, w, r = 1.294) => `<div class="abs" style="left:
 
 const PHOTOS = [
   ['01-cover', () => title(42, 'Printable · A4 · A5 · US Letter', 'Book Review <em>Journal</em>', 84) +
-    sheet(img('s', 37), 330, 330, 520, -7, 4) + sheet(img('s', 4), 660, 320, 520, 6, 5) + sheet(img('s', 7), 470, 290, 560, -1, 8) + tape(640, 270, -4) +
-    badge(205, 520, '66', 'pages', -8) + badge(1145, 470, '30', 'full reviews', 7) + badge(1150, 690, '+1', 'night tablet<br>version', -5) + pencil(170, 900, 300, -22)],
+    sheet(img('s', 54), 330, 330, 520, -7, 4) + sheet(img('s', 4), 660, 320, 520, 6, 5) + sheet(img('s', 24), 470, 290, 560, -1, 8) + tape(640, 270, -4) +
+    badge(205, 520, '93', 'pages', -8) + badge(1145, 470, '30', 'full reviews', 7) + badge(1150, 690, '+1', 'night tablet<br>version', -5) + pencil(170, 900, 300, -22)],
 
-  ['02-whats-inside', () => title(34, "What's inside", '66 pages for <em>every book</em> you read', 58) +
-    [['b', 2, 'Contents'], ['s', 3, 'Goals & year'], ['s', 4, 'Colour-in shelf'], ['s', 5, 'Reading log'], ['s', 7, 'Full reviews ×30'], ['s', 37, 'Quick reviews ×20'],
-      ['b', 47, 'Non-fiction ×4'], ['b', 51, 'Characters'], ['b', 53, 'Quotes'], ['b', 56, 'TBR & wishlist'], ['b', 58, 'Series'], ['b', 63, 'Year in review']]
+  ['02-whats-inside', () => title(34, "What's inside", '93 pages for <em>every book</em> you read', 58) +
+    [['s', 4, 'Colour-in shelf'], ['s', 9, 'Book bingo'], ['s', 10, 'Reading log'], ['s', 12, 'Monthly logs ×12'], ['s', 24, 'Full reviews ×30'], ['s', 54, 'Quick reviews ×20'],
+      ['b', 64, 'Non-fiction ×4'], ['b', 70, 'Quotes'], ['b', 74, 'TBR & wishlist'], ['b', 80, 'Series'], ['b', 85, 'Book of the year'], ['b', 86, 'Year in review']]
       .map(([k, p, t], i) => thumb(img(k === 'b' && p === 2 ? 's' : k, p), t, 85 + (i % 6) * 225, 205 + Math.floor(i / 6) * 440, 205)).join('')],
 
-  ['03-full-review', () => sheet(img('s', 7), 90, 70, 760, -2, 5) + tape(380, 50, 3) +
+  ['03-full-review', () => sheet(img('s', 24), 90, 70, 760, -2, 5) + tape(380, 50, 3) +
     `<div class="abs" style="left:920px;top:110px;width:500px;z-index:30"><span class="pill">Full review</span><h2 style="font-size:56px;margin:18px 0 26px;line-height:1.02">One page per book you <em>loved</em></h2></div>` +
     feats(920, 400, 500, ['Colour the stars and spice level', 'Tick format and mood: cozy, swoony, sad, funny, tense, mind-blown', 'What I loved, what I didn\'t, favourite character, best quote', 'A box to draw or stick the cover', '30 pages, numbered, so your log can point to them'])],
 
   ['04-quick-nonfiction', () => title(40, 'Quick reviews + non-fiction', 'Short notes for the <em>rest</em>', 62) +
-    sheet(img('s', 37), 230, 250, 500, -4, 5) + sheet(img('b', 47), 790, 260, 500, 4, 5) + tape(420, 230, -3) + tape(970, 240, 4) +
+    sheet(img('s', 54), 230, 250, 500, -4, 5) + sheet(img('b', 64), 790, 260, 500, 4, 5) + tape(420, 230, -3) + tape(970, 240, 4) +
     `<div class="abs note" style="left:240px;top:1010px;font-size:34px;z-index:30">20 quick reviews, 2 per page</div><div class="abs note" style="left:880px;top:1010px;font-size:34px;z-index:30">4 non-fiction pages</div>`],
 
   ['05-shelf-log', () => title(40, 'Track your year', 'Colour a spine for <em>every book</em>', 62) +
-    sheet(img('s', 4), 220, 250, 510, -3, 5) + sheet(img('s', 5), 780, 250, 510, 3, 5) + pencil(560, 1000, 360, -8) +
+    sheet(img('s', 4), 220, 250, 510, -3, 5) + sheet(img('s', 10), 780, 250, 510, 3, 5) + pencil(560, 1000, 360, -8) +
     `<div class="abs note" style="left:230px;top:1020px;font-size:32px;z-index:30">50-book shelf</div><div class="abs note" style="left:1030px;top:1020px;font-size:32px;z-index:30">50-book log</div>`],
 
   ['06-more-pages', () => title(28, 'For real readers', 'Quotes, characters, <em>TBR</em> & more', 54) +
-    [['b', 53, 'Favourite quotes'], ['b', 51, 'Character notes'], ['b', 55, 'Did not finish'], ['b', 56, 'TBR pile'], ['b', 58, 'Series tracker'], ['b', 59, 'Book club notes']]
+    [['b', 70, 'Favourite quotes'], ['b', 68, 'Character notes'], ['b', 73, 'Did not finish'], ['b', 74, 'TBR pile'], ['b', 80, 'Series tracker'], ['b', 81, 'Book club notes']]
+      .map(([k, p, t], i) => thumb(img(k, p), t, 200 + (i % 3) * 400, 200 + Math.floor(i / 3) * 450, 300)).join('')],
+
+  ['06b-challenges', () => title(34, 'Make it a game', 'Reading <em>challenges</em> & book bingo', 56) +
+    sheet(img('s', 5), 110, 250, 410, -4, 5) + sheet(img('s', 9), 545, 230, 410, 0, 6) + sheet(img('s', 12), 980, 250, 410, 4, 5) +
+    `<div class="abs note" style="left:150px;top:820px;font-size:32px;z-index:30">100-book challenge</div><div class="abs note" style="left:650px;top:800px;font-size:32px;z-index:30">book bingo</div><div class="abs note" style="left:1010px;top:820px;font-size:32px;z-index:30">12 monthly logs</div>` +
+    `<div class="foot" style="bottom:70px;font-size:19px">+ pick-your-goal · alphabet A–Z · around the world</div>`],
+
+  ['06c-trackers', () => title(34, 'Every kind of reader', 'Library, audiobooks & <em>seasonal TBR</em>', 54) +
+    [['b', 78, 'Library tracker'], ['b', 79, 'Audiobooks & podcasts'], ['b', 76, 'Seasonal TBR'], ['b', 72, 'Favourite authors'], ['b', 77, 'Books to buy'], ['b', 92, 'Extra covers']]
       .map(([k, p, t], i) => thumb(img(k, p), t, 200 + (i % 3) * 400, 200 + Math.floor(i / 3) * 450, 300)).join('')],
 
   ['07-year-in-review', () => title(40, 'End of the year', 'Look back on your <em>reading year</em>', 60) +
-    sheet(img('s', 3), 140, 260, 420, -4, 5) + sheet(img('b', 62), 545, 240, 420, 1, 6) + sheet(img('b', 63), 945, 260, 420, 4, 5)],
+    sheet(img('b', 84), 140, 260, 420, -4, 5) + sheet(img('b', 85), 545, 240, 420, 1, 6) + sheet(img('b', 86), 945, 260, 420, 4, 5)],
 
   ['08-night-tablet', () => `<div class="abs" style="inset:0;background:linear-gradient(160deg,#1E2640,#111727)"></div>` +
     `<div class="abs" style="left:190px;right:190px;top:44px;text-align:center;z-index:30"><span class="pill" style="background:#F2A7C2;color:#1A2236">Included</span><h1 style="font-size:62px;margin-top:14px;color:#EEF1F8">Night version for <em style="color:#F2A7C2">tablets</em></h1>
       <p style="margin-top:10px;font-size:22px;color:#A8B1C9;font-weight:600">Write in GoodNotes, Notability or any PDF app · tap "contents" to jump</p></div>` +
-    `<div class="tablet" style="left:300px;top:270px;width:470px;transform:rotate(-4deg)"><img src="${img('sn', 1)}"></div><div class="tablet" style="left:730px;top:280px;width:470px;transform:rotate(4deg)"><img src="${img('sn', 7)}"></div>`],
+    `<div class="tablet" style="left:300px;top:270px;width:470px;transform:rotate(-4deg)"><img src="${img('sn', 1)}"></div><div class="tablet" style="left:730px;top:280px;width:470px;transform:rotate(4deg)"><img src="${img('sn', 24)}"></div>`],
 
   ['09-sizes', () => title(40, 'Print at home', 'Three sizes, <em>one journal</em>', 62, 'Same pages, sized for your printer or binder') +
-    sheet(img('b', 7), 170, 330, 430, -2, 5) + sheet(img('a4', 7), 640, 330, 418, 0, 5, 1.414) + sheet(img('a5', 7), 1100, 450, 295, 2, 5, 1.419) +
+    sheet(img('b', 24), 170, 330, 430, -2, 5) + sheet(img('a4', 24), 640, 330, 418, 0, 5, 1.414) + sheet(img('a5', 24), 1100, 450, 295, 2, 5, 1.419) +
     `<div class="abs label" style="left:300px;top:930px;font-size:20px">US Letter</div><div class="abs label" style="left:820px;top:940px;font-size:20px">A4</div><div class="abs label" style="left:1225px;top:900px;font-size:20px">A5</div>`],
 
   ['10-how-it-works', () => title(40, 'Instant download', 'How it <em>works</em>', 66) +
     `<div class="abs" style="left:140px;top:280px;width:1220px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;z-index:30">` +
     [['1', 'Download', 'Your 4 PDF files appear in your Etsy purchases right after checkout.'], ['2', 'Print or open', 'Print the size you want, or open the Night version on your tablet.'], ['3', 'Read & review', 'Review each book, colour your shelf and look back at the end of the year.']]
       .map(([n, t, d]) => `<div style="background:#fff;border-radius:26px;padding:34px 30px;box-shadow:0 24px 46px -20px rgba(80,30,55,.45);min-height:330px"><div style="width:62px;height:62px;border-radius:50%;background:${acc};color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-size:32px">${n}</div><h2 style="font-size:36px;margin:22px 0 12px">${t}</h2><p style="font-size:21px;line-height:1.45;color:${muted};font-weight:600">${d}</p></div>`).join('') + '</div>' +
-    `<div class="abs" style="left:140px;right:140px;top:700px;background:#fff;border-radius:22px;padding:24px 34px;z-index:30;box-shadow:0 18px 40px -20px rgba(80,30,55,.4)"><div class="label">You get 4 PDF files · 66 pages each</div>
+    `<div class="abs" style="left:140px;right:140px;top:700px;background:#fff;border-radius:22px;padding:24px 34px;z-index:30;box-shadow:0 18px 40px -20px rgba(80,30,55,.4)"><div class="label">You get 4 PDF files · 93 pages each</div>
       <p style="margin-top:10px;font-size:21px;font-weight:600;line-height:1.6">Printable US Letter · Printable A4 · Printable A5 · Night version for tablets (US Letter)</p>
       <p style="margin-top:6px;font-size:17px;color:${muted};font-weight:600">Digital download, no physical item is shipped. Colours on screen and on paper can look a little different.</p></div>`],
 ];
