@@ -91,3 +91,20 @@ Best: 26/mo at $12.25 (Goodreads import); several apps at $30-99 sell 5-12/mo. S
 
 Rules: our own designs, no copied wording/photos from these listings, no real publisher covers,
 no fake discounts, AI disclosure where AI backgrounds are used.
+
+## Status update 2026-12-22 (eRank, Etsy USA)
+
+| # | Listing | Status | Measured demand | Decision |
+|---|---|---|---|---|
+| 1 | Cozy Library Book Tracker (light) | Live (4638359248) | reading tracker spreadsheet 207, KD 60 | Upgrade; lead the title with "Reading Tracker Spreadsheet" |
+| 2 | Book Tracker Spreadsheet Dark Mode | Live (4645373162) | book tracker spreadsheet 794, KD 50 | Done |
+| 3 | Book Tracker App | Not built | book tracker app <20, reading tracker app <20 | Skip for now |
+| 4 | Book Tracker App, dark listing | Not built | same | Skip; a color version goes in as a variation, not a listing |
+| 5 | Digital Reading Journal | Live (4639988726) | | Done |
+| 6 | Digital Reading Journal Dark Mode | Live (4644528948) | digital reading journal 888, KD 77 | Done; fix the 3 wrong tags |
+| 7 | Printable Reading Journal Kit | Not built | reading journal printable 232 (Nov 2025–Jan 2026 ~1,200/mo); reading journal kit 132 (Dec 2025: 1,510) | Build 2nd, before the January peak ends |
+| 8 | Book Review Journal | Not built | book review journal 887, KD 63, steady all year | Build 1st |
+| 9 | Romance/Spicy Reader Tracker | Not built | spicy book tracker <20, romance book tracker no data, smut tracker no data, romance reader gift <20 | Skip as a listing; spice level is already in the Moonlit tracker |
+| 10 | Complete Reader Bundle | Later | reading journal bundle <20, book lover bundle <20 | Only after the single listings sell |
+
+If #8 is built, the light reading journal (4639988726) should NOT be retitled to "Book Review Journal" (that note in SEO-FIX-2026-12-22.md is replaced by this).
