@@ -1,4 +1,4 @@
-// 152 vector stickers drawn by us. Each sticker is {pack, kind, ...}; stickerSvg(s, theme, size) draws it.
+// Vector stickers drawn by us. Each sticker is {pack, kind, ...}; stickerSvg(s, theme, size) draws it.
 // Text is typeset by us, so it is always spelled right. The same SVGs are exported as transparent PNGs.
 import { I, bow, sprig, moon, star4 } from './art.mjs';
 
@@ -89,6 +89,20 @@ add('Coffee & stationery', [['cup', ''], ['latte', ''], ['macaron', ''], ['clip'
 add('Seasons', [['snow', 'Winter'], ['mitten', ''], ['cocoa', ''], ['tree', ''], ['tulip', 'Spring'], ['umbrella', ''], ['kite', ''], ['flower', ''], ['sunflower', 'Summer'], ['lemon', ''], ['shell', ''], ['sun', ''], ['mapleleaf', 'Autumn'], ['pumpkin', ''], ['tea', ''], ['leaf', '']].map(([ic, t], i) => (t ? { kind: 'badge', ic, text: t, tone: Math.floor(i / 4) % 3 } : { kind: 'icon', ic, tone: Math.floor(i / 4) % 3, w: 58 })));
 // 11. words (20)
 add('Little words', ["you've got this", 'one step at a time', 'done!', 'proud of you', 'rest is productive', 'small wins', 'today', 'important', "don't forget", 'yay!', 'good vibes', 'self-care', 'focus', 'keep going', 'breathe', 'well done', 'new month', 'hello 2027', 'treat yourself', 'you did it'].map((t, i) => ({ kind: 'word', text: t, tone: i % 3, script: i % 2 === 0 })));
+
+// 12. dates 1-31 (31)
+add('Dates', Array.from({ length: 31 }, (_, i) => ({ kind: 'num', n: i + 1, tone: i % 3, w: 44 })));
+// 13. months & days (19)
+add('Months & days', [
+  ...['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map((t, i) => ({ kind: 'label', shape: ['tab', 'scallop', 'pill'][i % 3], text: t, tone: i % 3, w: 120 })),
+  ...['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((t, i) => ({ kind: 'label', shape: 'oval', text: t, tone: i % 3, w: 112 })),
+]);
+// 14. mood & weather (12)
+add('Mood & weather', [['smile', 'Happy'], ['heart', 'Loved'], ['leaf', 'Calm'], ['star', 'Proud'], ['moon', 'Tired'], ['bulb', 'Inspired'], ['sun', 'Sunny'], ['umbrella', 'Rainy'], ['snow', 'Snowy'], ['kite', 'Windy'], ['drop', 'Showers'], ['sunflower', 'Warm']].map(([ic, t], i) => ({ kind: 'badge', ic, text: t, tone: i % 3 })));
+// 15. habits (12)
+add('Habits', [['book', 'Read'], ['leaf', 'Meditate'], ['drop', '8 glasses'], ['steps', '10k steps'], ['bed', 'Early night'], ['pill', 'Vitamins'], ['pen', 'Journal'], ['phone', 'No phone'], ['fork', 'Cook at home'], ['mat', 'Move'], ['music', 'Practice'], ['heart', 'Gratitude']].map(([ic, t], i) => ({ kind: 'badge', ic, text: t, tone: i % 3 })));
+// 16. big moments (10)
+add('Big moments', ['new year', 'birthday', 'anniversary', 'holiday', 'vacation', 'payday', 'moving day', 'first day', 'celebrate', 'family day'].map((t, i) => ({ kind: 'banner', text: t, tone: i % 3, w: 140 })));
 
 export const STICKERS = S;
 

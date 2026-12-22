@@ -71,7 +71,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}td,th{
     <tr><td><b>Days</b></td><td>${nDays} dated daily pages: schedule 6am to 10pm, top 3, to do, water, mood, habits, notes, gratitude</td></tr>
     <tr><td><b>Life</b></td><td>Finance (yearly budget, savings, debt, bills & subscriptions, wish list), wellness, home, projects, travel, reading & media, meals & recipes</td></tr>
     <tr><td><b>Notes</b></td><td>10 templates (lined, dot, grid, blank, Cornell, to do, meeting, undated week, undated day, brain dump) and 12 notebooks</td></tr>
-    <tr><td><b>Extras</b></td><td>Sticker book with ${STICKERS.length} stickers in 11 packs, and 8 covers</td></tr>
+    <tr><td><b>Extras</b></td><td>Sticker book with ${STICKERS.length} stickers in ${new Set(STICKERS.map((s) => s.pack)).size} packs, and 8 covers</td></tr>
   </table>
   <h2>Little tips</h2>
   ${step('✦', 'Change the cover', 'The 8 covers are at the end. Move your favourite to page 1 with your app\u2019s move page option. Every cover links to Home.')}

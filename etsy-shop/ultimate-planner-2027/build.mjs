@@ -127,6 +127,7 @@ function buildHtml(themeKey, O, startKey) {
     ['c90', '90-day <em>challenge</em>', 'Colour one circle each day you show up', c90Body, 'bow'],
     ['wins', 'Achievements <em>& wins</em>', 'Big and small, they all count', winsBody, 'moon'],
     ['review', '2027 in <em>review</em>', 'Your year, looking back', reviewBody, 'sprig'],
+    ['y2028', '2028 at a <em>glance</em>', 'Plan ahead into next year', y2028Body, 'moon'],
   ];
   yearPages.forEach(([id, title, kick, fn, dk2]) => P({ id, tab: 'year', crumbs: [['home', 'Home'], ['year', '2027']], kick, title, deco: dk2, body: fn(), chips: yearChips(id) }));
 
@@ -162,17 +163,17 @@ function buildHtml(themeKey, O, startKey) {
 
   // ---- life ----
   const LIFE = [
-    ['fin', 'Finance', 'wallet', [['fin1', 'Yearly <em>budget</em>', finYear], ['fin2', 'Savings <em>goals</em>', finSave], ['fin3', 'Debt <em>tracker</em>', finDebt], ['fin4', 'Bills & <em>subscriptions</em>', finBills], ['fin5', 'Wish <em>list</em>', finWish]]],
-    ['well', 'Wellness', 'heart', [['wel1', 'Self-care <em>menu</em>', welMenu], ['wel2', 'Workout <em>log</em>', welWorkout], ['wel3', 'Wellness <em>check-in</em>', welCheck]]],
-    ['home2', 'Home', 'house', [['hom1', 'Cleaning <em>schedule</em>', homClean], ['hom2', 'Home <em>projects</em>', homProj], ['hom3', 'Birthdays & <em>contacts</em>', homBdays]]],
-    ['proj', 'Projects', 'target', [['pro0', 'Projects <em>overview</em>', proOverview], ['pro1', 'Project <em>planner</em>', () => proPage(1)], ['pro2', 'Project <em>planner</em>', () => proPage(2)], ['pro3', 'Project <em>planner</em>', () => proPage(3)]]],
+    ['fin', 'Finance', 'wallet', [['fin1', 'Yearly <em>budget</em>', finYear], ['fin2', 'Savings <em>goals</em>', finSave], ['fin3', 'Debt <em>tracker</em>', finDebt], ['fin4', 'Bills & <em>subscriptions</em>', finBills], ['fin5', 'Wish <em>list</em>', finWish], ['fin6', '52-week <em>savings</em>', finSav52, '52 weeks'], ['fin7', 'No-spend <em>challenge</em>', finNoSpend, 'No spend'], ['fin8', 'Net <em>worth</em>', finNet]]],
+    ['well', 'Wellness', 'heart', [['wel1', 'Self-care <em>menu</em>', welMenu], ['wel2', 'Workout <em>log</em>', welWorkout], ['wel3', 'Wellness <em>check-in</em>', welCheck, 'Check-in'], ['wel4', 'Sleep <em>log</em>', welSleep], ['wel5', 'Cycle <em>log</em>', welCycle], ['wel6', 'Habit <em>year</em>', welHabitYear]]],
+    ['home2', 'Home', 'house', [['hom1', 'Cleaning <em>schedule</em>', homClean], ['hom2', 'Home <em>projects</em>', homProj], ['hom3', 'Birthdays & <em>contacts</em>', homBdays, 'Birthdays'], ['hom4', 'Gift <em>planner</em>', homGift], ['hom5', 'Event <em>planner</em>', homEvent]]],
+    ['proj', 'Productivity', 'target', [['pro0', 'Projects <em>overview</em>', proOverview, 'Projects'], ['pro1', 'Project <em>planner</em>', () => proPage(1), 'Project 1'], ['pro2', 'Project <em>planner</em>', () => proPage(2), 'Project 2'], ['pro3', 'Project <em>planner</em>', () => proPage(3), 'Project 3'], ['pro4', 'Priority <em>matrix</em>', proMatrix, 'Matrix'], ['pro5', 'Weekly <em>review</em>', proReview, 'Review'], ['pro6', 'Focus <em>sessions</em>', proFocus, 'Focus'], ['pro7', 'Decision <em>maker</em>', proDecide, 'Decide']]],
     ['trav', 'Travel', 'plane', [['tra1', 'Trip <em>planner</em>', tripPage], ['tra2', 'Trip <em>planner</em>', tripPage], ['tra3', 'Packing <em>list</em>', packPage]]],
-    ['read', 'Reading & media', 'book', [['rea1', 'Reading <em>log</em>', readLog], ['rea2', 'Book <em>review</em>', bookReview], ['rea3', 'Book <em>review</em>', bookReview], ['rea4', 'To read <em>& to watch</em>', tbrWatch]]],
+    ['read', 'Reading & media', 'book', [['rea1', 'Reading <em>log</em>', readLog], ['rea2', 'Book <em>review</em>', bookReview], ['rea3', 'Book <em>review</em>', bookReview], ['rea4', 'To read <em>& to watch</em>', tbrWatch, 'To read'], ['rea5', 'Movies <em>& shows</em>', reaShows, 'Shows']]],
     ['meal', 'Meals', 'fork', [['mea1', 'Recipe <em>card</em>', recipe], ['mea2', 'Recipe <em>card</em>', recipe], ['mea3', 'Favourite <em>meals</em>', favMeals]]],
   ];
   P({ id: 'life', tab: 'life', crumbs: [['home', 'Home']], kick: 'Undated pages for everything else', title: 'Life <em>dashboard</em>', deco: 'bow', body: lifeBody() });
   for (const [sid, sname, sic, list] of LIFE) for (const [id, title, fn] of list) {
-    P({ id, tab: 'life', crumbs: [['home', 'Home'], ['life', 'Life']], kick: sname, title, deco: ['sprig', 'moon', 'bow'][list.findIndex((x) => x[0] === id) % 3], chips: list.map(([i2, t2]) => [i2, t2.replace(/<\/?em>/g, ''), i2 === id]), body: fn() });
+    P({ id, tab: 'life', crumbs: [['home', 'Home'], ['life', 'Life']], kick: sname, title, deco: ['sprig', 'moon', 'bow'][list.findIndex((x) => x[0] === id) % 3], chips: list.map(([i2, t2, , sh]) => [i2, sh || t2.replace(/<\/?em>/g, ''), i2 === id]), body: fn() });
   }
 
   // ---- notes: templates + notebooks ----
@@ -204,7 +205,7 @@ function buildHtml(themeKey, O, startKey) {
     const step = (n, t, x) => `<div class="step"><b>${n}</b><div><h4>${t}</h4><p>${x}</p></div></div>`;
     return lay(O, { P: { c: '1fr 1fr', r: 'auto 1fr', a: ['a b', 'c c'] }, L: { c: '1fr 1fr 1fr', r: '1fr auto', a: ['a b c', 'a b c'] } }, {
       a: box('Get started', step(1, 'Open the PDF in your app', 'On iPad: tap the file, Share, then choose GoodNotes, Notability or Noteshelf. On Android: open it in Samsung Notes, Xodo or Noteshelf.') + step(2, 'Choose your cover', 'Eight covers are at the back. Move the one you love to the front.') + step(3, 'Tap to move around', 'Side tabs open Home, the year, each month, Life, Notes and Stickers. Every date opens its day.'), { ic: 'bulb' }),
-      b: box('Tips for tapping links', step('i', 'GoodNotes', 'Links work in read-only mode, or tap with your finger while "Stylus only" is on.') + step('ii', 'Notability', 'Tap links with your finger in the default mode.') + step('iii', 'Arrows & breadcrumbs', 'The arrows at the top go to the previous and next page. The small path at the top climbs back up.'), { ic: 'sparkle' }),
+      b: box('Tips for tapping links', step('i', 'GoodNotes', 'Links work in read-only mode, or tap with your finger while "Stylus only" is on.') + step('ii', 'Notability', 'Tap links with your finger in the default mode.') + step('iii', 'Arrows & breadcrumbs', 'The arrows go to the previous and next page. The small path at the top climbs back up.') + step('iv', 'Add to calendar', 'Each day has Google Cal and Outlook buttons. They open a new event for that date. Nothing syncs back.'), { ic: 'sparkle' }),
       c: box('Make it yours', step('✦', 'Stickers', 'Use the Sticker book pages: lasso a sticker, copy and paste. Or import the PNG stickers into your app\'s sticker library.') + step('✦', 'Templates', 'Duplicate any page in Notes & templates whenever you need more.') + step('✦', 'Nov & Dec 2026', 'Two bonus months come first, so you can start planning today.'), { ic: 'heart' }),
     });
   }
@@ -217,8 +218,14 @@ function buildHtml(themeKey, O, startKey) {
   }
   function yearChips(id) {
     const ys = [['year', 'Calendar'], ['goals', 'Goals'], ['vision', 'Vision'], ['bucket', '27 for 27'], ['pixels', 'Pixels'], ['q1', 'Quarters'], ['review', 'Review']];
-    const grp = { g1: 'goals', g2: 'goals', g3: 'goals', g4: 'goals', g5: 'goals', g6: 'goals', keydates: 'year', word: 'vision', q2: 'q1', q3: 'q1', q4: 'q1', c90: 'q1', wins: 'review' };
+    const grp = { y2028: 'review', g1: 'goals', g2: 'goals', g3: 'goals', g4: 'goals', g5: 'goals', g6: 'goals', keydates: 'year', word: 'vision', q2: 'q1', q3: 'q1', q4: 'q1', c90: 'q1', wins: 'review' };
     return ys.map(([i, t]) => [i, t, i === (grp[id] || id)]);
+  }
+  function y2028Body() {
+    const mm = (m) => { const first = D(2028, m, 1); let st = first; while (st.getUTCDay() !== C.s) st = add(st, -1);
+      const cells = Array.from({ length: 42 }, (_, i) => { const d = add(st, i); return d.getUTCMonth() === m ? `<span class="mmd">${d.getUTCDate()}</span>` : '<span></span>'; });
+      return `<div class="mini"><span class="mmt">${MONTHS[m]} 2028</span><div class="mmg">${C.dow.map((x) => `<i>${x[0]}</i>`).join('')}${cells.join('')}</div></div>`; };
+    return `<div class="ycal ${O}">${MONTHS.map((_, m) => mm(m)).join('')}</div>`;
   }
   function yearCalBody() { return `<div class="ycal ${O}">${C.months.slice(2).map((mo) => miniMonth(mo)).join('')}</div>`; }
   function keyDatesBody() { return `<div class="kd ${O}">${MONTHS.map((m) => box(m, lines())).join('')}</div>`; }
@@ -328,10 +335,15 @@ function buildHtml(themeKey, O, startKey) {
       cur: box('Currently', `<div class="cur">${[['book', 'reading'], ['tv', 'watching'], ['music', 'listening']].map(([i, t]) => `<div>${icon(i, 15, 1.5)}<small>${t}</small><span></span></div>`).join('')}</div>`, { ic: 'heart' }),
     });
   }
+  // "Add to calendar" buttons: open a new all-day event for this date in Google Calendar or Outlook (no sync back).
+  function calLinks(d) {
+    const ds = dk(d), dn = dk(add(d, 1)), iso = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+    return `<a class="calb" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;dates=${ds}/${dn}">+ Google Cal</a><a class="calb" href="https://outlook.live.com/calendar/0/deeplink/compose?allday=true&amp;startdt=${iso}">+ Outlook</a>`;
+  }
   function dayBody(d) {
     const hours = Array.from({ length: 17 }, (_, i) => { const h = 6 + i; return `<div class="hr1"><b>${h % 12 || 12}<small>${h < 12 ? 'am' : 'pm'}</small></b><span></span></div>`; }).join('');
     return lay(O, { P: { c: '1fr 1fr', r: 'auto 1fr auto auto', a: ['sch top', 'sch todo', 'sch wm', 'notes cur'] }, L: { c: '1fr 1fr 1fr', r: 'auto 1fr auto', a: ['sch top wm', 'sch todo notes', 'sch todo cur'] } }, {
-      sch: box('Schedule', `<div class="sched">${hours}</div>`, { ic: 'clock' }), top: box('Top 3', nums(3), { ic: 'star' }), todo: box('To do', checks(), { ic: 'check' }),
+      sch: box('Schedule', `<div class="sched">${hours}</div>`, { ic: 'clock', right: calLinks(d) }), top: box('Top 3', nums(3), { ic: 'star' }), todo: box('To do', checks(), { ic: 'check' }),
       wm: box('Water, mood & habits', `${drops(8)}${moods()}<div class="hrow3">${Array.from({ length: 3 }, () => `<div><i></i><span></span></div>`).join('')}</div>`, { ic: 'drop' }),
       notes: box('Notes', lines(L ? '' : 'min-height:120px'), { ic: 'note' }), cur: box('Grateful for', lines(L ? 'min-height:56px' : 'min-height:120px'), { ic: 'heart' }),
     });
@@ -363,6 +375,32 @@ function buildHtml(themeKey, O, startKey) {
   function bookReview() { return lay(O, { P: { c: '150px 1fr', r: 'auto 1fr 1fr', a: ['cov info', 'love love', 'quote quote'] }, L: { c: '170px 1fr 1fr', r: 'auto 1fr', a: ['cov info quote', 'love love quote'] } }, { cov: '<div class="ph tall"><span>cover</span></div>', info: box('Book', fields(['Title', 'Author', 'Started', 'Finished']) + stars5()), love: box('What I loved', lines()), quote: box('Favourite quotes', lines()) }); }
   function tbrWatch() { return lay(O, { P: { c: '1fr', r: '1fr 1fr', a: ['a', 'b'] }, L: { c: '1fr 1fr', r: '1fr', a: ['a b'] } }, { a: box('To read', checks(), { ic: 'book' }), b: box('To watch', checks(), { ic: 'tv' }) }); }
   function recipe() { return lay(O, { P: { c: '1fr 1.4fr', r: 'auto 1fr', a: ['f f', 'ing steps'] }, L: { c: '1fr 1fr 1.3fr', r: 'auto 1fr', a: ['f ing steps', 'ph ing steps'] } }, { f: box('Recipe', fields(['Name', 'Serves', 'Time'])), ing: box('Ingredients', checks(), { ic: 'bag' }), steps: box('Method', nums(8)), ph: '<div class="ph"><span>photo</span></div>' }); }
+  function finSav52() { const q = (k) => box(`Weeks ${k * 13 + 1} – ${k * 13 + 13}`, `<div class="tb" style="--c:3"><div class="tr th"><span>Week</span><span>Saved</span><span>✓</span></div>${Array.from({ length: 13 }, (_, i) => `<div class="tr"><span>${k * 13 + i + 1}</span><span></span><span><i></i></span></div>`).join('')}</div>`, { ic: 'piggy' });
+    return lay(O, { P: { c: '1fr 1fr 1fr 1fr', r: 'auto 1fr', a: ['f f f f', 'a b c d'] }, L: { c: '1fr 1fr 1fr 1fr', r: 'auto 1fr', a: ['f f f f', 'a b c d'] } }, { f: box('My challenge', `<div class="two">${fields(['Saving for', 'Goal amount'])}${fields(['Start date', 'Weekly amount'])}</div>`), a: q(0), b: q(1), c: q(2), d: q(3) }); }
+  function finNoSpend() { return lay(O, { P: { c: '1fr 1fr', r: 'auto 1fr', a: ['g g', 'r w'] }, L: { c: '1.4fr 1fr', r: '1fr 1fr', a: ['g r', 'g w'] } }, {
+    g: box('30 days', `<div class="nsg">${Array.from({ length: 30 }, (_, i) => `<div><b>${i + 1}</b><i></i></div>`).join('')}</div>`, { ic: 'wallet', right: 'colour a day with no extra spending' }),
+    r: box('My rules', checks(), { ic: 'list' }), w: box('Money saved & reward', fields(['Saved', 'Reward']) + lines(), { ic: 'gift' }) }); }
+  function finNet() { return lay(O, { P: { c: '1fr 1fr', r: '1fr auto', a: ['a d', 'm m'] }, L: { c: '1fr 1fr 1fr', r: '1fr', a: ['a d m'] } }, {
+    a: box('What I own', table(['Asset', 'Value'], L ? 13 : 10), { ic: 'piggy' }), d: box('What I owe', table(['Debt', 'Balance'], L ? 13 : 10), { ic: 'card' }),
+    m: box('Net worth by month', `<div class="tb" style="--c:2"><div class="tr th"><span>Month</span><span>Net worth</span></div>${MONTHS.map((m) => `<div class="tr"><span>${m}</span><span></span></div>`).join('')}</div>`, { ic: 'star' }) }); }
+  function welSleep() { return box('', table(['Date', 'Bedtime', 'Woke up', 'Hours', 'How I slept'], L ? 16 : 24), { cls: 'grow' }); }
+  function welCycle() { return lay(O, { P: { c: '1fr', r: '1fr auto', a: ['t', 'n'] }, L: { c: '2fr 1fr', r: '1fr', a: ['t n'] } }, { t: box('Cycle log', table(['Start', 'End', 'Length', 'Notes'], L ? 14 : 16), { ic: 'cal' }), n: box('Notes', lines(L ? '' : 'min-height:110px'), { ic: 'note' }) }); }
+  function welHabitYear() {
+    const head = `<div class="px-h"><span></span>${MONTHS.map((m) => `<b>${m[0]}</b>`).join('')}</div>`;
+    const rows = Array.from({ length: 31 }, (_, d) => `<div class="px-r"><span>${d + 1}</span>${MONTHS.map((_, m) => (d < new Date(Date.UTC(2027, m + 1, 0)).getUTCDate() ? '<i></i>' : '<i class="x"></i>')).join('')}</div>`).join('');
+    return lay(O, { P: { c: '1fr 160px', r: '1fr', a: ['g k'] }, L: { c: '1fr 220px', r: '1fr', a: ['g k'] } }, { g: `<div class="px">${head}${rows}</div>`, k: box('My habit', fields(['Habit', 'Why']) + `<small class="hint">Colour each day you did it.</small>` + lines('margin-top:8px'), { ic: 'check' }) }); }
+  function homGift() { return box('', table(['✓', 'For', 'Occasion', 'Gift idea', 'Budget'], L ? 16 : 24), { cls: 'grow' }); }
+  function homEvent() { return lay(O, { P: { c: '1fr 1fr', r: 'auto 1fr 1fr', a: ['f f', 'g t', 'b t'] }, L: { c: '1fr 1fr 1fr', r: 'auto 1fr', a: ['f g t', 'b g t'] } }, {
+    f: box('Event', fields(['What', 'Date & time', 'Where'])), g: box('Guests', checks(), { ic: 'smile' }), t: box('To do', checks(), { ic: 'check' }), b: box('Budget', table(['Item', 'Cost'], 6), { ic: 'wallet' }) }); }
+  function proMatrix() { const q = [['Do now', 'urgent & important'], ['Plan it', 'important, not urgent'], ['Ask for help', 'urgent, not important'], ['Let it go', 'not urgent, not important']];
+    return `<div class="sv ${O}" style="grid-template-columns:1fr 1fr">${q.map(([t, sub]) => box(t, checks(), { ic: 'target', right: sub })).join('')}</div>`; }
+  function proReview() { return lay(O, { P: { c: '1fr 1fr', r: 'auto 1fr 1fr', a: ['r r', 'w l', 'n e'] }, L: { c: '1fr 1fr 1fr', r: 'auto 1fr', a: ['r r r', 'w l n'] } }, {
+    r: `<div class="rate"><small>week of</small><span class="u"></span><small>how it went</small>${stars5()}</div>`,
+    w: box('Wins', lines(), { ic: 'star' }), l: box('What didn\'t work', lines(), { ic: 'bulb' }), n: box('Next week\'s focus', nums(3), { ic: 'right' }), ...(L ? {} : { e: box('Notes', lines(), { ic: 'note' }) }) }); }
+  function proFocus() { return box('', `<div class="tb" style="--c:3"><div class="tr th"><span>Task</span><span>Sessions</span><span>Done</span></div>${Array.from({ length: L ? 16 : 24 }, () => `<div class="tr"><span></span><span>${'<i></i>'.repeat(4)}</span><span><i></i></span></div>`).join('')}</div>`, { cls: 'grow' }); }
+  function proDecide() { return lay(O, { P: { c: '1fr 1fr', r: 'auto 1fr auto', a: ['f f', 'p c', 'd d'] }, L: { c: '1fr 1fr 1fr', r: 'auto 1fr', a: ['f f f', 'p c d'] } }, {
+    f: box('The decision', fields(['I am deciding', 'By when'])), p: box('Pros', checks(), { ic: 'check' }), c: box('Cons', checks(), { ic: 'list' }), d: box('My gut & my choice', lines(L ? '' : 'min-height:120px'), { ic: 'heart' }) }); }
+  function reaShows() { return box('', table(['✓', 'Title', 'Film or show', 'Where', 'Rating'], L ? 16 : 24), { cls: 'grow' }); }
   function favMeals() { return `<div class="sv ${O}">${['Breakfast', 'Lunch', 'Dinner', 'Snacks', 'Takeaway', 'To try'].map((t) => box(t, lines(), { ic: 'fork' })).join('')}</div>`; }
 
   function notesBody() {
@@ -566,10 +604,13 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .hr1 span{flex:1;border-left:1px solid ${T.line}}
 .hrow3{display:flex;flex-direction:column;margin-top:4px}.hrow3>div{display:flex;align-items:center;gap:8px;height:26px;border-bottom:1px solid ${T.line}}.hrow3 i{width:12px;height:12px;border-radius:50%;border:1.2px solid ${T.acc}AA}
 /* life */
-.life{flex:1;display:grid;grid-template-columns:repeat(${O === 'L' ? 4 : 2},1fr);grid-auto-rows:1fr;gap:12px}
+.life{flex:1;display:grid;grid-template-columns:repeat(${O === 'L' ? 4 : 3},minmax(0,1fr));grid-auto-rows:1fr;gap:12px}${O === 'L' ? '' : '.life .lc.deco{grid-column:span 2}'}
 .lc{border:1px solid ${T.line};border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;background:${T.dark ? T.soft2 : '#fff'}}
 .lch{display:flex;align-items:center;gap:10px;font-family:Corm;font-size:22px;font-weight:600;border-bottom:1px solid ${T.line};padding-bottom:6px}.lch .hc-ic{position:static}
-.lcl{display:flex;flex-direction:column}.lcl a{font-size:12px;letter-spacing:1px;padding:5px 0;border-bottom:1px dotted ${T.line};color:${T.muted}}
+.lcl{display:flex;flex-direction:column}.lcl a{font-size:11px;letter-spacing:.8px;padding:3px 0;border-bottom:1px dotted ${T.line};color:${T.muted}}
+.calb{font-size:8.5px;letter-spacing:.8px;padding:3px 8px;margin-left:5px;border-radius:12px;border:1px solid ${T.line};background:${T.soft2};color:${T.muted};font-style:normal;text-transform:uppercase;white-space:nowrap}
+.nsg{display:grid;grid-template-columns:repeat(${O === 'L' ? 6 : 10},1fr);gap:8px;flex:1}.nsg div{border:1px solid ${T.line};border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 0}.nsg b{font:500 15px Corm;color:${T.muted}}.nsg i{width:18px;height:18px;border-radius:50%;border:1.2px solid ${T.acc}}
+.hint{display:block;font-size:10px;color:${T.muted};margin-top:8px}
 .lc.deco{align-items:center;justify-content:center;background:${T.soft2}}
 .ftab{flex:1;display:flex;flex-direction:column}
 .fr{flex:1;display:grid;grid-template-columns:110px repeat(12,1fr);border-bottom:1px solid ${T.line}}
@@ -586,9 +627,9 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .uw{flex:1;display:grid;grid-template-columns:repeat(${O === 'L' ? 4 : 2},1fr);gap:10px}.uw>div{border:1px solid ${T.line};border-radius:12px;padding:8px;display:flex;flex-direction:column}.uw b{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${T.acc};font-weight:500}
 .bd{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
 /* stickers */
-.stx{flex:1;display:grid;grid-template-columns:repeat(${O === 'L' ? 4 : 3},minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
-.stc{border:1px solid ${T.line};border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:${T.dark ? T.soft2 : '#fff'}}
-.stc b{font-family:Corm;font-size:17px;font-weight:600;text-align:center}.stc small{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:${T.muted}}.sx{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:100%}
+.stx{flex:1;min-height:0;display:grid;grid-template-columns:repeat(${O === 'L' ? 6 : 4},minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:10px}
+.stc{border:1px solid ${T.line};border-radius:14px;padding:8px;overflow:hidden;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:${T.dark ? T.soft2 : '#fff'}}
+.stc b{font-family:Corm;font-size:17px;font-weight:600;text-align:center}.stc small{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:${T.muted}}.sx{display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:100%;max-height:60%;overflow:hidden}
 .sheet{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:14px 16px;border-radius:14px;background:${T.dark ? T.soft2 : '#fff'};border:1px solid ${T.line};padding:16px}
 .si{display:flex;align-items:center;justify-content:center}
 .cvx{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}

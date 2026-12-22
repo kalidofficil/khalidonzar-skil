@@ -17,11 +17,11 @@ Made by `node package.mjs`. They go in `release/`, which is not committed.
 Each planner zip holds 3 PDFs (Moonlit Lilac, Rosé Pearl, Midnight dark mode) plus the START-HERE guide.
 
 **Checked facts**
-- 752 pages with a Monday start, 750 with a Sunday start.
-- Links per file: 24,671 (Monday) and 24,628 (Sunday). 0 broken links. Every page has links.
+- 771 pages with a Monday start, 769 with a Sunday start.
+- Links per file: 26,259 (Monday) and 26,216 (Sunday), including 852 add-to-calendar buttons. 0 broken links. Every page has links.
 - 426 daily pages. 62 weekly pages (Monday start) or 61 (Sunday start).
 - 14 months, Nov 2026 to Dec 2027.
-- 152 stickers in 11 packs. 456 PNGs (152 × 3 colourways).
+- 236 stickers in 16 packs. 708 PNGs (236 × 3 colourways).
 - 8 covers. 12 notebooks. 10 templates.
 
 ## Photos (`listing-photos/`, 3000 × 2250)
@@ -82,7 +82,7 @@ Record the real PDF in GoodNotes on a tablet:
 | 6–8 s | Tap the week chip: the week page opens. |
 | 8–10 s | Open the sticker book. Lasso a bow sticker and drop it on the page. |
 | 10–12 s | Swipe through the covers page, then the dark mode version. |
-| 12–14 s | Hold on Home with the text "752 pages · 3 colourways". |
+| 12–14 s | Hold on Home with the text "770 pages · 3 colourways". |
 
 ## Title (138 characters)
 
@@ -120,19 +120,20 @@ eRank figures were measured on 2026-12-22 (US). "Avg searches" is eRank's monthl
 > ✦ WHAT YOU GET
 > • 5 downloads: Portrait or Landscape, each with a Monday or Sunday start, plus a sticker pack
 > • 3 colourways in every download: Moonlit Lilac, Rosé Pearl and Midnight (dark mode)
-> • 752 pages (Monday start) or 750 pages (Sunday start)
-> • 24,000+ links per file: side tabs, calendars, breadcrumbs and next/previous arrows
+> • 771 pages (Monday start) or 769 pages (Sunday start)
+> • 26,000+ links per file: side tabs, calendars, breadcrumbs and next/previous arrows
+> • Add-to-calendar buttons on every day page: one tap opens a new event for that date in Google Calendar or Outlook (it opens the app; nothing syncs back into the PDF)
 >
 > ✦ INSIDE
 > • Home dashboard and a how-to page
 > • 14 months: November 2026 to December 2027, so you can start now
-> • Year: 2027 calendar, key dates, 6 goals with goal pages, vision board, word of the year, 27 things for 2027, year in pixels, 4 quarterly plans, 90-day challenge, wins and year review
+> • Year: 2027 calendar, key dates, 6 goals with goal pages, vision board, word of the year, 27 things for 2027, year in pixels, 4 quarterly plans, 90-day challenge, wins, year review and 2028 at a glance
 > • Every month (7 pages): calendar, goals & focus, habit tracker, mood · sleep · water, budget, memories and monthly reset
 > • Every week: weekly plan with top 3 and habits, plus a weekly reset with meal plan and grocery list
 > • 426 dated daily pages: schedule 6am–10pm, top 3, to do, water, mood, habits, notes and gratitude
-> • Life dashboard: yearly budget, savings, debt, bills & subscriptions, wish list, self-care, workout, wellness check-in, cleaning, home projects, birthdays, projects, trip planner, packing list, reading log, book review, recipes and favourite meals
+> • Life dashboard (38 pages): yearly budget, savings goals, debt, bills & subscriptions, wish list, 52-week savings, no-spend challenge, net worth, self-care, workout, wellness check-in, sleep log, cycle log, habit year, cleaning, home projects, birthdays, gift planner, event planner, projects, priority matrix, weekly review, focus sessions, decision maker, trip planner, packing list, reading log, book review, to read & to watch, movies & shows, recipes and favourite meals
 > • Notes: 12 notebooks (lined and dot grid) and 10 templates (lined, dot, grid, blank, Cornell, to do, meeting notes, undated week, undated day, brain dump)
-> • Sticker book: 152 stickers in 11 packs, inside the planner and as transparent PNGs in all 3 colourways
+> • Sticker book: 236 stickers in 16 packs (now with dates 1–31, months & days, mood & weather, habits and big moments), inside the planner and as transparent PNGs in all 3 colourways
 > • 8 covers to choose from
 >
 > ✦ HOW IT WORKS

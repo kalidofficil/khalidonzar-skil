@@ -104,7 +104,7 @@ const PHOTOS = {
       ${kick(150, 230, 'QuietWins · Digital planner')}
       ${title(150, 310, `The Ultimate<br>${em('2027')} Planner`, 178)}
       ${lead(156, 720, 'Hyperlinked for GoodNotes & Notability. Portrait and landscape, light and dark.', 820)}
-      ${pills(150, 1000, ['750+ pages', '3 colourways', '152 stickers'], false, 'width:820px')}
+      ${pills(150, 1000, ['770 pages', '3 colourways', '236 stickers'], false, 'width:820px')}
       ${seal(170, 1280, '14', 'months<br>Nov 2026 – Dec 2027')}
       <div style="${abs(560, 1340, 'z-index:12')}">${bow(260, C.lilac, C.navy)}</div>`,
   },
@@ -124,7 +124,7 @@ const PHOTOS = {
     html: () => {
       const w = 1200, x = 1560, y = 210;
       return `${kick(150, 300, 'Tap, don\u2019t scroll')}${title(150, 380, `Fully ${em('hyperlinked')}`, 150)}
-      ${lead(156, 600, 'Over 24,000 links in every file. Tap a tab, a date or an arrow and jump straight there.', 1100)}
+      ${lead(156, 600, 'Over 26,000 links in every file. Tap a tab, a date or an arrow and jump straight there.', 1100)}
       ${[['1', 'Side tabs: Home, 2027, every month, Life, Notes, Stickers'], ['2', 'Every date on every calendar opens its day'], ['3', 'Breadcrumbs take you back up'], ['4', 'Arrows to the previous and next page'], ['5', 'Each day links to its week']].map(([n, t], i) => callout(150, 900 + i * 190, n, t)).join('')}
       ${tablet('lilac', 'P', 'd20270314', x, y, w)}`;
     },
@@ -206,9 +206,9 @@ const PHOTOS = {
     html: () => {
       const pick = [0, 1, 4, 7, 10, 12, 30, 31, 36, 38, 42, 44, 52, 55, 60, 64, 70, 72, 74, 76, 80, 82, 84, 86, 88, 92, 94, 96, 100, 103, 108, 110, 112, 116, 120, 124, 132, 133, 134, 136, 138, 140, 142, 145, 148, 150];
       const st = pick.map((i, k) => `<div style="display:inline-flex;align-items:center;justify-content:center;margin:10px 14px;zoom:2.7">${stickerSvg(STICKERS[i], L, 74)}</div>`).join('');
-      return `${kick(150, 200, 'Sticker book')}${title(150, 270, `152 stickers, ${em('11 packs')}`, 120)}
+      return `${kick(150, 200, 'Sticker book')}${title(150, 270, `236 stickers, ${em('16 packs')}`, 120)}
       ${lead(156, 460, 'Inside the planner, ready to lasso and paste. Also included as transparent PNG files in all 3 colourways.', 1300)}
-      ${seal(2500, 160, '152', 'stickers')}
+      ${seal(2500, 160, '236', 'stickers')}
       <div style="${abs(150, 700, `width:2700px;height:1450px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;background:#FFFFFFB3;border-radius:40px;border:2px solid #E7E0EF;z-index:5`)}">${st}</div>`;
     },
   },
