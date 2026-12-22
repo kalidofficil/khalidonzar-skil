@@ -26,3 +26,6 @@ for (const [tk, T] of Object.entries(THEMES)) {
 }
 await browser.close();
 console.log(n, 'sticker PNGs');
+// shrink the PNGs (palette + alpha) so the sticker zip stays under Etsy's 20 MB limit
+const { execFileSync } = await import('node:child_process');
+execFileSync('python3', [fileURLToPath(new URL('./quantize_png.py', import.meta.url)), ...Object.values(THEMES).map((T) => OUT + T.name)]);

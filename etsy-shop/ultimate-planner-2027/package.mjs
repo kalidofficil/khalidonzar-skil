@@ -41,7 +41,7 @@ table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}td,th{
   <h1>Welcome. Let's open your<br><em>planner</em> in two minutes.</h1>
   <p>Thank you for your order. This planner is a hyperlinked PDF: tap a tab, a date or a button and it jumps to that page. It works in note-taking apps that open PDFs and keep their links, such as GoodNotes, Notability, Noteshelf, Samsung Notes and Xodo.</p>
   <h2>1. Pick your file</h2>
-  <p>You have 4 planner downloads. Each one holds the same planner in all 3 colourways: <b>Moonlit Lilac</b>, <b>Rose Pearl</b> and <b>Midnight</b> (dark mode).</p>
+  <p>You have 4 planner downloads. Each one holds the same planner in all 3 colourways: <b>Lavender Dream</b>, <b>Blush Ribbon</b> and <b>Midnight Navy</b> (dark mode).</p>
   <table><tr><th>Download</th><th>Choose it if</th></tr>
     <tr><td><b>Portrait · Monday</b></td><td>You hold your tablet upright and your week starts on Monday</td></tr>
     <tr><td><b>Portrait · Sunday</b></td><td>Upright, week starts on Sunday</td></tr>

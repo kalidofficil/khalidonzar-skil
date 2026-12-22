@@ -51,11 +51,11 @@ const COVERS = [
 const label = (O, { y, w }) => `<div class="lab" style="top:${y}%;width:${O === 'L' ? w * 0.75 : w}%"><div class="orn">${star4(12, '#C3A46B')}${moon(16, '#C3A46B')}${star4(12, '#C3A46B')}</div><small>QuietWins</small><div class="y">2027</div><div class="t">digital planner</div><div class="d">January – December<span>+ November &amp; December 2026</span></div></div>`;
 const coverCss = (O) => `${FONTS}*{margin:0;padding:0;box-sizing:border-box}body{position:relative;overflow:hidden;font-family:Jost}
 img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lab{position:absolute;left:50%;transform:translate(-50%,-50%);padding:${O === 'L' ? '30px 20px 26px' : '44px 24px 38px'};background:#FBF8F3;border-radius:18px;text-align:center;color:#1F2A4A;box-shadow:0 0 0 6px rgba(251,248,243,.4),0 24px 40px -24px rgba(31,42,74,.45);outline:1.5px solid #C3A46B;outline-offset:-12px}
+.lab{position:absolute;left:50%;transform:translate(-50%,-50%);padding:${O === 'L' ? '30px 20px 26px' : '44px 24px 38px'};background:#FBF8F3;border-radius:18px;text-align:center;color:#26315A;box-shadow:0 0 0 6px rgba(251,248,243,.4),0 24px 40px -24px rgba(31,42,74,.45);outline:1.5px solid #C3A46B;outline-offset:-12px}
 .orn{display:flex;justify-content:center;align-items:center;gap:6px}
-.lab small{display:block;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:#8E7FB8;margin-top:8px}
+.lab small{display:block;font-size:11px;letter-spacing:5px;text-transform:uppercase;color:#8B78C4;margin-top:8px}
 .y{font-family:Italiana;font-size:${O === 'L' ? 96 : 116}px;line-height:1;letter-spacing:6px;margin-top:6px}
-.t{font-family:Corm;font-style:italic;font-weight:500;font-size:${O === 'L' ? 30 : 36}px;color:#8E7FB8;margin-top:-2px}
+.t{font-family:Corm;font-style:italic;font-weight:500;font-size:${O === 'L' ? 30 : 36}px;color:#8B78C4;margin-top:-2px}
 .d{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#7B7F98;margin-top:14px;display:flex;flex-direction:column;gap:4px}.d span{font-size:9px;letter-spacing:2px;opacity:.85}`;
 
 const browser = await chromium.launch();
@@ -94,7 +94,7 @@ The art of these covers and photo stickers was made by The QuietWins Studio with
 
 // 4. listing photos
 const W = 3000, H = 2250;
-const C = { navy: '#1F2A4A', lilac: '#8E7FB8', mist: '#ECE7F4', cream: '#FBF8F3', gold: '#C3A46B', muted: '#6F7390' };
+const C = { navy: '#26315A', lilac: '#8B78C4', mist: '#ECE7F4', cream: '#FBF8F3', gold: '#C3A46B', muted: '#6F7390' };
 const abs = (x, y, st = '') => `position:absolute;left:${x}px;top:${y}px;${st}`;
 const img = (f, x, y, w, h, st = '') => `<img src="file://${f}" style="${abs(x, y, `width:${w}px;height:${h}px;object-fit:cover;${st}`)}">`;
 const em = (t, col = C.lilac) => `<em style="font-style:italic;font-weight:500;color:${col}">${t}</em>`;
@@ -114,13 +114,13 @@ const PH = {
     <div style="${abs(0, 0, `width:1650px;height:${H}px;z-index:3;background:linear-gradient(90deg,#FBF8F3 0,#FBF8F3 72%,rgba(251,248,243,0) 100%)`)}"></div>
     <div style="${abs(120, 260, 'width:1300px;z-index:5')}">${kick('QuietWins · digital planner')}${title(`The Ultimate<br>${em('2027')} Planner`, 200)}
       <div style="font:500 46px/1.4 Jost;color:${C.navy};margin-top:30px">Hyperlinked for GoodNotes, Notability & more</div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px">${tile('760+', 'pages')}${tile('26k+', 'links')}${tile(nStk + '+', 'stickers')}${tile('3', 'colourways · dark mode')}${tile('2', 'layouts: portrait & landscape')}${tile('+ Cal', 'add-to-calendar buttons')}</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px">${tile('775+', 'pages')}${tile('26k+', 'links')}${tile(nStk + '+', 'stickers')}${tile('3', 'colourways · dark mode')}${tile('2', 'layouts: portrait & landscape')}${tile('+ Cal', 'add-to-calendar buttons')}</div>
       <div style="margin-top:56px;display:flex;gap:18px;align-items:center;font:500 32px Jost;letter-spacing:.14em;text-transform:uppercase;color:${C.lilac}">${bow(56, C.lilac, '#5E5190')}Nov 2026 – Dec 2027 · instant download</div></div>${note(false)}`,
   '02-luxe-duo': () => `${img(LX + 'duo.jpg', 0, 0, W, H)}${card(90, 1430, 1120, `${kick('Your tablet, your way')}${title(`Portrait ${em('&')} landscape`, 96)}${lead('Both layouts, each with a Monday or Sunday start.')}`)}${note(false)}`,
   '03-luxe-home': () => `${img(LX + 'home.jpg', -120, 0, 2250, 2250)}${panel(2130, 870, `${kick('Tap, don\'t scroll')}${title(`Fully ${em('hyperlinked')}`, 104)}${lead('Over 26,000 links in every file: side tabs, every date, breadcrumbs, arrows, and add-to-calendar buttons.')}`)}${note(false)}`,
   '04-luxe-week': () => `${img(LX + 'week.jpg', 0, 0, W, H)}<div style="${abs(1980, 120, 'z-index:5')}">${pill('60+ weekly pages')}</div>${note(false)}`,
   '05-luxe-night': () => `${img(LX + 'night.jpg', 0, 0, W, H)}${card(90, 1420, 1150, `${kick('Midnight edition', C.gold)}${title(`Dark mode ${em('included', '#C9BEDD')}`, 96, '#FBF8F3')}${lead('Every page in a calm dark version for evening planning.', 'rgba(236,231,244,.8)')}`, true)}${note(true)}`,
-  '06-luxe-vanity': () => `${img(LX + 'vanity.jpg', 1310, 0, 1690, H)}${panel(0, 1310, `${kick('Rosé Pearl')}${title(`Plan your year,<br>${em('beautifully')}`, 112)}${lead('Monthly calendars, goals, habits, budget and memories for every month of 2027.')}${pills(['14 months', '7 pages a month', '426 days'])}`, '#FCF6F7')}${note(false)}`,
+  '06-luxe-vanity': () => `${img(LX + 'vanity.jpg', 1310, 0, 1690, H)}${panel(0, 1310, `${kick('Blush Ribbon')}${title(`Plan your year,<br>${em('beautifully')}`, 112)}${lead('Monthly calendars, goals, habits, budget and memories for every month of 2027.')}${pills(['14 months', '7 pages a month', '426 days'])}`, '#FCF6F7')}${note(false)}`,
   '07-luxe-life': () => `${img(LX + 'life.jpg', 0, 0, W, H)}${card(90, 1430, 1160, `${kick('Life dashboard')}${title(`38 pages for ${em('life')}`, 96)}${lead('Money, wellness, home, productivity, travel, reading and meals.')}`)}${note(false)}`,
   '08-luxe-covers': () => `<div style="${abs(0, 0, `width:${W}px;height:${H}px;background:radial-gradient(120% 90% at 50% 0%,#FFFDF9 0,#FBF8F3 60%,#F1ECE4 100%)`)}"></div>
     <div style="${abs(0, 150, `width:${W}px;text-align:center;z-index:5`)}">${kick('Bonus')}${title(`5 luxe ${em('covers')}`, 120)}${lead('Plus 8 classic covers inside the planner. Portrait and landscape versions.')}</div>

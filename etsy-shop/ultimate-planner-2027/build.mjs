@@ -2,13 +2,14 @@
 // Every page is HTML/CSS printed to PDF by Chromium, which keeps <a href="#id"> as working links in the PDF.
 //   node build.mjs                      -> every theme x orientation x week start into dist/
 //   node build.mjs lilac P mon          -> one file (fast preview)
-// Themes: lilac (Moonlit Lilac), rose (Rose Pearl), night (dark mode). Orientation: P portrait, L landscape.
+// Themes: lilac (Lavender Dream), rose (Blush Ribbon), night (Midnight Navy, dark mode). Orientation: P portrait, L landscape.
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync, mkdirSync, statSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { I, icon, bow, star4, moon, pearl, sprig, bouquet } from './art.mjs';
 import { STICKERS, stickerSvg } from './stickers.mjs';
+import { illoSvg, PAL } from './illus.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = fileURLToPath(new URL('./', import.meta.url));
@@ -16,10 +17,18 @@ const OUT = HERE + 'dist/';
 mkdirSync(OUT, { recursive: true });
 
 // ---------- themes ----------
+// Brand palette: dusty lavender, baby pink, deep navy, warm ivory, champagne gold, powder blue, soft mauve.
+// Every section has its own colour (sec): deep = text accents, mid = tabs & washi, soft = fills.
+const SEC = {
+  home: ['#8B78C4', '#C9B9EC', '#F1ECFA'], year: ['#B38A4E', '#E6CC96', '#FAF2E2'], month: ['#8B78C4', '#C9B9EC', '#F1ECFA'],
+  week: ['#5F8BBD', '#B4D0EE', '#EAF2FB'], day: ['#C8728F', '#F5BFCF', '#FCEAF0'], life: ['#A8698C', '#DDB0CB', '#F8EBF3'],
+  notes: ['#5F8BBD', '#B4D0EE', '#EAF2FB'], stk: ['#C8728F', '#F5BFCF', '#FCEAF0'],
+};
+const SEC_DARK = Object.fromEntries(Object.entries(SEC).map(([k, [d, m]]) => [k, [m, m, '#2E3760']]));
 export const THEMES = {
-  lilac: { name: 'Moonlit-Lilac', ink: '#1F2A4A', acc: '#8E7FB8', soft: '#ECE7F4', soft2: '#F5F2F9', paper: '#FCFAF6', desk: '#E9E3EF', blush: '#E8C3CC', gold: '#C3A46B', line: '#DCD5E6', muted: '#7B7F98', navy: '#1F2A4A', onAcc: '#FFFFFF', dark: false },
-  rose: { name: 'Rose-Pearl', ink: '#2E3550', acc: '#6F8EB2', soft: '#F6E6EB', soft2: '#FBF4F6', paper: '#FDFBF9', desk: '#F1E4E8', blush: '#E7B5C1', gold: '#C3A46B', line: '#E6D9DE', muted: '#7E8496', navy: '#2E3550', onAcc: '#FFFFFF', dark: false },
-  night: { name: 'Midnight-Dark', ink: '#ECE7F5', acc: '#B2A4DA', soft: '#283052', soft2: '#212844', paper: '#1A2038', desk: '#121628', blush: '#D6A7B5', gold: '#D2B57E', line: '#39416A', muted: '#9DA2C2', navy: '#0F1426', onAcc: '#1A2038', dark: true },
+  lilac: { name: 'Lavender-Dream', ink: '#26315A', acc: '#8B78C4', soft: '#EFE9F9', soft2: '#F7F3FC', paper: '#FFFCF8', desk: '#EDE4F6', blush: '#F5C4D2', gold: '#D2AF74', line: '#E2DAEE', muted: '#7A7E9C', navy: '#26315A', onAcc: '#FFFFFF', dark: false, sec: SEC, pal: 'light', tabs: ['#DCD0F2', '#F8D5E0', '#D4E4F5', '#EBD5E4', '#F3E5C6'] },
+  rose: { name: 'Blush-Ribbon', ink: '#2E3557', acc: '#C8728F', soft: '#FCE8EE', soft2: '#FEF4F7', paper: '#FFFCFA', desk: '#F9E3EA', blush: '#F5C4D2', gold: '#D2AF74', line: '#EFDCE3', muted: '#82809A', navy: '#2E3557', onAcc: '#FFFFFF', dark: false, sec: SEC, pal: 'light', tabs: ['#F8D5E0', '#EBD5E4', '#DCD0F2', '#D4E4F5', '#F3E5C6'] },
+  night: { name: 'Midnight-Navy', ink: '#F1ECF8', acc: '#C9B9EC', soft: '#323B66', soft2: '#2A3258', paper: '#232B4E', desk: '#161C36', blush: '#F5C4D2', gold: '#E3C68E', line: '#414A78', muted: '#A9ADCB', navy: '#10152B', onAcc: '#1D2445', dark: true, sec: SEC_DARK, pal: 'dark', tabs: ['#3B4474', '#4A3F6E', '#3A4C78', '#4B4068', '#4D4A5E'] },
 };
 const SIZES = { P: [810, 1080], L: [1080, 810] };
 const STARTS = { mon: 1, sun: 0 };
@@ -184,14 +193,15 @@ function buildHtml(themeKey, O, startKey) {
 
   // ---- stickers + covers ----
   const PACKS = [...new Set(STICKERS.map((s) => s.pack))];
+  const STK_CHIP = { 'Cozy coffee & books': 'Cozy', 'Cute stationery': 'Stationery', 'Study & work cuties': 'Study', 'Shopping & money': 'Shopping', 'Pamper cuties': 'Pamper', 'Holiday cuties': 'Holidays', 'Hearts, bows & sparkles': 'Sparkles', 'Sweet words': 'Sweet', 'Appointments & events': 'Events', 'Coffee & stationery': 'Coffee', 'Months & days': 'Months', 'Mood & weather': 'Mood', 'Big moments': 'Moments', 'Planning essentials': 'Planning', 'Little words': 'Words' };
   P({ id: 'stk', tab: 'stk', crumbs: [['home', 'Home']], kick: `${STICKERS.length} stickers · also included as PNG files`, title: 'Sticker <em>book</em>', deco: 'bow', body: stickerIndex(PACKS) });
-  PACKS.forEach((pk, i) => P({ id: `stk${i + 1}`, tab: 'stk', crumbs: [['home', 'Home'], ['stk', 'Stickers']], kick: 'Lasso a sticker, copy & paste it anywhere', title: pk.replace(/^(\S+)/, '<em>$1</em>'), deco: '', chips: PACKS.map((p2, j) => [`stk${j + 1}`, p2.split(' ')[0], j === i]), body: stickerSheet(pk) }));
+  PACKS.forEach((pk, i) => P({ id: `stk${i + 1}`, tab: 'stk', crumbs: [['home', 'Home'], ['stk', 'Stickers']], kick: 'Lasso a sticker, copy & paste it anywhere', title: pk.replace(/^(\S+)/, '<em>$1</em>'), deco: '', chips: PACKS.map((p2, j) => [`stk${j + 1}`, STK_CHIP[p2] || p2.split(' ')[0].replace(/,$/, ''), j === i]), body: stickerSheet(pk) }));
   P({ id: 'covers', tab: 'stk', crumbs: [['home', 'Home']], kick: 'Move your favourite to the front', title: 'Choose your <em>cover</em>', deco: 'moon', body: coversIndex() });
   for (let c = 2; c <= 8; c++) P({ id: `cov${c}`, kind: 'cover', body: coverArt(T, c, O) });
 
   // ---------- page bodies ----------
   function homeBody() {
-    const card = (id, ic, t, sub) => A(id, `<span class="hc-ic">${icon(ic, 22, 1.5)}</span><b>${t}</b><small>${sub}</small>`, 'hcard');
+    let hci = 0; const card = (id, ic, t, sub) => A(id, `<span class="hc-ic">${icon(ic, 22, 1.5)}</span><b>${t}</b><small>${sub}</small>`, 'hcard', `--hc:${T.tabs[hci++ % T.tabs.length]}`);
     const monthsGrid = C.months.map((mo) => A(mo.id, `<b>${mo.name.slice(0, 3)}</b><small>${mo.y}</small>`, 'hm' + (mo.bonus ? ' bonus' : ''))).join('');
     return lay(O, { P: { c: '1fr 1fr', r: 'auto auto auto 1fr', a: ['cards cards', 'months months', 'today today', 'notes year'] }, L: { c: '1.25fr 1fr', r: 'auto auto 1fr', a: ['cards months', 'cards today', 'notes year'] } }, {
       cards: `<div class="hcards">${card('year', 'cal', '2027', 'calendar & goals')}${card('goals', 'target', 'Goals', 'big & small')}${card(C.months[2].id, 'grid', 'Months', 'Jan – Dec')}${card(C.weeks.find((w) => w.label === 'Week 1').id, 'list', 'Weeks', '53 weeks')}${card('life', 'heart', 'Life', 'money, home, travel')}${card('notes', 'note', 'Notes', '12 notebooks')}${card('stk', 'sticker', 'Stickers', `${STICKERS.length} included`)}${card('howto', 'bulb', 'Start here', 'how it works')}</div>`,
@@ -418,8 +428,34 @@ function buildHtml(themeKey, O, startKey) {
   function brainDump() { return `<div class="bd">${['Must do', 'Could do', 'Worries', 'Ideas'].map((t) => box(t, lines())).join('')}</div>`; }
 
   function stickerIndex(packs) { return `<div class="stx ${O}">${packs.map((pk, i) => A(`stk${i + 1}`, `<div class="sx">${STICKERS.filter((s) => s.pack === pk).slice(0, 3).map((s) => stickerSvg(s, T, s.kind === 'word' ? 30 : 44)).join('')}</div><b>${pk}</b><small>${STICKERS.filter((s) => s.pack === pk).length} stickers</small>`, 'stc')).join('')}</div>`; }
-  function stickerSheet(pk) { const list = STICKERS.filter((s) => s.pack === pk); return `<div class="sheet ${O}" style="--n:${list.length}">${list.map((s) => `<div class="si">${stickerSvg(s, T, (s.w || 74) * (list.length <= 12 ? 2 : list.length <= 20 ? 1.7 : 1.45) * (L ? .9 : 1))}</div>`).join('')}</div>`; }
+  function stickerSheet(pk) { const list = STICKERS.filter((s) => s.pack === pk); return `<div class="sheet ${O}" style="--n:${list.length}">${list.map((s) => `<div class="si">${stickerSvg(s, T, (s.w || 74) * (s.kind === 'illoword' ? 1.25 : s.kind === 'illo' && list.length <= 9 ? 2.5 : list.length <= 12 ? 2 : list.length <= 20 ? 1.7 : 1.45) * (L ? .9 : 1))}</div>`).join('')}</div>`; }
   function coversIndex() { return `<div class="cvx ${O}">${[1, 2, 3, 4, 5, 6, 7, 8].map((c) => A(c === 1 ? 'cover' : `cov${c}`, `<div class="cvt">${coverArt(T, c, O, true)}</div><small>${COVER_NAMES[c - 1]}</small>`, 'cvl')).join('')}</div>`; }
+
+  // ---------- identity: section colours, illustrations, washi tape, little quotes ----------
+  const secOf = (p) => (p.tpl === 'day' ? 'day' : p.tpl === 'week' || p.tpl === 'reset' ? 'week' : /^m2/.test(p.tab) ? 'month' : p.tab);
+  const SEASON = ['snowflake', 'heart', 'tulip', 'umbrella', 'flower', 'sun', 'icecream', 'shell', 'books', 'leaf', 'pumpkin', 'tree'];
+  const LIFE_ILLO = { fin: 'piggy', wel: 'candle', hom: 'plant', pro: 'checklist', tra: 'sun', rea: 'books', mea: 'strawberry' };
+  const MSUB = { goals: 'star', habits: 'checklist', well: 'water', budget: 'piggy', mem: 'heart', reset: 'candle' };
+  const illoFor = (p) => {
+    if (p.tpl === 'day') return 'coffee';
+    if (p.tpl === 'week') return 'calendar';
+    if (p.tpl === 'reset') return 'strawberry';
+    if (p.tpl && p.tpl.startsWith('m-')) return MSUB[p.tpl.slice(2).replace(/\d+$/, '')] || 'flower';
+    if (/^m2\d+$/.test(p.id)) return SEASON[+p.id.slice(5, 7) - 1];
+    if (p.id === 'home') return 'flower'; if (p.id === 'howto') return 'bulb';
+    if (p.tab === 'year') return { year: 'calendar', keydates: 'cake', goals: 'star', vision: 'sparkles', word: 'pen', bucket: 'balloon', pixels: 'hearts', wins: 'star', review: 'moon', y2028: 'moon' }[p.id] || (p.id.startsWith('q') || p.id === 'c90' ? 'clock' : 'star');
+    if (p.id === 'life') return 'hearts';
+    if (p.tab === 'life') return LIFE_ILLO[p.id.slice(0, 3)] || 'heart';
+    if (p.id === 'notes') return 'notebook';
+    if (p.tab === 'notes') return p.id.startsWith('nb') ? 'pencil' : 'paperclip';
+    if (p.id === 'covers') return 'sparkles';
+    if (p.tab === 'stk') return 'bow';
+    return 'flower';
+  };
+  const pal = PAL[T.pal];
+  const washi = (sec) => { const [, m] = T.sec[sec]; let dots = ''; for (let x = 10; x < 112; x += 12) dots += `<circle cx="${x}" cy="${x % 24 ? 8 : 14}" r="2.1" fill="#FFFFFF"/>`; return `<svg class="washi" viewBox="0 0 120 22" width="120" height="22"><path d="M2 1h116l-3 4 3 4-3 4 3 4-3 4H2l3-4-3-4 3-4-3-4 3-4z" fill="${m}"/>${dots}</svg>`; };
+  const QUOTES = ['Small steps still count', 'Be gentle with yourself today', 'Today is a fresh page', 'Progress, not perfection', 'You are doing better than you think', 'Rest is part of the plan', 'One thing at a time', 'Make today a little lovely', 'Begin where you are', 'Little by little, a little becomes a lot', 'Choose calm', 'Done is better than perfect', 'Your pace is the right pace', 'Bloom where you are planted', 'Kind thoughts, kind plans', 'Breathe in, plan gently', 'Do it for future you', 'Celebrate the small wins', 'Slow mornings are allowed', 'You have time for what matters', 'Plan with love', 'Grow through what you go through', 'Make space for joy', 'Today, choose you', 'Soft heart, strong mind', 'Every day is a new chance', 'Keep it simple', 'A tidy plan, a lighter mind', 'Hello, beautiful day', 'Trust the timing', 'Dream it, plan it, do it', 'Little habits, big change', 'Be proud of how far you have come', 'Find the good in today', 'Your goals are worth it', 'Gentle routines, happy days', 'Water your dreams', 'You are allowed to start again', 'Focus on what you can do', 'Make it a sweet day', 'Shine in your own way', 'Calm mind, clear plans', 'Fill your cup first', 'Happiness is homemade', 'Take the next small step', 'Good things are coming', 'Write it down, let it go', 'Enjoy the little things', 'Quiet wins are still wins', 'Be the energy you want to feel', 'Today is full of tiny chances', 'Rest, reset, rise', 'Plans change, and that is okay', 'Smile, you are on your way', 'Keep going, gently', 'Make room for magic', 'Show up for yourself', 'Love the life you are planning', 'Be your own cheerleader', 'Kindness first'];
+  const quoteFor = (p) => { const n = p.id.replace(/\D/g, ''); return QUOTES[(+n.slice(-4) * 7 + +n.slice(-2)) % QUOTES.length]; };
 
   // ---------- frame ----------
   const TABS = [['home', icon('home', 16, 1.6), 'home'], ['year', '<b>2027</b>', 'year'], ...C.months.map((mo) => [mo.id, `<b>${mo.name.slice(0, 3)}</b>${mo.bonus ? '<small>26</small>' : ''}`, mo.id]), ['life', icon('heart', 16, 1.6), 'life'], ['notes', icon('note', 16, 1.6), 'notes'], ['stk', icon('sticker', 16, 1.6), 'stk']];
@@ -431,12 +467,15 @@ function buildHtml(themeKey, O, startKey) {
     const crumbs = (p.crumbs || []).map(([h, t]) => A(h, t)).join('<i>/</i>');
     const tv = (t) => (p.tpl ? `<span class="var">${t}</span>` : t);
     const chips = (p.chips || []).map(([h, t, on, cls]) => (h ? A(h, tv(t), `chip ${cls || ''} ${on ? 'on' + (p.tpl ? ' var' : '') : ''}`) : `<span class="chip ${cls || ''} off">${tv(t)}</span>`)).join('');
-    const tabs = TABS.map(([h, inner, key]) => A(h, inner, 'tab' + (p.tab === key ? ' on' : '') + (key.startsWith('m2026') ? ' b26' : ''))).join('');
-    return `<section class="pg" id="${p.id}" data-k="${(p.tpl || 'u') + (p.railVar ? '' : '|' + p.tab)}"><div class="paper">
+    const tabs = TABS.map(([h, inner, key], ti) => A(h, inner, 'tab' + (p.tab === key ? ' on' : '') + (key.startsWith('m2026') ? ' b26' : ''), `--tc:${T.tabs[ti % T.tabs.length]}`)).join('');
+    const sec = secOf(p), [sd, sm, ss] = T.sec[sec] || T.sec.home;
+    const hdeco = `<div class="hdeco${p.tpl ? '' : ' var'}">${illoSvg(illoFor(p), pal, O === 'L' ? 50 : 58)}</div>`;
+    const quote = p.tpl === 'day' || p.tpl === 'week' ? `<div class="quote var">${quoteFor(p)}</div>` : '';
+    return `<section class="pg s-${sec}" style="--sd:${sd};--sc:${sm};--ss:${ss}" id="${p.id}" data-k="${(p.tpl || 'u') + '|' + sec}" data-r="${p.tab}"><div class="paper">${washi(sec)}${hdeco}
       <header class="top${p.tpl ? '' : ' var'}"><div class="crumbs${p.tpl ? ' var' : ''}">${crumbs || '<span class="brand">QuietWins · 2027</span>'}</div><div class="arrows">${prev ? A(prev, icon('left', 14, 2), 'ar') : ''}${next ? A(next, icon('right', 14, 2), 'ar') : ''}</div></header>
-      <div class="head var"><div><div class="kick">${p.kick || ''}</div><h1>${p.title}</h1></div><div class="deco">${deco(p.deco)}</div></div>
+      <div class="head var"><div><div class="kick">${p.kick || ''}</div><h1>${p.title}</h1></div>${quote}</div>
       ${chips ? `<nav class="chips${p.tpl ? '' : ' var'} ${p.chips?.[0]?.[3] === 'day' ? 'days' : p.tpl === 'week' || p.tpl === 'reset' ? 'wkc' : ''}">${chips}</nav>` : ''}
-      <main class="${p.tpl ? '' : 'var'}">${p.body}</main></div><nav class="rail${p.railVar ? ' var' : ''}">${tabs}</nav></section>`;
+      <main class="${p.tpl ? '' : 'var'}">${p.body}</main></div><nav class="rail">${tabs}</nav></section>`;
   }).join('');
   return { html: `<!doctype html><html><head><meta charset="utf-8"><style>${css(T, W, H, O)}</style></head><body>${html}</body></html>`, count: pages.length, ids: order };
 }
@@ -469,7 +508,7 @@ export function coverArt(T, n, O, thumb = false) {
 const FD = HERE + 'fonts/';
 const ff = (fam, file, w, s = 'normal') => `@font-face{font-family:'${fam}';font-weight:${w};font-style:${s};src:url(data:font/woff2;base64,${readFileSync(FD + file).toString('base64')}) format('woff2')}`;
 export const FONTS = [ff('Corm', 'cormorant-garamond-latin-500-normal.woff2', 500), ff('Corm', 'cormorant-garamond-latin-600-normal.woff2', 600), ff('Corm', 'cormorant-garamond-latin-700-normal.woff2', 700), ff('Corm', 'cormorant-garamond-latin-500-italic.woff2', 500, 'italic'), ff('Corm', 'cormorant-garamond-latin-600-italic.woff2', 600, 'italic'),
-  ff('Jost', 'jost-latin-300-normal.woff2', 300), ff('Jost', 'jost-latin-400-normal.woff2', 400), ff('Jost', 'jost-latin-500-normal.woff2', 500), ff('Jost', 'jost-latin-600-normal.woff2', 600), ff('Pinyon', 'pinyon-script-latin-400-normal.woff2', 400), ff('Italiana', 'italiana-latin-400-normal.woff2', 400)].join('\n');
+  ff('Jost', 'jost-latin-300-normal.woff2', 300), ff('Jost', 'jost-latin-400-normal.woff2', 400), ff('Jost', 'jost-latin-500-normal.woff2', 500), ff('Jost', 'jost-latin-600-normal.woff2', 600), ff('Pinyon', 'pinyon-script-latin-400-normal.woff2', 400), ff('Round', 'quicksand-latin-500-normal.woff2', 500), ff('Round', 'quicksand-latin-600-normal.woff2', 600), ff('Round', 'quicksand-latin-700-normal.woff2', 700), ff('Italiana', 'italiana-latin-400-normal.woff2', 400)].join('\n');
 
 const css = (T, W, H, O) => `${FONTS}
 @page{size:${W}px ${H}px;margin:0}
@@ -649,6 +688,45 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .cvorn{display:flex;justify-content:center;align-items:center;gap:8px}
 .cvbow{position:absolute;top:-46px;left:50%;transform:translateX(-50%)}
 .cv.th .cvlab{width:64%;padding:12px 6px 10px;border-radius:8px;outline-offset:-5px;box-shadow:none}.cv.th .cvy{font-size:34px;letter-spacing:2px;margin-top:0}.cv.th .cvt2{font-size:13px}.cv.th small,.cv.th .cvd,.cv.th .cvorn,.cv.th .cvbow{display:none}
+
+/* ===== v3 identity ===== */
+.paper{position:relative;border-radius:22px 0 0 22px;box-shadow:0 0 0 1px ${T.line},0 6px 0 -2px ${T.dark ? '#0E1328' : '#FFFFFF'}}
+.washi{position:absolute;top:-7px;left:50%;margin-left:-60px;transform:rotate(-2deg);z-index:3}
+.hdeco{position:absolute;right:${O === 'L' ? 22 : 26}px;top:${O === 'L' ? 26 : 30}px;z-index:2}
+.head{padding-right:${O === "L" ? 70 : 80}px}
+.head:after{background:var(--sc);height:3px;border-radius:2px;width:80px;bottom:-2px}
+.kick{font-family:Round;font-weight:700;font-size:10px;letter-spacing:2.4px;color:var(--sd)}
+h1 em{color:var(--sd)}
+.quote{font-family:Pinyon;font-size:${O === 'L' ? 21 : 23}px;color:var(--sd);white-space:nowrap;margin-left:auto;padding:0 6px 2px;align-self:flex-end}
+.top{font-family:Round;font-weight:600}
+.tab{background:var(--tc);color:${T.dark ? '#E7E2F3' : T.navy};font-family:Round;font-weight:700;border-radius:0 12px 12px 0}
+.tab.b26{background:var(--tc);opacity:1}
+.tab.on{background:${T.acc};color:${T.onAcc}}
+.ar{background:var(--ss);color:var(--sd)}
+.chip{font-family:Round;font-weight:700;background:${T.dark ? T.soft2 : '#FFFFFF'};border-color:${T.line}}
+.chip.on{background:var(--sd);border-color:var(--sd);color:${T.dark ? T.navy : '#FFFFFF'}}
+.box{border-radius:16px;border-color:${T.line};background:${T.dark ? T.soft2 : '#FFFFFF'}}
+.bt{font-family:Round;font-weight:700;font-size:10px;letter-spacing:1.8px;align-self:flex-start;background:var(--ss);color:${T.ink};padding:4px 10px 4px 7px;border-radius:20px;margin:-2px 0 2px -3px;max-width:100%}
+.bt svg{color:var(--sd)}.bt .btr{font-family:Jost}
+.box:has(.btr) .bt,.bt:has(.btr){align-self:stretch}
+.nums b{background:var(--ss);color:var(--sd)}
+.step>b{background:var(--ss);color:var(--sd)}
+.hcard{background:var(--hc);border:1px solid ${T.dark ? T.line : '#FFFFFF'}}.hc-ic{color:${T.dark ? T.ink : T.navy}}
+${O === "L" ? ".hcard .hc-ic{left:auto;right:12px}" : ""}
+.hcard b{font-family:Corm}.hcard small{font-family:Round;font-weight:700}
+.hm{font-family:Round}.hm b{font-family:Corm}
+.qlinks a{font-family:Round;font-weight:700;background:var(--ss)}
+.lc{border-radius:18px}.lch{font-family:Corm}
+.mmt{color:var(--sd)}
+.mcal>i{font-family:Round;font-weight:700;color:var(--sd)}
+.cday{border-radius:12px}
+.wkl{font-family:Round;font-weight:700;background:var(--ss);color:var(--sd)}
+.wd{border-radius:14px}.wdh b{font-family:Round;font-weight:700;color:var(--sd)}
+.hr1 b{color:var(--sd)}
+.tr.th{font-family:Round;font-weight:700;color:var(--sd)}
+.fd span,.wf small,.cur small,.rate small,.sums small,.mr span,.pk,.stc small,.cvl small{font-family:Round;font-weight:700}
+.calb{font-family:Round;font-weight:700;background:var(--ss);color:var(--sd);border-color:transparent}
+.stc b{font-family:Corm}
 `;
 
 // ---------- render ----------
@@ -694,18 +772,22 @@ export async function renderPdf(page, html, outPath, W, H, T) {
   await page.setContent(html.replace('</style>', CONTENT_CSS + '</style>'), { waitUntil: 'load', timeout: 0 });
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(fillVec, vecColors(T));
-  const keys = await page.evaluate(() => [...document.querySelectorAll('section.pg')].map((x) => x.dataset.k || ''));
+  // Two shared layers under each page: the page body (one per template + section) and the tab rail (one per open tab).
+  const keys = await page.evaluate(() => [...document.querySelectorAll('section.pg')].map((x) => [x.dataset.k || '', x.dataset.r || '']));
   await page.pdf({ path: tmp + '/content.pdf', width: `${W}px`, height: `${H}px`, printBackground: true, timeout: 0 });
-  const uniq = [...new Set(keys.filter(Boolean))];
+  const ub = [...new Set(keys.map((k) => k[0]).filter(Boolean))], ur = [...new Set(keys.map((k) => k[1]).filter(Boolean))];
   const cut = html.indexOf('<section ');
   const head = html.slice(0, cut);
   const secs = html.slice(cut).split('<section ').slice(1).map((x) => '<section ' + x.replace(/<\/body><\/html>$/, ''));
-  const frames = uniq.map((k) => secs.find((x) => x.includes(`data-k="${k}"`)));
-  await page.setContent(head.replace('</style>', FRAME_CSS + '</style>').replace('<body>', '<body class="FR">') + frames.join('') + '</body></html>', { waitUntil: 'load', timeout: 0 });
+  const bodies = ub.map((k) => secs.find((x) => x.includes(`data-k="${k}"`)).replace('<section class="pg', '<section class="FB pg'));
+  const rails = ur.map((k) => secs.find((x) => x.includes(`data-r="${k}"`) && !x.includes('class="pg cover"')).replace('<section class="pg', '<section class="FRL pg'));
+  const LAYER_CSS = `html,body{background:none!important}section.FB.pg .rail,section.FB.pg .rail *{visibility:hidden!important}section.FRL.pg{background:none!important}section.FRL.pg .paper{background:none!important;box-shadow:none!important}section.FRL.pg .paper *,section.FRL.pg .paper .chip.on.var,section.FRL.pg .paper .chip.on.var *{visibility:hidden!important}`;
+  await page.setContent(head.replace('</style>', FRAME_CSS + LAYER_CSS + '</style>').replace('<body>', '<body class="FR">') + bodies.join('') + rails.join('') + '</body></html>', { waitUntil: 'load', timeout: 0 });
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(fillVec, vecColors(T));
   await page.pdf({ path: tmp + '/frames.pdf', width: `${W}px`, height: `${H}px`, printBackground: true, timeout: 0 });
-  writeFileSync(tmp + '/map.json', JSON.stringify(keys.map((k) => (k ? uniq.indexOf(k) : -1))));
+  writeFileSync(tmp + '/map.json', JSON.stringify(keys.map(([b, r]) => (b ? [ub.indexOf(b), ub.length + ur.indexOf(r)] : []))));
+  const uniq = [...ub, ...ur];
   execFileSync('python3', [HERE + 'merge_layers.py', tmp + '/content.pdf', tmp + '/frames.pdf', tmp + '/map.json', outPath]);
   execFileSync('rm', ['-r', tmp]);
   return { pages: keys.length, frames: uniq.length };

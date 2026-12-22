@@ -1,6 +1,7 @@
 // Vector stickers drawn by us. Each sticker is {pack, kind, ...}; stickerSvg(s, theme, size) draws it.
 // Text is typeset by us, so it is always spelled right. The same SVGs are exported as transparent PNGs.
 import { I, bow, sprig, moon, star4 } from './art.mjs';
+import { illo, PAL } from './illus.mjs';
 
 const X = { // extra icons for stickers
   tooth: '<path d="M7 4c-2.5 0-3.5 2.5-3 5 .4 2 1.5 3 1.8 5.5.4 3.5 1 6 2.4 6 1.6 0 1.4-5 3.8-5s2.2 5 3.8 5c1.4 0 2-2.5 2.4-6 .3-2.5 1.4-3.5 1.8-5.5.5-2.5-.5-5-3-5-2 0-3 1-5 1s-3-1-5-1z"/>',
@@ -104,6 +105,17 @@ add('Habits', [['book', 'Read'], ['leaf', 'Meditate'], ['drop', '8 glasses'], ['
 // 16. big moments (10)
 add('Big moments', ['new year', 'birthday', 'anniversary', 'holiday', 'vacation', 'payday', 'moving day', 'first day', 'celebrate', 'family day'].map((t, i) => ({ kind: 'banner', text: t, tone: i % 3, w: 140 })));
 
+// 17-24. illustrated cuties: soft pastel fills, navy outline, white die-cut border (drawn in illus.mjs)
+const ill = (pack, names, w = 84) => add(pack, names.map((n) => ({ kind: 'illo', n, w })));
+ill('Cozy coffee & books', ['coffee', 'latte', 'tea', 'books', 'openbook', 'bookmark']);
+ill('Cute stationery', ['pencil', 'pen', 'paperclip', 'washi', 'notebook', 'envelope', 'calendar', 'scissors']);
+ill('Study & work cuties', ['laptop', 'gradcap', 'bulb', 'clock', 'checklist', 'briefcase']);
+ill('Shopping & money', ['piggy', 'coins', 'wallet', 'bag', 'receipt', 'card', 'gift']);
+ill('Pamper cuties', ['candle', 'bath', 'plant', 'mask', 'sleep', 'water']);
+ill('Holiday cuties', ['snowflake', 'heart', 'tulip', 'umbrella', 'sun', 'icecream', 'shell', 'leaf', 'pumpkin', 'tree', 'cake', 'balloon']);
+ill('Hearts, bows & sparkles', ['star', 'sparkles', 'bow', 'hearts', 'moon', 'ribbon', 'cloud', 'flower', 'strawberry']);
+add('Sweet words', [['coffee', 'coffee first'], ['star', 'you did it!'], ['bag', 'treat yourself'], ['books', 'study time'], ['candle', 'self-care day'], ['piggy', 'pay day!'], ['openbook', 'bookworm'], ['sparkles', 'make it happen'], ['moon', 'sweet dreams'], ['sun', 'happy day'], ['heart', 'love this'], ['checklist', 'all done']].map(([n, text], i) => ({ kind: 'illoword', n, text, tone: i % 3, w: 150 })));
+
 export const STICKERS = S;
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/'/g, '&#39;');
@@ -149,6 +161,12 @@ export function stickerSvg(s, T, size) {
       return out('-4 -4 108 44', s.w, s.w * 44 / 108, `<path d="M4 36C30 30 60 18 96 10" stroke="#9BA3BC" stroke-width="1.8" fill="none"/>${fl(14, 32, 7)}${fl(36, 26, 9)}${fl(60, 18, 8)}${fl(82, 12, 7)}${fl(98, 8, 5)}`);
     }
     case 'bow': { const c = [T.acc, T.blush, T.dark ? '#B9C6E0' : '#9FB0D0'][s.tone]; return bow(s.w, c, T.dark ? '#121628' : T.navy); }
+    case 'illo': return `<svg viewBox="-8 -8 80 80" width="${w}" height="${w}" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">${illo(s.n, PAL[T.pal || 'light'], 'die')}${illo(s.n, PAL[T.pal || 'light'])}</svg>`;
+    case 'illoword': {
+      const P2 = PAL[T.pal || 'light'], tw = Math.round(s.text.length * 9.4 + 34);
+      const fill = [P2.a, P2.p, P2.b][s.tone || 0];
+      return out(`-6 -6 ${tw + 70} 62`, w * (tw + 70) / 150, w * 62 / 150, `<rect x="34" y="12" width="${tw}" height="30" rx="15" fill="${fill}" stroke="#FFFFFF" stroke-width="9"/><rect x="34" y="12" width="${tw}" height="30" rx="15" fill="${fill}" stroke="${P2.o}" stroke-width="1.8"/>${txt(42 + tw / 2, 28, s.text, 21, P2.o, 'Pinyon', 400, 0)}<g transform="translate(-2 0) scale(.78)">${illo(s.n, P2, 'die')}${illo(s.n, P2)}</g>`);
+    }
     case 'banner': return out('-6 -4 152 46', w, w * 46 / 152, `<path d="M0 10h16v22H0l6-11z" fill="${bg}" fill-opacity=".7"/><path d="M140 10h-16v22h16l-6-11z" fill="${bg}" fill-opacity=".7"/><path d="M12 4h116v26H12z" fill="${bg}" ${die}/>${txt(70, 18, s.text, 19, fg, 'Pinyon', 400, 0)}`);
     case 'ribbon': return out('-4 -4 128 36', w, w * 36 / 128, `<path d="M0 14C30 0 50 26 70 12S106 4 120 14l-4 6c-14-8-30-2-46 8S26 18 4 22z" fill="${bg}" ${die}/>`);
     case 'word': {

@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { buildHtml, THEMES, SIZES, FONTS, fillVec, vecColors, COVER_NAMES } from './build.mjs';
 import { STICKERS, stickerSvg } from './stickers.mjs';
 import { bow, sprig, star4, moon, bouquet } from './art.mjs';
+import { illoSticker, PAL } from './illus.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = fileURLToPath(new URL('./', import.meta.url));
@@ -33,7 +34,7 @@ async function shots(browser, list) { // list of [theme, O, id]
     const head = html.slice(0, html.indexOf('<section '));
     const secs = html.slice(head.length).split('<section ').slice(1).map((x) => '<section ' + x.replace(/<\/body><\/html>$/, ''));
     for (const id of need) {
-      const sec = secs.find((x) => x.startsWith(`<section class="pg" id="${id}"`) || x.startsWith(`<section class="pg cover" id="${id}"`));
+      const sec = secs.find((x) => (x.slice(0, 300).match(/^<section class="pg[^"]*"[^>]*? id="([^"]+)"/) || [])[1] === id);
       await page.setContent(head + sec + '</body></html>', { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);
       await page.evaluate(fillVec, vecColors(THEMES[t]));
@@ -61,7 +62,7 @@ const tabletH = (o, w) => { const [pw, ph] = SIZES[o]; const bz = w * (o === 'P'
 const sheet = (t, o, id, x, y, w, { rot = 0, z = 2, r = 14 } = {}) => { const [pw, ph] = SIZES[o]; return `<img src="${src(t, o, id)}" style="${abs(x, y, `width:${w}px;height:${w * ph / pw}px;border-radius:${r}px;transform:rotate(${rot}deg);z-index:${z};box-shadow:0 30px 60px -30px rgba(31,42,74,.45),0 0 0 1px rgba(31,42,74,.06)`)}">`; };
 const stylus = (x, y, len, ang) => `<div style="${abs(x, y, `width:${len}px;height:26px;z-index:14;transform-origin:0 50%;transform:rotate(${ang}deg);filter:drop-shadow(0 18px 14px rgba(31,42,74,.3))`)}"><svg width="${len}" height="26" viewBox="0 0 ${len} 26"><defs><linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1EEF6"/><stop offset="1" stop-color="#CFC8DC"/></linearGradient></defs><path d="M0 13 L40 3 H${len - 13} a10 10 0 0 1 0 20 H40 Z" fill="url(#sb)"/><path d="M0 13 L14 10 V16 Z" fill="#545A72"/></svg></div>`;
 
-const C = { navy: '#1F2A4A', lilac: '#8E7FB8', mist: '#ECE7F4', cream: '#FBF8F3', blush: '#E8C3CC', gold: '#C3A46B', muted: '#6F7390' };
+const C = { navy: '#26315A', lilac: '#8B78C4', mist: '#EFE9F9', cream: '#FFFCF8', blush: '#F5C4D2', gold: '#D2AF74', muted: '#6F7390', pink: '#C8728F', blue: '#5F8BBD', mauve: '#A8698C' };
 const kick = (x, y, t, col = C.lilac, st = '') => `<div style="${abs(x, y, `font:500 30px Jost;letter-spacing:.32em;text-transform:uppercase;color:${col};z-index:12;${st}`)}">${t}</div>`;
 const title = (x, y, html, size = 132, col = C.navy, st = '') => `<div style="${abs(x, y, `font:600 ${size}px/1.02 Corm;color:${col};z-index:12;${st}`)}">${html}</div>`;
 const em = (t, col = C.lilac) => `<em style="font-style:italic;font-weight:500;color:${col}">${t}</em>`;
@@ -79,6 +80,7 @@ function backdrop(kind = 'mist') {
     mist: `radial-gradient(120% 90% at 20% 10%,#F7F4FB 0,#ECE7F4 55%,#E2DAEE 100%)`,
     blush: `radial-gradient(120% 90% at 80% 10%,#FCF6F7 0,#F6E6EB 55%,#EED6DD 100%)`,
     night: `radial-gradient(120% 90% at 30% 0%,#2C3660 0,#1F2A4A 50%,#141B33 100%)`,
+    pastel: `linear-gradient(125deg,#F4EEFC 0,#F7EAF4 45%,#FCE8EF 75%,#EAF1FB 100%)`,
     cream: `radial-gradient(120% 90% at 50% 0%,#FFFDF9 0,#FBF8F3 60%,#F1ECE4 100%)`,
   };
   const night = kind === 'night';
@@ -90,8 +92,51 @@ function backdrop(kind = 'mist') {
 const corner = (x, y, w, rot = 0, a = C.lilac, b = C.blush) => `<div style="${abs(x, y, `z-index:2;transform:rotate(${rot}deg)`)}">${bouquet(w, a, b, '#9BA3BC')}</div>`;
 const page = (body, kind) => `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}*{margin:0;padding:0;box-sizing:border-box}body{width:${W}px;height:${H}px;position:relative;overflow:hidden}</style></head><body>${backdrop(kind)}${body}</body></html>`;
 
+const cute = (n, x, y, s, rot = 0) => `<div style="${abs(x, y, `z-index:13;transform:rotate(${rot}deg);filter:drop-shadow(0 14px 16px rgba(38,49,90,.18))`)}">${illoSticker(n, PAL.light, s)}</div>`;
+const badge = (big, small, col) => `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;width:250px;height:250px;border-radius:50%;background:#fff;border:6px solid ${col};box-shadow:0 24px 40px -24px rgba(38,49,90,.45)"><b style="font:600 92px/1 Corm;color:${C.navy}">${big}</b><span style="font:700 24px Round;letter-spacing:.16em;text-transform:uppercase;color:${col};margin-top:4px">${small}</span></div>`;
+const script = (x, y, t, size = 84, col = C.pink, st = '') => `<div style="${abs(x, y, `font:400 ${size}px Pinyon;color:${col};z-index:12;white-space:nowrap;${st}`)}">${t}</div>`;
+
 // ---------- photos ----------
 const PHOTOS = {
+  // v3: bright, cute and colour-coded. 00 is the new main thumbnail.
+  '00-v3-thumbnail': {
+    need: [['lilac', 'P', 'd20270314'], ['lilac', 'L', 'home'], ['lilac', 'P', 'm202704']],
+    kind: 'pastel',
+    html: () => `
+      <div style="${abs(140, 190, 'font:700 34px Round;letter-spacing:.3em;color:' + C.lilac + ';z-index:12')}">DIGITAL PLANNER · GOODNOTES</div>
+      ${title(130, 250, `2027<br>${em('Planner', C.pink)}`, 250)}
+      ${script(150, 790, 'cute, colour-coded & hyperlinked', 80, C.lilac)}
+      <div style="${abs(140, 1010, 'display:flex;gap:34px;z-index:12')}">${badge('775+', 'pages', C.lilac)}${badge('302', 'stickers', C.pink)}${badge('3', 'colours', C.blue)}</div>
+      <div style="${abs(150, 1340, 'display:flex;flex-wrap:wrap;gap:18px;width:1150px;z-index:12')}">${['Portrait + landscape', 'Mon or Sun start', 'Dark mode', '+ Google & Outlook buttons'].map((t) => `<span style="padding:18px 32px;border-radius:999px;background:#fff;font:700 30px Round;color:${C.navy};box-shadow:0 14px 30px -18px rgba(38,49,90,.4)">${t}</span>`).join('')}</div>
+      ${tablet('lilac', 'L', 'home', 1310, 250, 1560, { z: 3, frame: 'light' })}
+      ${tablet('lilac', 'P', 'm202704', 1240, 980, 690, { rot: -4, z: 5, frame: 'light' })}
+      ${tablet('lilac', 'P', 'd20270314', 2150, 1010, 690, { rot: 4, z: 6, frame: 'light' })}
+      ${cute('bow', 2580, 70, 250, 12)}${cute('coffee', 1980, 1830, 210, -8)}${cute('strawberry', 2780, 1830, 170, 10)}${cute('sparkles', 1210, 130, 160)}
+      ${cute('tulip', 1080, 1840, 190, -6)}${cute('star', 950, 560, 150, 10)}${cute('hearts', 2860, 820, 140, 0)}`,
+  },
+  '00b-v3-sections': {
+    need: [['lilac', 'P', 'year'], ['lilac', 'P', 'm202705'], ['lilac', 'P', 'w12'], ['lilac', 'P', 'd20270314'], ['lilac', 'P', 'fin1']],
+    kind: 'cream',
+    html: () => {
+      const S = [['year', 'Year', C.gold, 'goals & calendar'], ['m202705', 'Months', C.lilac, '14 months'], ['w12', 'Weeks', C.blue, '62 weeks'], ['d20270314', 'Days', C.pink, '426 days'], ['fin1', 'Life', C.mauve, '38 pages']];
+      return `${kick(150, 170, 'Colour-coded sections', C.lilac)}${title(150, 240, `Every section has ${em('its own colour', C.pink)}`, 120)}
+      ${S.map(([id, n, col, sub], i) => { const x = 140 + i * 560, rot = [-3, 2, -2, 3, -1][i]; return `${tablet('lilac', 'P', id, x, 640, 500, { rot, frame: 'light' })}
+        <div style="${abs(x + 70, 1430, `width:360px;text-align:center;z-index:12`)}"><span style="display:inline-block;padding:14px 40px;border-radius:999px;background:${col};font:700 34px Round;letter-spacing:.12em;color:#fff">${n.toUpperCase()}</span><div style="font:500 30px Jost;color:${C.muted};margin-top:16px">${sub}</div></div>`; }).join('')}
+      ${script(150, 1750, 'Pastel tabs, washi tape, cute art & a little quote on every day', 74, C.lilac)}
+      ${cute('calendar', 2700, 120, 190, 8)}${cute('bow', 2400, 1880, 180, -10)}${cute('coffee', 2700, 1850, 180, 6)}`;
+    },
+  },
+  '00c-v3-stickers': {
+    need: [['lilac', 'P', 'stk17'], ['lilac', 'P', 'stk24']],
+    kind: 'pastel',
+    html: () => {
+      const names = ['coffee', 'latte', 'books', 'pencil', 'washi', 'notebook', 'laptop', 'bulb', 'piggy', 'bag', 'gift', 'candle', 'bath', 'plant', 'tulip', 'sun', 'icecream', 'pumpkin', 'tree', 'snowflake', 'bow', 'star', 'strawberry', 'cloud'];
+      return `${kick(150, 170, 'Sticker book + PNG files', C.pink)}${title(150, 240, `302 stickers, ${em('24 packs', C.pink)}`, 124)}
+      ${lead(156, 420, 'Our own cute illustrations, words, dates, labels and bows. Lasso, copy and paste them in the planner, or use the transparent PNGs.', 1250)}
+      ${names.map((n, i) => cute(n, 160 + (i % 6) * 215, 720 + Math.floor(i / 6) * 330, 190, [-6, 4, -3, 6, -5, 3][i % 6])).join('')}
+      ${tablet('lilac', 'P', 'stk24', 1560, 330, 640, { rot: -3, frame: 'light' })}${tablet('lilac', 'P', 'stk17', 2230, 420, 640, { rot: 4, frame: 'light' })}`;
+    },
+  },
   '01-thumbnail': {
     need: [['lilac', 'P', 'cover'], ['lilac', 'L', 'home'], ['night', 'P', 'd20270114']],
     kind: 'mist',
@@ -104,7 +149,7 @@ const PHOTOS = {
       ${kick(150, 230, 'QuietWins · Digital planner')}
       ${title(150, 310, `The Ultimate<br>${em('2027')} Planner`, 178)}
       ${lead(156, 720, 'Hyperlinked for GoodNotes & Notability. Portrait and landscape, light and dark.', 820)}
-      ${pills(150, 1000, ['760+ pages', '3 colourways', '236 stickers'], false, 'width:820px')}
+      ${pills(150, 1000, ['775+ pages', '3 colourways', '300+ stickers'], false, 'width:820px')}
       ${seal(170, 1280, '14', 'months<br>Nov 2026 – Dec 2027')}
       <div style="${abs(560, 1340, 'z-index:12')}">${bow(260, C.lilac, C.navy)}</div>`,
   },
@@ -133,7 +178,7 @@ const PHOTOS = {
     need: [['lilac', 'P', 'm202703'], ['rose', 'P', 'm202703'], ['night', 'P', 'm202703']],
     kind: 'mist',
     html: () => `${kick(0, 150, 'Choose your look', C.lilac, `width:${W}px;text-align:center`)}${title(0, 220, `3 colourways ${em('included')}`, 130, C.navy, `width:${W}px;text-align:center`)}
-      ${[['lilac', 'Moonlit Lilac'], ['rose', 'Rosé Pearl'], ['night', 'Midnight · dark mode']].map(([t, n], i) => { const x = 230 + i * 900, w = 740; return tablet(t, 'P', 'm202703', x, 520, w, { rot: [-2, 0, 2][i] }) + label(x - 40, 520 + tabletH('P', w) + 60, n, w + 80, C.navy); }).join('')}`,
+      ${[['lilac', 'Lavender Dream'], ['rose', 'Blush Ribbon'], ['night', 'Midnight Navy · dark mode']].map(([t, n], i) => { const x = 230 + i * 900, w = 740; return tablet(t, 'P', 'm202703', x, 520, w, { rot: [-2, 0, 2][i] }) + label(x - 40, 520 + tabletH('P', w) + 60, n, w + 80, C.navy); }).join('')}`,
   },
   '05-portrait-landscape': {
     need: [['lilac', 'P', 'w12'], ['lilac', 'L', 'w12']],
@@ -206,9 +251,9 @@ const PHOTOS = {
     html: () => {
       const pick = [0, 1, 4, 7, 10, 12, 30, 31, 36, 38, 42, 44, 52, 55, 60, 64, 70, 72, 74, 76, 80, 82, 84, 86, 88, 92, 94, 96, 100, 103, 108, 110, 112, 116, 120, 124, 132, 133, 134, 136, 138, 140, 142, 145, 148, 150];
       const st = pick.map((i, k) => `<div style="display:inline-flex;align-items:center;justify-content:center;margin:10px 14px;zoom:2.7">${stickerSvg(STICKERS[i], L, 74)}</div>`).join('');
-      return `${kick(150, 200, 'Sticker book')}${title(150, 270, `236 stickers, ${em('16 packs')}`, 120)}
+      return `${kick(150, 200, 'Sticker book')}${title(150, 270, `302 stickers, ${em('24 packs')}`, 120)}
       ${lead(156, 460, 'Inside the planner, ready to lasso and paste. Also included as transparent PNG files in all 3 colourways.', 1300)}
-      ${seal(2500, 160, '236', 'stickers')}
+      ${seal(2500, 160, '302', 'stickers')}
       <div style="${abs(150, 700, `width:2700px;height:1450px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;background:#FFFFFFB3;border-radius:40px;border:2px solid #E7E0EF;z-index:5`)}">${st}</div>`;
     },
   },
