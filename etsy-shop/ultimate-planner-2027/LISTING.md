@@ -76,40 +76,68 @@ Record the real PDF in GoodNotes on a tablet:
 | 10–12 s | Swipe through the covers page, then the dark mode version. |
 | 12–14 s | Hold on Home with the text "775+ pages · 3 colourways". |
 
-## Title (135 characters)
+## Title (134 characters)
 
-2027 Digital Planner, Cute GoodNotes Planner, Hyperlinked iPad Planner, Portrait & Landscape, Dark Mode, Daily Weekly Monthly, Stickers
+2027 Digital Planner for GoodNotes, Cute Hyperlinked iPad Planner, Daily Weekly Monthly, Portrait & Landscape, Dark Mode, 302 Stickers
 
-"Cute" is new in v3 (eRank: "cute digital planner" 51 searches a month). "Planner stickers" stays in the description and photo alt text.
+- Opens with "2027 Digital Planner for GoodNotes": the two biggest 2027 search phrases ("2027 digital planner", "2027 planner") plus "goodnotes planner" sit in the first 40 characters, the part buyers see in search.
+- Then the reasons to pick ours that the top competitor title does not have: cute, dark mode, 302 stickers.
 
 ## Tags (13, each 20 characters or fewer)
 
 eRank figures were measured on 2026-12-22 (US). "Avg searches" is eRank's monthly average.
 
-| # | Tag | Avg searches | Competition |
-|---|---|---|---|
-| 1 | 2027 planner | 1,121 | 264,055 |
-| 2 | 2027 digital planner | 661 | 85,083 |
-| 3 | goodnotes planner | 1,533 | 185,919 |
-| 4 | digital planner | 19,188 | 916,330 |
-| 5 | weekly planner 2027 | 108 | 7,589 |
-| 6 | digital planner 2027 | 104 | 432 |
-| 7 | all in one planner | 101 | 9,622 |
-| 8 | daily planner 2027 | 97 | 3,157 |
-| 9 | ultimate planner | 48 | 17,946 |
-| 10 | dark mode planner | 26 | 2,793 |
-| 11 | notability planner | 23 | 35,484 |
-| 12 | hyperlinked planner | under 20 | 17,213 |
-| 13 | cute digital planner | 51 | 60,491 |
+| # | Tag | Avg searches | Competition | Change |
+|---|---|---|---|---|
+| 1 | 2027 planner | 1,121 | 264,055 | |
+| 2 | 2027 digital planner | 661 | 85,083 | |
+| 3 | goodnotes planner | 1,533 | 185,919 | |
+| 4 | digital planner | 19,188 | 916,330 | |
+| 5 | weekly planner 2027 | 108 | 7,589 | |
+| 6 | digital planner 2027 | 104 | 432 | |
+| 7 | all in one planner | 101 | 9,622 | |
+| 8 | daily planner 2027 | 97 | 3,157 | |
+| 9 | monthly planner 2027 | 98 | 12,692 | new (was "notability planner", 23) |
+| 10 | ipad planner | 233 | 110,803 | new (was "hyperlinked planner", under 20) |
+| 11 | ultimate planner | 48 | 17,946 | |
+| 12 | dark mode planner | 26 | 2,793 | |
+| 13 | cute digital planner | 51 | 60,491 | |
 
 **Notes on the data**
-- "digital planner 2027" has the lowest competition (432), and its trend rose to 1,210 in Nov 2026. It is the best opening for a new shop.
+- "digital planner 2027" has the lowest competition (432). It is the best opening for a new shop.
+- "monthly planner 2027" and "daily planner 2027" both jumped to about 1,130 searches in Nov 2026 (eRank trend), with much lower competition than "2027 planner".
+- "ipad planner" has steady average searches (233), but eRank's trend for it dropped in 2026; keep an eye on it after 30 days.
+- "hyperlinked planner" and "notability planner" stay in the title and description, so Etsy still reads them.
+- Checked and not used (eRank under 20 searches or no data): ultimate 2027 planner, goodnotes planner 2027, ipad planner 2027, pastel digital planner, lavender planner, portrait planner, life planner 2027.
 - The ranking of "digital planner" and "2027 planner" is very competitive. They are in the tags for relevance, not as a promise of ranking.
-- "digital planner stickers" (1,343 searches) is too long for a tag. It is covered in the title and the description.
+
+## Competitor check (2026-12-22)
+
+eRank read of the top result for "Ultimate 2027 Digital Planner" (listing 4631639465). Measured: 15,674 views, 517 favourites, €12.50, 14 photos, 13 tags, made in early Dec 2026. eRank *estimates* (not real data) about 259 sales.
+
+| | Competitor | Ours |
+|---|---|---|
+| Pages | 750+ | 775+ (779 / 777) |
+| Dated daily pages | 371 | 426 (Nov 2026 to Dec 2027) |
+| Start day | Monday | Monday or Sunday |
+| Stickers | 93 PNG | 302 in 24 packs + 46 bonus photo stickers |
+| Covers | 6 | 8 + 10 bonus |
+| Colourways / dark mode | 1 (burgundy & blush) | 3, one of them dark mode |
+| Nov–Dec 2026 | separate bonus mini planner | built in |
+| Calendar buttons | not listed | Google Calendar / Outlook on every day page |
+| Photos / video | 14 photos | 20 photos + 14.5 s video |
+
+What it does well (ideas, not to copy): a warm one-line promise at the top, a short "what's included" list with numbers, and the title phrase "Daily Weekly Monthly Planner". Its tags waste slots on phrases with under 20 searches (hyperlinked planner, digital life planner, landscape planner, pink planner, aesthetic planner) and one with no data (digital agenda 2027).
 
 ## Description
 
-> The Ultimate 2027 Digital Planner: one calm, fully hyperlinked planner for your whole year. It works in GoodNotes, Notability and other PDF note apps.
+> The Ultimate 2027 Digital Planner: one cute, calm, fully hyperlinked planner for your whole year. Plan your days, weeks, months and goals in one place, in GoodNotes, Notability and other PDF note apps. 💜
+>
+> ✦ WHY YOU'LL LOVE IT
+> • Start today: November and December 2026 are already inside
+> • 426 dated daily pages and 3 colourways, including a dark mode for evening planning
+> • 302 cute stickers inside the planner and as PNGs, plus 46 bonus photo stickers
+> • Tap a date, then tap "Add to calendar" to open that day in Google Calendar or Outlook
 >
 > ✦ WHAT YOU GET
 > • 5 downloads: Portrait or Landscape, each with a Monday or Sunday start, plus a sticker pack
