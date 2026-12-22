@@ -55,12 +55,12 @@ Upload them in this order, with this alt text. v3 uses the new pastel AI scenes 
 
 All 20 are also in `release/QuietWins-Ultimate-2027-Listing-Photos.zip`, numbered in this order.
 
-## Video (`listing-video/ultimate-2027-listing-video.mp4`)
+## Video (`listing-video/ultimate-2027-listing-video-v3.mp4`)
 
-**Note:** this video still shows the v2 design. It should be remade with the v3 pages before the next upload.
-
-- 12.4 s, 1920 × 1440, no sound. It uses real-page photos only.
-- Order: thumbnail → hyperlinked → colourways → monthly → daily → stickers → covers → dark mode.
+- v3 design. 14.5 s, 1920 × 1440 (4:3), no sound, 6.1 MB. Made by `make_video_v3.mjs` + `video_v3.py`.
+- Every screen shows real planner pages. In the tap demo each tap lands on the real link that opens the next page (measured in the browser).
+- Order: main thumbnail → "Fully hyperlinked" tap demo (Home → March → 14 March → its week → sticker book) → colour-coded sections → cozy daily page → 302 stickers → dark mode → 5 pastel covers → end card.
+- Upload this one in place of the old `ultimate-2027-listing-video.mp4` (v2).
 
 **Storyboard for a better screen-recorded video (optional, 12–15 s)**
 
