@@ -19,7 +19,7 @@ const HERE = __dirname;
 const SH = path.join(HERE, 'shots');
 const META = JSON.parse(fs.readFileSync(path.join(SH, 'shots.json'), 'utf8'));
 const OUT = path.join(HERE, 'listing-photos');
-const W = 1500, H = 1125;
+const W = +process.env.PHOTO_W || 1500, H = +process.env.PHOTO_H || 1125;   // make_pins.js sets 1000 x 1500
 const FONTS = path.join(HERE, '..', 'book-tracker', 'fonts');
 const b64 = (f) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(FONTS, f)).toString('base64')}) format('woff2')`;
 
@@ -311,22 +311,24 @@ const P = [
     glass(860, 70, 580, `<div class="kick">Cover gallery on your tablet</div><h2 style="font-size:54px;margin-top:10px">Every book you read, <em>beautifully displayed</em></h2>`, 'left') + AIS],
 ];
 
-(async () => {
-  fs.mkdirSync(OUT, { recursive: true });
-  const only = process.argv.slice(2);
+async function render(list, out, only = []) {
+  fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
   const pg = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
-  for (const [name, fn] of P) {
+  for (const [name, fn] of list) {
     if (only.length && !only.some((o) => name.startsWith(o))) continue;
     const html = `<!doctype html><html><head><meta charset="utf-8"><style>${CSS}</style></head><body>${fn()}</body></html>`;
-    const tmp = path.join(OUT, '_tmp.html');
+    const tmp = path.join(out, '_tmp.html');
     fs.writeFileSync(tmp, html);
     await pg.goto('file://' + tmp);
     await pg.evaluate(() => document.fonts.ready);
     await pg.waitForTimeout(250);
-    await pg.screenshot({ path: path.join(OUT, name + '.jpg'), type: 'jpeg', quality: 92 });
+    await pg.screenshot({ path: path.join(out, name + '.jpg'), type: 'jpeg', quality: 92 });
     console.log('  ', name);
   }
-  fs.rmSync(path.join(OUT, '_tmp.html'), { force: true });
+  fs.rmSync(path.join(out, '_tmp.html'), { force: true });
   await browser.close();
-})();
+}
+module.exports = { W, H, HERE, META, INK, NAVY, CARD, CREAM, MUTED, GOLD, GOLDL, MOONB, LAV, night, moon, crescent, shot, shotH, fillShot, laptop, tablet, phone,
+  frame, head, chips, stamp, brand, foot, feat, imgB64, room, stk, monitor, badge, pill, glass, render };
+if (require.main === module) render(P, OUT, process.argv.slice(2));
