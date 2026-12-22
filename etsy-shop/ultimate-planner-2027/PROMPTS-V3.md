@@ -185,7 +185,7 @@ We add the title, badges and the real pages ourselves. These are the photo backg
 > completely filled with flat solid pure chroma green #00FF00, evenly lit, crisp edges. Left 40% calm
 > for a headline. Soft studio light, premium, photorealistic.
 
-**v3-thumb-02, "fanned tablets"**
+**v3-thumb-02, "fanned tablets"** (note: in the first try the tablets overlapped, so the back screens could not be filled exactly. Ask for "three tablets side by side, slightly apart, not overlapping".)
 > Top-down, 4:3, on pale pink satin: three tablets fanned out like cards, each screen completely
 > filled with flat solid pure chroma green #00FF00, evenly lit, crisp edges, nothing on the screens.
 > A lavender satin bow and baby's breath flowers along the bottom edge. Calm top band for a title.
