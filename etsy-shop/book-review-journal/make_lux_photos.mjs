@@ -14,8 +14,8 @@ mkdirSync(SHOTS, { recursive: true });
 const W = 1500, H = 1125;
 const FD = HERE + '../adhd-budget-app/src/fonts/';
 const woff = (f) => `url(data:font/woff2;base64,${readFileSync(FD + f).toString('base64')}) format('woff2')`;
-const PDF = { iv: 'samples/QuietWins-Book-Review-Journal-Luxury-Ivory-Gold-US-Letter.pdf', no: 'samples/QuietWins-Book-Review-Journal-Luxury-Black-Gold-US-Letter.pdf',
-  ivb: 'dist/QuietWins-Book-Review-Journal-Luxury-Ivory-Gold-US-Letter.pdf' };
+const PDF = { iv: 'samples/QuietWins-Book-Review-Journal-Luxury-Emerald-Gold-US-Letter.pdf', no: 'samples/QuietWins-Book-Review-Journal-Luxury-Navy-Gold-US-Letter.pdf',
+  ivb: 'dist/QuietWins-Book-Review-Journal-Luxury-Emerald-Gold-US-Letter.pdf' };
 const img = (k, p) => {
   const f = `${SHOTS}${k}-${p}.png`;
   if (!existsSync(f)) execFileSync('pdftoppm', ['-r', '160', '-png', '-singlefile', '-f', String(p), '-l', String(p), HERE + PDF[k], f.slice(0, -4)]);
@@ -45,10 +45,10 @@ const tag = (x, y, small, big, dark = '') => `<div class="tag ${dark}" style="le
 const PHOTOS = [
   ['L1-luxury-marble', () => `<div class="bg" style="background-image:url(${bg(0)})"></div>` +
     sheet(img('iv', 1), 430, 150, 440, -6, 5) + sheet(img('iv', 24), 760, 190, 470, 5, 6) +
-    tag(460, 960, 'Luxury edition included', 'Ivory &amp; <i>Gold</i>')],
+    tag(460, 960, 'Luxury edition included', 'Emerald &amp; <i>Gold</i>')],
   ['L2-luxury-noir', () => `<div class="bg" style="background-image:url(${bg(1)})"></div>` +
     sheet(img('no', 1), 200, 250, 400, -5, 5) + sheet(img('no', 9), 560, 260, 420, 4, 6) +
-    tag(170, 70, 'Luxury edition included', 'Black &amp; <i>Gold</i>', 'dark')],
+    tag(170, 70, 'Luxury edition included', 'Navy &amp; <i>Gold</i>', 'dark')],
   ['L3-luxury-linen', () => `<div class="bg" style="background-image:url(${bg(2)})"></div>` +
     sheet(img('iv', 5), 300, 290, 460, -3, 5) + sheet(img('iv', 12), 745, 285, 460, 2, 6) + tag(590, 110, '', 'Reading <i>challenges</i>')],
   ['L4-luxury-nook', () => `<div class="bg" style="background-image:url(${bg(3)})"></div>` +

@@ -3,14 +3,14 @@
 Everything needed to list it by hand. Files are in this folder.
 
 ## Files to upload (Digital files, max 5)
-Upload these 5 files from `release/` (PDFs about 1.7 MB each, zip about 4.1 MB):
+Upload these 5 files from `release/` (PDFs about 1.7 MB each, zip about 6.7 MB):
 1. `QuietWins-Book-Review-Journal-Printable-US-Letter.pdf`
 2. `QuietWins-Book-Review-Journal-Printable-A4.pdf`
 3. `QuietWins-Book-Review-Journal-Printable-A5.pdf`
 4. `QuietWins-Book-Review-Journal-Night-US-Letter.pdf`
-5. `QuietWins-Book-Review-Journal-LUXURY-Edition.zip` (Ivory & Gold Letter/A4/A5 + Black & Gold Letter)
+5. `QuietWins-Book-Review-Journal-LUXURY-Edition.zip` (Emerald & Gold + Navy & Gold, each Letter/A4/A5)
 
-Checked: 93 pages in each file (all 8 PDFs, Luxury included), right page size, 114 internal links each work (contents ⇄ sections). The only "broken" link is the shop link on the last page, and that is just because it points to a website.
+Checked: 93 pages in each file (all 10 PDFs, Luxury included), right page size, 114 internal links each work (contents ⇄ sections). The only "broken" link is the shop link on the last page, and that is just because it points to a website.
 
 ## Title (12 words)
 Book Review Journal Printable, Reading Log & Book Club Journal, A5 A4 Letter
@@ -42,8 +42,8 @@ Skipped because eRank shows under 20 searches: book review printable, book revie
 Photos L1–L4 use AI backgrounds from Higgsfield (6 credits); the pages on them are the real ones. Keep the AI line in the description.
 | # | File | Alt text |
 |---|---|---|
-| 1 | listing-photos/L1-luxury-marble.jpg | Luxury book review journal in ivory and gold on white marble with peonies, a gold pen and a candle |
-| 2 | listing-photos/L2-luxury-noir.jpg | Black and gold book review journal cover and book bingo page on black velvet with roses and a brass lamp |
+| 1 | listing-photos/L1-luxury-marble.jpg | Luxury book review journal in emerald green and gold on white marble with peonies, a gold pen and a candle |
+| 2 | listing-photos/L2-luxury-noir.jpg | Navy and gold book review journal cover and book bingo page on black velvet with roses and a brass lamp |
 | 3 | listing-photos/01-cover.jpg | Printable book review journal pages with a filled-in review, quick reviews and colour-in bookshelf, 93 pages, 30 full reviews |
 | 4 | listing-photos/02-whats-inside.jpg | Overview of the 93-page book review journal: contents, goals, bookshelf, reading log, reviews, quotes, TBR, series, year in review |
 | 5 | listing-photos/03-full-review.jpg | Full book review page with stars, spice level, moods, what I loved, favourite character, best quote and final thoughts |
@@ -52,7 +52,7 @@ Photos L1–L4 use AI backgrounds from Higgsfield (6 credits); the pages on them
 | 8 | listing-photos/06-more-pages.jpg | Favourite quotes, character notes, did not finish, TBR pile, series tracker and book club notes pages |
 | 9 | listing-photos/06b-challenges.jpg | 100-book reading challenge, book bingo card with reading prompts and a monthly reading log page |
 | 10 | listing-photos/06c-trackers.jpg | Library book tracker, audiobook and podcast tracker, seasonal TBR, favourite authors, books to buy and extra covers |
-| 11 | listing-photos/L3-luxury-linen.jpg | 100-book reading challenge and monthly reading log in ivory and gold on cream linen with ranunculus and coffee |
+| 11 | listing-photos/L3-luxury-linen.jpg | 100-book reading challenge and monthly reading log in emerald and gold on cream linen with ranunculus and coffee |
 | 12 | listing-photos/L4-luxury-nook.jpg | Luxury book review journal pages on a walnut desk in a cozy reading room with a pink velvet armchair |
 | 13 | listing-photos/07-year-in-review.jpg | Top 10 books, book of the year and year in review pages for looking back on your reading year |
 | 14 | listing-photos/08-night-tablet.jpg | Night version of the book review journal on a tablet, dark pages with pink lines for GoodNotes |
@@ -75,6 +75,6 @@ node build.mjs                                   # 4 PDFs into dist/
 SAMPLE=1 node build.mjs cream letter             # example pages for photos (samples/, not for sale)
 SAMPLE=1 node build.mjs night letter
 node make_photos.mjs                             # listing-photos/
-node build.mjs ivory letter (etc.) + SAMPLE=1 ivory/noir, then node make_lux_photos.mjs   # L1-L4
+node build.mjs (builds emerald + navy too) + SAMPLE=1 emerald/navy letter, then node make_lux_photos.mjs   # L1-L4
 ./make_video.sh                                  # listing-video/
 ```

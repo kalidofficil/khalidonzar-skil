@@ -32,13 +32,18 @@ export const THEMES = {
   cream: { name: 'Printable', paper: '#FFFFFF', ink: '#3A1730', muted: '#8C6A7C', line: '#E7D5DE', accent: '#B24B79', soft: '#FBF1F5', box: '#F1E2E9', spine: ['#F6D9E4', '#E9DDF5', '#DCEBF7', '#F8E9D2', '#DFF1E7'] },
   ivory: { name: 'Luxury-Ivory-Gold', lux: 1, paper: '#FBF7EF', ink: '#221C16', muted: '#8A7660', line: '#E2D5BE', accent: '#A9824A', soft: '#F5EDDF', box: '#EFE4D1', spine: ['#EFE1C6', '#E8D6CF', '#DCD8CB', '#EADCC0', '#D9CFC0'] },
   noir: { name: 'Luxury-Black-Gold', lux: 1, paper: '#151311', ink: '#F2E9DA', muted: '#B3A38C', line: '#3B342B', accent: '#CDA968', soft: '#1D1A17', box: '#2A251F', spine: ['#3A3126', '#43392C', '#2F2A24', '#4A3E2E', '#38302A'] },
+  emerald: { name: 'Luxury-Emerald-Gold', lux: 1, paper: '#FBF8F1', ink: '#123528', muted: '#5E7A6C', line: '#D9E2D6', accent: '#B08A43', soft: '#EEF3EC', box: '#E2EADF', spine: ['#1F4D3A', '#2E6650', '#B08A43', '#3E7A5E', '#163F30'], coverBg: '#123528', coverInk: '#F4ECD8' },
+  burgundy: { name: 'Luxury-Burgundy-Gold', lux: 1, paper: '#FCF7F3', ink: '#3E0F1C', muted: '#86606A', line: '#EAD9DA', accent: '#B4894A', soft: '#F6ECEB', box: '#EFDEDD', spine: ['#6B1A2E', '#8A2B40', '#B4894A', '#5A1426', '#9B4255'], coverBg: '#4A1222', coverInk: '#F6EAD7' },
+  navy: { name: 'Luxury-Navy-Gold', lux: 1, paper: '#FAF8F3', ink: '#14213D', muted: '#62708C', line: '#DCE1EA', accent: '#B48A3C', soft: '#EEF1F6', box: '#E1E6EF', spine: ['#1D2F57', '#2C4475', '#B48A3C', '#3B5791', '#16244A'], coverBg: '#14213D', coverInk: '#F3EAD6' },
+  champagne: { name: 'Luxury-Blush-Champagne', lux: 1, paper: '#FFFBF8', ink: '#3B2A2A', muted: '#9A7F7A', line: '#F0DEDA', accent: '#B9926A', soft: '#FBEFEB', box: '#F5E3DE', spine: ['#E9C3C0', '#D9A9A6', '#C9A27E', '#F1D5CF', '#BE8F8B'], coverBg: '#E9CFC9', coverInk: '#3B2A2A' },
   night: { name: 'Night', paper: '#1A2236', ink: '#EEF1F8', muted: '#A8B1C9', line: '#34405F', accent: '#F2A7C2', soft: '#212A41', box: '#2C3753', spine: ['#3A3F66', '#3B4A72', '#4A3B66', '#3E5468', '#5A3B5C'] }
 };
 // Paper sizes in mm. Design width is always 816 px (Letter at 96 dpi); height follows the paper's ratio.
 export const SIZES = { letter: { name: 'US-Letter', w: 215.9, h: 279.4 }, a4: { name: 'A4', w: 210, h: 297 }, a5: { name: 'A5', w: 148, h: 210 } };
-export const BUILDS = [['cream', 'letter'], ['cream', 'a4'], ['cream', 'a5'], ['night', 'letter'], ['ivory', 'letter'], ['ivory', 'a4'], ['ivory', 'a5'], ['noir', 'letter']];
+export const BUILDS = [['cream', 'letter'], ['cream', 'a4'], ['cream', 'a5'], ['night', 'letter'], ['emerald', 'letter'], ['emerald', 'a4'], ['emerald', 'a5'], ['navy', 'letter'], ['navy', 'a4'], ['navy', 'a5']];
 export const fileName = (t, s) => `QuietWins-Book-Review-Journal-${THEMES[t].name}-${SIZES[s].name}.pdf`;
 const DW = 816;
+const CORNER = "<svg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46' fill='none' stroke='GOLD' stroke-width='1.3'><path d='M2 30V2h28'/><path d='M7 24V7h17'/><path d='M7 7l7 7'/><path d='M14 10.5l3.5 3.5-3.5 3.5-3.5-3.5z' fill='GOLD'/></svg>";
 const REVIEWS = 30, QUICK = 10, NONFIC = 4;
 
 // ---------- icons (our own line drawings) ----------
@@ -324,6 +329,9 @@ function html(t, s) {
   .openart{position:relative;color:var(--acc);height:160px;display:grid;place-items:center}
   .openart span{position:absolute}.openart .m1{top:-6px;right:-30px}.openart .s1{top:10px;left:-30px}.openart .s2{bottom:30px;right:-44px}
   .cv3{background:var(--paper)}
+  ${T.coverBg ? `.cover{background:${T.coverBg}!important;color:${T.coverInk};box-shadow:inset 0 0 0 16px ${T.coverBg},inset 0 0 0 17px var(--acc)!important}
+  .cover h1{color:${T.coverInk}}.cover .cv-sub,.cover .belongs span,.cover .cv-year span{color:${T.coverInk};opacity:.75}
+  .cover .shelfart i{border-color:var(--acc)}.cover .stackart i{border-color:var(--acc)}.cover .openart{color:var(--acc)}` : ''}
   .lead{font-size:13.5px;color:var(--muted);font-weight:600;margin-top:-4px}
   .c100{flex:1;display:flex;align-items:center}.c100 .cgr{width:100%}
   .cgr{display:grid;gap:8px}
@@ -398,6 +406,17 @@ function html(t, s) {
   .thanks h2{font-size:40px;color:var(--ink)}.thanks p{font-size:16px;line-height:1.5;color:var(--ink);max-width:500px}
   .thanks a{padding:12px 26px;border-radius:99px;background:var(--acc);color:var(--paper);font-weight:800;font-size:15px}
   .thanks .small{font-size:11.5px;color:var(--muted)}
+  ${T.coverBg ? (() => { const c = (r) => `url("data:image/svg+xml,${encodeURIComponent(CORNER.replace(/GOLD/g, T.accent)).replace(/'/g, '%27')}")`;
+    return `.page{background-color:var(--paper);background-image:${[0, 1, 2, 3].map(c).join(',')};background-repeat:no-repeat;background-size:46px;background-position:10px 10px,right 10px top 10px,left 10px bottom 10px,right 10px bottom 10px}
+  .page:nth-child(n){}
+  .ph{background:${T.coverBg};margin:0 -8px;padding:14px 22px 13px;border:0;border-bottom:3px solid var(--acc);border-radius:3px}
+  .ph h2{color:${T.coverInk}}.ph .kick{color:var(--acc)}.ph em{color:var(--acc)}
+  .ph .rate{color:var(--acc)}.ph .sp-row{color:${T.coverInk};opacity:.85}
+  .th{background:${T.coverBg};color:${T.coverInk};border-bottom:2px solid var(--acc)}
+  .lined,.card,.chal,.ccard,.qcard,.scard,.tcard,.quick,.mo{background:var(--soft);border-color:var(--box)}
+  .lt{color:${T.ink}}.lt svg{color:var(--acc)}
+  .cover{border-radius:0!important}
+  .toc a svg{color:var(--acc)}.key{background:var(--box)}`; })() : ''}
   </style></head><body>${ps.map((p, i) => `<section class="page"${p.id && !p.body.includes(`id="${p.id}"`) ? ` id="${p.id}"` : ''}>${p.body}${i ? foot(i + 1) : ''}</section>`).join('')}</body></html>`;
 }
 

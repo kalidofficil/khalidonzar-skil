@@ -120,7 +120,7 @@ const PHOTOS = [
     [['1', 'Download', 'Your 5 files appear in your Etsy purchases right after checkout.'], ['2', 'Print or open', 'Print the size you want, or open the Night version on your tablet.'], ['3', 'Read & review', 'Review each book, colour your shelf and look back at the end of the year.']]
       .map(([n, t, d]) => `<div style="background:#fff;border-radius:26px;padding:34px 30px;box-shadow:0 24px 46px -20px rgba(80,30,55,.45);min-height:330px"><div style="width:62px;height:62px;border-radius:50%;background:${acc};color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-size:32px">${n}</div><h2 style="font-size:36px;margin:22px 0 12px">${t}</h2><p style="font-size:21px;line-height:1.45;color:${muted};font-weight:600">${d}</p></div>`).join('') + '</div>' +
     `<div class="abs" style="left:140px;right:140px;top:700px;background:#fff;border-radius:22px;padding:24px 34px;z-index:30;box-shadow:0 18px 40px -20px rgba(80,30,55,.4)"><div class="label">You get 5 files · 93 pages each</div>
-      <p style="margin-top:10px;font-size:21px;font-weight:600;line-height:1.6">Printable Letter · A4 · A5 · Night tablet version · Luxury Edition zip (Ivory &amp; Gold + Black &amp; Gold)</p>
+      <p style="margin-top:10px;font-size:21px;font-weight:600;line-height:1.6">Printable Letter · A4 · A5 · Night tablet version · Luxury Edition zip (Emerald &amp; Gold + Navy &amp; Gold)</p>
       <p style="margin-top:6px;font-size:17px;color:${muted};font-weight:600">Digital download, no physical item is shipped. Colours on screen and on paper can look a little different.</p></div>`],
 ];
 
