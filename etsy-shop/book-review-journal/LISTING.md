@@ -12,8 +12,10 @@ Upload these 5 files from `release/` (PDFs about 1.7 MB each, zip about 6.7 MB):
 
 Checked: 93 pages in each file (all 10 PDFs, Luxury included), right page size, 112 internal links each work (contents ⇄ sections; the 3 cover pages have no footer on purpose). The only "broken" link is the shop link on the last page, and that is just because it points to a website.
 
-## Title (12 words)
-Book Review Journal Printable, Reading Log & Book Club Journal, A5 A4 Letter
+## Title (14 words with &)
+Book Review Journal Printable, Reading Journal & Log, Book Club Journal, A5 A4 Letter
+
+("reading journal", 2,518 searches, is now in the title too.)
 
 ## Price
 $5.99 (was planned at $4.99 before the 27 new pages; not live yet, so this is not a price raise). The top 30 listings for "book review journal" mostly sit at $3–$9. Our light reading journal is $2.99 and the dark one $3.99; this one has 93 pages and 4 files, so it sits above them. The fikadoodle bundle (55 pages) is CA$7.25.
@@ -67,7 +69,7 @@ Video: `listing-video/book-review-journal.mp4` (13 s, no sound; real pages, 3 sh
 
 ## Listing settings
 - Type: Digital. Who made it: I did. What is it: a finished product. When made: 2020–2026.
-- Category: Paper & Party Supplies › Paper › Calendars & Planners (same as our other reading journals).
+- Category: Paper & Party Supplies › Paper › Calendars & Planners (same as our other reading journals and the printable reading journal kits that sell). Not Books, Movies & Music (that is for real books).
 - Colours: Pink, White. Section: the reading / book section.
 - Description: copy `description.txt`.
 - AI: the journal pages are CSS/SVG (no AI). Only the 8 Luxury photo backgrounds (L1–L4, T1–T4) are AI (Higgsfield), and the description says so. Example handwriting uses public-domain classics only (Austen, Burnett, Shelley, Alcott, Brontë).
