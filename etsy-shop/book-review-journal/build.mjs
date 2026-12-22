@@ -30,11 +30,13 @@ const FONTS = `
 // Night: for tablets (GoodNotes, Notability), same navy + pink as the Moonlit Library tracker.
 export const THEMES = {
   cream: { name: 'Printable', paper: '#FFFFFF', ink: '#3A1730', muted: '#8C6A7C', line: '#E7D5DE', accent: '#B24B79', soft: '#FBF1F5', box: '#F1E2E9', spine: ['#F6D9E4', '#E9DDF5', '#DCEBF7', '#F8E9D2', '#DFF1E7'] },
+  ivory: { name: 'Luxury-Ivory-Gold', lux: 1, paper: '#FBF7EF', ink: '#221C16', muted: '#8A7660', line: '#E2D5BE', accent: '#A9824A', soft: '#F5EDDF', box: '#EFE4D1', spine: ['#EFE1C6', '#E8D6CF', '#DCD8CB', '#EADCC0', '#D9CFC0'] },
+  noir: { name: 'Luxury-Black-Gold', lux: 1, paper: '#151311', ink: '#F2E9DA', muted: '#B3A38C', line: '#3B342B', accent: '#CDA968', soft: '#1D1A17', box: '#2A251F', spine: ['#3A3126', '#43392C', '#2F2A24', '#4A3E2E', '#38302A'] },
   night: { name: 'Night', paper: '#1A2236', ink: '#EEF1F8', muted: '#A8B1C9', line: '#34405F', accent: '#F2A7C2', soft: '#212A41', box: '#2C3753', spine: ['#3A3F66', '#3B4A72', '#4A3B66', '#3E5468', '#5A3B5C'] }
 };
 // Paper sizes in mm. Design width is always 816 px (Letter at 96 dpi); height follows the paper's ratio.
 export const SIZES = { letter: { name: 'US-Letter', w: 215.9, h: 279.4 }, a4: { name: 'A4', w: 210, h: 297 }, a5: { name: 'A5', w: 148, h: 210 } };
-export const BUILDS = [['cream', 'letter'], ['cream', 'a4'], ['cream', 'a5'], ['night', 'letter']];
+export const BUILDS = [['cream', 'letter'], ['cream', 'a4'], ['cream', 'a5'], ['night', 'letter'], ['ivory', 'letter'], ['ivory', 'a4'], ['ivory', 'a5'], ['noir', 'letter']];
 export const fileName = (t, s) => `QuietWins-Book-Review-Journal-${THEMES[t].name}-${SIZES[s].name}.pdf`;
 const DW = 816;
 const REVIEWS = 30, QUICK = 10, NONFIC = 4;
@@ -271,6 +273,18 @@ function html(t, s) {
   a{color:inherit;text-decoration:none}
   .page{width:${DW}px;height:${Math.floor(DH * 100) / 100 - 0.3}px;zoom:${z};padding:44px 48px 30px;display:flex;flex-direction:column;gap:12px;overflow:hidden;break-after:page;position:relative;background:var(--paper)}
   .page:last-child{break-after:auto}
+  ${T.lux ? `.page{padding:54px 58px 40px}
+  .page:before{content:'';position:absolute;inset:18px;border:1.2px solid var(--acc);pointer-events:none}
+  .page:after{content:'';position:absolute;inset:23px;border:.6px solid var(--acc);opacity:.55;pointer-events:none}
+  .pf{bottom:26px!important}
+  .ph{border-bottom:1px solid var(--acc)}
+  .ph h2{font-size:33px;letter-spacing:.2px}
+  .kick{color:var(--acc);letter-spacing:3.6px}
+  .cover{border:0;border-radius:0;background:var(--soft);outline:1.4px solid var(--acc);outline-offset:-10px;box-shadow:inset 0 0 0 16px var(--soft),inset 0 0 0 17px var(--acc)}
+  .cover h1{letter-spacing:1px}
+  .cv-top{letter-spacing:8px}
+  .lined,.card,.chal,.ccard,.qcard,.scard,.tcard,.quick,.tbl,.bc,.mo,.dotgrid,.cover-box{border-radius:4px!important}
+  .th{letter-spacing:2px}` : ''}
   h1,h2{font-family:Fraunces,serif;font-weight:600;letter-spacing:-.3px}
   em{font-style:italic;color:var(--acc)}
   .ph{display:flex;flex-direction:column;gap:2px;padding-bottom:6px;border-bottom:2px solid var(--line)}

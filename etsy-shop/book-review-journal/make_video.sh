@@ -2,7 +2,7 @@
 # 13 s listing video: slow zoom over 6 listing photos with crossfades. Run after make_photos.mjs.
 set -e
 cd "$(dirname "$0")"
-P=listing-photos; F=(01-cover 03-full-review 05-shelf-log 04-quick-nonfiction 08-night-tablet 09-sizes)
+P=listing-photos; F=(L1-luxury-marble 03-full-review L2-luxury-noir 06b-challenges L3-luxury-linen 08-night-tablet)
 IN=(); FL=""; D=2.6; X=0.5
 for i in "${!F[@]}"; do
   IN+=(-i "$P/${F[$i]}.jpg")
