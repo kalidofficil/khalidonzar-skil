@@ -212,3 +212,29 @@ Ads (when unlocked ~Dec 25): $5/day shop budget, turn ads ON only for 00 + 14 fi
 - [ ] About section + shop announcement mention "ADHD-friendly digital planners & trackers".
 - [ ] Policies + FAQ (digital download, no refunds on digital except broken file — follow Etsy rules).
 - [ ] AI disclosure present on every listing (current wording).
+
+---
+
+## 8. Update from the user's screen recordings (shop page + Shop Manager stats, Dec 24)
+
+**What the shop page shows (UAE buyer view, prices include 5% VAT):**
+- **All 17 listings are "On sale" at 45% off.** Ultimate 2027 shows USD 2.30 (was 4.19 = $3.99 + 5% VAT).
+  Other examples: Book Review $1.72, Book Tracker $3.45, Dark Reading Journal $2.30, Portrait $3.45, Dark Mode $2.59, Vision $3.17.
+- So the "$3.99" from eRank is the **regular price** of Ultimate, and a shop-wide 45% sale sits on top of it.
+- **Shop sections hold only 10 of 17 listings** (Budget & Money 4, 2027 Planners 2, Reading Journals 3, Digital Planners 1). 7 listings have no section.
+- ✅ About page is complete (video, story, "what we make", "how we design"). ✅ Announcement is live. ✅ Policies and payment methods are shown.
+
+**Shop Manager, last 30 days (Nov 24 – Dec 23):** 45 views, 32 visits, 0 orders.
+Traffic: direct 38% · Etsy app & pages 28% · Etsy marketing/SEO 13% · Etsy search 13% · social 6% · Etsy Ads 0%.
+Views per listing: Reading Journal 8 · Book Tracker spreadsheet 6 · Vision/HTML planner 4 · Debt sheet 3 · ADHD planner 3 · Budget app 3 · ADHD budget app 2 · Dark reading journal 1 · Dark Mode planner 1 · Birth Flower 1 · others 0.
+Listings that got visits **from Etsy search**: HTML planner, Debt payoff spreadsheet, Book Tracker spreadsheet, Budget app.
+
+### Corrected price plan (honest, no fake discount)
+1. **End the 45% shop-wide sale now.** Ending a sale is always allowed (prices go back up to what they were).
+   Reason: at $1.72–$3.45 Etsy fees eat most of each sale and ads cannot pay back.
+2. **Ultimate 2027:** change the price to the real price you want (**$12.99**, or $9.99 if you prefer a softer start).
+   **Do NOT start a sale on Ultimate right after raising it.** A "was $12.99" strike-through is only honest after the item
+   has actually been offered at $12.99 for a while (Etsy/FTC-style rules on former prices). So: full price, no strike-through, for now.
+3. Other 16 listings: keep current regular prices, no sale. If you want a launch offer later, use a **coupon code**
+   for Pinterest/social (e.g. 20% off), not a fake strike-through.
+4. Put the 7 un-sectioned listings in sections (Planners · Reading · Budget & Debt · Savings).
