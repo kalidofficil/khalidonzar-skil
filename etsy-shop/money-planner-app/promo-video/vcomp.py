@@ -37,6 +37,11 @@ while True:
     if not ok: break
     t = i / fps; i += 1
     if t0 <= t < t1: frames.append(cv2.resize(f, None, fx=SC, fy=SC, interpolation=cv2.INTER_LANCZOS4))
+if cfg.get('retime'):   # slow motion: out frame k shows source frame from + k*rate (blended), for n_out frames
+    rt = cfg['retime']; base = frames; frames = []
+    for k in range(rt['frames']):
+        x = rt['from'] + k * rt['rate']; a = int(x); b = min(a + 1, len(base) - 1); w = x - a
+        frames.append(cv2.addWeighted(base[a], 1 - w, base[b], w, 0))
 H, W = frames[0].shape[:2]; n = len(frames)
 
 # pass 1: corners. Each edge is a robust line fit on the green outline, so a hand that
@@ -118,7 +123,12 @@ class Src:
             self.sfps = c.get(cv2.CAP_PROP_FPS) or 25; self.cap = True
     def at(self, t):
         if not self.cap: return self.img
-        tt = self.sc.get('start', 0) + t * self.sc.get('speed', 1)
+        if 'timeline' in self.sc:   # [[out_t, src_t], ...], piecewise linear; equal out_t = a cut
+            tl = self.sc['timeline']; tt = tl[-1][1] + (t - tl[-1][0])
+            for (a0, b0), (a1, b1) in zip(tl, tl[1:]):
+                if a0 <= t < a1: tt = b0 + (b1 - b0) * (t - a0) / (a1 - a0); break
+            if t < tl[0][0]: tt = tl[0][1]
+        else: tt = self.sc.get('start', 0) + t * self.sc.get('speed', 1)
         return self.fr[int(np.clip(round(tt * self.sfps), 0, len(self.fr) - 1))]
 srcs = [Src(sc) for sc in cfg['screens']]
 
