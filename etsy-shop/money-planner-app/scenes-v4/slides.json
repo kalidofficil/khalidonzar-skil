@@ -1,0 +1,198 @@
+[
+ {
+  "out": "01-hero.jpg",
+  "scene": "01-hero-a.jpg",
+  "kick": "PAY ONCE \u00b7 NO SUBSCRIPTION",
+  "caps": "MONEY PLANNER",
+  "script": "Budget App",
+  "capsSize": 132,
+  "scriptSize": 112,
+  "fade": 520,
+  "top": 40,
+  "pills": [
+   [
+    "bill",
+    "Bills & due dates"
+   ],
+   [
+    "pay",
+    "Paycheck plan"
+   ],
+   [
+    "pig",
+    "Savings goals"
+   ],
+   [
+    "debt",
+    "Debt payoff"
+   ]
+  ],
+  "pillsTop": 640,
+  "pillW": 400,
+  "badge": [
+   "FREE",
+   "demo inside"
+  ],
+  "badgePos": "left:70px;bottom:120px"
+ },
+ {
+  "out": "02-safe-to-spend.jpg",
+  "scene": "02-safe-to-spend.jpg",
+  "kick": "YOUR HOME SCREEN",
+  "caps": "SAFE TO SPEND",
+  "script": "every single day",
+  "fade": 560,
+  "pills": [
+   [
+    "cal",
+    "Left until payday"
+   ],
+   [
+    "bill",
+    "Next bill & payday"
+   ],
+   [
+    "heart",
+    "Your one next step"
+   ]
+  ],
+  "side": "left",
+  "pillsTop": 930,
+  "pillW": 440
+ },
+ {
+  "out": "03-monthly-budget.jpg",
+  "scene": "03-monthly-budget.jpg",
+  "kick": "MONTHLY BUDGET",
+  "caps": "EVERY DOLLAR",
+  "script": "gets a job",
+  "fade": 540,
+  "pills": [
+   [
+    "pay",
+    "Envelopes per category"
+   ],
+   [
+    "chart",
+    "Plan vs real"
+   ],
+   [
+    "cal",
+    "Optional rollover"
+   ]
+  ],
+  "side": "left",
+  "pillsTop": 900,
+  "pillW": 470
+ },
+ {
+  "out": "04-bills.jpg",
+  "scene": "04-bills.jpg",
+  "kick": "BILLS & SUBSCRIPTIONS",
+  "caps": "NEVER MISS",
+  "script": "a due date",
+  "fade": 540,
+  "pills": [
+   [
+    "bill",
+    "Due this pay period"
+   ],
+   [
+    "cal",
+    "Mark bills as paid"
+   ],
+   [
+    "chart",
+    "Subscriptions a year"
+   ]
+  ],
+  "side": "left",
+  "pillsTop": 930,
+  "pillW": 460
+ },
+ {
+  "out": "05-calendar.jpg",
+  "scene": "05-calendar.jpg",
+  "kick": "CALENDAR",
+  "caps": "PAYDAYS",
+  "script": "& due dates",
+  "fade": 540,
+  "note": "tap a day to add<br>a spend, bill or note",
+  "notePos": "right:60px;bottom:110px"
+ },
+ {
+  "out": "06-phone.jpg",
+  "scene": "06-phone-home.jpg",
+  "kick": "PHONE + LAPTOP",
+  "caps": "IN YOUR POCKET",
+  "script": "works offline",
+  "fade": 520,
+  "pills": [
+   [
+    "phone",
+    "Add it to your home screen"
+   ],
+   [
+    "off",
+    "Works without internet"
+   ],
+   [
+    "lock",
+    "Optional PIN"
+   ],
+   [
+    "cloud",
+    "Backup & restore"
+   ]
+  ],
+  "pillsTop": 600,
+  "pillW": 520,
+  "scale": 0.8
+ },
+ {
+  "out": "07-themes.jpg",
+  "scene": "07-phone-budget.jpg",
+  "kick": "MAKE IT YOURS",
+  "caps": "5 THEMES",
+  "script": "or your own colour",
+  "fade": 520,
+  "pills": [
+   [
+    "palette",
+    "5 colour themes"
+   ],
+   [
+    "heart",
+    "Your own colour"
+   ],
+   [
+    "phone",
+    "Light & dark mode"
+   ]
+  ],
+  "side": "left",
+  "pillsTop": 640,
+  "pillW": 440,
+  "scale": 0.8
+ },
+ {
+  "out": "08-debt-savings.jpg",
+  "scene": "08-debt-savings.jpg",
+  "dark": true,
+  "kick": "DEBT PAYOFF \u00b7 SAVINGS",
+  "caps": "DEBT-FREE DATE",
+  "script": "& savings goals",
+  "fade": 560,
+  "scale": 0.8
+ },
+ {
+  "out": "09-reports-goals.jpg",
+  "scene": "09-reports-goals.jpg",
+  "dark": true,
+  "kick": "REPORTS \u00b7 GOALS",
+  "caps": "SEE YOUR YEAR",
+  "script": "in plain words",
+  "fade": 560,
+  "scale": 0.8
+ }
+]
