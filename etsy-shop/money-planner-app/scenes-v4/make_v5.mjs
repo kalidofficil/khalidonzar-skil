@@ -6,8 +6,8 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = fileURLToPath(new URL('./', import.meta.url));
-const OUT = HERE + 'final-v5/';
-mkdirSync(OUT, { recursive: true });
+let OUT_DIR_SUFFIX = '';
+const OUT0 = HERE + 'final-v5';
 const W = 1500, H = 1125;
 const b64 = (p) => readFileSync(p).toString('base64');
 const F1 = HERE + '../../adhd-budget-app/src/fonts/', F2 = HERE + '../../adhd-digital-planner-2027/fonts/';
@@ -39,6 +39,9 @@ const BOW = (x, y, s, r = 0) => `<svg style="position:absolute;left:${x}px;top:$
 const PIG = (x, y, s, r = 0) => `<svg style="position:absolute;left:${x}px;top:${y}px;width:${s}px;height:${s}px;z-index:26;transform:rotate(${r}deg);filter:drop-shadow(0 8px 10px rgba(120,20,70,.3))" viewBox="0 0 48 44"><ellipse cx="24" cy="25" rx="18" ry="14" fill="#FFB8D2" stroke="#fff" stroke-width="3"/><path d="M14 14l-3-8 9 5z" fill="#F48FB6" stroke="#fff" stroke-width="2"/><rect x="18" y="9" width="10" height="3" rx="1.5" fill="#B5175E"/><ellipse cx="40" cy="26" rx="5" ry="4.5" fill="#F48FB6" stroke="#fff" stroke-width="2"/><circle cx="31" cy="21" r="1.8" fill="#5A0F33"/><path d="M13 37v4M33 37v4" stroke="#F48FB6" stroke-width="4" stroke-linecap="round"/></svg>`;
 
 const shots = {};
+const BGIMG = process.env.BG || '';
+const BGCSS = BGIMG ? `url(data:image/jpeg;base64,${b64(HERE + BGIMG)}) center/cover` : t.bg;
+if (BGIMG) OUT_DIR_SUFFIX = '-photo';
 
 // ---------- devices (same as thumbnails v2) ----------
 const abs = (x, y, st = '') => `position:absolute;left:${x}px;top:${y}px;${st}`;
@@ -73,9 +76,9 @@ const dots = `background-image:radial-gradient(${t.dot} 1.6px,transparent 1.7px)
 
 function page({ kicker, h1, h2, sub, hs = 120, h2s = 96, body, chips, deco = '' }) {
   return `<!doctype html><html><head><meta charset="utf-8"><style>${FONTS}*{margin:0;padding:0;box-sizing:border-box}
-body{width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:Nunito;background:radial-gradient(1200px 520px at 50% -8%,rgba(255,255,255,.95),transparent 70%),radial-gradient(900px 520px at 50% 68%,rgba(255,255,255,.75),transparent 70%),radial-gradient(700px 480px at 100% 0%,${t.glow},transparent 70%),radial-gradient(640px 480px at 0% 100%,${t.glow},transparent 70%),${t.bg}}
+body{width:${W}px;height:${H}px;overflow:hidden;position:relative;font-family:Nunito;background:radial-gradient(1200px 520px at 50% -8%,rgba(255,255,255,.95),transparent 70%),radial-gradient(900px 520px at 50% 68%,rgba(255,255,255,.75),transparent 70%),radial-gradient(700px 480px at 100% 0%,${t.glow},transparent 70%),radial-gradient(640px 480px at 0% 100%,${t.glow},transparent 70%),${BGCSS}}
 .dots{position:absolute;inset:0;${dots};-webkit-mask-image:radial-gradient(1100px 700px at 50% 45%,transparent 35%,#000 80%);z-index:0}</style></head><body>
-<div class="dots"></div>
+${BGIMG ? "" : '<div class="dots"></div>'}
 <div style="${abs(0, 46, `width:${W}px;text-align:center;z-index:30`)}">
   <span style="position:relative;display:inline-block;padding:11px 40px;background:#F7A8C8;font:600 23px Fraunces;letter-spacing:.01em;color:${t.ink};clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);box-shadow:inset 0 -3px 0 rgba(181,23,94,.15)">${kicker}</span>
   <div style="font:600 ${hs}px/.98 Fraunces;letter-spacing:-.035em;color:${t.ink};margin-top:16px;text-shadow:0 4px 0 rgba(255,255,255,.7)">${h1}</div>
@@ -128,6 +131,7 @@ const PHOTOS = {
     deco: TAPE(200, 385, 150, -26) + NOTE(110, 930, 'your quiet<br>wins ♡', -6, 190) + HEART(1330, 430, 40, '#F0609E', 12) + BOW(1180, 400, 84, 10) })
 };
 
+const OUT = OUT0 + OUT_DIR_SUFFIX + '/';
 mkdirSync(OUT, { recursive: true });
 const out = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 2 });
 for (const [name, fn] of Object.entries(PHOTOS)) {
