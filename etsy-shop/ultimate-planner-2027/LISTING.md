@@ -26,41 +26,45 @@ Each planner zip holds 3 PDFs (Lavender Dream, Blush Ribbon, Midnight Navy dark 
 - 8 covers. 12 notebooks. 10 templates. 38 life pages.
 - Bonus in the sticker zip: 10 covers (5 luxe + 5 pastel, portrait + landscape JPG) and 46 photo stickers (8 luxe + 38 pastel PNG). Their art was made with AI (Higgsfield Nano Banana); the label and planner are ours.
 
-## Photos (20, 3000 × 2250)
+## Photos (20, 4:3): `listing-photos-v4/`, Dec 26, 2026
 
-Every screen shows a real page of the planner. The `listing-photos-luxe/` photos use AI-made scenes (Higgsfield Nano Banana) with real pages composited onto the screens by `composite.py`; each one says so in a small line at the bottom. `listing-photos/` has no AI images. Old photos 01, 03, 05 and 14 are replaced by the luxe ones.
+One 3D world for the whole listing, made by `listing-v4/` (Blender, from code). Every tablet and card shows a real page of the planner, filled in with sample handwriting and the planner's own stickers.
+No AI scenes any more. The only AI art in the pictures is the art in the product itself (bonus photo stickers, 10 bonus covers), and photo 20 says so.
 
-Upload them in this order, with this alt text. v3 uses the new pastel AI scenes (`listing-photos-v3/`, made by `make_v3.mjs`); the older luxe photos and photos 10, 11, 12 and 13 are kept in the repo but not uploaded.
+Upload them in this order. The alt text is ready to paste (all under Etsy's 500 characters); replace what Etsy pre-fills.
 
-1. `listing-photos-v3/01-v3-hero.jpg`: The Ultimate 2027 Planner, cute pastel digital planner on two tablets with bows and peonies: daily, weekly, monthly, life pages, 302 stickers, dark mode, calendar links
-2. `listing-photos/02-whats-inside.jpg`: Overview of planner sections: dashboard, year, months, weeks, days, life, notes, stickers
-3. `listing-photos/00b-v3-sections.jpg`: Colour-coded planner sections: gold year, lavender months, blue weeks, pink days, mauve life pages
-4. `listing-photos-v3/02-v3-desk.jpg`: Hyperlinked digital planner home page on a tablet in a pastel flat lay with iced latte, sweet peas and washi tape
-5. `listing-photos/00-v3-thumbnail.jpg`: Home, monthly and daily pages of the pastel digital planner on three tablets
-6. `listing-photos-v3/03-v3-duo.jpg`: Portrait monthly calendar and landscape weekly page on two tablets on a marble desk with tulips
-7. `listing-photos/04-colourways.jpg`: Monthly calendar in three colourways: Lavender Dream, Blush Ribbon and Midnight Navy dark mode
-8. `listing-photos/00c-v3-stickers.jpg`: 302 cute digital planner stickers: coffee, books, stationery, money, self-care, seasons, bows and words
-9. `listing-photos-v3/11-v3-photo-stickers.jpg`: Bonus pastel photo stickers: watercolour flowers, cute animals, bows, hearts and gold sparkles
-10. `listing-photos-v3/04-v3-cozy.jpg`: Daily planner page on a tablet on a cozy bed with coffee, a croissant and a lavender sleep mask
-11. `listing-photos/08-daily.jpg`: Daily planner page with an hourly schedule, top 3, to do list, a mini quote and add-to-calendar buttons
-12. `listing-photos-v3/07-v3-window.jpg`: Landscape daily planner page on a tablet on a wooden desk by a sunny window
-13. `listing-photos/07-weekly.jpg`: Landscape weekly planner and weekly reset with meal plan and grocery list
-14. `listing-photos/06-monthly.jpg`: Seven monthly pages: calendar, goals, habit tracker, mood, budget, memories, reset
-15. `listing-photos-v3/05-v3-vanity.jpg`: Dark mode home page on a tablet on a gold stand with a candle, perfume and pearls
-16. `listing-photos-v3/08-v3-hands.jpg`: Hands holding a tablet with the life dashboard: finance, wellness, home, productivity, travel, reading, meals
-17. `listing-photos/09-year.jpg`: Yearly goals, vision board, year in pixels and 90-day challenge pages
-18. `listing-photos-v3/10-v3-covers.jpg`: Five bonus pastel planner covers: bows, blush quilted, powder blue garden, mauve marble, navy stars
-19. `listing-photos-v3/09-v3-details.jpg`: Pink daily planner page with washi tape and cute illustrations on a tablet with peonies and a satin bow
-20. `listing-photos/15-compatibility.jpg`: What you receive: five downloads and the apps the planner works with
+1. `01-thumbnail-lavender.jpg`: 2027 digital planner for GoodNotes and iPad shown on three tablets: a hyperlinked March 2027 monthly calendar with cute stickers, a vision board and a dark mode daily page, next to a vase of lavender. 775+ linked pages, 302 digital stickers.
+2. `02-whats-inside.jpg`: What is inside the Ultimate 2027 digital planner: 775+ linked pages, 426 daily pages, 302 digital stickers, 38 life pages, 18 planner covers and 12 digital notebooks.
+3. `03-tap-a-date.jpg`: Hyperlinked 2027 planner on two tablets: tap a date on the monthly calendar and the dated daily page opens. 26,000+ links in every planner file, works in GoodNotes and Notability.
+4. `04-start-today.jpg`: December 2026 monthly calendar page of the 2027 digital planner on an iPad style tablet. 14 months, November 2026 to December 2027, so you can start planning today.
+5. `05-three-colours.jpg`: Digital planner home page in three colourways: Lavender Dream, Blush Ribbon and Midnight Navy dark mode. Pastel and dark planner designs are all included.
+6. `06-daily-page.jpg`: Dated 2027 daily planner page in landscape with an hourly schedule, top 3, to do list, water, mood and habit tracker, notes and gratitude, filled in with handwriting and cute stickers.
+7. `07-weekly-page.jpg`: 2027 weekly planner page on a tablet with top 3, habits and a box for each day, next to the weekly reset page with meal plan and grocery list.
+8. `08-monthly-pages.jpg`: Seven monthly planner pages for every month of 2027: calendar, goals, habit tracker, wellness, budget, memories and monthly reset.
+9. `09-stickers.jpg`: 302 cute digital planner stickers: coffee, books, flowers, hearts, money, self-care and holiday icons, inside the planner and as transparent PNG files for GoodNotes.
+10. `10-dark-mode.jpg`: Dark mode digital planner on a tablet in the evening: Midnight Navy weekly page with light handwriting, a moon lamp and a candle.
+11. `11-goals.jpg`: Goal planner pages for 2027: yearly goals with progress bars and a digital vision board with photos and stickers.
+12. `12-habit-tracker.jpg`: Monthly habit tracker page with a coloured circle for each day, with a mood, sleep and water tracker and a year in pixels page.
+13. `13-budget.jpg`: Digital budget planner pages: monthly budget with income, bills and spending, plus a savings goals tracker. 8 money pages for the year.
+14. `14-life-pages.jpg`: 38 life planner pages: trip planner, reading log, workout log, cleaning schedule, recipes, savings, projects and more.
+15. `15-calendar-links.jpg`: Daily planner page with add to calendar buttons that open that day in Google Calendar or Outlook.
+16. `16-covers.jpg`: 18 digital planner covers for 2027 on shelves: 8 covers plus 10 bonus covers in pastel, floral, bow, marble and navy night designs.
+17. `17-portrait-landscape.jpg`: Portrait and landscape 2027 digital planner on two tablets, with a Monday start and a Sunday start. All versions are included.
+18. `18-how-it-works.jpg`: How the digital planner works in 3 steps: download, open the PDF in GoodNotes, Notability, Noteshelf, Samsung Notes or Xodo, then tap and write.
+19. `19-what-you-get.jpg`: What you get: 5 instant downloads. Portrait and landscape 2027 planners with a Monday or Sunday start, and a sticker pack with bonus covers.
+20. `20-good-to-know.jpg`: Good to know before you buy: digital download, no physical item, you need a PDF note taking app, for personal use, made with the help of AI tools.
 
-All 20 are also in `release/QuietWins-Ultimate-2027-Listing-Photos.zip`, numbered in this order.
+- `01b-thumbnail-midnight.jpg` is the second thumbnail, for a test later: same words, dark room. Change only the thumbnail when testing, and wait at least 2 weeks.
+- Older photos (`listing-photos/`, `listing-photos-luxe/`, `listing-photos-v3/`) stay in the repo and are no longer uploaded.
 
-## Video (`listing-video/ultimate-2027-listing-video-v3.mp4`)
+## Videos (15 s, 1440 × 1080, 30 fps, no sound): `listing-video/`
 
-- v3 design. 14.5 s, 1920 × 1440 (4:3), no sound, 6.1 MB. Made by `make_video_v3.mjs` + `video_v3.py`.
-- Every screen shows real planner pages. In the tap demo each tap lands on the real link that opens the next page (measured in the browser).
-- Order: main thumbnail → "Fully hyperlinked" tap demo (Home → March → 14 March → its week → sticker book) → colour-coded sections → cozy daily page → 302 stickers → dark mode → 5 pastel covers → end card.
-- Upload this one in place of the old `ultimate-2027-listing-video.mp4` (v2).
+| File | What happens |
+|---|---|
+| `ultimate-2027-v4-1-plan-your-day.mp4` | Stickers fly from the wall onto the March page → tap a date → the pen fills in the day → the week → evening falls, dark mode |
+| `ultimate-2027-v4-2-look-inside.mp4` | Home → goals → vision board → habit tracker → budget → life pages → the 3 looks, and the room changes colour with them |
+
+Video 1 goes first. Both replace the v3 video. Every tap lands on a real link of the planner. In the videos handwriting and fills appear faster than a person writes.
 
 **Storyboard for a better screen-recorded video (optional, 12–15 s)**
 
@@ -125,7 +129,7 @@ eRank read of the top result for "Ultimate 2027 Digital Planner" (listing 463163
 | Colourways / dark mode | 1 (burgundy & blush) | 3, one of them dark mode |
 | Nov–Dec 2026 | separate bonus mini planner | built in |
 | Calendar buttons | not listed | Google Calendar / Outlook on every day page |
-| Photos / video | 14 photos | 20 photos + 14.5 s video |
+| Photos / video | 14 photos | 20 photos + two 15 s videos |
 
 What it does well (ideas, not to copy): a warm one-line promise at the top, a short "what's included" list with numbers, and the title phrase "Daily Weekly Monthly Planner". Its tags waste slots on phrases with under 20 searches (hyperlinked planner, digital life planner, landscape planner, pink planner, aesthetic planner) and one with no data (digital agenda 2027).
 
@@ -170,7 +174,7 @@ What it does well (ideas, not to copy): a warm one-line promise at the top, a sh
 > • You need a tablet and a note-taking app that keeps PDF links. A stylus is recommended.
 > • Colours can look slightly different on each screen.
 > • For personal use only. Please don't share or resell the files.
-> • Made by The QuietWins Studio with the help of AI tools for design and production. Every photo shows the real planner pages. The luxe covers, photo stickers and photo scenes were made with AI image tools.
+> • Made by The QuietWins Studio with the help of AI tools for design and production. Every photo and video shows the real planner pages. The luxe covers and photo stickers were made with AI image tools.
 >
 > Questions? Send us a message. We are happy to help.
 
@@ -180,5 +184,5 @@ What it does well (ideas, not to copy): a warm one-line promise at the top, a sh
 - **Launch sale (real):** 25% off from the day it goes live until Jan 5, set up in Etsy Sales & Discounts. Do not pre-inflate the price.
 - **Timing:** publish before Dec 28. "2027 planner" searches peaked in Oct–Nov, and January is still a strong month for planner searches.
 - **Etsy Ads (Plus credits):** start at $1–2/day on this listing only. Look at clicks and add-to-carts after 7 days.
-- **Pinterest:** make 5 pins from photos 01, 04, 06, 08 and 12 and link them to the listing.
+- **Pinterest:** make 5 pins from photos 01, 03, 06, 09 and 12 and link them to the listing.
 - **After the first sales:** ask nothing in exchange for reviews. Etsy sends its own review request.
