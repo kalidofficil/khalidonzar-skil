@@ -16,7 +16,7 @@ const DARK = new Set(['#B8336F', '#5E8A6E', '#7A1E4E', '#D9577F', '#4A1838']);
 const seq = [0, 5, 2, 8, 1, 3, 4, 6, 7, 9, 0, 2, 5, 8, 1, 6, 0, 3, 4, 5, 7, 2, 9, 8, 1, 4, 3, 0, 6, 5, 7, 8, 1, 2, 9, 0, 4, 5, 3, 7, 6, 8, 1, 0, 2, 5, 4, 3, 7, 1];
 const fill = `document.querySelectorAll('#shelf1 a.sp').forEach((s, k) => { const n = +s.getAttribute('href').slice(3); const T = ${JSON.stringify(T)}, C = ${JSON.stringify(C)}, S = ${JSON.stringify(seq)}, D = ${JSON.stringify([...DARK])};
   const c = C[S[n - 1]]; s.style.background = c; s.style.borderColor = 'rgba(60,15,40,.28)';
-  const h = Object.assign(document.createElement('span'), { className: 'hw', textContent: T[n - 1] }); h.style.color = D.includes(c) ? '#FFF1F6' : '#3A1530'; h.style.lineHeight='1.35'; h.style.fontSize='23px'; s.insertBefore(h, s.querySelector('span')); });`;
+  const h = Object.assign(document.createElement('span'), { className: 'hw', textContent: T[n - 1] }); h.style.color = D.includes(c) ? '#FFF1F6' : '#3A1530'; h.style.lineHeight='1.35'; h.style.fontSize='23px'; h.style.paddingInlineEnd='9px'; h.style.marginTop='0'; s.insertBefore(h, s.querySelector('span')); });`;
 const b = await chromium.launch(); await initShots(b);
 for (const th of ['blush', 'rose', 'berry', 'plum']) {
   const s = await spread(th, 'shelf1', { fill });
