@@ -1,0 +1,19 @@
+@font-face{font-family:CG;font-weight:500;font-style:normal;src:url(../npm/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:CG;font-weight:500;font-style:italic;src:url(../npm/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2)}
+@font-face{font-family:CG;font-weight:600;font-style:normal;src:url(../npm/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:CG;font-weight:600;font-style:italic;src:url(../npm/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-italic.woff2)}
+@font-face{font-family:CG;font-weight:700;font-style:normal;src:url(../npm/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2)}
+@font-face{font-family:CG;font-weight:700;font-style:italic;src:url(../npm/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-700-italic.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:3000px;height:2250px;overflow:hidden;position:relative;font-family:Inter;color:#FFF6EC;background:#0d1430}
+.night{background:radial-gradient(1500px 1100px at 78% -8%,#4b3f92 0,rgba(75,63,146,0) 70%),radial-gradient(1800px 1300px at 5% 105%,#5a2d63 0,rgba(90,45,99,0) 65%),linear-gradient(180deg,#161d47,#0c1230)}
+.stars i{position:absolute;border-radius:50%;background:#fff}
+h1{font-family:CG;font-weight:700;letter-spacing:-.018em;line-height:.92;font-variant-numeric:lining-nums}
+h1 em,.pk{color:#FFA9CB;font-style:italic}
+.sub{font-weight:500;color:#D5D3F0;line-height:1.3}
+.abs{position:absolute}
+.scr{position:absolute;border:16px solid #2b3266;border-radius:44px;overflow:hidden;background:#121a33;box-shadow:0 0 0 3px #59609f,0 60px 130px rgba(2,4,20,.65),0 0 200px rgba(160,130,255,.16)}
+.scr img,.scr .c{display:block}
+.pill{display:inline-block;border-radius:99px;font-weight:700;white-space:nowrap}
+.st{position:absolute;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4))}
+.fine{position:absolute;right:60px;bottom:26px;font-size:30px;color:#a9a7cf;opacity:.8}

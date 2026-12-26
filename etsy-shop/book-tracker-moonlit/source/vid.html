@@ -1,0 +1,66 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href="slides/base.css"><style>body{width:1920px;height:1440px}</style><canvas id=c width=1920 height=1440 style="display:block"></canvas>
+<script>
+const V=new URLSearchParams(location.search).get('v'),cx=c.getContext('2d');cx.imageSmoothingQuality='high';
+const I={},ld=(n,s)=>new Promise((r,j)=>{const i=new Image;i.onload=()=>{I[n]=i;r()};i.onerror=()=>j(s);i.src=s});
+const p2=i=>String(i).padStart(2,'0');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pr=(t,a,b)=>cl((t-a)/(b-a)),io=x=>x*x*(3-2*x),out=x=>1-(1-x)**4,L=(a,b,k)=>a+(b-a)*k;
+const back=x=>{const q=1.9;return 1+(q+1)*(x-1)**3+q*(x-1)**2};
+const B={x:60,y:330,w:1800,h:1040};
+const stars=[...Array(70)].map((_,i)=>[(i*733.7)%1920,(i*419.3)%1440,.8+(i*7%5)/3,i]);
+function bg(t){let g=cx.createLinearGradient(0,0,0,1440);g.addColorStop(0,'#161d47');g.addColorStop(1,'#0c1230');cx.fillStyle=g;cx.fillRect(0,0,1920,1440);
+ for(const[x,y,r,col]of[[1500,-100,1000,'75,63,146'],[80,1500,1100,'90,45,99']]){g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgb(${col})`);g.addColorStop(1,`rgba(${col},0)`);cx.fillStyle=g;cx.fillRect(0,0,1920,1440)}
+ for(const[x,y,r,i]of stars){cx.globalAlpha=.3+.25*Math.sin(t*2+i);cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,r,0,7);cx.fill()}cx.globalAlpha=1}
+function head(a,b,al=1,size=165){cx.save();cx.globalAlpha*=al;cx.textBaseline='alphabetic';cx.letterSpacing='-2px';
+ const f1=`700 ${size}px CG`,f2=`italic 700 ${size}px CG`;cx.font=f1;const w1=cx.measureText(a).width;cx.font=f2;const w=w1+cx.measureText(b).width,k=Math.min(1,1780/w);
+ cx.translate(960-w*k/2,215);cx.scale(k,k);cx.font=f1;cx.fillStyle='#FFF6EC';cx.fillText(a,0,0);cx.font=f2;cx.fillStyle='#FFA9CB';cx.fillText(b,w1,0);cx.restore()}
+function card(fn,b=B){cx.save();cx.shadowColor='rgba(2,4,20,.65)';cx.shadowBlur=70;cx.shadowOffsetY=30;cx.fillStyle='#59609f';rr(b.x-13,b.y-13,b.w+26,b.h+26,37);cx.fill();cx.restore();
+ cx.fillStyle='#2b3266';rr(b.x-11,b.y-11,b.w+22,b.h+22,35);cx.fill();cx.save();rr(b.x,b.y,b.w,b.h,25);cx.clip();cx.fillStyle='#121a33';cx.fillRect(b.x,b.y,b.w,b.h);fn();cx.restore()}
+function rr(x,y,w,h,r){cx.beginPath();cx.roundRect(x,y,w,h,r)}
+// draw image through camera v={x,y,w} into box
+const at=(v,b)=>{const s=b.w/v.w;return(x,y,w,h)=>[b.x+(x-v.x)*s,b.y+(y-v.y)*s,w*s,h*s]};
+function pic(n,v,b=B){const i=I[n];cx.drawImage(i,...at(v,b)(0,0,i.width,i.height))}
+const cam=(a,b,k)=>({x:L(a.x,b.x,k),y:L(a.y,b.y,k),w:L(a.w,b.w,k)});
+function ring(v,b,r,t,t0,col='#FFE08A'){if(t<t0)return;const k=pr(t,t0,t0+.35),q=at(v,b)(...r),e=L(40,4,out(k));cx.save();cx.globalAlpha=k;cx.strokeStyle=col;cx.lineWidth=8;cx.shadowColor=col;cx.shadowBlur=35;rr(q[0]-e,q[1]-e,q[2]+2*e,q[3]+2*e,18);cx.stroke();cx.restore()}
+function fade(n,v,k,b=B){if(k<=0)return;cx.save();cx.globalAlpha*=k;pic(n,v,b);cx.restore()}
+function pill(s,x,y,sz,col='#FFB3D1',sc=1){cx.save();cx.translate(x,y);cx.scale(sc,sc);cx.font=`700 ${sz}px Inter`;cx.letterSpacing='0px';const w=cx.measureText(s).width+sz*1.3;cx.fillStyle=col;rr(-w/2,-sz*.9,w,sz*1.8,sz);cx.fill();cx.fillStyle='#17133a';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,0,sz*.05);cx.restore()}
+function end(t){const k=out(pr(t,0,.5));cx.save();cx.globalAlpha=k;cx.textAlign='center';cx.fillStyle='#FFF6EC';cx.font='700 330px CG';cx.letterSpacing='-6px';cx.fillText('Book Tracker',960,390-30*(1-k));cx.restore();
+ pill('Google Sheets + Excel',960,540,76,'#FFB3D1',Math.max(0,back(pr(t,.12,.5))));
+ cx.save();cx.globalAlpha=pr(t,.25,.6);cx.textAlign='center';cx.fillStyle='#FFA9CB';cx.font='italic 600 100px CG';cx.letterSpacing='0px';cx.fillText('The Moonlit Library',960,745);cx.restore();
+ const y=L(260,0,out(pr(t,.05,.7)));cx.save();cx.translate(0,y);card(()=>pic('shelfB0',{x:35,y:595,w:2384},{x:60,y:830,w:1800,h:720}),{x:60,y:830,w:1800,h:720});cx.restore()}
+const N={x:0,y:0,w:0};
+const S1=[
+[0,1.5,t=>{head('Add one book. ','Watch.',1);card(()=>pic('shelfB0',cam({x:35,y:190,w:2384},{x:85,y:230,w:2284},io(pr(t,0,1.5)))))}],
+[1.5,5.75,t=>{head('Type it ','once');const T=[1.85,2,2.15,2.3,2.5,2.65,2.95,3.2,3.4,3.6,4.05,4.3,4.6,4.85];let n=T.filter(q=>t>=q).length;
+ const A={x:150,y:0,w:1500},C={x:1010,y:0,w:1500},D={x:1720,y:0,w:1440};let v=cam(A,C,io(pr(t,2.7,3.15)));if(t>3.6)v=cam(C,D,io(pr(t,3.65,4.15)));
+ card(()=>{const s=B.w/v.w,hs=112,top=B.y+hs*s;const b2={x:B.x,y:top,w:B.w},rows=(B.h-hs*s)/s;const rv={x:v.x,y:1221-rows,w:v.w};
+  cx.save();cx.beginPath();cx.rect(B.x,top,B.w,B.h);cx.clip();pic('lib'+p2(n),rv,b2);
+  const cells=[[205,397],[205,397],[205,397],[205,397],[602,267],[602,267],[1260,214],[1474,239],[1713,148],[1861,96],[2264,167],[2431,168],[2808,100],[2908,148]];
+  if(t<4.95){const q=cells[Math.min(13,Math.max(0,n-1))];ring(rv,b2,[q[0]+5,1080,q[1]-10,130],9,0,'#FFA9CB')}
+  else {ring(rv,b2,[2682,1080,122,130],t,4.95,'#8CF0CF');ring(rv,b2,[2912,1080,142,130],t,5.1)}
+  cx.restore();cx.save();cx.beginPath();cx.rect(B.x,B.y,B.w,hs*s);cx.clip();pic('libhead',{x:v.x,y:347-hs,w:v.w});cx.restore()});}],
+[5.75,8.75,t=>{head('Your dashboard ','updates');const v=cam({x:25,y:170,w:1690},{x:25,y:200,w:2672},io(pr(t,7.05,7.65)));
+ card(()=>{pic('dash0',v);const k=pr(t,6.45,6.6);if(k>0){cx.save();const q=at(v,B)(0,0,2722,t<7.75?1000:2218);cx.beginPath();cx.rect(...q);cx.clip();fade('dash1',v,k);cx.restore()}
+  ring(v,B,[45,236,316,220],t,6.45);ring(v,B,[376,236,316,220],t,6.6);ring(v,B,[1359,236,316,220],t,6.75);ring(v,B,[1012,1478,112,128],t,7.75)})}],
+[8.75,11,t=>{head('Your shelf ','grows');const v=cam({x:300,y:470,w:2120},{x:900,y:520,w:1500},io(pr(t,8.8,9.5)));
+ card(()=>{const k=pr(t,9.45,9.95),land=t>=9.95;pic(land?'shelfA1':'shelfA0',v);
+  if(!land&&k>0){const dy=-L(480,0,k*k),q=at(v,B)(1580,745+dy,48,361);cx.drawImage(I.shelfA1,1580,745,48,361,...q)}
+  ring(v,B,[1582,745,46,361],t,9.95);ring(v,B,[2110,655,145,52],t,10.1,'#FFA9CB')})}],
+[11,12.7,t=>{head('Your covers ','line up');const v=cam({x:10,y:395,w:1700},{x:10,y:385,w:2270},io(pr(t,11.95,12.5)));card(()=>{pic('gal0',v);fade('gal1',v,pr(t,11.55,11.75));ring(v,B,[44,448,246,368],t,11.75)})}],
+[12.7,14.8,t=>end(t-12.7)]];
+const lib=(t,a,b,A,C)=>cam(A,C,io(pr(t,a,b)));
+const S2=[
+[0,4,t=>{head('Shelves that ','sort themselves');const v=lib(t,.75,1.3,{x:35,y:190,w:2384},{x:50,y:560,w:1900});card(()=>{const n=t<1.35?0:t<2.2?1:t<3.05?2:3;pic('shelfB'+n,v);
+  if(t>=1.2)if(n==3){ring(v,B,[880,640,560,72],t,3.05)}else ring(v,B,[1598,640,300,72],t,1.2)})}],
+[4,6.2,t=>{head('Every cover, ','on display');card(()=>pic('gallery',lib(t,4.35,6.1,{x:0,y:330,w:3350},{x:0,y:870,w:3350})))}],
+[6.2,8.4,t=>{head('Goals that fill ','like the moon');card(()=>pic('goals',lib(t,6.6,8.3,{x:15,y:300,w:3270},{x:15,y:640,w:3270})))}],
+[8.4,10.4,t=>{head('Keep your ','reading streak');card(()=>pic('habit',lib(t,8.9,9.7,{x:1050,y:290,w:1900},{x:20,y:130,w:3560})))}],
+[10.4,12.8,t=>{head('Your year, ','wrapped');card(()=>pic('year',lib(t,10.9,12.6,{x:20,y:0,w:3950},{x:20,y:1620,w:3950})))}],
+[12.8,14.8,t=>end(t-12.8)]];
+const S=V=='1'?S1:S2;
+window.seek=t=>{cx.globalAlpha=1;bg(t);const X=.3;for(let i=0;i<S.length;i++){const[a,b,f]=S[i];if(t<a||t>=b+(i<S.length-1?X:9))continue;
+ // incoming slides in, previous slides out behind it
+ const inn=i?out(pr(t,a,a+X)):1,o=pr(t,b,b+X);cx.save();cx.translate((1-inn)*1960-(t>=b?1960*out(o):0),0);f(t>=b?b-.001:t);if(i<S.length-1){cx.font='500 25px Inter';cx.letterSpacing='0px';cx.fillStyle='rgba(190,188,225,.85)';cx.textAlign='right';cx.fillText('Real spreadsheet screens · example covers are AI illustrations',1855,1420);cx.textAlign='left'}cx.restore()}};
+window.ready=(async()=>{const a=[];const vs=V=='1'?['libhead','dash0','dash1','shelfA0','shelfA1','gal0','gal1','shelfB0',...[...Array(15)].map((_,i)=>'lib'+p2(i))]:['shelfB0','shelfB1','shelfB2','shelfB3'];
+ vs.forEach(n=>a.push(ld(n,'v/'+n+'.png')));if(V!='1')['gallery','goals','habit','year'].forEach(n=>a.push(ld(n,'r/'+n+'.png')));
+ await Promise.all([...a,document.fonts.load('700 100px CG'),document.fonts.load('italic 700 100px CG'),document.fonts.load('italic 600 100px CG'),document.fonts.load('700 50px Inter')])})();
+</script>
