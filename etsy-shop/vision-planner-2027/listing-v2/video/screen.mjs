@@ -40,7 +40,7 @@ function player({ film, pics }) {   // runs in the page
     to(4.25, 5.0, wk); move(4.9, 5.2, mid('textarea', .2, .3)); click(5.25, null, () => {}); TYPE.push([5.35, 6.35, 'textarea', 'call Mum about Sunday\nnew film for the camera\nbook club snacks']); ev(6.35, () => { S.log['2027-05-20'] = { ...(S.log['2027-05-20'] || {}), dump: 'call Mum about Sunday\nnew film for the camera\nbook club snacks' }; Q.paint(); }); move(6.4, 6.7, mid('[data-mood="3"]')); click(6.78, null, press('[data-mood="3"]'));
     const view = (a, b, k) => { go(a, b, k); ev(b + .13, () => { Q.go(k); SCROLL.push([b + .13, 0, 0, b + .14]); }); };
     view(6.98, 7.25, 'vision'); to(8.0, 9.0, () => $$('.page')[1], 330); view(8.95, 9.25, 'goals'); to(9.5, 10.1, 330); view(10.05, 10.35, 'year'); ev(10.5, () => SCROLL.push([10.5, 0, $$('.page')[1].getBoundingClientRect().top + document.documentElement.scrollTop - 14, 11.0])); year(10.95, 11.95);
-    view(11.75, 12.05, 'vision'); move(12.2, 12.4, mid('.nav .sw')); [[12.5, 'sage'], [12.86, 'berry'], [13.22, 'night'], [13.78, 'blush'], [14.0, 'rose']].forEach(([t, k], i) => { if (i < 3) click(t - .07, null, () => {}); theme(t, k); }); move(13.4, 14, () => ({ x: 330, y: 700 }));
+    view(11.75, 12.05, 'vision'); move(12.1, 12.28, mid('.nav .sw')); [[12.35, 'sage'], [12.76, 'berry'], [13.17, 'night'], [13.76, 'blush'], [13.98, 'rose']].forEach(([t, k], i) => { if (i < 3) click(t - .07, null, () => {}); theme(t, k); }); move(13.4, 14, () => ({ x: 330, y: 700 }));
   }
   EV.sort((a, b) => a[0] - b[0]);
   window.render = (t) => {

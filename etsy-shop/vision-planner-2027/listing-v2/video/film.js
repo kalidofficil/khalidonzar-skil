@@ -129,7 +129,7 @@ function scene(t, cam) {
   // wall and shelf
   bind(p, 'A', 0, TEX.bg); bind(p, 'B', 1, TEX.bg0); gl.uniform1i(p.u('kind'), 1); gl.uniform1fv(p.u('gone'), st.gone); gl.uniform2fv(p.u('at'), geo.stk.flatMap((b) => [b.pos[0], b.pos[2]]));
   st.text.slice(0, 2).forEach((x, i) => { bind(p, 'T' + i, 2 + i, x ? TEX['t_' + x.n] : none); gl.uniform2f(p.u('w' + i), x ? x.in * 1.24 : -1, x ? x.out * 1.24 : 0); U3(p, 'c' + i, x ? x.col : [0, 0, 0]); U3(p, 'g' + i, x ? x.glow : [0, 0, 0]); });
-  bind(p, 'T2', 6, TEX.t_edge); U3(p, 'c2', st.edge.col); U3(p, 'g2', st.edge.glow); U3(p, 'tint', st.tint.wall); draw(p, 'wall'); U3(p, 'tint', st.tint.shelf); draw(p, 'shelf');
+  bind(p, 'T2', 6, TEX.t_edge); U3(p, 'c2', st.edge.col); U3(p, 'g2', st.edge.glow); U3(p, 'tint', st.tint.wall); draw(p, 'wall'); U3(p, 'tint', st.tint.panel); draw(p, 'panel'); U3(p, 'tint', st.tint.shelf); draw(p, 'shelf');
   return st;
 }
 

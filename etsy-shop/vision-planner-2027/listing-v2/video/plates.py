@@ -98,7 +98,7 @@ def geo():
             if me.uv_layers: me.uv_layers[0].data.foreach_get('uv', uv)
             P.append(v[t]); N.append(cn[lo]); U.append(uv.reshape(-1, 2)[lo]); e.to_mesh_clear()
         P, N, U = (np.concatenate(k).astype('f4') for k in (P, N, U)); parts.append({'name': name, 'count': len(P), 'offset': len(blob)}); blob += P.tobytes() + N.tobytes() + U.tobytes()
-    add('wall', [bg[0]] + bg[2:]); add('shelf', [bg[1]]); add('body', [x for x in tablet_ if x is not scr]); add('screen', [scr]); add('vase', vase_); add('moon', moon_)
+    add('wall', [x for x in bg if x.name.startswith('wall')]); add('panel', [x for x in bg if x.name.startswith('flute')]); add('shelf', [x for x in bg if x.name.startswith(('shelf', 'rail'))]); add('body', [x for x in tablet_ if x is not scr]); add('screen', [scr]); add('vase', vase_); add('moon', moon_)
     for i, s in enumerate(STK): add(f'stk{i}', [x for x in s[2] if x.type == 'MESH'])      # captions stay on the paper, no need for their outlines
     open(os.path.join(OUT, 'geo.bin'), 'wb').write(blob); w, h = dev['wh']; bz = dev['bz'] if PHONE else 0; sw, sh = w / 2 - bz, h / 2 - bz; mw = scr.matrix_world
     json.dump({'parts': parts, 'screen': [list(mw @ Vector(p)) for p in ((-sw, -.0035, sh), (sw, -.0035, sh), (sw, -.0035, -sh), (-sw, -.0035, -sh))], 'moon': [LX, LY, LR + .05], 'page': [390, 844] if PHONE else [1306, 871], 'wallY': WY,
