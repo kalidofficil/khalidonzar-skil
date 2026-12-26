@@ -135,7 +135,7 @@ window.render=(t)=>{
   const sig=[]; const S=(k)=>sig.push(k);
   let cur=SHOW[0][1],since=-9; for(const [a,id] of SHOW)if(t>=a){cur=id;since=a;}
   D.querySelectorAll('section.pg').forEach((s)=>{s.classList.toggle('hide',s.id!==cur);}); S(cur);
-  const fl=since>0?cl((t-since)/.2):1; D.body.style.filter=fl<1?'brightness('+(1+.35*(1-fl))+')':''; S(fl.toFixed(2));
+  const fl=since>0?cl((t-since)/.2):1; D.body.style.filter=fl<1?'brightness('+(1+.07*(1-fl))+')':''; S(fl.toFixed(2));
   for(const w of WRITES){const u=cl((t-w.t0)/(w.t1-w.t0));w.el.style.clipPath=u>=1?'none':'inset(-12px '+((1-u)*100)+'% -12px -4px)';S(u.toFixed(3));}
   for(const d of DROPS){const u=cl((t-d.t)/.3);d.el.setAttribute('fill',t>=d.t?(d.half?'url(#half)':'var(--ac)'):'none');d.el.style.transform=t>=d.t&&u<1?'scale('+(1+.55*Math.sin(Math.PI*u))+')':'';S(t>=d.t?u.toFixed(2):'-');}
   for(const c of CHIPS){c.el.classList.toggle('on',t>=c.t);S(t>=c.t);}
