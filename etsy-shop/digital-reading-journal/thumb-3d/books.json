@@ -1,0 +1,10 @@
+[
+ {"side":"L","t":"Jane Eyre","w":0.30,"h":2.16,"c":"#F08FB2","o":"heart","d":2,"f":"600 10px Corm","s":0.52,"ls":0.08,"up":1,"foil":"plum"},
+ {"side":"L","t":"Little Women","w":0.36,"h":2.40,"c":"#5E8A6E","o":"leaf","d":1,"f":"600 10px Fr","s":0.46},
+ {"side":"L","t":"Emma","w":0.25,"h":2.02,"c":"#7A1E4E","o":"diamond","d":0,"f":"italic 600 10px FrI","s":0.62},
+ {"side":"L","t":"Dracula","w":0.34,"h":2.28,"c":"#F2B45A","o":"moon","d":2,"f":"600 10px Corm","s":0.55,"ls":0.1,"up":1,"foil":"plum"},
+ {"side":"R","t":"Pride & Prejudice","w":0.38,"h":2.34,"c":"#B8336F","o":"heart","d":1,"f":"600 10px Fr","s":0.46},
+ {"side":"R","t":"Persuasion","w":0.27,"h":2.08,"c":"#F7BFD0","o":"leaf","d":0,"f":"italic 600 10px FrI","s":0.56,"foil":"plum"},
+ {"side":"R","t":"Wuthering Heights","w":0.35,"h":2.42,"c":"#4A1838","o":"star","d":2,"f":"600 10px Corm","s":0.46,"ls":0.08,"up":1},
+ {"side":"R","t":"Heidi","w":0.30,"h":2.14,"c":"#8FBF9F","o":"diamond","d":1,"f":"600 10px Fr","s":0.54,"foil":"plum"}
+]

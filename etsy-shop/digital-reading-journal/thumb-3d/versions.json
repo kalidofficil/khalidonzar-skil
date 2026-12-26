@@ -1,0 +1,20 @@
+{
+ "blush": {
+  "edge": "256 PAGES  ·  200 BOOKS  ·  GOODNOTES  ·  IPAD  ·  ANDROID",
+  "wall": "#F3B4C5",
+  "shelf": "#F8CDD6",
+  "sun": 2.5,
+  "key": 260,
+  "page": "berry"
+ },
+ "berry": {
+  "edge": "256 PAGES  ·  200 BOOKS  ·  GOODNOTES  ·  IPAD  ·  ANDROID",
+  "wall": "#8E1F56",
+  "shelf": "#F9D3DA",
+  "sun": 2.7,
+  "key": 300,
+  "title": "#FFF3EC",
+  "sub": "#FFC2D4",
+  "page": "rose"
+ }
+}
