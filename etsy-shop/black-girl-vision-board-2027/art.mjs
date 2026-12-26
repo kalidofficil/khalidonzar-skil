@@ -1,8 +1,8 @@
 // Stickers drawn by us in one flat style. Each fits a 64 x 64 box. sticker(name, colourway) -> svg with a white die-cut border.
 export const WAYS = {
-  emerald: { a: '#0E4B3A', b: '#2F7A5F', c: '#EBD9B8', g: '#C9993F', w: '#FFFDF7', k: '#3A2118', s: '#6B3F2A', r: '#DE6B54', lip: '#CF5140' },
-  coral: { a: '#DE6B54', b: '#F0A48F', c: '#F6D9CF', g: '#C9993F', w: '#FFFDF7', k: '#3A2118', s: '#8A5638', r: '#0E4B3A', lip: '#CF5140' },
-  cocoa: { a: '#4A2A1E', b: '#A8744F', c: '#EBD9B8', g: '#C9993F', w: '#FFFDF7', k: '#2A1710', s: '#54301F', r: '#DE6B54', lip: '#CF5140' },
+  wine: { a: '#5B0F1F', b: '#8E2F40', c: '#EAD7B7', g: '#C6A365', w: '#FFFDF7', k: '#2E1A12', s: '#6B3F2A', r: '#B4283C', lip: '#C2504F' },
+  caramel: { a: '#B56D3E', b: '#D9A072', c: '#F6E7E1', g: '#C6A365', w: '#FFFDF7', k: '#3A2118', s: '#8A5638', r: '#5B0F1F', lip: '#C2504F' },
+  cocoa: { a: '#3B2218', b: '#9A6A48', c: '#E8C4BD', g: '#C6A365', w: '#FFFDF7', k: '#2A1710', s: '#54301F', r: '#8E2F40', lip: '#C2504F' },
 };
 const mk = (P, die) => {
   const f = (k) => (die ? die.c : P[k] || k), S = die ? `stroke="${die.c}" stroke-width="${die.w}" stroke-linejoin="round" stroke-linecap="round"` : '';
@@ -66,7 +66,7 @@ export const D = {
   sun: (k) => Array.from({ length: 12 }, (_, i) => { const q = i * Math.PI / 6; return k.l(`M${32 + 19 * Math.cos(q)} ${32 + 19 * Math.sin(q)}L${32 + 27 * Math.cos(q)} ${32 + 27 * Math.sin(q)}`, 'g', 3.4); }).join('') + k.c(32, 32, 14, 'g') + k.c(32, 32, 9, 'a'),
 };
 export const NAMES = Object.keys(D);
-export function sticker(name, way = 'emerald', size = 64) {
+export function sticker(name, way = 'wine', size = 64) {
   const P = WAYS[way], r = (die) => D[name](mk(P, die));
   return `<svg viewBox="-8 -8 80 80" width="${size}" height="${size}" style="display:block">${r({ c: '#BDB3A6', w: 10.4 })}${r({ c: '#FFFFFF', w: 9 })}${r(null)}</svg>`;
 }
