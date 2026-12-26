@@ -47,8 +47,8 @@ Chft 13 listing jdid (9ell mn 41 yom). **Wa7ed bo7do kaybi3: CeriseCraft.** Wa7e
 | Chno lqit | Chno ndiro 7na |
 |---|---|
 | F l'40 thumbnail lwala: 32 beige/byad/k7el, 7 bniyin, 1 werdi, **0 5der** (9isthom b script) | Lwan dyalna: **emerald, ivory, gold, cocoa, chwiya coral** |
-| Ta hero ma kaywerri board kbira msaliya m3el9a f 7it | **Board msaliya hiya l'hero** |
-| Boards "example" sghar w kaykhelliw l'klyana bo7dha | **3 boards wajdin**: print 6 wra9, cut, le99i. ~20 × 24 inch, kay-dkhol f poster board 22 × 28 |
+| Mn 40 thumbnail, **1 bo7do** (NilemartStore) kaywerri board kbira msaliya f dar | **Board msaliya hiya l'hero**, b 5der w b tsawer dyalna. Machi fikra jdida, walakin qlila |
+| F 21 listing li 9rit, l'boards homa "example" wla templates khawyin; ma l9itch board wajda l'print w t3li9 | **3 boards wajdin**: print 6 wra9, cut, le99i. ~20 × 24 inch, kay-dkhol f poster board 22 × 28 |
 | Tsawer sghar: 9 tal 25 f safha | 4 tal 6 kbar f safha + safa7at b tsawer sghar |
 | Klam b font w lwan mkhelltin (clip-art) | 5 fonts w palette wa7da: kolchi m-tnasse9 |
 | Nefs l'mra, nefs l'lwn dahbi, luxe bo7do | A3mar, ajsam, lwan jeld w cha3r mokhtalfin; dar lwla, bla dyoun, 9raya, iman, ra7a, +50 |
