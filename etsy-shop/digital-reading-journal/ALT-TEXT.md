@@ -2,6 +2,7 @@
 
 Order = the live listing (screen recording, Dec 26). The two videos after photo 1 take no alt text here.
 Each photo leads with a different keyword. Search numbers: Etsy Marketplace Insights, Nov 17 - Dec 16, 2026.
+Etsy pre-fills alt text with AI ("May include: ..."). If it is accurate and names the product, it can stay; the texts below are the replacement when it is wrong or too general.
 Etsy limit: 500 characters. Each text describes only what the photo shows.
 
 | # | Photo | Main keyword | Searches (30 days) |

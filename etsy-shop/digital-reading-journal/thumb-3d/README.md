@@ -5,8 +5,8 @@ Everything is modelled and rendered with Blender Cycles from code. No AI images,
 
 | File | Use |
 |---|---|
-| `../listing-photos/00-thumbnail-blush.jpg` | Photo 1 (recommended) |
-| `../listing-photos/00-thumbnail-berry.jpg` | Alternative, for a later test |
+| `../listing-photos/00-thumbnail-berry.jpg` | Photo 1 (the version in the listing) |
+| `../listing-photos/00-thumbnail-blush.jpg` | Alternative, for a later test |
 
 ## Why it changed (compared with 15 of the top results for "digital reading journal", eRank, Dec 26, 2026)
 - The old one was pale pink on pale pink, half of the shelf was empty, and it had about a dozen small text blocks.
@@ -22,6 +22,9 @@ node render_spines.mjs <assets>    # foil masks for the 3D books (books.json)
 ./run.sh <assets> <assets>/final-blush.png 3000 64 '<options from versions.json>'
 python3 finish.py <assets>/final-blush.png <assets>/shelf-berry.jpg out.jpg
 ```
+Etsy also shows photo 1 as a centre square, so the headline must stay inside the middle 75% of the width.
+For a title-only change, add `"top": 0.32` to the options: only that top band is rendered, then `join.py` blends it over the last full render.
+
 All book titles are public-domain classics; the covers are our own design.
 
 ## Alt text (photo 1)

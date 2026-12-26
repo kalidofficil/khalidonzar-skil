@@ -178,7 +178,7 @@ if OPT.get('pen', True): stylus(*OPT.get('pen_pts', [(-.62, -.44, .043), (-2.22,
 # ---------- title on the wall ----------
 tm = mat('title', TITLE, .62); sm = mat('sub', SUB, .6)
 ty = WY - .017
-for s, f, size, m, z, tr in OPT.get('lines', [['Reading Journal', 'fr', .655, 't', 2.86, .97], ['Book Tracker', 'fr', .4, 's', 2.43, .985]]):
+for s, f, size, m, z, tr in OPT.get('lines', [['Reading Journal', 'fr', .592, 't', 2.875, .975], ['Book Tracker', 'fr', .385, 's', 2.455, .985]]):
     text(s, f, size, tm if m == 't' else sm, 0, z, ty, .012, .005, tr)
 et = mat('edge', '#8E1E57', .5)
 if OPT.get('edge'): text(OPT['edge'], 'nu', .088, et, 0, -.148, -SF - .001, .0006, 0, 1.16)
@@ -221,6 +221,7 @@ c.dof.use_dof = True; c.dof.focus_distance = D; c.dof.aperture_fstop = 5.6
 S.render.engine = 'CYCLES'; S.cycles.device = 'CPU'; S.cycles.samples = SPP; S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'
 S.cycles.max_bounces = 6; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .02; S.cycles.sample_clamp_indirect = 4
 S.render.resolution_x = WPX; S.render.resolution_y = WPX * 3 // 4; S.render.image_settings.file_format = 'PNG'; S.render.filepath = OUT
+if OPT.get('top'): S.render.use_border = True; S.render.border_min_x, S.render.border_max_x, S.render.border_min_y, S.render.border_max_y = 0, 1, 1 - OPT['top'], 1   # only the top part, for title changes
 S.view_settings.view_transform = OPT.get('view', 'Khronos PBR Neutral'); S.view_settings.exposure = OPT.get('exp', 0)
 # where the screen lands in the picture, so the page can be placed back at full sharpness afterwards
 from bpy_extras.object_utils import world_to_camera_view
