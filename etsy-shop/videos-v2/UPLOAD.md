@@ -12,7 +12,7 @@ Upload on Etsy: Shop Manager → Listings → open the listing → Photos and vi
 | Kawaii Critters 12-month savings cards | `cards/critters-in-use.mp4` |
 | Savings Challenge Bundle | `bundle/bundle-in-use.mp4` |
 | Debt Payoff Spreadsheet | `debt/debt-in-use.mp4` |
-| Digital Reading Journal | `journal/journal-in-use.mp4` |
+| Digital Reading Journal | `../digital-reading-journal/listing-video/1-fill-your-shelf.mp4`, then `2-look-inside.mp4` (new 3D versions, Dec 26) |
 | Budget Spreadsheet 2027 (Set-It-Once) | `budget-2027/budget-2027-in-use.mp4` |
 
 How they are made: `engine.js` renders each `make.js` frame by frame with Playwright and ffmpeg.

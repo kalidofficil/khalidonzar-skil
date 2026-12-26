@@ -1,0 +1,54 @@
+{
+ "shelf": {
+  "scene": {
+   "wall": "#8E1F56",
+   "shelf": "#F9D3DA",
+   "sun": 2.7,
+   "key": 300,
+   "title": "#FFF3EC",
+   "sub": "#FFC2D4",
+   "edge": "256 PAGES  ·  200 BOOKS  ·  GOODNOTES  ·  IPAD  ·  ANDROID"
+  },
+  "texts": {
+   "title": [
+    ["Reading Journal", "fr", 0.592, "t", 0, 2.875, 0.975],
+    ["Book Tracker", "fr", 0.385, "s", 0, 2.455, 0.985]
+   ],
+   "fill": [["Fill your shelf", "fr", 0.275, "t", 0, 2.405, 0.985]],
+   "tap": [["Tap a spine", "fr", 0.275, "t", 0, 2.405, 0.985]],
+   "rate": [["Rate every book", "fr", 0.275, "t", -0.46, 2.405, 0.985]],
+   "write": [["Write your thoughts", "fr", 0.275, "t", 0.46, 2.405, 0.985]],
+   "dark": [["Dark mode included", "fr", 0.275, "t", 0, 2.405, 0.985]]
+  },
+  "nobooks": {
+   "fill": 1,
+   "tap": 1,
+   "rate": 1,
+   "write": 1,
+   "dark": 1
+  },
+  "plates": ["bg", "bg0", "tab", "candle", "b0", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "a0", "a1", "a2", "a3", "a4", "a5", "a6", "a7", "t_title", "t_fill", "t_tap", "t_rate", "t_write", "t_dark"]
+ },
+ "inside": {
+  "scene": {
+   "wall": "#F3B4C5",
+   "shelf": "#F8CDD6",
+   "sun": 2.5,
+   "key": 260,
+   "edge": "256 PAGES  ·  200 BOOKS  ·  GOODNOTES  ·  IPAD  ·  ANDROID"
+  },
+  "texts": {
+   "title": [
+    ["Reading Journal", "fr", 0.592, "t", 0, 2.875, 0.975],
+    ["Book Tracker", "fr", 0.385, "s", 0, 2.455, 0.985]
+   ],
+   "open": [["Look inside", "fr", 0.275, "t", 0, 2.405, 0.985]],
+   "tbr": [["Plan your TBR", "fr", 0.275, "t", -0.42, 2.405, 0.985]],
+   "mood": [["100 moodboards", "fr", 0.275, "t", 0, 2.405, 0.985]],
+   "month": [["Monthly reading log", "fr", 0.275, "t", -0.3, 2.405, 0.985]],
+   "bingo": [["Play book bingo", "fr", 0.275, "t", 0.18, 2.405, 0.985]],
+   "colours": [["5 colours included", "fr", 0.275, "t", 0, 2.405, 0.985]]
+  },
+  "plates": ["bg", "tab", "candle", "books", "t_title", "t_open", "t_tbr", "t_mood", "t_month", "t_bingo", "t_colours"]
+ }
+}

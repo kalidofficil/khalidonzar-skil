@@ -40,8 +40,9 @@ See `description.txt` (paste it as is). It follows the top sellers' layout: a ho
 No zips needed: 5 PDFs fit Etsy's limit of 5 files.
 
 ## Photos and video
-- `listing-photos/01-cover.jpg` … `12-how-it-works.jpg` (3000 × 2250). 01 is the thumbnail.
-- `listing-video/etsy-listing-video.mp4` (15 s, 1440 × 1080, no sound).
+- `listing-photos/00-thumbnail-berry.jpg` is photo 1, then the other photos in `listing-photos/` (3000 × 2250). Alt texts: `ALT-TEXT.md`.
+- Video 1: `listing-video/1-fill-your-shelf.mp4`. Video 2: `listing-video/2-look-inside.mp4` (15 s each, 1440 × 1080, no sound). Made in the same 3D scene as the thumbnail, see `video-3d/README.md`.
+- The first versions (`listing-video/etsy-listing-video.mp4`, `../videos-v2/journal/journal-in-use.mp4`) stay as spares.
 
 ## Settings
 - Type: digital. Category: Paper & Party Supplies › Paper › Calendars & Planners (or Books, Movies & Music › Books › Journals, whichever Etsy offers).
