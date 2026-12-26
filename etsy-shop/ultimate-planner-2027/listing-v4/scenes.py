@@ -151,7 +151,7 @@ def calendar():
     std('#B9D0F2', '#EDF3FD', 'OPENS YOUR CALENDAR APP  •  NOTHING SYNCS BACK', BLUE); head('Add any day to your calendar', 'Opens in Google Calendar or Outlook', sc='#2F5F98')
     c = card('', (-.78, .2, 1.06), 2.08, (-5, 0, 4), ratio=1.249, path=f'{A}/crop-cal.png', r=.07, t=.04, base=.7, glow=.22)
     w, h = 2.08 * 1.249, 2.08; u, v = .7, .592; px, pz = (u - .5) * w, (.5 - v) * h
-    tube([(px + .52 * math.copysign(abs(math.cos(a / 48 * 2 * math.pi)) ** .5, math.cos(a / 48 * 2 * math.pi)), -.02, pz + .1 * math.sin(a / 48 * 2 * math.pi)) for a in range(50)], .012, mat('arr#D9487A', '#D9487A', .35, coat=.4), c)
+    tube([(px - .05 + .58 * math.copysign(abs(math.cos(a / 48 * 2 * math.pi)) ** .5, math.cos(a / 48 * 2 * math.pi)), -.02, pz + .1 * math.sin(a / 48 * 2 * math.pi)) for a in range(50)], .012, mat('arr#D9487A', '#D9487A', .35, coat=.4), c)
     pill('+ Google Cal', 1.5, 1.74, .05, .225, '#C4567B', t=.09); pill('+ Outlook', 1.5, 1.2, .05, .225, '#3F76B4', t=.09); arrow((.27, -.04, .98), (.78, -.05, 1.46), .05, .12, .026)
     sticker(249, (1.5, -.12, .45), .9, (-6, 0, -8))
 

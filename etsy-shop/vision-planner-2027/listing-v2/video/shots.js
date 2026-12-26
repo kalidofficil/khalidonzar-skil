@@ -15,7 +15,7 @@ const day = (wall, panel, shelf, ink, ink2) => ({ wall: over(wall, WALL), panel:
 const ROOM = {
   rose: { wall: [1, 1, 1], panel: [1, 1, 1], shelf: [1, 1, 1], ink: INK, ink2: HOT, glow: O, glow2: O, lift: [1, 1, 1] },
   blush: day('#F9DDE2', '#F5CBD6', '#FFF8F5', '#5A1B3C', '#B4215F'), sage: day('#C5DBC3', '#A9C8A8', '#F6FAF2', '#23402F', '#2F6B48'),
-  berry: { ...day('#B9477A', '#9C3564', '#F8D9E2', '#5A1B3C', '#8E1F52'), ink: mul(CREAM, .85), glow: mul(CREAM, .12) },
+  berry: { ...day('#B5607F', '#9B4A69', '#F8D9E2', '#5A1B3C', '#8E1F52'), ink: mul(CREAM, .85), glow: mul(CREAM, .12) },
   night: { wall: over('#5C2A55', WALL), panel: over('#4C2148', PANEL), shelf: over('#7A4A72', SHELF), ink: mul(CREAM, .5), ink2: mul(PINK, .5), glow: mul(CREAM, .6), glow2: mul(PINK, .58), lift: [1.35, 1.35, 1.35] }
 };
 const blend = (a, b, u) => Object.fromEntries(Object.keys(a).map((k) => [k, mix(a[k], b[k], u)]));
