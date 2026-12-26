@@ -34,12 +34,38 @@ Competitors (eRank top listings):
 
 Do NOT claim: sync between devices, budget, habit tracker pages. The app has none of these.
 
-## Photos (in this order)
-`listing-photos/01-cover.jpg` … `08-how-it-works.jpg` (3000 × 2250). All screens are real screenshots of the app.
+## Photos (16, 4:3): `listing-photos-v2/`, Dec 26, 2026
 
-## Video
-`video/out/vision-planner-square.mp4` (1080 × 1080, 12 s) for Etsy.
-`video/out/vision-planner-reel.mp4` (1080 × 1920) for Reels, TikTok, Pinterest and Shorts. Add music inside the app you post with.
+One 3D world for the whole listing, made by `listing-v2/` (Blender, from code, no AI pictures). Every laptop, tablet and phone shows a real screen of the app, filled in with a sample plan.
+
+Upload them in this order. The alt text is ready to paste (all under Etsy's 500 characters); replace what Etsy pre-fills.
+
+1. `01-thumbnail-pink.jpg`: 2027 digital planner web app on a laptop and phone in a pink room with foil balloon numbers 2027: a photo vision board, a goals list with progress bars and today's 3 small steps.
+2. `02-whats-inside.jpg`: What is inside the 2027 digital planner: 6 pictures on your vision board, 8 dreams to plan, 3 small steps a day, 365 days to show up, 12 monthly reviews and 5 colours.
+3. `03-digital-vision-board.jpg`: Digital vision board for 2027 on a laptop: six photos with captions, a word for the year, a list of goals with progress bars and the next milestones.
+4. `04-your-own-photos.jpg`: Digital vision board planner on a phone with photo prints around it: sunset trips, slow days, 24 books, learn photography, a cosy home and flowers. Tap a picture to use your own photo.
+5. `05-goal-planner.jpg`: Goal planner page of the 2027 digital planner on a laptop, with room for 8 dreams. Each goal has a picture, a month and a progress bar.
+6. `06-goals-into-small-steps.jpg`: Goal planner page for a beach trip with a progress counter, weekdays to work on it, milestones by month and small steps with minutes, next to a little stair from January to August.
+7. `07-daily-planner-3-steps.jpg`: 2027 daily planner page on a phone with just 3 small steps for today, picked from your goals, and check boxes to tick.
+8. `08-year-planner.jpg`: 2027 year planner page in sage green on a laptop: milestones for all twelve months, a dot for every day you showed up, longest streak and hours put in.
+9. `09-monthly-review.jpg`: Monthly review page of the digital planner: wins this month, what worked, what to drop and one focus for next month.
+10. `10-five-colours.jpg`: The 2027 vision board planner on five phones in five colours: Blush, Sage, Rose, Berry and Plum Night.
+11. `11-dark-mode-planner.jpg`: Dark mode digital planner on a laptop in a plum evening room with a moon lamp, a candle and fairy lights: vision board and goals in Plum Night.
+12. `12-laptop-tablet-phone.jpg`: 2027 digital planner app on a phone, a laptop and a tablet. It opens in the browser, no app store. Each device keeps its own copy of the plan.
+13. `13-private-planner.jpg`: Private digital planner on a laptop next to a pink heart padlock: no account, no sign-up, nothing is sent to us. You can save a backup file.
+14. `14-how-it-works.jpg`: How the planner works in 3 steps: download, open the link, add your dreams. Works in Chrome, Safari, Edge and Firefox.
+15. `15-what-you-get.jpg`: What you get: a START HERE PDF with the planner link and an offline HTML planner file for your computer. Instant download, nothing is shipped.
+16. `16-good-to-know.jpg`: Good to know before you buy: it is a web app, not a PDF, each device keeps its own copy, for personal use, designed with the help of AI tools.
+
+- `01b-thumbnail-plum-night.jpg` is the second thumbnail, for a test later: same words, dark room. Change only the thumbnail when testing, and wait at least 2 weeks.
+- Older photos (`listing-photos/`, `listing-photos-seo/`) stay in the repo and are no longer uploaded.
+
+## Videos (15 s, 1440 × 1080, no sound): `listing-video/`, Dec 26, 2026
+Etsy plays them muted, so the words are in the picture. Both show the real app being used, in the same 3D room as the photos.
+1. `vision-2027-1-dream-to-steps.mp4`: the prints on the wall become the vision board, a dream opens into steps, 3 steps get ticked, the year fills with dots, then the colours and Plum Night.
+2. `vision-2027-2-on-your-phone.mp4`: the phone: today's 3 steps, brain dump, the board, the dreams, the year, the colours.
+
+Older videos for Reels, TikTok, Pinterest and Shorts: `video/out/vision-planner-reel.mp4` (1080 × 1920). Add music inside the app you post with.
 
 ## Files the buyer downloads (upload both)
 1. `release/QuietWins-Vision-Planner-START-HERE.pdf`: the link to the planner + how to use it.
@@ -55,7 +81,7 @@ If that name is taken, pick another and send it to us: we will rebuild the START
 - Type: Digital. Who made it: I did. What is it: A finished product.
 - Category: Paper & Party Supplies › Paper › Stationery › Design & Templates › Templates (or the Calendars & Planners category, same as the planner).
 - Section: Digital Planners. Colour attributes: Pink, Green.
-- AI disclosure: on (AI tools helped with parts of the writing and code).
+- AI disclosure: on (AI tools helped with design, code and production).
 
 ## Price
 You decide. The planner PDF is $6.99 and the money web apps are $10.99–$17.99. A middle price such as $8.99–$11.99 fits. Set it once; don't raise it before a sale.
