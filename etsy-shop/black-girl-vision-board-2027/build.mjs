@@ -4,6 +4,7 @@
 // Pictures: put photos/<id>.jpg (01-1.jpg ... 12-18.jpg) and they land on their pages by themselves.
 import { createRequire } from 'module';
 import fs from 'fs';
+import { execFileSync } from 'child_process';
 import path from 'path';
 import { WORDS, TITLES, CARDS, CHECKS, PASSES, TALK, BINGO } from './content.mjs';
 import { ROOMS, TRAVEL_CARDS } from './rooms.mjs';
@@ -183,7 +184,7 @@ const boardPages = (b, bi) => { const big = boardTiles(b), sm = boardTiles(b, 1)
   ...big.map((t, i) => `<section class="page" style="padding:.32in .485in"><div class="cut" style="width:7.3in;height:10in">${boardGrid(t, 6)}</div><div class="foot"><span>${b.name} · sheet ${i + 1} of 6 · cut on the dashed line</span><span>The QuietWins Studio · Personal use only</span></div></section>`)]; };
 
 // ---- minis: all pictures again in planner size -------------------------------------------------------------
-const miniPages = () => Array.from({ length: 6 }, (_, p) => page('Planner minis', `Same pictures, small · ${p + 1} of 6`, [0, 1].map((h) => { const i = p * 2 + h, T = tones(ROOMS[i].bg); return `<div style="flex:1;min-height:0;display:flex;flex-direction:column;margin-top:${h ? .16 : 0}in"><div style="font:italic 700 12pt Bodoni;color:${C.cocoa};margin-bottom:.05in">${ROOMS[i].room}</div><div class="grid" style="gap:.05in;grid-template:repeat(3,1fr)/repeat(6,1fr)">${Array.from({ length: 18 }, (_, n) => { const id = `${no(i)}-${n + 1}`; return frame(photo(id, '', [T[2][0], T[3][0], T[2][1]], has(id) ? '' : 'font-size:7pt'), 'padding:.02in'); }).join('')}</div></div>`; }).join(''), 'For planners, journals, phone cases and small boards'));
+const miniPages = () => Array.from({ length: 6 }, (_, p) => page('Planner minis', `Same pictures, small · ${p + 1} of 6`, [0, 1].map((h) => { const i = p * 2 + h, T = tones(ROOMS[i].bg); return `<div style="flex:1;min-height:0;display:flex;flex-direction:column;margin-top:${h ? .16 : 0}in"><div style="font:italic 700 12pt Bodoni;color:${C.cocoa};margin-bottom:.05in">${ROOMS[i].room}</div><div class="grid" style="gap:.05in;grid-template:repeat(3,1fr)/repeat(6,1fr)">${Array.from({ length: 18 }, (_, n) => { const id = `${no(i)}-${n + 1}`; return frame((has(id) ? photo(id, '', [], '').replace(/file:[^']+/, 'file://' + path.join(HERE, 'dist/small', id + '.jpg')) : '') || photo(id, '', [T[2][0], T[3][0], T[2][1]], has(id) ? '' : 'font-size:7pt'), 'padding:.02in'); }).join('')}</div></div>`; }).join(''), 'For planners, journals, phone cases and small boards'));
 
 export const SETS = {
   '1-start-here-planner-party': () => [cover(), startPage(), planPage(), layoutPage(), ...goalPages(), rulesPage(), ...partyPages()],
@@ -203,6 +204,15 @@ export async function render(b, pages, ink = false) {
   const bad = await pg.evaluate(() => [...document.querySelectorAll('.page')].flatMap((p, i) => { const o = [], t = p.querySelector('.top')?.textContent || p.textContent.slice(0, 40); if (p.scrollHeight > p.clientHeight + 1 || p.scrollWidth > p.clientWidth + 1) o.push(`${i + 1} ${t}: page overflow ${p.scrollHeight - p.clientHeight}`); const b = p.querySelector('.body'); if (b && (b.scrollHeight > b.clientHeight + 1 || b.scrollWidth > b.clientWidth + 1)) o.push(`${i + 1} ${t}: body overflow ${b.scrollHeight - b.clientHeight}`); p.querySelectorAll('.card p,.w span').forEach((e) => { const r = e.getBoundingClientRect(), q = e.parentElement.getBoundingClientRect(); if (r.top < q.top - .5 || r.bottom > q.bottom + .5 || r.left < q.left || r.right > q.right) o.push(`${i + 1} ${t}: text out of its box: ${e.textContent.slice(0, 40)}`); if (q.width > 90 && +e.parentElement.dataset.max !== 30 && e.matches('.w span') && parseFloat(e.style.fontSize) < 16) o.push(`${i + 1} ${t}: small word ${e.textContent}`); }); return o; }));
   return { pg, bad };
 }
+// small copies for the mini pages, so that the file stays light
+const smallCopies = () => execFileSync('python3', ['-c', `import sys,os,glob
+from PIL import Image
+s,d=sys.argv[1:]; os.makedirs(d,exist_ok=True)
+for f in glob.glob(s+'/*.*'):
+  o=d+'/'+os.path.basename(f).rsplit('.',1)[0]+'.jpg'
+  if not os.path.exists(o) or os.path.getmtime(o)<os.path.getmtime(f):
+    m=Image.open(f).convert('RGB'); m.thumbnail((620,620)); m.save(o,quality=84)`, path.join(HERE, 'photos'), path.join(HERE, 'dist/small')]);
+smallCopies();
 export const make = (set, ink) => { INK = ink; mi = bi = si = 0; for (const k in pieces) delete pieces[k]; const p = SETS[set](); INK = false; return p; };
 if (process.argv[1]?.endsWith('build.mjs')) {
   const [, , mode, dir, a4, a5] = process.argv; const b = await open(), names = Object.keys(SETS);

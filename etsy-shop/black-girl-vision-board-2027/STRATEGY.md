@@ -78,7 +78,7 @@ Mni 7elma kat-te7e9e9 b s7, kat3ella9 sarout dyal had l'bit f l'board b tarikh. 
 ## 7. Tsawer
 218 tswira (216 + 2 d l'cover), 24 mra: 25 tal 70 3am, kol l'lwan d l'jeld, plus-size, vitiligo, fauteuil roulant, hijab, cha3r 9sir/locs/braids/afro. Ta wa7da ma kat-t3awd joj d l'merrat f bit wa7ed.
 **74 génération kafyin** (machi 218), 7it bezzaf mnhom sheets fihom 2, 4 wla 9 tsawer.
-- [PROMPTS.html](PROMPTS.html): bach t-copyi (b l'waves)
+- [PROMPTS.html](PROMPTS.html): bach t-copyi. Wave 2 kolha 4:3, Wave 3 kolha 3:4 (ratio wa7ed f kol wave).
 - [IMAGE-LIBRARY.md](IMAGE-LIBRARY.md): kol tswira b 8 d l'ma3loumat li tlebti
 - [PAGE-SPEC.md](PAGE-SPEC.md): kol page, 3lach kayna, 9iyassat
 
@@ -95,7 +95,7 @@ Mni 7elma kat-te7e9e9 b s7, kat3ella9 sarout dyal had l'bit f l'board b tarikh. 
 | Tsawer d l'listing: jomal momkin ma ykounoch f l'produit | L'script kay-t7e99e9: ila l'jomla machi f l'kit, kay-w9ef |
 | Print | 0 overflow f 174 page |
 
-**Li ba9i ma t-testach:** tsawer (0 mn 218 daba), print 7a9i9i 3la wer9, w chkoun mn l'3 thumbnails kay-rbe7.
+**Li ba9i ma t-testach:** l'ba9i mn tsawer (Wave 1 wslat w t-raj3at: 12 mn 218), print 7a9i9i 3la wer9, w chkoun mn l'3 thumbnails kay-rbe7.
 
 ## 9. L'khatar
 1. **Views.** Hada howa l'mochkil l'kbir, machi l'produit. 11 mn 13 listing jdid 3endhom 0 sales.

@@ -75,14 +75,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Luxury lifestyle
 - **Light and style:** bright even morning light from a side window; editorial, 35 mm film feel
 - **Camera and composition:** wide frame at counter height, she is on the right third, soft kitchen behind her, 35mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** she looks up from the laptop and laughs with someone out of frame
 
 ```text
 A plus-size Black woman of forty with medium brown skin and long side-swept waves at a marble kitchen island with an open laptop seen from behind, a paper notebook and a small calculator, her hand over her mouth in the first second of a happy surprise.
 Light: bright even morning light from a side window.
-Camera: wide frame at counter height, she is on the right third, soft kitchen behind her, 35mm. Horizontal 3:2 frame.
+Camera: wide frame at counter height, she is on the right third, soft kitchen behind her, 35mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: deep burgundy, chocolate brown, cream and champagne gold; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
@@ -251,14 +251,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Love, family & growth
 - **Light and style:** low sun across white sheets; editorial, 35 mm film feel
 - **Camera and composition:** wide frame from the foot of the bed, couple on the left two thirds, 35mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** both lean on the headboard and share one newspaper with no readable text
 
 ```text
 A Black man in his late thirties with short locs hands a cup to a Black woman in her early forties with golden brown skin and a sleek chin-length bob, who is still under the ivory duvet with messy morning hair, she reaches with both hands.
 Light: low sun across white sheets.
-Camera: wide frame from the foot of the bed, couple on the left two thirds, 35mm. Horizontal 3:2 frame.
+Camera: wide frame from the foot of the bed, couple on the left two thirds, 35mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: soft blush, ivory, rosewood and one touch of burgundy; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
@@ -427,14 +427,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Fitness & wellness
 - **Light and style:** bright white morning light, long shadows of the frames; editorial, 35 mm film feel
 - **Camera and composition:** wide frame from the end of the row, repeating lines, 35mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** only a plus-size Black woman of forty with medium brown skin and long side-swept waves, seen from above on one reformer
 
 ```text
 A small pilates studio with pale wooden reformer beds, a tall slim Black woman in her early thirties with deep ebony skin and close-cropped natural hair and a plus-size Black woman of forty with medium brown skin and long side-swept waves in cream and cocoa sets hold the same long side stretch, one of them losing her balance and laughing.
 Light: bright white morning light, long shadows of the frames.
-Camera: wide frame from the end of the row, repeating lines, 35mm. Horizontal 3:2 frame.
+Camera: wide frame from the end of the row, repeating lines, 35mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: chocolate brown, caramel, cream and black; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
@@ -603,14 +603,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Home
 - **Light and style:** late summer sun, dappled; editorial, 35 mm film feel
 - **Camera and composition:** wide frame along the porch, she sits on the left third, 35mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** the empty porch with the chair still moving
 
 ```text
 A Black woman of seventy with brown skin, short white curls and deep laugh lines in a rocking chair on a deep white porch with ferns and a striped blanket, waving at somebody on the street, a glass of iced tea on the rail.
 Light: late summer sun, dappled.
-Camera: wide frame along the porch, she sits on the left third, 35mm. Horizontal 3:2 frame.
+Camera: wide frame along the porch, she sits on the left third, 35mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: warm caramel, cream, dark wood and one touch of burgundy; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
@@ -779,14 +779,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Love, family & growth
 - **Light and style:** late sun through trees, string lights just on; editorial, 35 mm film feel
 - **Camera and composition:** wide frame from the end of the table, 28mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** from above, only hands and food
 
 ```text
 A Black family of nine from toddler to grandfather passes dishes around a crowded long table in a garden, arms crossing, plates of greens, rice, cornbread and chicken, one child under the table.
 Light: late sun through trees, string lights just on.
-Camera: wide frame from the end of the table, 28mm. Horizontal 3:2 frame.
+Camera: wide frame from the end of the table, 28mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: cream, linen, champagne gold and dark brown; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
@@ -955,14 +955,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Beauty & self-care
 - **Light and style:** bulb-free soft window light, champagne tones; editorial, 35 mm film feel
 - **Camera and composition:** wide frame through the mirror, layered reflections, 35mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** a table of brushes and jewelry with the women blurred behind
 
 ```text
 A bright dressing room, a plus-size Black woman of forty with medium brown skin and long side-swept waves, a petite Black woman in her late thirties with brown skin and a wrapped silk headscarf and a slim Black woman in her late twenties with golden brown skin and a short bob of faux locs in satin robes around one long mirror, one holding a powder brush, one fastening an earring, one already dancing.
 Light: bulb-free soft window light, champagne tones.
-Camera: wide frame through the mirror, layered reflections, 35mm. Horizontal 3:2 frame.
+Camera: wide frame through the mirror, layered reflections, 35mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: soft blush, ivory, rosewood and one touch of burgundy; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
@@ -1131,14 +1131,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Travel
 - **Light and style:** clean light from the window, dim cabin; editorial, 35 mm film feel
 - **Camera and composition:** wide frame from the aisle side, empty space of the seat around her, 35mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** the seat turned into a bed, she sleeps with a satin eye mask
 
 ```text
 An elegant Black woman in her early sixties with deep mahogany skin and a low grey chignon in a cream cashmere set sits in a wide first-class seat with a warm towel in her hands, looking out of the oval window over clouds with a small smile.
 Light: clean light from the window, dim cabin.
-Camera: wide frame from the aisle side, empty space of the seat around her, 35mm. Horizontal 3:2 frame.
+Camera: wide frame from the aisle side, empty space of the seat around her, 35mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: sun-warmed terracotta, white, sea blue and rosewood; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
@@ -1307,14 +1307,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Love, family & growth
 - **Light and style:** blue hour with candle light on faces, city lights out of focus; editorial, 35 mm film feel
 - **Camera and composition:** wide frame from the end of the table, 35mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** glasses meeting in the middle, seen from above
 
 ```text
 Six Black women around a long rooftop table with candles and plain plates, one standing to give a toast, the others already laughing at her.
 Light: blue hour with candle light on faces, city lights out of focus.
-Camera: wide frame from the end of the table, 35mm. Horizontal 3:2 frame.
+Camera: wide frame from the end of the table, 35mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: deep burgundy, chocolate brown, cream and champagne gold; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
@@ -1483,14 +1483,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Career & business
 - **Light and style:** daylight from a glass wall; editorial, 35 mm film feel
 - **Camera and composition:** wide frame along the table towards her, 35mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** the same table seen through glass from outside
 
 ```text
 A tall Black woman in her late forties with medium brown skin and a high natural puff with a few grey strands at the head of a meeting table explains with both hands to a mixed team of six, everybody leaning in, one person laughing.
 Light: daylight from a glass wall.
-Camera: wide frame along the table towards her, 35mm. Horizontal 3:2 frame.
+Camera: wide frame along the table towards her, 35mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: chocolate brown, caramel, cream and black; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
@@ -1659,14 +1659,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Career & business
 - **Light and style:** bright studio daylight; editorial, 35 mm film feel
 - **Camera and composition:** wide frame along the table, 35mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** a wall of finished boxes with one of the women leaning on it
 
 ```text
 A slim Black woman in her late twenties with golden brown skin and a short bob of faux locs and a full-figured Black woman in her early fifties with medium-dark skin and salt-and-pepper locs pack plain brown boxes on a long table, tissue paper everywhere, one throws a roll of tape to the other.
 Light: bright studio daylight.
-Camera: wide frame along the table, 35mm. Horizontal 3:2 frame.
+Camera: wide frame along the table, 35mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: warm caramel, cream, dark wood and one touch of burgundy; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
@@ -1835,14 +1835,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Love, family & growth
 - **Light and style:** high windows, light falling through dust; editorial, 35 mm film feel
 - **Camera and composition:** wide frame from the side aisle, 50mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** only the front singer, very close
 
 ```text
 Twelve Black singers of all ages in cream robes sing in an old stone church, one woman in front with her head back and eyes shut.
 Light: high windows, light falling through dust.
-Camera: wide frame from the side aisle, 50mm. Horizontal 3:2 frame.
+Camera: wide frame from the side aisle, 50mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: cream, linen, champagne gold and dark brown; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
@@ -2011,14 +2011,14 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Category:** Beauty & self-care
 - **Light and style:** slow yellow afternoon light in stripes through blinds; editorial, 35 mm film feel
 - **Camera and composition:** wide frame, sofa edge to edge, 35mm
-- **Aspect ratio:** 3:2
+- **Aspect ratio:** 4:3
 - **Place in the product:** 3-picture page, wide picture on top
 - **Variation:** the book has fallen on her chest, she sleeps
 
 ```text
 A curvy Black woman in her late twenties with medium brown skin and waist-length knotless braids lies across a big cream sofa with a book held over her face, one arm hanging down to a sleeping dog.
 Light: slow yellow afternoon light in stripes through blinds.
-Camera: wide frame, sofa edge to edge, 35mm. Horizontal 3:2 frame.
+Camera: wide frame, sofa edge to edge, 35mm. Horizontal 4:3 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: olive green leaves, cream, dark brown and one touch of burgundy; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
 ```
 
