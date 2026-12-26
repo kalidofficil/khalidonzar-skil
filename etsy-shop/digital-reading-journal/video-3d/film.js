@@ -45,7 +45,7 @@ void main(){ vec3 c=pow(texture(page,tuv).rgb,vec3(2.2)); vec3 r=wpos-s0; vec2 p
   o=vec4(c*sh*gain+g*glow,1.); }`;
 const PEN = COMMON + `uniform vec3 cam, kd, kc, amb, rim; void main(){ vec3 N=normalize(nrm), V=normalize(cam-wpos); float d=max(dot(N,kd),0.), w=.5+.5*dot(N,kd); vec3 H=normalize(kd+V); vec3 base=tuv.y>1.5?vec3(.95,.66,.34):tuv.y>.5?vec3(.9,.78,.76):vec3(.93,.9,.9);
   vec3 c=base*(amb+kc*(d*d*.75+w*w*.22)); c+=kc*(pow(max(dot(N,H),0.),90.)*.6+smoothstep(.86,.9,dot(N,H))*.10); c+=rim*pow(1.-max(dot(N,V),0.),2.5); o=vec4(neutral(c),1.); }`;
-const FLAME = COMMON + `uniform float on; uniform vec3 fl; void main(){ float z=clamp((rest.z-fl.z)/.19,0.,1.); vec3 c=mix(vec3(1.,.42,.1),vec3(1.,.86,.5),smoothstep(.75,.2,z)); c=mix(c,vec3(1.,.55,.18),smoothstep(.55,1.,z)); o=vec4(c*1.25*on,1.); }`;
+const FLAME = COMMON + `uniform float on; uniform vec3 fl; void main(){ float z=clamp((rest.z-fl.z)/.19,0.,1.); vec3 c=mix(vec3(1.,.40,.08),vec3(1.,.66,.32),smoothstep(.8,.25,z)); c=mix(c,vec3(1.,.34,.06),smoothstep(.6,1.,z)); o=vec4(c*1.25*on,1.); }`;
 const FSV = `#version 300 es
 layout(location=0) in vec2 p; out vec2 u; void main(){ u=p*.5+.5; gl_Position=vec4(p,0.,1.); }`;
 const FINAL = `#version 300 es
@@ -113,15 +113,7 @@ const draw = (p, m, M = ID) => { gl.uniformMatrix4fv(p.u('M'), false, M); gl.bin
 
 function scene(t, cam) {
   const st = S.state(t), VP = cam.M, light = st.light; gl.bindFramebuffer(gl.FRAMEBUFFER, ONE.f); gl.viewport(0, 0, W, H); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.disable(gl.BLEND);
-  const p = PR.plate; common(p, VP); gl.uniform3fv(p.u('L'), light.flat()); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, leafT); gl.uniform1i(p.u('leaf'), 4); U3(p, 'sx', sxv); U3(p, 'sy', syv); U3(p, 'sc', sctr); gl.uniform1f(p.u('leafAmt'), .72); gl.uniform1f(p.u('dim'), 1);
-  // wall and shelf
-  bind(p, 'A', 0, TEX.bg); bind(p, 'B', 1, TEX.bg0 || none); gl.uniform1i(p.u('kind'), 1); gl.uniform1f(p.u('mixB'), 0); gl.uniform1fv(p.u('gone'), st.gone); gl.uniform1fv(p.u('bx'), geo.books.map((b) => b.pos[0]));
-  st.text.slice(0, 2).forEach((x, i) => { bind(p, 'T' + i, 2 + i, x ? TEX['t_' + x.n] : none); gl.uniform2f(p.u('w' + i), x ? x.in * 1.24 : -1, x ? x.out * 1.24 : 0); });
-  gl.uniform2f(p.u('ref'), ...st.text.map((x) => (x && S.nobooks.includes(x.n) ? 1 : 0))); draw(p, 'wall'); draw(p, 'shelf');
-  gl.uniform1i(p.u('kind'), 0);
-  st.books.forEach((b, i) => { if (!b) return; bind(p, 'A', 0, TEX['b' + i] || TEX.books); const a = TEX['a' + i]; bind(p, 'B', 1, a || none); gl.uniform1f(p.u('mixB'), a ? b.free : 0); draw(p, 'book' + i, b.M); });
-  bind(p, 'A', 0, TEX.tab); gl.uniform1f(p.u('mixB'), 0); draw(p, 'body');
-  bind(p, 'A', 0, TEX.candle); gl.uniform1i(p.u('kind'), 2); gl.uniform4f(p.u('warm'), .62, .27, .1, st.flame * .95); draw(p, 'candle');
+  // near things first, the wall last: whatever they cover is never shaded
   // the page
   const s = PR.screen; common(s, VP); gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D, page); gl.uniform1i(s.u('page'), 5); U3(s, 's0', TL); U3(s, 'sr', sr); U3(s, 'sd', sd); U3(s, 'so', so); U3(s, 'cam', cam.pos); gl.uniform1f(s.u('glow'), st.sheen); gl.uniform1f(s.u('gain'), st.gain);
   const lp = [.30, .42]; // shadows fall to the lower right
@@ -132,6 +124,15 @@ function scene(t, cam) {
   draw(s, 'screen');
   if (pen) { const q = PR.pen; common(q, VP); U3(q, 'cam', cam.pos); U3(q, 'kd', v3.norm(v3.mix([-.55, -.6, .7], [-.8, -.35, .5], st.eve))); U3(q, 'kc', v3.mix([1.05, 1, .97], [.75, .42, .26], st.eve)); U3(q, 'amb', v3.mix([.24, .17, .20], [.1, .06, .1], st.eve)); U3(q, 'rim', v3.mix([.3, .2, .24], [.12, .05, .06], st.eve)); draw(q, 'pen', PM); }
   if (st.flame > .01) { const q = PR.flame; common(q, VP); gl.uniform1f(q.u('on'), Math.min(1, st.flame)); U3(q, 'fl', geo.flame); const [fx, fy, fz] = geo.flame, k = st.flick, sc = Math.min(1, st.flame), hh = sc * (1 + .12 * k[0]), ww = sc * (1 - .06 * k[0]); draw(q, 'flame', new Float32Array([ww, 0, 0, 0, 0, ww, 0, 0, .1 * k[1], 0, hh, 0, fx - ww * fx - .1 * k[1] * fz, fy - ww * fy, fz - hh * fz, 1])); }
+  const p = PR.plate; common(p, VP); gl.uniform3fv(p.u('L'), light.flat()); gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, leafT); gl.uniform1i(p.u('leaf'), 4); U3(p, 'sx', sxv); U3(p, 'sy', syv); U3(p, 'sc', sctr); gl.uniform1f(p.u('leafAmt'), .72); gl.uniform1f(p.u('dim'), 1);
+  gl.uniform1i(p.u('kind'), 0);
+  st.books.forEach((b, i) => { if (!b) return; bind(p, 'A', 0, TEX['b' + i] || TEX.books); const a = TEX['a' + i]; bind(p, 'B', 1, a || none); gl.uniform1f(p.u('mixB'), a ? b.free : 0); draw(p, 'book' + i, b.M); });
+  bind(p, 'A', 0, TEX.tab); gl.uniform1f(p.u('mixB'), 0); draw(p, 'body');
+  bind(p, 'A', 0, TEX.candle); gl.uniform1i(p.u('kind'), 2); gl.uniform4f(p.u('warm'), .62, .27, .1, st.flame * .95); draw(p, 'candle');
+  // wall and shelf
+  bind(p, 'A', 0, TEX.bg); bind(p, 'B', 1, TEX.bg0 || none); gl.uniform1i(p.u('kind'), 1); gl.uniform1f(p.u('mixB'), 0); gl.uniform1fv(p.u('gone'), st.gone); gl.uniform1fv(p.u('bx'), geo.books.map((b) => b.pos[0]));
+  st.text.slice(0, 2).forEach((x, i) => { bind(p, 'T' + i, 2 + i, x ? TEX['t_' + x.n] : none); gl.uniform2f(p.u('w' + i), x ? x.in * 1.24 : -1, x ? x.out * 1.24 : 0); });
+  gl.uniform2f(p.u('ref'), ...st.text.map((x) => (x && S.nobooks.includes(x.n) ? 1 : 0))); draw(p, 'wall'); draw(p, 'shelf');
   return st;
 }
 
