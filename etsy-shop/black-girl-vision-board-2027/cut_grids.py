@@ -8,9 +8,9 @@ def bands(white, n, size):
     """white: share of near-white pixels per line. Returns n (start, end) cells."""
     g = white > .97
     a = 0
-    while a < size * .06 and g[a]: a += 1
+    while a < size * .12 and g[a]: a += 1
     b = size
-    while b > size * .94 and g[b - 1]: b -= 1
+    while b > size * .88 and g[b - 1]: b -= 1
     cuts, found = [], 0
     for k in range(1, n):
         c = a + (b - a) * k / n; lo, hi = int(c - size * .06), int(c + size * .06)
