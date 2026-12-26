@@ -63,7 +63,7 @@ def thumb_b():
 
 @scene
 def tap():
-    std('#B9D0F2', '#EDF3FD', '26,000+ LINKS IN EVERY PLANNER', BLUE); head('Tap a date, land on its page', 'Every day, week and month is one tap away', sc='#2F5F98')
+    std('#B9D0F2', '#EDF3FD', '26,000+ LINKS IN EVERY PLANNER', BLUE); head('Tap a date, land on its page', 'Months, weeks and days are all linked', sc='#2F5F98')
     a = tablet('lilac-P-m202703', (-1.02, .1, 0), 2.12, 6, 5, glow=.64); b = tablet('lilac-P-d20270316', (1.02, .1, 0), 2.12, -6, 5, '#EBC3D2', glow=.64)
     ring(a, .266, .452, .1); arrow((-1.32, -.16, 1.3), (.42, -.25, 1.5), .62, .35)
     stylus((-.35, -.36, .043), (.95, -.3, .043)); sticker(283, (2.2, .2, .32), .58, (-6, 0, -10)); vase(-2.22, .4, s=.86, seed=9)
