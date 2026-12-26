@@ -18,18 +18,23 @@ function card(fn,b=B){cx.save();cx.shadowColor='rgba(2,4,20,.65)';cx.shadowBlur=
 function rr(x,y,w,h,r){cx.beginPath();cx.roundRect(x,y,w,h,r)}
 // draw image through camera v={x,y,w} into box
 const at=(v,b)=>{const s=b.w/v.w;return(x,y,w,h)=>[b.x+(x-v.x)*s,b.y+(y-v.y)*s,w*s,h*s]};
-function pic(n,v,b=B){const i=I[n];cx.drawImage(i,...at(v,b)(0,0,i.width,i.height))}
+const FX=n=>/^(gallery|year)$/.test(n)?220/320:/^(goals|habit)$/.test(n)?1:2/3;
+function pic(n,v,b=B){const i=I[n],f=FX(n);cx.drawImage(i,...at(v,b)(0,0,i.width*f,i.height*f))}
 const cam=(a,b,k)=>({x:L(a.x,b.x,k),y:L(a.y,b.y,k),w:L(a.w,b.w,k)});
 function ring(v,b,r,t,t0,col='#FFE08A'){if(t<t0)return;const k=pr(t,t0,t0+.35),q=at(v,b)(...r),e=L(40,4,out(k));cx.save();cx.globalAlpha=k;cx.strokeStyle=col;cx.lineWidth=8;cx.shadowColor=col;cx.shadowBlur=35;rr(q[0]-e,q[1]-e,q[2]+2*e,q[3]+2*e,18);cx.stroke();cx.restore()}
 function fade(n,v,k,b=B){if(k<=0)return;cx.save();cx.globalAlpha*=k;pic(n,v,b);cx.restore()}
 function pill(s,x,y,sz,col='#FFB3D1',sc=1){cx.save();cx.translate(x,y);cx.scale(sc,sc);cx.font=`700 ${sz}px Inter`;cx.letterSpacing='0px';const w=cx.measureText(s).width+sz*1.3;cx.fillStyle=col;rr(-w/2,-sz*.9,w,sz*1.8,sz);cx.fill();cx.fillStyle='#17133a';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(s,0,sz*.05);cx.restore()}
-function end(t){const k=out(pr(t,0,.5));cx.save();cx.globalAlpha=k;cx.textAlign='center';cx.fillStyle='#FFF6EC';cx.font='700 330px CG';cx.letterSpacing='-6px';cx.fillText('Book Tracker',960,390-30*(1-k));cx.restore();
- pill('Google Sheets + Excel',960,540,76,'#FFB3D1',Math.max(0,back(pr(t,.12,.5))));
- cx.save();cx.globalAlpha=pr(t,.25,.6);cx.textAlign='center';cx.fillStyle='#FFA9CB';cx.font='italic 600 100px CG';cx.letterSpacing='0px';cx.fillText('The Moonlit Library',960,745);cx.restore();
- const y=L(260,0,out(pr(t,.05,.7)));cx.save();cx.translate(0,y);card(()=>pic('shelfB0',{x:35,y:595,w:2384},{x:60,y:830,w:1800,h:720}),{x:60,y:830,w:1800,h:720});cx.restore()}
+function end(t){const w=1920*L(1.07,1,out(pr(t,0,1.9)));cx.drawImage(I.thumb,960-w/2,(1440-w*.75)*.35,w,w*.75)}
+// cinematic photo push-in with twinkling lights; photo coords are 6000x4500
+function shotp(n,t,v,a,b2){const b={x:0,y:0,w:1920,h:1440},q=at(v,b)(0,0,6000,4500);cx.drawImage(I['v_'+n],...q);cx.save();cx.globalCompositeOperation='lighter';
+ for(let i=0;i<3;i++){cx.globalAlpha=i<2?.32+.3*Math.sin(t*4.2+i*3.1):.16+.09*Math.sin(t*9)+.05*Math.sin(t*23);cx.drawImage(I['l_'+n+i],...q)}cx.restore();
+ let g=cx.createLinearGradient(0,0,0,760);g.addColorStop(0,'rgba(10,12,40,.94)');g.addColorStop(.55,'rgba(10,12,40,.62)');g.addColorStop(1,'rgba(10,12,40,0)');cx.save();cx.globalAlpha*=a;cx.fillStyle=g;cx.fillRect(0,0,1920,1440);cx.restore();
+ head(b2[0],b2[1],a,185)}
+const sm=x=>x*x*x*(x*(x*6-15)+10);
+const pan=(A,C,k)=>{const w=A.w*Math.pow(C.w/A.w,k),m=(A.w-w)/(A.w-C.w);return{x:L(A.x,C.x,m),y:L(A.y,C.y,m),w}};
 const N={x:0,y:0,w:0};
 const S1=[
-[0,1.5,t=>{head('Add one book. ','Watch.',1);card(()=>pic('shelfB0',cam({x:35,y:190,w:2384},{x:85,y:230,w:2284},io(pr(t,0,1.5)))))}],
+[0,1.95,t=>shotp('desk',t,pan({x:0,y:0,w:6000},{x:2050,y:1660,w:1900},sm(pr(t,.45,2.0))),1-pr(t,.95,1.45),['Add one book. ','Watch.'])],
 [1.5,5.75,t=>{head('Type it ','once');const T=[1.85,2,2.15,2.3,2.5,2.65,2.95,3.2,3.4,3.6,4.05,4.3,4.6,4.85];let n=T.filter(q=>t>=q).length;
  const A={x:150,y:0,w:1500},C={x:1010,y:0,w:1500},D={x:1720,y:0,w:1440};let v=cam(A,C,io(pr(t,2.7,3.15)));if(t>3.6)v=cam(C,D,io(pr(t,3.65,4.15)));
  card(()=>{const s=B.w/v.w,hs=112,top=B.y+hs*s;const b2={x:B.x,y:top,w:B.w},rows=(B.h-hs*s)/s;const rv={x:v.x,y:1221-rows,w:v.w};
@@ -43,24 +48,26 @@ const S1=[
   ring(v,B,[45,236,316,220],t,6.45);ring(v,B,[376,236,316,220],t,6.6);ring(v,B,[1359,236,316,220],t,6.75);ring(v,B,[1012,1478,112,128],t,7.75)})}],
 [8.75,11,t=>{head('Your shelf ','grows');const v=cam({x:300,y:470,w:2120},{x:900,y:520,w:1500},io(pr(t,8.8,9.5)));
  card(()=>{const k=pr(t,9.45,9.95),land=t>=9.95;pic(land?'shelfA1':'shelfA0',v);
-  if(!land&&k>0){const dy=-L(480,0,k*k),q=at(v,B)(1580,745+dy,48,361);cx.drawImage(I.shelfA1,1580,745,48,361,...q)}
+  if(!land&&k>0){const dy=-L(480,0,k*k),q=at(v,B)(1580,745+dy,48,361);cx.drawImage(I.shelfA1,1580*1.5,745*1.5,48*1.5,361*1.5,...q)}
   ring(v,B,[1582,745,46,361],t,9.95);ring(v,B,[2110,655,145,52],t,10.1,'#FFA9CB')})}],
 [11,12.7,t=>{head('Your covers ','line up');const v=cam({x:10,y:395,w:1700},{x:10,y:385,w:2270},io(pr(t,11.95,12.5)));card(()=>{pic('gal0',v);fade('gal1',v,pr(t,11.55,11.75));ring(v,B,[44,448,246,368],t,11.75)})}],
-[12.7,14.8,t=>end(t-12.7)]];
+[12.7,14.55,t=>end(t-12.7)]].map(([a,b,f],i)=>i?[a+.45,b+.45,t=>f(t-.45)]:[a,b,f]);
 const lib=(t,a,b,A,C)=>cam(A,C,io(pr(t,a,b)));
-const S2=[
+const S2=[[0,1.75,t=>shotp('moon',t,pan({x:0,y:0,w:6000},{x:2250,y:1500,w:1900},sm(pr(t,.4,1.9))),1-pr(t,.8,1.3),['A bookshelf for ','bedtime'])],
+...[
 [0,4,t=>{head('Shelves that ','sort themselves');const v=lib(t,.75,1.3,{x:35,y:190,w:2384},{x:50,y:560,w:1900});card(()=>{const n=t<1.35?0:t<2.2?1:t<3.05?2:3;pic('shelfB'+n,v);
   if(t>=1.2)if(n==3){ring(v,B,[880,640,560,72],t,3.05)}else ring(v,B,[1598,640,300,72],t,1.2)})}],
 [4,6.2,t=>{head('Every cover, ','on display');card(()=>pic('gallery',lib(t,4.35,6.1,{x:0,y:330,w:3350},{x:0,y:870,w:3350})))}],
 [6.2,8.4,t=>{head('Goals that fill ','like the moon');card(()=>pic('goals',lib(t,6.6,8.3,{x:15,y:300,w:3270},{x:15,y:640,w:3270})))}],
 [8.4,10.4,t=>{head('Keep your ','reading streak');card(()=>pic('habit',lib(t,8.9,9.7,{x:1050,y:290,w:1900},{x:20,y:130,w:3560})))}],
 [10.4,12.8,t=>{head('Your year, ','wrapped');card(()=>pic('year',lib(t,10.9,12.6,{x:20,y:0,w:3950},{x:20,y:1620,w:3950})))}],
-[12.8,14.8,t=>end(t-12.8)]];
+[12.8,14.8,t=>end(t-12.8)]].map(([a,b,f])=>{const k=a>12?1:.875,m=x=>1.75+(x>12.8?12.8*.875+(x-12.8):x*.875);return[m(a),m(b),t=>f(x2(t-1.75))]})];const x2=u=>u<11.2?u/.875:12.8+(u-11.2);
 const S=V=='1'?S1:S2;
 window.seek=t=>{cx.globalAlpha=1;bg(t);const X=.3;for(let i=0;i<S.length;i++){const[a,b,f]=S[i];if(t<a||t>=b+(i<S.length-1?X:9))continue;
  // incoming slides in, previous slides out behind it
- const inn=i?out(pr(t,a,a+X)):1,o=pr(t,b,b+X);cx.save();cx.translate((1-inn)*1960-(t>=b?1960*out(o):0),0);f(t>=b?b-.001:t);if(i<S.length-1){cx.font='500 25px Inter';cx.letterSpacing='0px';cx.fillStyle='rgba(190,188,225,.85)';cx.textAlign='right';cx.fillText('Real spreadsheet screens · example covers are AI illustrations',1855,1420);cx.textAlign='left'}cx.restore()}};
+ const inn=i?out(pr(t,a,a+X)):1,o=pr(t,b,b+X);cx.save();cx.translate((1-inn)*1960-(t>=b?1960*out(o):0),0);f(t>=b?b-.001:t);if(i<S.length-1){cx.font='500 25px Inter';cx.letterSpacing='0px';cx.fillStyle='rgba(190,188,225,.85)';cx.textAlign='right';cx.fillText(i?'Real spreadsheet screens · example covers are AI illustrations':'Background scene made with AI · real spreadsheet on screen',1855,1420);cx.textAlign='left'}cx.restore()}};
 window.ready=(async()=>{const a=[];const vs=V=='1'?['libhead','dash0','dash1','shelfA0','shelfA1','gal0','gal1','shelfB0',...[...Array(15)].map((_,i)=>'lib'+p2(i))]:['shelfB0','shelfB1','shelfB2','shelfB3'];
- vs.forEach(n=>a.push(ld(n,'v/'+n+'.png')));if(V!='1')['gallery','goals','habit','year'].forEach(n=>a.push(ld(n,'r/'+n+'.png')));
+ vs.forEach(n=>a.push(ld(n,'V/'+n+'.png')));if(V!='1')['gallery','goals','habit','year'].forEach(n=>a.push(ld(n,'R/'+n+'.png')));
+ const sc=V=='1'?'desk':'moon';a.push(ld('v_'+sc,'own/v_'+sc+'.jpg'),ld('thumb','out2/01-thumbnail.png'));for(let i=0;i<3;i++)a.push(ld('l_'+sc+i,'own/l_'+sc+i+'.jpg'));
  await Promise.all([...a,document.fonts.load('700 100px CG'),document.fonts.load('italic 700 100px CG'),document.fonts.load('italic 600 100px CG'),document.fonts.load('700 50px Inter')])})();
 </script>

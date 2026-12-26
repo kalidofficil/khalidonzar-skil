@@ -1,6 +1,6 @@
 import json,sys,subprocess
 from PIL import Image,ImageFilter
-D=json.load(open('cov.json')); C={k:Image.open(v) for k,v in D.items()}
+D=json.load(open('covh.json')); C={k:Image.open(v) for k,v in D.items()}
 def comp(name,dpi=220,out=None,skip=()):
     subprocess.run(['pdftoppm','-r',str(dpi),'-singlefile','-png',f'{name}.pdf',f'{name}_raw'],stderr=subprocess.DEVNULL)
     im=Image.open(f'{name}_raw.png').convert('RGB'); j=json.load(open(f'{name}.json')); k=im.width/j['w']

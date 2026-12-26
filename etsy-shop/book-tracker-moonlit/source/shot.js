@@ -1,2 +1,1 @@
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:3000,height:2250}});
-for(const n of process.argv.slice(2)){await p.goto('file://'+__dirname+'/slides/'+n+'.html');await p.evaluate(()=>window.ready);await p.screenshot({path:'out/'+n+'.png'})}await b.close()})()
+const {chromium}=require('playwright'),a=process.argv.slice(2);(async()=>{await Promise.all([0,1,2,3].map(async w=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:3000,height:2250}});p.on('pageerror',e=>console.log(e.message));for(let i=w;i<a.length;i+=4){await p.goto('file://'+__dirname+'/slides/'+a[i]+'.html');await p.evaluate(()=>window.ready);await p.screenshot({path:'out2/'+a[i]+'.png'})}await b.close()}))})()
