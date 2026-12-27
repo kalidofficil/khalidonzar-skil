@@ -133,8 +133,8 @@ def works():
 def files():
     rosy('INSTANT DOWNLOAD  •  NOTHING IS SHIPPED', None); hp('What you download', '5 zips, one for each colour')
     for i, (n, c) in enumerate((('Blush', '#C2668D'), ('Rose', '#B24B79'), ('Berry', '#8E2F5E'), ('Plum', '#6E2350'), ('Plum Night', '#38152F'))):
-        g = empty(((i - 2) * .94, .45, 1.50), (R(-4), 0, R((2 - i) * 3))); slab('fd', .86, 1.06, .09, 0, .10, mat('fd' + c, c, .38, coat=.5), .016, g); slab('fdt', .40, .14, .05, .01, .09, mat('fd' + c, c, .38, coat=.5), .01, empty((-.18, 0, .56), (0, 0, 0), g)); slab('fdp', .70, .66, .04, -.012, .0, mat('fdp', '#FFF8FA', .6), .004, empty((0, 0, .09), (0, 0, 0), g)); text(n, 'fr', .14, c if i < 4 else '#38152F', 0, .22, -.014, .004, .001, parent=g, fit=.62)
-        for j, s in enumerate(('2027  Mon', '2027  Sun', 'undated  Mon', 'undated  Sun')): text(s, 'n7', .088, INKP, 0, .09 - j * .105, -.014, .0015, .0004, parent=g)
+        g = empty(((i - 2) * .94, .45, 1.50), (R(-4), 0, R((2 - i) * 3))); slab('fd', .86, 1.06, .09, 0, .10, mat('fd' + c, c, .38, coat=.5), .016, g); slab('fdt', .40, .14, .05, .01, .09, mat('fd' + c, c, .38, coat=.5), .01, empty((-.18, 0, .56), (0, 0, 0), g)); slab('fdp', .70, .68, .04, -.012, .0, mat('fdp', '#FFF8FA', .6), .004, empty((0, 0, .08), (0, 0, 0), g)); text(n, 'fr', .14, c if i < 4 else '#38152F', 0, .245, -.014, .004, .001, parent=g, fit=.62)
+        for j, s in enumerate(('2027  Mon', '2027  Sun', 'undated  Mon', 'undated  Sun')): text(s, 'n7', .086, INKP, 0, .115 - j * .095, -.014, .0015, .0004, parent=g)
         text('ZIP', 'nu', .11, '#FFFFFF', 0, -.42, -.003, .003, .001, parent=g)
     for i, s in enumerate(('+ How to start guide', '1  unzip your colour', '2  open it in your app', '3  tap Start')): pill(s, (0, -1.50, .12, 1.58)[i], (.60, .16, .16, .16)[i], (.05, -.45, -.45, -.45)[i], .122, ('#F9D67C', ROSE_, BERR, HOTP)[i], (INKP, '#FFFFFF', '#FFFFFF', '#FFFFFF')[i], font='nu')
 @scene
