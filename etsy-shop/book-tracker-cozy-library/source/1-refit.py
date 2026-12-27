@@ -40,7 +40,7 @@ def poly(ps): m=np.zeros(E.shape[:2],np.uint8); cv2.fillPoly(m,[np.round((np.arr
 sh=np.exp(-(np.maximum(xx-O-2036,0)/34)**2)*np.clip((yy-1296)/20,0,1)*np.exp(-(np.maximum(yy-1346,0)/9)**2)*np.where(yy>1343,np.clip((xx-O-1998)/38,0,1),xx>O+1999); E*=1-(.42 if dark else .30)*sh[...,None]
 col=P[:,w-7:w-2].mean(1); ext=np.repeat(col[:,None],w+2*O,1); ext[1164:1206]=np.median(P[1204:1210,1986:1998],(0,1))*.96; ext*=1-.18*np.clip((xx-O-2018)/18,0,1)[...,None]
 right=(xx>=O+w)[...,None]
-for q in([(1990,1177),(2016,1177),(2036,1207),(2036,1272),(1990,1273)],[(1990,1276),(2033,1276),(2034,1342),(1990,1344)]):
+for q in([(1990,1177),(2016,1177),(2036,1207),(2036,1272),(1990,1273)],[(1990,1271),(2034,1271),(2034,1342),(1990,1344)]):
     a=poly(q)*right; E[:]=E*(1-a)+ext*a
 # fairy lights beyond the shelf
 if dark:
