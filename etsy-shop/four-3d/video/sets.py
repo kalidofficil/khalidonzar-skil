@@ -75,12 +75,12 @@ def adhdplan():
     def lamp_thing(): moonlamp(2.26, -.64, .135, 0, 6)
     def props(): alarm(1.76, .04, 0, .90, -12, hh=9, mm=0); donut(1.52, -.66, .115, .155, '#EE6E9A', (66, 0, 14))
     W = lambda s, w, c=INKP: ('word', (0, .86, 1.98), .4, 'fly', lambda: soft(text(s, 'fr', .37, c, 0, 1.885, .86, .016, .005, .97, fit=w, glow=.7 if 'late' in s else 0)))
-    mini = lambda n, x, z, a: ('mini', (x, .10, z), .56, 'fly', lambda: tablet3('G-' + n, (x, .10, z - .28), .727, .56, .022, .045, .022, a, 0, '#6B3A58' if n.startswith('plumn') else '#F3E3DE', t=.045))
+    mini = lambda n, x, z, a: ('mini', (x, .10, z), .56, 'fly', lambda: tablet3('G-' + n, (x, .10, z - .28), .727, .56, .022, .045, .022, a, 0, glow=.34, base=.4, body= '#6B3A58' if 'night' in n else '#F3E3DE', t=.045))
     HB = (-1.80, -.06, 0); note = lambda L, x, z, c: ('note', (x, -.42, z), .5, 'fly', lambda: sticky(L, (x, -.42, z), .50, c, (0, 0, 0), size=.135))
     STK = [('brain', (HB[0], HB[1], .42), .9, 'A', lambda: brain(*HB, 1.0, 14)), ('brain', (HB[0], HB[1], .42), .9, 'fly', lambda: brain(*HB, 1.0, 14, sleepy=True))]
     STK += [('title', (0, .86, 2.82), .7, 'A', lambda: soft(text('ADHD Planner', 'fr', .80, INKP, 0, 2.56, .86, .045, .007, .97, fit=4.5))), ('title', (0, .86, 2.17), .5, 'fly', lambda: soft(text('2027', 'fr', .56, HOTP, 0, 1.98, .86, .034, .005, .98)))]
     STK += [note(L, x, z, c) for L, x, z, c in ((['birthday card', 'for Mia'], -1.98, 1.36, '#FFE27A'), (['book car', 'service'], -1.42, 1.62, '#FF9FBB'), (['ideas for', 'Saturday?'], -1.90, 1.96, '#A9E3D2'), (['return', 'the parcel'], -1.36, 1.10, '#CDB8F0'))]
-    STK += [mini(*m) for m in (('blush-week', -1.76, 1.34, 8), ('berry-week', -1.76, 1.98, 8), ('plum-week', 1.76, 1.34, -8), ('plumnight-week', 1.76, 1.98, -8))]
+    STK += [mini(*m) for m in (('blush-cover', -1.76, 1.34, 8), ('berry-cover', -1.76, 1.98, 8), ('plum-cover', 1.76, 1.34, -8), ('plumnight-cover', 1.76, 1.98, -8))]
     STK += [W(s, w) for s, w in (('Tap a date, land on its day', 2.5), ('Months, weeks and days', 2.45), ('32 tools, one tap away', 2.45), ('5 colours, light or dark', 2.45), ('Just one thing a day', 2.4), ('Then your top 3', 2.2), ('Busy head? Dump it here', 2.5), ('A calm plan for the day', 2.45), ('Stuck? Order a boost', 2.4))] + [W('Dark mode for late nights', 2.5, '#FFE9F0')]
     return dict(room_=room_, light_=light_, props=props, dev_=lambda: slate('rose-day', (0, -.02, 0), 1.80, 0, 7), lamp_thing=lamp_thing, STK=STK, WALL=('wall',), SHELF=('shelf',), LAMP=[2.26, -.64, .18], PAGE=[1366, 1024],
                 TEXTS={'edge': ('A', [T(FOOTP, 'nu', .118, 0, -.165, 4.1, -.951, .002, .001)])}, NIGHTLIGHT=dict(loc=(-4.2, -2.6, 4.6), size=1.4, energy=210, color=(.86, .74, 1)))
