@@ -94,7 +94,7 @@ def goals():
 @scene
 def charts():
     day(edge='TYPE A NUMBER AND EVERY CHART UPDATES'); hd('13 charts that draw themselves', 'nothing to set up', size=.5)
-    donut3((-1.12, .1, .92), [39, 2, 28, 9, 10, 12], ['#4F7A63', '#5E4A99', '#DE9E2E', '#8FB89D', '#A3506B', '#E3E4DA'], .40, .86, .24, (-6, 0, 10), lift={0: .05}, labels=['39%', None, '28%', '9%', '10%', None]); text('Where January goes', 'fr', .135, INK, -1.12, 1.98, .3, .006, .002)
+    donut3((-1.12, .1, .92), [39, 2, 28, 9, 10, 12], ['#4F7A63', '#5E4A99', '#DE9E2E', '#8FB89D', '#A3506B', '#E3E4DA'], .40, .86, .24, (-6, 0, 10), lift={0: .05}, labels=['Bills|39%', None, 'Spending|28%', 'Savings|9%', 'Debt|10%', 'Left|12%']); text('Where January goes', 'fr', .135, INK, -1.12, 1.98, .3, .006, .002)
     inn = [4150, 4150, 4790, 6100, 4150, 4150, 4150, 4150, 4150, 6100, 4150, 4150]; out = [3649, 3685, 3704, 3845, 3685, 3565, 3637, 3560, 3440, 3540, 3560, 3440]
     box('step', (2.34, .5, .2), mat('stepw', '#FFFDF7', .5, coat=.2), (1.25, .2, .1), .014)
     for i, m in enumerate('JFMAMJJASOND'): x = .22 + i * .187; [box('b', (.074, .17, v / 6100 * 1.45), mat('gl' + c, c, .32, coat=.35), (x + dx, .2, v / 6100 * .725 + .2), .012) for v, c, dx in ((inn[i], '#3E7A5A', -.038), (out[i], '#EDB13F', .04))]; text(m, 'nu', .11, INK, x, .062, -.053, .003, .001)
@@ -119,7 +119,7 @@ def subs():
 @scene
 def networth():
     day(edge='YOUR ACCOUNTS AND DEBTS FILL IT IN FOR YOU'); hd('Net worth, month by month', 'from $8,819 to a planned $27,891', size=.54); V = [8819, 10169, 12030, 15202, 16449, 17860, 19164, 20424, 21847, 25187, 26497, 27891]; C = [mixc('#CFE3C3', '#2F6B4D', i / 10) for i in range(11)] + [GOLD3]
-    X = bars3(.0, .3, V, .30, .062, 1.80, C, [m.title() for m in MONTHS], d=.4, z=0, ls=.088)
+    X = bars3(.0, .3, V, .30, .062, 1.80, C, [m.title() for m in MONTHS], ['#1F4A36'] * 6 + ['#FFFFFF'] * 5 + ['#1F4A36'], d=.4, z=0, ls=.098)
     coin((X[-1][0], .3, X[-1][1] + .18), .17, (86, 0, -8)); pop('s-tiles2', (-1.34, -.4, 1.56), 1.6, (-4, 0, 6), pad=.03); pilea(-2.16, -.55, 0, .5, 7)
 
 @scene
@@ -130,6 +130,7 @@ def tabs():
     for r, (e, L) in enumerate(rows):
         p = 4.72 / len(L) if len(L) > 7 else .665
         for j, k in enumerate(L): w = min(p, .665) - .125; tile(k, ((j - (len(L) - 1) / 2) * p, 1.2, 2.03 - r * .552), w, '#8FC4DC' if k in ('quarter', 'year', 'yearcat', 'accounts', '503020') else e, N.get(k, k.title()), (0, 0, 0), lc='#FFF6DF', ls=.082)
+    pilea(-2.10, -.42, 0, .40, 7); stack(1.98, -.42, 5, .15, seed=3); stack(1.62, -.62, 2, .15, seed=8); coin((1.22, -.60, .15), .15, (84, 0, -14))
 
 @scene
 def themes():

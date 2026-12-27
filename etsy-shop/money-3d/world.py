@@ -58,7 +58,7 @@ def bars3(x, y, vals, w=.2, gap=.05, h=1.2, cols=('#2F6B4D',), labels=None, lc='
     mx = max(vals); X = []
     for i, v in enumerate(vals):
         c = cols[i % len(cols)]; hh = h * v / mx; xx = x + (i - (len(vals) - 1) / 2) * (w + gap); box('bar', (w, d, hh), mat('bar' + c, c, .32, coat=coat), (xx, y, z + hh / 2), min(.03, w * .16)); X.append((xx, z + hh))
-        if labels: text(labels[i], 'nu', ls, lc, xx, z + .05, y - d / 2 - .004, .002, .0006, 1.0, fit=w * .92)
+        if labels: text(labels[i], 'nu', ls, lc[i] if isinstance(lc, list) else lc, xx, z + .05, y - d / 2 - .004, .002, .0006, 1.0, fit=w * .92)
     if base: box('base', (len(vals) * (w + gap) + .08, d + .14, .05), mat('bs' + base, base, .5), (x, y, z - .025), .015)
     return X
 def arc(a0, a1, r0, r1, n=None): n = n or max(3, int(abs(a1 - a0) / 3)); A0 = [R(a0 + (a1 - a0) * i / n) for i in range(n + 1)]; return [(r1 * math.sin(a), r1 * math.cos(a)) for a in A0] + [(r0 * math.sin(a), r0 * math.cos(a)) for a in A0[::-1]]
@@ -67,7 +67,10 @@ def donut3(loc, vals, cols, r0=.34, r1=.72, d=.2, rot=(0, 0, 0), gap=1.6, lift=N
     c = empty(loc, tuple(R(a) for a in rot), parent); tot = sum(vals); a = 0
     for i, v in enumerate(vals):
         s = 360 * v / tot; m = R(a + s / 2); off = (lift or {}).get(i, 0); o = plate('ring', arc(a + gap / 2, a + s - gap / 2, r0, r1), 2 * r1, 2 * r1, -d / 2 - off * .6, d / 2 - off * .6, mat('rg' + cols[i], cols[i], .32, coat=.4), .018, c); o.location = (off * math.sin(m), 0, off * math.cos(m))
-        if labels and labels[i]: rm = (r0 + r1) / 2; text(labels[i], 'nu', .115, '#FFFFFF', (rm + off) * math.sin(m), (rm + off) * math.cos(m) - .04, -d / 2 - off * .6 - .003, .003, .001, parent=c)
+        if labels and labels[i]:           # '39%' or 'Bills|39%'
+            rm = (r0 + r1) / 2; *nm, pc = labels[i].split('|'); at = ((rm + off) * math.sin(m), (rm + off) * math.cos(m) - .04, -d / 2 - off * .6 - .003); lc = '#1C4634' if cols[i] in ('#E3E4DA',) else '#FFFFFF'
+            text(pc, 'nu', .115, lc, at[0], at[1] - (.035 if nm else 0), at[2], .003, .001, parent=c)
+            if nm: text(nm[0], 'nu', .072, lc, at[0], at[1] + .075, at[2], .003, .001, parent=c, fit=.36)
         a += s
     return c
 def note(loc, w=.7, rot=(0, 0, 0), parent=None): c = empty(loc, tuple(R(a) for a in rot), parent); slab('note', w, w * .46, .02, 0, .006, mat('noteb', '#DDEBCF', .8), .002, c); slab('notef', w, w * .46, .02, -.0012, -.0012, picmat(f'{A}/cut/note.png', .8, .12, .7), 0, c); return c
