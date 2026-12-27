@@ -1,0 +1,40 @@
+// Paper for the pins: torn and cut edges, tape, pins, shadows, and the words of the kit as strips. Everything is drawn from code.
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import { C, css, tones, HERE as KIT } from '../../black-girl-vision-board-2027/design.mjs';
+import { ROOMS } from '../../black-girl-vision-board-2027/rooms.mjs';
+export const ME = path.dirname(fileURLToPath(import.meta.url));
+export { C, css, tones, KIT, ROOMS };
+export const rnd = (s) => { let a = (typeof s === 'string' ? [...s].reduce((q, c) => (q * 31 + c.charCodeAt(0)) | 0, 7) : s) >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+const noise = (r) => { const v = Array.from({ length: 512 }, () => r() * 2 - 1); return (x) => { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return v[i & 511] * (1 - u) + v[(i + 1) & 511] * u; }; };
+// outline of a torn sheet: inset = how far the edge lies inside, amp = how rough. torn = which sides (t r b l), the others are cut
+export function tornPath(w, h, seed, { inset = 10, amp = 10, torn = 'trbl', step = 5, more = 0 } = {}) {
+  const r = rnd(seed), n1 = noise(r), n2 = noise(r), n3 = noise(r), n4 = noise(rnd(seed + 'x')); let k = 0; const pts = [];
+  const e = (side, d) => { if (!torn.includes(side)) return 1 + (more ? 0 : 0); return Math.max(1, inset + amp * (.9 * n1(d / 95) + .45 * n2(d / 23) + .28 * n3(d / 7)) + (more ? more * (.55 + .5 * n4(d / 48) + .25 * n4(d / 11 + 60)) : 0)); };
+  for (let x = 0; x < w; x += step) pts.push([x, e('t', x)]); for (let y = 0; y < h; y += step) pts.push([w - e('r', w + y), y]); for (let x = w; x > 0; x -= step) pts.push([x, h - e('b', w + h + w - x)]); for (let y = h; y > 0; y -= step) pts.push([e('l', 2 * w + h + h - y), y]);
+  // corners: keep every point inside the other two edges too
+  const m = more ? inset + more * .85 : inset * .7; return `polygon(${pts.map(([x, y]) => { const q = Math.min(Math.max(x, torn.includes('l') ? m : 0), w - (torn.includes('r') ? m : 0)), z = Math.min(Math.max(y, torn.includes('t') ? m : 0), h - (torn.includes('b') ? m : 0)); return `${q.toFixed(1)}px ${z.toFixed(1)}px`; }).join(',')})`; }
+export function cutPath(w, h, seed, j = 5) { const r = rnd(seed), q = () => r() * j; return `polygon(${q()}px ${q()}px,${w - q()}px ${q()}px,${w - q()}px ${h - q()}px,${q()}px ${h - q()}px)`; }
+export const SH = 'drop-shadow(0 2px 2px rgba(40,15,8,.34)) drop-shadow(0 14px 16px rgba(40,15,8,.26))', SH2 = 'drop-shadow(0 3px 3px rgba(30,10,6,.4)) drop-shadow(0 26px 30px rgba(30,10,6,.34))';
+const GRAIN = `background-image:url('file://${path.join(ME, 'grain.png')}');background-size:512px;mix-blend-mode:multiply;opacity:.55;pointer-events:none`;
+export const grain = (o = .55) => `<div style="position:absolute;inset:0;${GRAIN};opacity:${o}"></div>`;
+// a piece of paper with anything on it. edge: torn | cut | straight
+export function piece(w, h, inner, { seed = 'a', edge = 'cut', bg = '#fffdf8', core = '#fbf6ee', torn = 'trbl', amp = 9, inset = 9, more = 12, shadow = SH, x = '', g = .5 } = {}) {
+  const box = `position:absolute;inset:0;`; if (edge === 'torn') { const o = { torn, amp, inset }; return `<div style="position:relative;width:${w}px;height:${h}px;filter:${shadow};${x}"><div style="${box}background:${core};clip-path:${tornPath(w, h, seed, o)}">${grain(.8)}</div><div style="${box}background:${bg};clip-path:${tornPath(w, h, seed, { ...o, more })};overflow:hidden">${inner}${grain(g)}</div></div>`; }
+  return `<div style="position:relative;width:${w}px;height:${h}px;filter:${shadow};${x}"><div style="${box}background:${bg};clip-path:${edge === 'cut' ? cutPath(w, h, seed) : 'none'};overflow:hidden">${inner}${grain(g)}</div></div>`; }
+export const at = (l, t, inner, rot = 0, x = '') => `<div style="position:absolute;left:${l}px;top:${t}px;transform:rotate(${rot}deg);${x}">${inner}</div>`;
+export const FOCUS = { '04-2': '50% 82%', '06-3': '34% 50%', '06-9': '50% 10%', '05-7': '50% 20%', '01-3': '88% 50%', '02-3': '30% 50%', '04-3': '4% 50%', '07-3': '90% 50%', '08-3': '78% 50%', '10-3': '100% 50%', '11-3': '74% 50%', '12-3': '38% 50%', '01-7': '74% 50%', '08-6': '52% 50%', '08-8': '64% 50%', '10-7': '90% 50%', '10-8': '77% 50%', '10-9': '100% 50%', '06-6': '50% 30%' };
+export const img = (id) => { const f = path.join(KIT, 'photos', id + '.jpg'); if (!fs.existsSync(f)) throw new Error('no picture ' + id); return `file://${f}`; };
+export const ph = (id, x = '', pos = '') => `<div style="width:100%;height:100%;background:url('${img(id)}') ${pos || FOCUS[id] || '50% 26%'}/cover;${x}"></div>`;
+// a printed photo with a white border
+export const print = (id, w, h, o = {}) => { const b = o.b ?? 22, bb = o.bb ?? b; return piece(w, h, `<div style="position:absolute;left:${b}px;top:${b}px;right:${b}px;bottom:${bb}px;overflow:hidden">${ph(id, '', o.pos)}</div>${o.cap ? `<div style="position:absolute;left:0;right:0;bottom:0;height:${bb}px;display:flex;align-items:center;justify-content:center;text-align:center;${o.cap[1] || ''}">${o.cap[0]}</div>` : ''}`, { seed: id + w, edge: o.edge || 'cut', bg: o.bg || '#fffdf9', ...o }); };
+export const tape = (w = 230, h = 66, { c = 'rgba(232,206,160,.86)', seed = 1, stripe = '' } = {}) => { const r = rnd('tape' + seed), n = Math.round(h / 9), L = [], Q = []; for (let i = 0; i <= n; i++) { L.push(`${(i % 2 ? 7 : 0) + r() * 3}px ${(i / n) * h}px`); Q.unshift(`${w - (i % 2 ? 7 : 0) - r() * 3}px ${(i / n) * h}px`); } return `<div style="filter:drop-shadow(0 2px 2px rgba(40,15,8,.28))"><div style="width:${w}px;height:${h}px;background:${stripe || `linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 30%,rgba(90,50,20,.07)),${c}`};clip-path:polygon(${[...L, ...Q].join(',')})"></div></div>`; };
+export const pin = (d = 46, c = '#8E2F40') => `<div style="width:${d}px;height:${d}px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 6%,${c} 30%,${c} 55%,rgba(0,0,0,.45) 105%);box-shadow:${d * .22}px ${d * .42}px ${d * .3}px rgba(30,10,5,.42),0 2px 2px rgba(0,0,0,.3)"></div>`;
+// words of the kit in the six faces of the kit
+export const FACE = { bod: 'font-family:Bodoni;font-weight:900;letter-spacing:-.01em', ital: 'font-family:Bodoni;font-style:italic;font-weight:500', lea: 'font-family:League;text-transform:uppercase;letter-spacing:.02em', scr: 'font-family:Delafield', typ: "font-family:'Courier P';font-weight:700", jos: 'font-family:Jost;font-weight:600;letter-spacing:.14em;text-transform:uppercase', thin: 'font-family:Italiana;letter-spacing:.03em' };
+export const fit = (t, face, max, x = '') => `<div class="fit" data-max="${max}" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;${x}"><span style="${FACE[face]};line-height:${face === 'scr' ? 1.25 : 1.06}">${t}</span></div>`;
+export const strip = (t, face, w, h, bg, fg, o = {}) => piece(w, h, `<div style="position:absolute;inset:${o.pad ?? `${h * .1}px ${h * .28}px`}">${fit(t, face, o.max || h, `color:${fg}`)}</div>`, { seed: t + w, bg, edge: o.edge || 'cut', ...o });
+export const FIT = () => { for (const el of document.querySelectorAll('.fit')) { const s = el.firstElementChild; let a = 8, b = +el.dataset.max; const ok = (f) => { s.style.fontSize = f + 'px'; return s.offsetWidth <= el.clientWidth + .5 && s.offsetHeight <= el.clientHeight + .5 && s.scrollWidth <= el.clientWidth + 1; }; for (let i = 0; i < 14; i++) { const m = (a + b) / 2; ok(m) ? (a = m) : (b = m); } s.style.fontSize = a + 'px'; } };
+export const sticker = (name) => { for (const d of [process.env.ST || ''].filter(Boolean)) { const f = path.join(d, name + '.png'); if (fs.existsSync(f)) return `file://${f}`; } const f = path.join(KIT, 'stickers/png', name + '.png'); if (!fs.existsSync(f)) throw new Error('no sticker ' + name); return `file://${f}`; };
+export const stk = (name, w, x = '') => `<img src="${sticker(name)}" style="display:block;width:${w}px;filter:${SH};${x}">`;
