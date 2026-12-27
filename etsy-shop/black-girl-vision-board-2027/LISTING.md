@@ -77,56 +77,75 @@ Instant download from Etsy: 4 PDF files and 1 ZIP. Nothing is shipped. On a phon
 
 GOOD TO KNOW
 For personal use. You may print as often as you like for yourself, but please do not share or sell the files or the pictures.
-Designed by The QuietWins Studio with the help of AI tools for design and production. The people and scenes in the pictures were made with AI image tools; they are not real people. The room scenes in the photos and the video are 3D renders.
+Designed by The QuietWins Studio with the help of AI tools for design and production. The people and scenes in the pictures were made with AI image tools; they are not real people. The photos and the video of this listing are AI-made scenes and 3D renders, and every page and board you see in them is the real one from the kit.
 
 Something not right with a file? Send us a message and we will fix it.
 ```
 
-## Photos (15 of 20) and alt text
+## Photos (20 of 20) and alt text
 
-Made by `node listing.mjs <folder>` from the real pages, 1 and 2 by `scene3d/world.py` (3D room, the real board on the wall). All 15 and the video are ready in `listing/`. 2700 × 2025. Everything important sits in the middle square.
+Version 2, 27 December. All in `listing/`, 2700 x 2025, everything important in the middle square. How they are made: `scene3d/assets.mjs` takes the real pages, words and cards out of the kit, `scene3d/world.py` + `scenes.py` render them in 3D, `compose.py` lays the real board and pages into the three photos with people, `listing.mjs` adds titles and numbers.
 
 | # | Photo | Why | Alt text |
 |---|---|---|---|
-| 1 | Thumbnail: the board Soft & Loved on a burgundy wall | Says what, for whom, which year | Black girl vision board kit 2027 printable: a finished vision board on a burgundy wall with pictures of Black women, soft life words and the year 2027 |
-| 2 | "On your wall tonight": the finished board Paid & Keyed on a wall, over a shelf | Only 1 of 40 thumbnails showed a finished board on a wall | Ready made vision board for Black women hanging on a wall, printed from six sheets, 21.9 x 20 inches |
-| 3 | Three boards, already finished | She sees all three before she buys | Three finished 2027 vision boards for Black women: Paid and Keyed, Soft and Loved, The Whole House, six sheets each to print |
-| 4 | Everything inside | Numbers in one look | What is inside the 2027 vision board kit: 216 vision board pictures, 3 ready boards, 420 words, 130 affirmation cards, 126 stickers and a party pack |
-| 5 | 216 pictures, 24 women | The biggest complaint-in-waiting of this niche: the same face everywhere | Vision board pictures of Black women of every age, skin tone, size and hairstyle, photo cutouts to print |
-| 6 | Already true | Our voice; makes her smile | Vision board words and quotes written as if it is December 2027, such as I paid it off and I walked across that stage at 52 |
-| 7 | Twelve rooms, twelve keys | The new idea | Twelve printable paper keys, one for each month and life goal of the 2027 vision board |
-| 8 | Every room has ten pages | Answers "what do I really get?" | Ten printable vision board pages for money goals: pictures, words, affirmation cards and a month page |
-| 9 | What is different here | Comparison | Comparison of common vision board kits with the Twelve Rooms vision board kit for Black women |
-| 10 | Start where you are | Takes away "I have no time" | Three ways to make a vision board: tonight in 30 minutes, this weekend, or one room a month all year |
-| 11 | Words that sound like her | Close look at the type | Printable vision board words, affirmation cards and quotes for Black women in burgundy, blush and cocoa |
-| 12 | A page for every month | Use after January | Monthly goal page and floor plan of the year from the 2027 vision board planner printable |
-| 13 | Bring the girls | Vision board party | Vision board party printables: invitations, talk cards and bingo cards |
-| 14 | Download, print, hang | Honest: digital, AI, sizes | How the printable vision board kit works: download, print on US Letter or A4, cut and hang |
-| 15 | "Your keys are waiting": the key in her hand | A warm ending | Hand holding a brass key on a burgundy ribbon, 2027 vision board kit for Black women |
+| 1 | Thumbnail: her laughing face in front of a wall of real pictures and words | A big face and a big title are what you can still read at the size of a stamp; the wall behind shows abundance | Black girl vision board kit 2027: laughing Black woman with a big afro in front of a wall of vision board pictures and words like Debt Free and This is my year |
+| 2 | "On your wall tonight": the finished board, framed, in a sunny room | She sees her own home, not a file | Finished 2027 vision board with pictures of Black women, framed on a living room wall next to a woman watering her plant |
+| 3 | "Everything inside": all parts on a table with their numbers | The one photo that answers "what do I get?" | What is inside the black girl vision board kit: 216 pictures, 420 words, 96 lines, 130 affirmation cards, 3 finished boards, 12 keys, 126 stickers, letters and a party pack |
+| 4 | All 216 pictures at once | Honest: nothing hidden, and it looks like a lot because it is | All 216 vision board pictures for Black women on one page, one row for each month from January to December 2027 |
+| 5 | January to March, big | Buyers want to see the faces | Vision board pictures of Black women and couples for money and wealth, love, and health and strength |
+| 6 | April to June, big | Same | Vision board pictures for a first home, Black family and motherhood, natural hair and beauty |
+| 7 | July to September, big | Same | Vision board pictures for travel and adventure, sisterhood, career and learning, with Black women of all ages |
+| 8 | October to December, big | Same | Vision board pictures for running her own business, faith and purpose, rest and soft life, with Black women of all ages |
+| 9 | "Three boards, already finished" | For everyone who has no time to cut | Three ready made 2027 vision boards for Black women, Paid and Keyed, Soft and Loved, The Whole House, six sheets each to print |
+| 10 | "Cut out what you love": a woman with scissors | Shows the kit in use; version 1 had no person at all | Woman cutting out a printed vision board picture of a burgundy front door, more photo cutouts and words on the table |
+| 11 | Real print sizes side by side | Small, blurry cutouts are the worry with cheap kits | Vision board photo sizes in inches: 7.3 x 9.4, 7.3 x 4.6, 3.6 x 4.7 and 3.6 x 2.4, printable pictures of Black women |
+| 12 | "Words that sound like her" | Our voice; makes her smile | Printable vision board words and quotes in burgundy, blush and caramel: Debt Free, Loved Out Loud, Homeowner, Black Love, Six Figures |
+| 13 | "When it happens, hang the key" | Our own idea, the reason to come back all year | Three paper key cards on gold ribbons, filled in with the date a goal came true, next to a smiling woman who claps |
+| 14 | "Every room has ten pages" | Shows real pages, not promises | Ten printable vision board pages for money goals: door page, pictures, words, affirmation cards and a month page |
+| 15 | "A page for every month": January filled in by hand | Reason to use it after January | January goal page filled in by hand next to the floor plan of the year, 2027 vision board planner printable |
+| 16 | "And all the little things" | Extras were never shown before | Vision board stickers, boarding passes, vision checks, party invitation and letters that spell my year |
+| 17 | "Bring your girls" | Vision Board Day is January 9 | Two Black women with vision board talk cards at a kitchen table, printable vision board party invitations and bingo |
+| 18 | "The rooms on your phone, too" | A second use of the same kit | Four phone wallpapers for 2027 from the black girl vision board kit: The Suite, The Corner Office, The Front Door, The Living Room |
+| 19 | "Download, print, hang" | Honest: digital, sizes, AI | How the printable vision board kit works: download five files, print on US Letter or A4, cut and tape, hang it |
+| 20 | "Your keys are waiting" | A warm ending | Hand holding a brass key on a burgundy ribbon in front of a burgundy door, black girl vision board kit 2027 |
 
-### Thumbnail: D won
+### What changed against version 1, and why
 
-Four versions stood in a grid next to 20 real competitors at phone size (240 px wide).
+Four bestsellers of this niche were studied from the screen recordings (study only, nothing copied). They win the click with a full wall of pictures and a clear label in the middle. Version 1 of ours had small faces, no person using the kit, one room out of twelve, many flat text slides, no stickers, checks or passes, and five empty photo places. All of that is fixed here, and the text slides are now real scenes.
 
-| | Idea | What I saw at phone size |
+### Thumbnail: two versions, test them
+
+| | Idea | What I saw next to the 4 bestsellers at 320 and 160 px |
 |---|---|---|
-| **D board on a burgundy wall (use this one)** | The finished board Soft & Loved in a room, title above it | The laughing face is the first thing you see, the title reads at once, it is the only burgundy room in the grid, and it shows the product as it will look at home |
-| A flat board | The board fills the picture | Clear, but flat; many small pictures and no big face |
-| B door | Women on the steps, two keys, big 2027 | Beautiful and calm, but it could be a book or a film; good as a second test |
-| C collage | Twelve women around a door | Closest to what others do |
+| **A `01-thumbnail.jpg` (start with this one)** | Wall of pictures, big laughing face, burgundy plate with the title | Face and title are the first thing you see, even at 160 px |
+| B `thumbnail-test/B-she-claps.jpg` | A woman claps in front of her finished board, blush wall | Calmer, shows the finished board better, title reads well too |
 
-**Test:** start with D. If after 14 days the clicks are under 1.5% of the views in search (Shop Manager > Stats), try B.
+We do not put "216 pictures" on the thumbnail: others print 1,900 or 3,100 there. Our point is big, warm pictures and finished boards; the number comes in photo 3 and 4.
 
-## Video (14 seconds, no sound)
+**Test:** 14 days A. Then look at Shop Manager > Stats > this listing (views and visits), change only the first photo to B, 14 days again, keep the better one. Change nothing else in those four weeks, or the test says nothing.
 
-Made by `node scene3d/film.mjs <assets> <out.mp4>` (assets = `scene3d/plates/` + `dist/.shots/b0-b2.jpg`). Every shot opens through a door.
+## Videos (14.6 seconds each, 1440 x 1080, no sound)
+
+Etsy takes one video per listing. Start with video 1; video 2 is for the test, Pinterest and Instagram. Made by `node scene3d/film.mjs <1|2> <assets> <renders> <comp> <out.mp4>`.
+
+**`video-1-the-wall.mp4`** (the main one)
 
 | Seconds | Picture | Words on screen |
 |---|---|---|
-| 0–2.5 | The board on the burgundy wall, candle, slow push in | Black Girl Vision Board Kit |
-| 2.5–5 | Six printed sheets slide together on a sunny table | Six sheets. One finished board. |
-| 5–7.5 | Twelve doors open one after another | Twelve rooms, twelve months |
-| 7.5–9.5 | The pictures of the kit pass by | Pictures that look like you |
-| 9.5–11 | Four word strips drop | Written from December 2027 |
-| 11–12.5 | A paper key swings, the date is written on it | When it happens, hang the key |
-| 12.5–14 | The board Paid & Keyed on the wall | On your wall tonight |
+| 0-3.2 | Her laughing face; the camera goes back: she is a picture on the board, the board hangs in a room | Black Girl Vision Board Kit / On your wall tonight |
+| 3.2-9.2 | Twelve rooms, half a second each | Month and theme |
+| 9.2-11 | The last picture becomes one of all 216 | 216 pictures |
+| 11-12.3 | She cuts out the burgundy door | Cut out what you love |
+| 12.3-13.3 | Key cards on ribbons | When it happens, hang the key |
+| 13.3-14.6 | The thumbnail | Black Girl Vision Board Kit 2027 |
+
+**`video-2-how-it-works.mp4`**
+
+| Seconds | Picture | Words on screen |
+|---|---|---|
+| 0-2.6 | Twelve doors open | Twelve rooms, twelve months |
+| 2.6-5 | Ten pages land on a table | Ten pages in every room |
+| 5-8.5 | Pieces fly in and become a board | Mix them your way |
+| 8.5-10.8 | Six sheets slide together | Or tape six sheets. Finished. |
+| 10.8-12.7 | Two women with the talk cards | Bring your girls |
+| 12.7-14.6 | Thumbnail B | Black Girl Vision Board Kit |
