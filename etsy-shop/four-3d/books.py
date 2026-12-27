@@ -179,7 +179,7 @@ def calendar():
 @scene
 def wrapped():
     rasp('TOP GENRE, TOP TROPE, TOP AUTHOR AND YOUR BUSIEST MONTH', None); hb('Your year, all wrapped up', 'made to screenshot and share', z=2.80)
-    for i, n in enumerate(('b-w-read', 'b-w-pages', 'b-w-hours', 'b-w-rating')): pop(n, ((i - 1.5) * 1.16, .55, 1.90), 1.08, (-3, 0, 0), t=.05, pad=.035, edge='#FFFFFF'); pill(('books finished', 'pages turned', 'audiobook hours', 'average rating')[i], (i - 1.5) * 1.16, 1.575, .50, .098, '#FFFFFF', INKB, font='nu')
+    for i, n in enumerate(('b-w-read', 'b-w-pages', 'b-w-hours', 'b-w-rating')): pop(n, ((i - 1.5) * 1.16, .55, 1.90), 1.08, (-3, 0, 0), t=.05, pad=.035, edge='#FFFFFF'); pill(('Romance', 'Forbidden love', 'Jane Austen', 'September')[i], (i - 1.5) * 1.16, 1.575, .50, .112, '#FFFFFF', INKB, font='nu')
     for i, (n, t, s) in enumerate(((19, .15, 'favorite'), (14, .36, 'longest'), (26, .07, 'fastest'), (15, .15, 'spiciest'))): x = (i - 1.5) * 1.16; tome(n, (x, .10, 0), 1.18, t, (-6, 0, 16)); pill(s, x + .02, .13, -.55, .135, GOLDB, INKB, font='nu')
 @scene
 def wishlist():
