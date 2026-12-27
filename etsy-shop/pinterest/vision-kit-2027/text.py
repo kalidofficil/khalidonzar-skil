@@ -101,6 +101,7 @@ V = {
 '31-video-travel-board': ('Sat Jan 2', '00:30', 'I', 'W', 'Watch a Travel Vision Board Come Together (Vision Board 2027)', 'A travel vision board for 2027, one piece at a time: first the pictures, then the notes, then the passport on top. Start with the big photos and let the small things cover the gaps. All pieces are from our printable vision board kit for Black women.' + AI, 'travel vision board, vision board, vision board ideas, 2027 vision board, how to make a vision board'),
 '32-video-vision-board-letters': ('Thu Jan 7', '00:30', 'I', 'Q', 'Vision Board 2027 Letters, One by One', 'Letter by letter: Vision Board 2027 out of torn paper, then the flowers, the key and the disco ball. The kit has 112 letters and numbers to print and cut, so you can also spell your own word of the year.' + AI, 'vision board aesthetic, vision board letters, 2027 vision board, vision board, vision board inspo'),
 }
+V = {n: v for n, v in V.items() if os.path.exists(f'{ME}/{n}.mp4')}   # a video is listed only when it is in the folder
 M = [('vision board', '153,760', '277,880', '9,210', '01, 23'), ('vision board ideas', '59,670', '119,730', '11,420', '04, 05, 18, 21'), ('2026 vision board (last season)', '43,650', '76,680', '-', '01'), ('2027 vision board', '-', '-', '7,090', 'all'), ('vision board pics', '43,650', '74,680', '2,120', '26, 28'), ('vision board photos', '20,630', '53,660', '-', '25'), ('dream life', '4,170', '26,550', '-', '15, 17'), ('affirmations', '11,590', '23,630', '-', '20'), ('money vision board', '11,550', '19,570', '-', '06'), ('vision board pictures', '9,400', '14,580', '-', '15, 28'), ('vision board manifestation', '11,410', '10,510', '-', '29'), ('travel vision board', '1,010', '9,350', '-', '07'), ('vision board aesthetic', '3,290', '8,340', '-', '03, 16'), ('relationship vision board', '1,270', '8,240', '-', '08'), ('vision board quotes', '10,540', '7,290', '-', '20'), ('vision board template', '3,020', '7,240', '-', '27, 30'), ('vision board goals pictures', '7,140', '6,570', '-', '05, 21'), ('vision board example', '0', '5,530', '-', '02'), ('gym vision board', '2,540', '5,080', '-', '09'), ('love vision board', '3,430', '4,280', '-', '08'), ('vision board words', '0', '3,380', '-', '19'), ('fitness / health vision board', '2,010 / 5,350', '3,270 / 3,070', '-', '09'), ('nursing vision board', '0', '3,230', '-', '10'), ('family vision board', '3,510', '3,020', '-', '12'), ('vision board wallpaper', '2,230', '2,270', '-', '24'), ('god vision board', '60', '2,220', '-', '11'), ('vision board career / business / friend', '0', '2,120 / 2,110 / 2,120', '-', '10, 13, 14'), ('vision board party', '2,270', '0', '-', '22')]
 start = D.datetime(2026, 12, 28, 20, 30); when = lambda k: start + D.timedelta(hours=8 * ((k - 1) % 2)) + D.timedelta(days=(k - 1) // 2)
 f = lambda d: f'{d:%a} {d:%b} {d.day}'; bad = []
@@ -113,7 +114,7 @@ if bad: sys.exit('\n'.join(bad))
 O = sorted(P.items(), key=lambda x: x[1][0]); L = []; a = L.append
 a(f"""# 30 vision board pins for the Black Girl Vision Board Kit 2027
 
-Pictures: `01-...jpg` to `30-...jpg`, 2000 x 3000 (2:3). Extra: 2 short video pins, `31-...mp4` and `32-...mp4`.
+Pictures: `01-...jpg` to `30-...jpg`, 2000 x 3000 (2:3).{' Extra: ' + str(len(V)) + ' short video pin' + 's' * (len(V) > 1) + ', `31-...mp4`' + ' and `32-...mp4`' * (len(V) > 1) + '.' if V else ''}
 
 **Before you start:** the kit must be live on Etsy. Everywhere you see `{LINK}`, paste the link of your own kit listing. If the kit goes live later, move all dates by the same number of days.
 
@@ -150,7 +151,7 @@ Pinterest > **Create > Pin**: upload the picture, paste title, description and l
 
 If Pinterest puts an "AI modified" label on a pin, leave it. It is true, and we say it in the description too.
 
-Two pins a day, UAE time: **20:30** (11:30 am in New York) and **04:30** (7:30 pm the evening before in New York). Weeks 3 and 4 use 17:30, 21:30 and 05:30, so nothing lands at the same minute. The two videos go out at 00:30 (3:30 pm the day before in New York).
+Two pins a day, UAE time: **20:30** (11:30 am in New York) and **04:30** (7:30 pm the evening before in New York). Weeks 3 and 4 use 17:30, 21:30 and 05:30, so nothing lands at the same minute.{' The video pins go out at 00:30 (3:30 pm the day before in New York).' if V else ''}
 
 | # | Date (UAE) | Time | Pin | Board |
 |---|---|---|---|---|""")
@@ -159,7 +160,7 @@ for n, v in V.items(): a(f"| extra | {v[0]} | {v[1]} | {n}.mp4 | {B[v[2]]} |")
 a('\n## The 30 pins\n')
 for n, (k, b1, b2, kw, t, d, ks, alt) in O:
     a(f"### {k}. {f(when(k))} · {when(k):%H:%M}\n**{n}.jpg** · Board: {B[b1]} · 2nd board: {B[b2]} · Link: {LINK}\n- Main search: \"{kw}\"\n- Title: {t}\n- Description: {d}\n- Keywords: {ks}\n- Alt text: {alt}\n")
-a('## The 2 video pins\n')
+V and a('## The video pins\n')
 for n, (d, h, b1, b2, t, s, ks) in V.items(): a(f"### {d} · {h}\n**{n}.mp4** · Board: {B[b1]} · 2nd board: {B[b2]} · Link: {LINK}\n- Title: {t}\n- Description: {s}\n- Keywords: {ks}\n- Cover: pick the last second, when everything is in place\n")
 a("""## After 14 days
 
