@@ -151,11 +151,11 @@ def themes():
     for i, (n, b) in enumerate((('home-sage-light', '#DDEBDD'), ('home-peach-light', '#F7C9B4'), ('home-lavender-dark', '#5E4B8C'), ('home-midnight-dark', '#1E3440'))): x = (i - 1.5) * 1.17; cell(n, (x, .1 - .12 * (i % 2), 0), 2.06, (1.5 - i) * 4, 6, b)
 @scene
 def devices():
-    std('#F7D98C', '#FFFBEE', 'IPHONE, IPAD, ANDROID, MAC, WINDOWS, CHROMEBOOK', '#7A4A0B', '#F0CB70', tint=(1, .97, .86)); ha('Opens on what you have', 'add it to your home screen like an app', sc='#C2431F'); lap('Q-L-home', -.55, 2.72, 4, body='#E9E2D2', keys='#FFFFFF', back=1.1); ipad('Q-T-plan', (1.42, -.02, 0), 1.28, -10, 9, body='#EADFCB'); cell('home', (.40, -.62, 0), 1.16, 5, 9)
+    std('#F7D98C', '#FFFBEE', 'IPHONE, IPAD, ANDROID, MAC, WINDOWS, CHROMEBOOK', '#7A4A0B', '#F0CB70', tint=(1, .97, .86)); ha('Opens on what you have', 'add it to your home screen like an app', sc='#C2431F'); lap('Q-L-home', -.55, 2.72, 4, body='#E9E2D2', keys='#FFFFFF', back=1.1); ipad('Q-T-plan', (1.42, -.02, 0), 1.28, -10, 9, body='#EADFCB'); cell('home', (.52, -1.0, 0), 1.10, 4, 8)
 def lockbody(): pass
 @scene
 def private():
-    deep('NO ACCOUNT  •  NO ADS  •  NO TRACKING', None); ha('Your money stays yours', 'saved only on your own device', '#FFF1D6', '#F9B36F'); lock3((-1.18, .1, .92), 1.42, BUTT, '#FFF6DE') 
+    deep('NO ACCOUNT  •  NO ADS  •  NO TRACKING', None); ha('Your money stays yours', 'saved only on your own device', '#FFF1D6', '#F9B36F'); lock3((-1.18, .1, .87), 1.33, BUTT, '#FFF6DE') 
     for i, (a, b_) in enumerate((('Pay once', 'no monthly fee'), ('Works offline', 'after the first open'), ('No bank login', 'type it in or import a CSV'), ('Backup button', 'moves it to a new device'))):
         c = empty((1.02, .1 - i * .02, 1.98 - i * .53), (0, 0, R(-3))); slab('pc', 2.24, .46, .11, 0, .06, mat('pcb', '#FFF8EA', .5, coat=.2), .012, c); q = empty((-.88, -.005, 0), (0, 0, 0), c); slab('tk', .28, .28, .08, -.03, .02, mat('tkg', SAGE, .3, coat=.6), .01, q); tube([(-.06, -.045, -.005), (-.015, -.045, -.055), (.07, -.045, .06)], .017, mat('ckw', '#FFFFFF', .3), q); text(a, 'nu', .150, INKG, -.64, .035, -.002, .004, .001, align='LEFT', parent=c); text(b_, 'n7', .100, '#5B6F60', -.64, -.13, -.002, .002, .0005, align='LEFT', parent=c, fit=1.68)
 @scene
