@@ -23,7 +23,7 @@ Designed by The QuietWins Studio with the help of AI tools. Every photo and vide
 12. `12-debt-free-date.jpg`: Debt payoff page with a debt-free date of Jan 2029, 30 months sooner and $1,238.42 less interest with a small extra payment
 13. `13-adhd-tax.jpg`: ADHD tax tracker for late fees, impulse regrets and forgotten subscriptions, with no shame and just data
 14. `14-money-date.jpg`: A 10-minute weekly money date in the budget planner app: four small steps, a timer and one win to write down
-15. `15-categories.jpg`: Budget categories with soft limits in the ADHD-friendly money app, and a Cover it button that moves money between categories
+15. `15-categories.jpg`: Budget categories with soft limits on a phone in the ADHD-friendly money app, next to a spending chart with groceries, transport, eating out, pet and shopping
 16. `16-four-themes.jpg`: Four colour themes of the budget planner app in light and dark mode: Sage, Peach, Lavender and Midnight
 17. `17-phone-tablet-laptop.jpg`: ADHD budget app on a phone, a tablet and a laptop: iPhone, iPad, Android, Mac, Windows and Chromebook
 18. `18-private-and-offline.jpg`: Private budget app with no bank login: pay once, works offline, saved only on your own device, with a backup button
