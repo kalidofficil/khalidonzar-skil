@@ -43,20 +43,25 @@ Mni 7elma kat-te7e9e9 b s7, kat3ella9 sarout dyal had l'bit f l'board b tarikh. 
 
 ## 5. L'produit
 
-**174 safha** f 4 PDF + ZIP. **3lach 174 w machi 400?** Kol bit fih 10 pages w kol page 3endha khedma. Zyada = 7ber khaser w z7am.
+**223 safha** f 4 PDF + ZIP. **3lach 223 w machi 400?** Kol bit fih 10 pages w kol page 3endha khedma; l'ba9i Word Book (24 page) w stickers (22 page). Zyada = 7ber khaser w z7am.
+
+**27 dec: 3lach zdna l'kelmat w stickers?** L'bestseller dyal had l'niche kay-ktbo "1,187 words" w "450 stickers" f tsawer dyalhom, w l'client kay-9aren l'ar9am. Daba 7na: **1,510 kelma w jomla** w **657 stickers**. L'far9 bezzaf hna machi ghir ra9m: 279 tsawer 7a9i9iyin b border byed (l'3yalat, l'afro pick, l'bonnet, l'gumbo, l'bab bordeaux) w kolchi b nefs l'lwan. eRank: "vision board stickers" = 1,310 recherche f décembre 2025.
 
 | Juz2 | Ch7al | 3lach |
 |---|---|---|
 | 12 bab (door) | 12 | Kay7ell l'chhar; kay-t3elle9 f cadre; wallpaper d telephone |
 | Tsawer | 216 (18 f kol bit) | 1 kbira, 3ared, 6 mwesstin, 9 sghar + l'bab: board zwina khassha 9iyassat mokhtalfin |
 | "Already true" | 96 | Jomal mktoubin mn décembre 2027. **Hadi hiya blassa dyal "quotes".** |
-| Kelmat | 420 | 7 dyal l'khtout, 12 mawdo3 |
+| Kelmat f l'byout | 420 | 7 dyal l'khtout, 12 mawdo3 |
+| **Word Book** | 864 (24 mawdo3 x 36) | Kol mawdo3 f page wa7da: tel9a dghya li bghiti. Kolhom mktoubin mn 3endna |
 | Cards | 130 | 10 l kol bit + 10 "New start" |
 | Boards wajdin | 3 (18 wer9a) | Li ma 3endhach l'we9t: 30 d9i9a. Ta tswira ma m9souma bin joj wra9 |
 | Swaret | 12 | L'fikra l'jdida |
 | Month pages | 12 | So2al, 4 khetwat, 3 habits |
 | Frames l tsawerha hiya | 4 | A7san wejh f l'board howa wejhha |
-| Stickers, 7orouf, tape, checks, boarding passes | 126, 112, 16, 8, 8 | L'tfasil li kay-jem3o l'board |
+| **Stickers tsawer** | 279 | 15 mawdo3 x 12, 48 mra w 3a2ila, 30 7aja mn l'byout, 12 sarout dehbi, 2027 w kelmat dehbiyin |
+| **Stickers mrsoumin** | 378 (126 x 3 lwan) | Nafs l'palette f ay board. F l'listing kan-golou "126 designs in 3 colors", bla ghech |
+| 7orouf, tape, checks, boarding passes | 112, 16, 8, 8 | L'tfasil li kay-jem3o l'board |
 | Party pack | 8 pages | "vision board party" kat-t9elleb 295 f chhar (competition s3iba, walakin l'sabab dyal l'chra kayn) |
 
 **1 9iyas bo7do l US Letter w A4.** 3lach: l'client ma khassoch ykhtar, w 7na ma n-uploadiwch 2 versions.
@@ -68,11 +73,11 @@ Mni 7elma kat-te7e9e9 b s7, kat3ella9 sarout dyal had l'bit f l'board b tarikh. 
 | Ink-saver (kelmat + cards) | ✅ | L'3amer ghali; hada kaywe99er l'7ber |
 | Planner minis | ✅ | Nefs tsawer sghar l li 3endha planner; ma kanzidohomch f l'3adad |
 | Phone wallpapers | ✅ mni yjiw tsawer | 12, wa7ed l kol chhar |
-| Stickers PNG | ✅ | L Goodnotes w Canva dyal l'client |
+| Stickers PNG | ✅ kolhom 657 | L Goodnotes w Canva dyal l'client; dossier l kol mawdo3 |
 | Monthly intentions, habits, financial page, affirmation cards | ✅ | Dakhlin f l'byout, machi f file bo7dhom |
 | Guide | ✅ 1 page + 1 page layouts | Guide twil 7ed ma kay9rah |
 | Board maker online / template Canva | ❌ | AYxSTUDIOS 3endhom wa7ed: 36 views, 0 sales f 10 iyam |
-| 1,000 quote zayda, angel numbers | ❌ | Kaynin f koulchi; kaydi3o l'9ima |
+| Quotes d nass khrin, angel numbers | ❌ | Kaynin f koulchi; kaydi3o l'9ima. L'Word Book fih ghir kelmat w jomal men 3endna |
 | Vidéo courses, emails | ❌ | Machi l'7aja li kat-chriha |
 
 ## 7. Tsawer
@@ -93,7 +98,9 @@ Mni 7elma kat-te7e9e9 b s7, kat3ella9 sarout dyal had l'bit f l'board b tarikh. 
 | L'board fih ghir nass khrin, hiya la | Zdt page "Put yourself in it" |
 | Champagne f ktaba sghira ma kayt9rach | Dehbi aghme9 l l'ktaba, champagne ghir l swaret |
 | Tsawer d l'listing: jomal momkin ma ykounoch f l'produit | L'script kay-t7e99e9: ila l'jomla machi f l'kit, kay-w9ef |
-| Print | 0 overflow f 174 page |
+| Print | 0 overflow f 223 page |
+| Chi stickers momkin ychabho l marka (sberdila b 3 khtout, mixer) | Beddelnahom b tsawer men dyalna |
+| Sticker fih tqba sghira ma kat-t9ess-ch | Kan-seddouha automatiquement |
 
 **Li ba9i ma t-testach:** print 7a9i9i 3la wer9, w wach thumbnail D kay-jib clicks (t-9aren ghir b 3in, 7da 20 competitor).
 

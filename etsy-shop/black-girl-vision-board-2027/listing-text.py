@@ -5,8 +5,8 @@ H = os.path.dirname(os.path.abspath(__file__)); PAGES = int(sys.argv[1])
 ST = json.load(open(H + '/stickers/list.json')); PH = len(ST); g = lambda k: sum(s['group'] == k for s in ST); TH = len({s['theme'] for s in ST if s['group'] == 'theme'})
 designs = 126; DR = designs * 3; ALL = PH + DR; W = 420 + 96 + 130 + 864; W2 = 420 + 864
 FILES = ['1-start-here-words-stickers.pdf', '2-rooms-january-to-june.pdf', '3-rooms-july-to-december.pdf', '4-boards-keys-letters.pdf', 'extras.zip']
-TITLE = 'Black Girl Vision Board Kit 2027, Vision Board Pictures for Black Women, Printable Vision Board Book, Words, Affirmations, 3 Ready Boards'
-TAGS = 'black vision board, black girl vision, black women vision, vision board kit, vision board images, vision board photos, vision board book, vision board bundle, vision board party, digital vision board, vision board cutouts, 2027 vision board, vision board words'
+TITLE = 'Black Girl Vision Board Kit 2027, Vision Board Pictures for Black Women, Vision Board Stickers, Words, Affirmations, Printables, 3 Boards'
+TAGS = 'black vision board, black girl vision, black women vision, vision board kit, vision board images, vision board photos, vision board book, vision board bundle, vision board party, digital vision board, vision board cutouts, 2027 vision board, vision board sticker'
 DESC = f"""2027 is a house. Come and see your rooms.
 
 This is a printable vision board kit for Black women, built as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest. 216 pictures, {W:,} words and affirmations and {ALL} stickers, so you can print one finished board tonight or walk through the house all year.
@@ -16,7 +16,7 @@ WHAT IS INSIDE ({PAGES} pages, PDF)
 • 3 ready-to-print boards, 6 sheets each, 21.9 x 20 in when taped together
 • {W:,} words and affirmations: {W2:,} words and phrases, 96 "Already true" lines written as if it is December 2027, and 130 affirmation cards
 • The Word Book: 24 themes with 36 pieces each, from Wealth & Money, Natural Hair, Mama and Sisterhood to Soft Life, Faith and Left at the Door
-• {ALL} stickers: {PH} photo and gold stickers in {TH} themes and more ({g('women')} of them are women from our pictures), plus {designs} drawn designs in 3 colors ({DR})
+• {ALL} stickers: {PH} photo and gold stickers ({TH} themes with 12 each, {g('women')} women and families from our pictures, {g('rooms')} things from the rooms, 12 gold keys, 2027 and gold words) and {designs} drawn designs in 3 colors ({DR})
 • 12 paper keys with a date tag: when a dream really happens, hang its key on your board
 • 12 month pages: one question, four small steps, three habits
 • 5 goal pages, a floor plan of your year and 3 board layouts
@@ -52,7 +52,7 @@ P = [('01-thumbnail', 'Thumbnail: her laughing face in front of a wall of real p
  ('02-on-your-wall', '"On your wall tonight": the finished board, framed, in a sunny room', 'She sees her own home, not a file', 'Finished 2027 vision board with pictures of Black women, framed on a living room wall next to a woman watering her plant'),
  ('03-everything-inside', '"Everything inside": all parts on a table with their numbers', 'The one photo that answers "what do I get?"', f'What is inside the black girl vision board kit: 216 pictures, {W2:,} words and phrases, 96 lines, 130 affirmation cards, 3 finished boards, 12 keys, {ALL} stickers, letters and a party pack'),
  ('04-all-216-pictures', 'All 216 pictures at once', 'Honest: nothing hidden', 'All 216 vision board pictures for Black women on one page, one row for each month from January to December 2027'),
- ('05-words-by-theme', f'NEW: {W:,} words and affirmations, all 24 themes', 'The biggest number of the kit and real, readable pieces of every theme', f'{W:,} vision board words and affirmations for Black women in 24 themes: money, home, career, love, mama, natural hair, travel, soft life, faith and more'),
+ ('05-words-by-theme', f'NEW: {W:,} words and affirmations, with all 24 themes of the Word Book', 'The biggest number of the kit and real, readable pieces of every theme', f'{W:,} vision board words and affirmations for Black women, Word Book with 24 themes: money, home, career, love, mama, natural hair, travel, soft life, faith and more'),
  ('06-stickers', f'NEW: {ALL} stickers, a table full of the real ones', 'Shows what they feel like: photo stickers with a white border', f'{ALL} vision board stickers for 2027: Black women, burgundy door, gold keys, cash, wedding cake, afro pick, graduation cap and flowers, printable and PNG'),
  ('07-stickers-by-theme', f'NEW: the photo stickers by theme', 'She looks for her own dream and finds it', 'Vision board stickers by theme: money, love, strong body, home, food and family, beauty, natural hair, travel, sisterhood, career, business, faith, rest, hobbies, flowers, women'),
  ('08-rooms-jan-to-mar', 'January to March, big', 'Buyers want to see the faces', 'Vision board pictures of Black women and couples for money and wealth, love, and health and strength'),

@@ -1471,6 +1471,97 @@
 "src": "cut/07-6"
 },
 {
+"file": "woman-arms-wide-open",
+"name": "arms wide open",
+"theme": "Women",
+"group": "women",
+"src": "cut/07-9"
+},
+{
+"file": "woman-group-hug",
+"name": "group hug",
+"theme": "Women",
+"group": "women",
+"src": "cut/08-2"
+},
+{
+"file": "woman-clapping-first",
+"name": "clapping first",
+"theme": "Women",
+"group": "women",
+"src": "cut/08-7"
+},
+{
+"file": "woman-burgundy-suit",
+"name": "burgundy suit",
+"theme": "Women",
+"group": "women",
+"src": "cut/09-1"
+},
+{
+"file": "woman-the-doctor",
+"name": "the doctor",
+"theme": "Women",
+"group": "women",
+"src": "cut/09-4"
+},
+{
+"file": "woman-cap-in-the-air",
+"name": "cap in the air",
+"theme": "Women",
+"group": "women",
+"src": "cut/09-5"
+},
+{
+"file": "woman-site-boss",
+"name": "site boss",
+"theme": "Women",
+"group": "women",
+"src": "cut/09-6"
+},
+{
+"file": "woman-on-my-way",
+"name": "on my way",
+"theme": "Women",
+"group": "women",
+"src": "cut/09-9"
+},
+{
+"file": "woman-the-salon",
+"name": "the salon",
+"theme": "Women",
+"group": "women",
+"src": "cut/10-4"
+},
+{
+"file": "woman-morning-prayer",
+"name": "morning prayer",
+"theme": "Women",
+"group": "women",
+"src": "cut/11-2"
+},
+{
+"file": "woman-at-the-water",
+"name": "at the water",
+"theme": "Women",
+"group": "women",
+"src": "cut/11-4"
+},
+{
+"file": "woman-the-notebook",
+"name": "the notebook",
+"theme": "Women",
+"group": "women",
+"src": "cut/11-5"
+},
+{
+"file": "woman-hands-on-shoulders",
+"name": "hands on shoulders",
+"theme": "Women",
+"group": "women",
+"src": "cut/11-6"
+},
+{
 "file": "woman-garden-chair",
 "name": "garden chair",
 "theme": "Women",
@@ -1490,6 +1581,20 @@
 "theme": "Women",
 "group": "women",
 "src": "cut/12-6"
+},
+{
+"file": "woman-girls-night",
+"name": "girls night",
+"theme": "Women",
+"group": "women",
+"src": "cut/08-1"
+},
+{
+"file": "woman-cutting-up-the-card",
+"name": "cutting up the card",
+"theme": "Women",
+"group": "women",
+"src": "cut/01-5"
 },
 {
 "file": "room-gold-coins",
@@ -1686,6 +1791,20 @@
 "theme": "From the rooms",
 "group": "rooms",
 "src": "cut/06-15"
+},
+{
+"file": "room-friendship-bracelets",
+"name": "friendship bracelets",
+"theme": "From the rooms",
+"group": "rooms",
+"src": "cut/08-13"
+},
+{
+"file": "room-cut-mango",
+"name": "cut mango",
+"theme": "From the rooms",
+"group": "rooms",
+"src": "cut/07-17"
 },
 {
 "file": "key-01-vault",

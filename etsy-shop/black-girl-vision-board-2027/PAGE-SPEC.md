@@ -1,6 +1,6 @@
 # Page by page: Twelve Rooms
 
-174 pages in the four main files, plus the minis and the ink-saver file. This page is made by `node spec.mjs` from the real pages.
+223 pages in the four main files, plus the minis and the ink-saver file. This page is made by `node spec.mjs` from the real pages.
 
 ## Design system
 
@@ -46,7 +46,7 @@
 | November | The Quiet Room | Faith & Purpose | What am I being asked to trust? | cream |
 | December | The Garden Room | Rest & Soft Life | What would I stop doing if I already felt I had done enough? | olive |
 
-## 1-start-here-planner-party.pdf (18 pages)
+## 1-start-here-words-stickers.pdf (64 pages)
 
 | Page | What | Type | Why it is there | Pictures | Picture sizes (in) | Pieces to cut (in) |
 |---|---|---|---|---|---|---|
@@ -68,6 +68,52 @@
 | 16 | Party bingo · 2 cards to cut · 2 of 4 | Party | Two different cards per page, eight in all | - | - | 2 × 7.4 × 4.7 |
 | 17 | Party bingo · 2 cards to cut · 3 of 4 | Party | Two different cards per page, eight in all | - | - | 2 × 7.4 × 4.7 |
 | 18 | Party bingo · 2 cards to cut · 4 of 4 | Party | Two different cards per page, eight in all | - | - | 2 × 7.4 × 4.7 |
+| 19 | Wealth & Money · The Vault · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 20 | Debt Free & Saving · The Vault · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 21 | My Home · The Front Door · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 22 | Work & Career · The Corner Office · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 23 | School & Degree · The Corner Office · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 24 | My Business · The Atelier · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 25 | Love · The Suite · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 26 | The Wedding · The Suite · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 27 | Single & Whole · The Suite · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 28 | Mama · The Kitchen Table · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 29 | Family & Roots · The Kitchen Table · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 30 | Sisterhood · The Living Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 31 | Strong Body · The Training Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 32 | Healthy & Well · The Training Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 33 | Natural Hair · The Vanity · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 34 | Beauty & Style · The Vanity · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 35 | Travel · The Terrace · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 36 | Soft Life · The Garden Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 37 | Healing & Peace · The Garden Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 38 | Faith · The Quiet Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 39 | Who I Am · The Quiet Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 40 | Hobbies · The Atelier · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 41 | My 2027 List · The whole house · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 42 | Left at the Door · What is not coming with me · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 43 | Money · Love · 24 photo stickers · page 1 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 44 | Strong body · Home · 24 photo stickers · page 2 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 45 | Food and family · Beauty · 24 photo stickers · page 3 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 46 | Natural hair · Travel · 24 photo stickers · page 4 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 47 | Sisterhood · Career and school · 24 photo stickers · page 5 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 48 | My business · Faith · 24 photo stickers · page 6 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 49 | Rest · Hobbies · 24 photo stickers · page 7 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 50 | Flowers · 12 photo stickers · page 8 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 51 | Women · 16 photo stickers · page 9 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 52 | Women · 16 photo stickers · page 10 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 53 | Women · 16 photo stickers · page 11 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 54 | From the rooms · 30 photo stickers · page 12 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 55 | Gold keys and words · 21 photo stickers · page 13 of 13 | Photo stickers | Real-looking objects and women with a white border, sorted by theme, so she finds a sticker for every dream | - | - | - |
+| 56 | Drawn stickers · 42 pieces · page 1 of 9 | Drawn stickers | 126 designs in three colour ways, so the board stays in one palette | - | - | - |
+| 57 | Drawn stickers · 42 pieces · page 2 of 9 | Drawn stickers | 126 designs in three colour ways, so the board stays in one palette | - | - | - |
+| 58 | Drawn stickers · 42 pieces · page 3 of 9 | Drawn stickers | 126 designs in three colour ways, so the board stays in one palette | - | - | - |
+| 59 | Drawn stickers · 42 pieces · page 4 of 9 | Drawn stickers | 126 designs in three colour ways, so the board stays in one palette | - | - | - |
+| 60 | Drawn stickers · 42 pieces · page 5 of 9 | Drawn stickers | 126 designs in three colour ways, so the board stays in one palette | - | - | - |
+| 61 | Drawn stickers · 42 pieces · page 6 of 9 | Drawn stickers | 126 designs in three colour ways, so the board stays in one palette | - | - | - |
+| 62 | Drawn stickers · 42 pieces · page 7 of 9 | Drawn stickers | 126 designs in three colour ways, so the board stays in one palette | - | - | - |
+| 63 | Drawn stickers · 42 pieces · page 8 of 9 | Drawn stickers | 126 designs in three colour ways, so the board stays in one palette | - | - | - |
+| 64 | Drawn stickers · 42 pieces · page 9 of 9 | Drawn stickers | 126 designs in three colour ways, so the board stays in one palette | - | - | - |
 
 ## 2-rooms-january-to-june.pdf (60 pages)
 
@@ -199,7 +245,7 @@
 | 59 | The Garden Room · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 60 | December · Month page · The Garden Room | Month page | Keeps the kit in use after the first evening: one question, four steps, three habits | - | - | - |
 
-## 4-boards-keys-stickers.pdf (36 pages)
+## 4-boards-keys-letters.pdf (39 pages)
 
 | Page | What | Type | Why it is there | Pictures | Picture sizes (in) | Pieces to cut (in) |
 |---|---|---|---|---|---|---|
@@ -231,27 +277,19 @@
 | 26 | A new start · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 27 | Letters & numbers · 56 tiles · set 1 of 2 | Letters | For her name and the words the kit does not have | - | - | 56 × 1.0 × 1.1 |
 | 28 | Letters & numbers · 56 tiles · set 2 of 2 | Letters | For her name and the words the kit does not have | - | - | 56 × 1.0 × 1.1 |
-| 29 | Stickers · 42 pieces · page 1 of 3 | Stickers | One drawn set in three colour ways | - | - | - |
-| 30 | Stickers · 42 pieces · page 2 of 3 | Stickers | One drawn set in three colour ways | - | - | - |
-| 31 | Stickers · 42 pieces · page 3 of 3 | Stickers | One drawn set in three colour ways | - | - | - |
-| 32 | Paper tape · 16 strips to cut | Paper tape | Hides joins and ties the pictures together | - | - | 16 × 7.4 × 0.5 |
-| 33 | Vision checks · Write, sign, cut · 1 of 2 | Checks | A number written by hand is stronger than a printed one | - | - | 4 × 7.4 × 2.3 |
-| 34 | Vision checks · Write, sign, cut · 2 of 2 | Checks | A number written by hand is stronger than a printed one | - | - | 4 × 7.4 × 2.3 |
-| 35 | Boarding passes · Write, cut · 1 of 2 | Passes | For trips, but also for leaving a job or an old address | - | - | 4 × 7.4 × 2.3 |
-| 36 | Boarding passes · Write, cut · 2 of 2 | Passes | For trips, but also for leaving a job or an old address | - | - | 4 × 7.4 × 2.3 |
+| 29 | Paper tape · 16 strips to cut | Paper tape | Hides joins and ties the pictures together | - | - | 16 × 7.4 × 0.5 |
+| 30 | Vision checks · Write, sign, cut · 1 of 2 | Checks | A number written by hand is stronger than a printed one | - | - | 4 × 7.4 × 2.3 |
+| 31 | Vision checks · Write, sign, cut · 2 of 2 | Checks | A number written by hand is stronger than a printed one | - | - | 4 × 7.4 × 2.3 |
+| 32 | Boarding passes · Write, cut · 1 of 2 | Passes | For trips, but also for leaving a job or an old address | - | - | 4 × 7.4 × 2.3 |
+| 33 | Boarding passes · Write, cut · 2 of 2 | Passes | For trips, but also for leaving a job or an old address | - | - | 4 × 7.4 × 2.3 |
+| 34 | Planner minis · Same pictures, small · 1 of 6 | Minis | Every picture again in a small size for planners and journals | 01-1, 01-2, 01-3, 01-4, 01-5, 01-6, 01-7, 01-8, 01-9, 01-10, 01-11, 01-12, 01-13, 01-14, 01-15, 01-16, 01-17, 01-18, 02-1, 02-2, 02-3, 02-4, 02-5, 02-6, 02-7, 02-8, 02-9, 02-10, 02-11, 02-12, 02-13, 02-14, 02-15, 02-16, 02-17, 02-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
+| 35 | Planner minis · Same pictures, small · 2 of 6 | Minis | Every picture again in a small size for planners and journals | 03-1, 03-2, 03-3, 03-4, 03-5, 03-6, 03-7, 03-8, 03-9, 03-10, 03-11, 03-12, 03-13, 03-14, 03-15, 03-16, 03-17, 03-18, 04-1, 04-2, 04-3, 04-4, 04-5, 04-6, 04-7, 04-8, 04-9, 04-10, 04-11, 04-12, 04-13, 04-14, 04-15, 04-16, 04-17, 04-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
+| 36 | Planner minis · Same pictures, small · 3 of 6 | Minis | Every picture again in a small size for planners and journals | 05-1, 05-2, 05-3, 05-4, 05-5, 05-6, 05-7, 05-8, 05-9, 05-10, 05-11, 05-12, 05-13, 05-14, 05-15, 05-16, 05-17, 05-18, 06-1, 06-2, 06-3, 06-4, 06-5, 06-6, 06-7, 06-8, 06-9, 06-10, 06-11, 06-12, 06-13, 06-14, 06-15, 06-16, 06-17, 06-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
+| 37 | Planner minis · Same pictures, small · 4 of 6 | Minis | Every picture again in a small size for planners and journals | 07-1, 07-2, 07-3, 07-4, 07-5, 07-6, 07-7, 07-8, 07-9, 07-10, 07-11, 07-12, 07-13, 07-14, 07-15, 07-16, 07-17, 07-18, 08-1, 08-2, 08-3, 08-4, 08-5, 08-6, 08-7, 08-8, 08-9, 08-10, 08-11, 08-12, 08-13, 08-14, 08-15, 08-16, 08-17, 08-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
+| 38 | Planner minis · Same pictures, small · 5 of 6 | Minis | Every picture again in a small size for planners and journals | 09-1, 09-2, 09-3, 09-4, 09-5, 09-6, 09-7, 09-8, 09-9, 09-10, 09-11, 09-12, 09-13, 09-14, 09-15, 09-16, 09-17, 09-18, 10-1, 10-2, 10-3, 10-4, 10-5, 10-6, 10-7, 10-8, 10-9, 10-10, 10-11, 10-12, 10-13, 10-14, 10-15, 10-16, 10-17, 10-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
+| 39 | Planner minis · Same pictures, small · 6 of 6 | Minis | Every picture again in a small size for planners and journals | 11-1, 11-2, 11-3, 11-4, 11-5, 11-6, 11-7, 11-8, 11-9, 11-10, 11-11, 11-12, 11-13, 11-14, 11-15, 11-16, 11-17, 11-18, 12-1, 12-2, 12-3, 12-4, 12-5, 12-6, 12-7, 12-8, 12-9, 12-10, 12-11, 12-12, 12-13, 12-14, 12-15, 12-16, 12-17, 12-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
 
-## extra-planner-minis.pdf (6 pages)
-
-| Page | What | Type | Why it is there | Pictures | Picture sizes (in) | Pieces to cut (in) |
-|---|---|---|---|---|---|---|
-| 1 | Planner minis · Same pictures, small · 1 of 6 | Minis | All pictures again in planner size | 01-1, 01-2, 01-3, 01-4, 01-5, 01-6, 01-7, 01-8, 01-9, 01-10, 01-11, 01-12, 01-13, 01-14, 01-15, 01-16, 01-17, 01-18, 02-1, 02-2, 02-3, 02-4, 02-5, 02-6, 02-7, 02-8, 02-9, 02-10, 02-11, 02-12, 02-13, 02-14, 02-15, 02-16, 02-17, 02-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
-| 2 | Planner minis · Same pictures, small · 2 of 6 | Minis | All pictures again in planner size | 03-1, 03-2, 03-3, 03-4, 03-5, 03-6, 03-7, 03-8, 03-9, 03-10, 03-11, 03-12, 03-13, 03-14, 03-15, 03-16, 03-17, 03-18, 04-1, 04-2, 04-3, 04-4, 04-5, 04-6, 04-7, 04-8, 04-9, 04-10, 04-11, 04-12, 04-13, 04-14, 04-15, 04-16, 04-17, 04-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
-| 3 | Planner minis · Same pictures, small · 3 of 6 | Minis | All pictures again in planner size | 05-1, 05-2, 05-3, 05-4, 05-5, 05-6, 05-7, 05-8, 05-9, 05-10, 05-11, 05-12, 05-13, 05-14, 05-15, 05-16, 05-17, 05-18, 06-1, 06-2, 06-3, 06-4, 06-5, 06-6, 06-7, 06-8, 06-9, 06-10, 06-11, 06-12, 06-13, 06-14, 06-15, 06-16, 06-17, 06-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
-| 4 | Planner minis · Same pictures, small · 4 of 6 | Minis | All pictures again in planner size | 07-1, 07-2, 07-3, 07-4, 07-5, 07-6, 07-7, 07-8, 07-9, 07-10, 07-11, 07-12, 07-13, 07-14, 07-15, 07-16, 07-17, 07-18, 08-1, 08-2, 08-3, 08-4, 08-5, 08-6, 08-7, 08-8, 08-9, 08-10, 08-11, 08-12, 08-13, 08-14, 08-15, 08-16, 08-17, 08-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
-| 5 | Planner minis · Same pictures, small · 5 of 6 | Minis | All pictures again in planner size | 09-1, 09-2, 09-3, 09-4, 09-5, 09-6, 09-7, 09-8, 09-9, 09-10, 09-11, 09-12, 09-13, 09-14, 09-15, 09-16, 09-17, 09-18, 10-1, 10-2, 10-3, 10-4, 10-5, 10-6, 10-7, 10-8, 10-9, 10-10, 10-11, 10-12, 10-13, 10-14, 10-15, 10-16, 10-17, 10-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
-| 6 | Planner minis · Same pictures, small · 6 of 6 | Minis | All pictures again in planner size | 11-1, 11-2, 11-3, 11-4, 11-5, 11-6, 11-7, 11-8, 11-9, 11-10, 11-11, 11-12, 11-13, 11-14, 11-15, 11-16, 11-17, 11-18, 12-1, 12-2, 12-3, 12-4, 12-5, 12-6, 12-7, 12-8, 12-9, 12-10, 12-11, 12-12, 12-13, 12-14, 12-15, 12-16, 12-17, 12-18 | 36 × 1.1 × 1.4 | 36 × 1.2 × 1.4 |
-
-## extra-ink-saver-words-and-cards.pdf (58 pages)
+## extra-ink-saver-words-and-cards.pdf (82 pages)
 
 | Page | What | Type | Why it is there | Pictures | Picture sizes (in) | Pieces to cut (in) |
 |---|---|---|---|---|---|---|
@@ -305,11 +343,35 @@
 | 48 | The Garden Room · Rest & Soft Life · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 4.5 × 0.7, 2.7 × 0.7, 2.9 × 0.8, 4.4 × 0.8, 3.1 × 0.7, 4.2 × 0.7, 3.4 × 0.7, 3.9 × 0.7 |
 | 49 | The Garden Room · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 50 | A new start · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
-| 51 | The twelve keys · 6 keys to cut · 1 of 2 | Keys | The idea nobody else has: a dated key goes on the board when a dream happens | - | - | 6 × 3.6 × 3.0 |
-| 52 | The twelve keys · 6 keys to cut · 2 of 2 | Keys | The idea nobody else has: a dated key goes on the board when a dream happens | - | - | 6 × 3.6 × 3.0 |
-| 53 | Letters & numbers · 56 tiles · set 1 of 2 | Letters | For her name and the words the kit does not have | - | - | 56 × 1.0 × 1.1 |
-| 54 | Letters & numbers · 56 tiles · set 2 of 2 | Letters | For her name and the words the kit does not have | - | - | 56 × 1.0 × 1.1 |
-| 55 | Vision checks · Write, sign, cut · 1 of 2 | Checks | A number written by hand is stronger than a printed one | - | - | 4 × 7.4 × 2.3 |
-| 56 | Vision checks · Write, sign, cut · 2 of 2 | Checks | A number written by hand is stronger than a printed one | - | - | 4 × 7.4 × 2.3 |
-| 57 | Boarding passes · Write, cut · 1 of 2 | Passes | For trips, but also for leaving a job or an old address | - | - | 4 × 7.4 × 2.3 |
-| 58 | Boarding passes · Write, cut · 2 of 2 | Passes | For trips, but also for leaving a job or an old address | - | - | 4 × 7.4 × 2.3 |
+| 51 | Wealth & Money · The Vault · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 52 | Debt Free & Saving · The Vault · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 53 | My Home · The Front Door · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 54 | Work & Career · The Corner Office · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 55 | School & Degree · The Corner Office · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 56 | My Business · The Atelier · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 57 | Love · The Suite · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 58 | The Wedding · The Suite · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 59 | Single & Whole · The Suite · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 60 | Mama · The Kitchen Table · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 61 | Family & Roots · The Kitchen Table · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 62 | Sisterhood · The Living Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 63 | Strong Body · The Training Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 64 | Healthy & Well · The Training Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 65 | Natural Hair · The Vanity · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 66 | Beauty & Style · The Vanity · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 67 | Travel · The Terrace · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 68 | Soft Life · The Garden Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 69 | Healing & Peace · The Garden Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 70 | Faith · The Quiet Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 71 | Who I Am · The Quiet Room · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 72 | Hobbies · The Atelier · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 73 | My 2027 List · The whole house · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 74 | Left at the Door · What is not coming with me · 36 words and phrases to cut | Word Book | 36 pieces for one theme: short words, phrases and full sentences in different shapes | - | - | - |
+| 75 | The twelve keys · 6 keys to cut · 1 of 2 | Keys | The idea nobody else has: a dated key goes on the board when a dream happens | - | - | 6 × 3.6 × 3.0 |
+| 76 | The twelve keys · 6 keys to cut · 2 of 2 | Keys | The idea nobody else has: a dated key goes on the board when a dream happens | - | - | 6 × 3.6 × 3.0 |
+| 77 | Letters & numbers · 56 tiles · set 1 of 2 | Letters | For her name and the words the kit does not have | - | - | 56 × 1.0 × 1.1 |
+| 78 | Letters & numbers · 56 tiles · set 2 of 2 | Letters | For her name and the words the kit does not have | - | - | 56 × 1.0 × 1.1 |
+| 79 | Vision checks · Write, sign, cut · 1 of 2 | Checks | A number written by hand is stronger than a printed one | - | - | 4 × 7.4 × 2.3 |
+| 80 | Vision checks · Write, sign, cut · 2 of 2 | Checks | A number written by hand is stronger than a printed one | - | - | 4 × 7.4 × 2.3 |
+| 81 | Boarding passes · Write, cut · 1 of 2 | Passes | For trips, but also for leaving a job or an old address | - | - | 4 × 7.4 × 2.3 |
+| 82 | Boarding passes · Write, cut · 2 of 2 | Passes | For trips, but also for leaving a job or an old address | - | - | 4 × 7.4 × 2.3 |
