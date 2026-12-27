@@ -9,8 +9,8 @@ Designed by The QuietWins Studio with the help of AI tools. Every photo and vide
 
 ## Photos
 
-1. `01-thumbnail.jpg`: Book tracker spreadsheet for Google Sheets and Excel on a laptop in a cozy 3D library, with digital bookshelves, real book covers and a sleeping cat on a pile of books
-2. `02-bookshelves.jpg`: Digital bookshelf in the reading tracker: book spines coloured by genre that fill themselves on three wooden shelves
+1. `01-thumbnail.jpg`: Book tracker spreadsheet for Google Sheets and Excel on a laptop in a cozy 3D library, with digital bookshelves, book covers and a sleeping cat on a pile of books
+2. `02-bookshelves.jpg`: Digital bookshelf in the reading tracker: 27 book spines coloured by genre on a shelf that fills itself, with the same books standing below in 3D
 3. `03-whats-inside.jpg`: The 13 tabs of the reading journal spreadsheet: Dashboard, Library, Bookshelves, Cover Gallery, Book Page, Series Tracker, TBR, Reading Habit and more
 4. `04-cover-gallery.jpg`: Cover gallery of the digital book tracker with every book cover on one page and filters for genre, format and stars
 5. `05-type-the-isbn.jpg`: Type the ISBN in the reading log and the book cover appears by itself, from the free Open Library
