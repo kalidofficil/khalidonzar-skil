@@ -145,7 +145,7 @@ def dash():
 def tbr():
     lilac('PICK A MOOD AND A PAGE LIMIT, OR LET IT SURPRISE YOU', None); hb("Can't choose? Ask the jar", 'it picks your next read', 'day', z=2.80); slips(-1.45, .15, 0, 1.72, label='TBR', n=34)
     for x, y, z, r, c in ((-.72, -.55, .012, 20, '#F7C6CF'), (-2.2, -.6, .012, -30, '#FBE3A6'), (-.55, -.25, .012, 70, '#BFE3D2')): box('slip', (.30, .12, .02), mat('slip' + c, c, .8), (x, y, z), .006, (0, 0, R(r)))
-    tome(37, (.55, .45, 0), 1.34, .18, (-7, 0, 12)); pop('b-next', (1.27, -.45, .56), 1.86, (-7, 0, -6), t=.05, pad=.04, edge='#F4CB86'); arrow((-1.35, -.1, 1.74), (.02, .1, 1.62), ROSEB, .036, .42)
+    tome(38, (.42, .50, 0), 1.60, .20, (-7, 0, 10)); pop('b-next', (1.36, -.45, .44), 1.72, (-7, 0, -6), t=.05, pad=.04, edge='#F4CB86'); arrow((-1.35, -.1, 1.74), (.10, .1, 1.90), ROSEB, .036, .34)
 @scene
 def series():
     rasp('SEE WHICH BOOKS YOU READ, WHAT IS ON YOUR TBR AND WHAT IS MISSING', None); hb('Always know what is next', 'every series, in order', z=2.80); pop('b-serhead', (0, .62, 1.66), 4.30, (-3, 0, 0), t=.06, pad=.05, edge='#FFFFFF')
@@ -158,9 +158,9 @@ def series():
 def ratings():
     blush('GENRE, TROPE, FORMAT AND FAVORITES TOO', None); hb('Half stars and little peppers', 'rate it the way you talk about it', 'day', z=2.80); ledge(1.18, d=.42, wood='#D9A06B')
     for i in range(5): star3((-1.92 + i * .66, .95, 1.55), .33, '#F4B23C', (0, 0, 0), half=i == 4)
-    pill('4.5', 1.72, 1.55, .90, .26, '#FFFFFF', INKB, font='fr'); tome(15, (-1.62, .30, 0), 1.02, .15, (-7, 0, 12))
-    for i in range(5): pepper((-.52 + i * .47, .10, .47), .92, (0, 8, 0), '#E2352B' if i < 2 else '#F3D6D6')
-    pill('spice 2 of 5', .42, .115, -.40, .12, '#C2321F', '#FFFFFF', font='nu'); tome(19, (1.98, .35, 0), .96, .14, (-7, 0, -12))
+    pill('4.5', 1.72, 1.55, .90, .26, '#FFFFFF', INKB, font='fr'); tome(7, (-1.62, .30, 0), 1.02, .15, (-7, 0, 12))
+    for i in range(5): pepper((-.52 + i * .47, .10, .47), .92, (0, 8, 0), '#E2352B' if i < 1 else '#F3D6D6')
+    pill('spice 1 of 5', .42, .115, -.40, .12, '#C2321F', '#FFFFFF', font='nu'); tome(16, (1.98, .35, 0), .96, .14, (-7, 0, -12))
 @scene
 def habit():
     lilac('6,989 PAGES ON 236 DAYS: THE EXAMPLE YEAR IN YOUR FILE', None); hb('Colour every reading day', 'type your pages, watch the streak grow', 'day', z=2.80); pop('b-grid', (0, .60, 1.38), 4.05, (-3, 0, 0), t=.06, pad=.06, edge='#FFFFFF')
