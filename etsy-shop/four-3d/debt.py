@@ -58,11 +58,11 @@ def star3(loc, s, color='#F0B94F', rot=(0, 0, 0)): c = empty(loc, tuple(R(a) for
 @scene
 def thumb_a():
     winter('GOOGLE SHEETS & EXCEL  •  SNOWBALL  •  AVALANCHE'); word('DEBT', -1.24, .85, 2.715, .68, PINK); word('FREE', 1.36, .85, 2.715, .68, GOLDD); text('Payoff Spreadsheet', 'fr', .56, INKD, 0, 1.985, .9, .018, .005, .97, fit=4.05)
-    book('dash', -.16, 2.46, 0); pop('d-date', (-1.42, -.74, .44), 1.5, (-8, 0, 7), t=.06, pad=.045, edge=PINK); rolls([(1.76, .16, .60, '$19,800', 0, 1.30), (1.16, -.50, .31, '$2,780'), (.80, -.76, .17, '$450')]); flag((1.86, .16, 1.13), .80, .60, .34, ('4 WAYS', 'to pay it off'), PINK, sizes=(1.3, .8), name='ways')
+    book('dash', -.16, 2.46, 0); pop('d-date', (-1.335, -.74, .44), 1.44, (-8, 0, 7), t=.06, pad=.045, edge=PINK); rolls([(1.76, .16, .60, '$19,800', 0, 1.30), (1.16, -.50, .31, '$2,780'), (.80, -.76, .17, '$450')]); flag((1.57, .16, 1.13), .80, .62, .34, ('4 WAYS', 'to pay it off'), PINK, sizes=(1.3, .8), name='ways')
 @scene
 def thumb_b():
     winter('GOOGLE SHEETS & EXCEL  •  SNOWBALL  •  AVALANCHE', mood='dusk', front='#8E6BB0', ecol='#FFE7C4'); lamp_(); word('DEBT', -1.24, .85, 2.715, .68, PINK, m=shine('#FF5A97')); word('FREE', 1.36, .85, 2.715, .68, GOLDD, m=shine('#FFC456')); text('Payoff Spreadsheet', 'fr', .56, '#FFF3E2', 0, 1.985, .9, .018, .005, .97, fit=4.05, glow=.35)
-    book('dash-night', -.16, 2.46, 0, glow=.95, body='#D9BBD6'); pop('d-date-night', (-1.42, -.74, .44), 1.5, (-8, 0, 7), t=.06, pad=.045, edge='#FF9CC0', glow=.8); rolls([(1.76, .16, .60, '$19,800', 0, 1.30), (1.16, -.50, .31, '$2,780'), (.80, -.76, .17, '$450')]); flag((1.86, .16, 1.13), .80, .60, .34, ('4 WAYS', 'to pay it off'), PINK, sizes=(1.3, .8), name='ways')
+    book('dash-night', -.16, 2.46, 0, glow=.95, body='#D9BBD6'); pop('d-date-night', (-1.335, -.74, .44), 1.44, (-8, 0, 7), t=.06, pad=.045, edge='#FF9CC0', glow=.8); rolls([(1.76, .16, .60, '$19,800', 0, 1.30), (1.16, -.50, .31, '$2,780'), (.80, -.76, .17, '$450')]); flag((1.57, .16, 1.13), .80, .62, .34, ('4 WAYS', 'to pay it off'), PINK, sizes=(1.3, .8), name='ways')
 def shine(c): m = mat('shine' + c, c, .2, .75, coat=.5, glow=.22); return m
 def lamp_(): area((0, -4.5, 3.2), (0, .85, 2.7), 3.0, 60, (1, .9, .85))
 
