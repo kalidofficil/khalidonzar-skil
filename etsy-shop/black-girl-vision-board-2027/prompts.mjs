@@ -8,13 +8,14 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const no = (i) => String(i + 1).padStart(2, '0');
 const S = (id) => SHEETS.find((x) => x.id === id);
 const runs = [];
-const add = (wave, id, title, ratio, prompt, room, note) => runs.push({ wave, id, title, ratio, prompt, room, note });
-// One ratio per wave, so it is set once. What is already in photos/ leaves the list by itself.
+const wide = (t) => t.replace(/vertical 3:4 sheet/g, 'horizontal 4:3 sheet').replace('four separate vertical photographs', 'four separate horizontal photographs').replace(/, vertical,/g, ',');
+const add = (wave, id, title, ratio, prompt, room, note) => runs.push({ wave: 'r', id, title, ratio: '4:3', prompt: wide(prompt), room, note }); // the website always gives 4:3, and the pages are laid out for it
+// What is already in photos/ leaves the list by itself.
 ROOMS.forEach((o, i) => { const m = IMAGES[`${no(i)}-3`], s = S(`${no(i)}-P`); if (!has(m.id)) add(2, m.id, m.name, m.ratio, m.prompt, i, 'Wide picture'); if (!has(`${no(i)}-4`)) add(2, s.id, '2 pictures', s.ratio, s.prompt, i, 'One sheet, 2 pictures'); });
 ROOMS.forEach((o, i) => { const m = IMAGES[`${no(i)}-1`]; if (!has(m.id)) add(3, m.id, m.name, m.ratio, m.prompt, i, 'Door page, missing from wave 1'); });
 ROOMS.forEach((o, i) => { const m = IMAGES[`${no(i)}-2`], q = S(`${no(i)}-Q`), d = S(`${no(i)}-D`); if (!has(m.id)) add(3, m.id, m.name, m.ratio, m.prompt, i, 'Full page'); if (!has(`${no(i)}-6`)) add(3, q.id, '4 pictures', q.ratio, q.prompt, i, 'One sheet, 4 pictures'); if (!has(`${no(i)}-10`)) add(3, d.id, '9 small pictures', d.ratio, d.prompt, i, 'One sheet, 9 pictures'); });
 const singles = ROOMS.flatMap((o, i) => [4, 5, 6, 7, 8, 9].map((n) => IMAGES[`${no(i)}-${n}`]));
-const W = [0, 0, ['Wave 2', '3ardin', 'Hado li b9aw mn Wave 2. Kolhom <b>4:3</b>, b7al li derti 9bel.'], ['Wave 3', 'Twal', 'Hna <b>beddel l’ratio l 3:4</b> (twal, b7al telephone) mera wa7da 9bel ma tebda. Hadi mohimma: hna kayn sheets d 4 w 9 tsawer, w ila khrjo 3ardin kay-t9et3o.']];
+runs.sort((a, b) => a.room - b.room);
 const card = (r) => `<article data-w="${r.wave}" data-r="${r.room}" id="p${r.id}"><header><span class="id">${r.id}</span><div><h3>${esc(r.title)}</h3><p>${r.room < 0 ? 'Cover' : `${ROOMS[r.room].room}`} · ${r.note}</p></div><b class="ratio">${r.ratio}</b></header><pre>${esc(r.prompt)}</pre><footer><button class="copy">Copy prompt</button><label><input type="checkbox"> Generated</label></footer></article>`;
 const page = `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Twelve Rooms prompts</title><meta name="claude:search" content="Image prompt library for a printable vision board kit with twelve rooms. Choose a wave or a room, copy a prompt, tick it when the picture is generated. Burgundy and cream cards with ratio badges. Also: prompt list, shot list.">
@@ -38,14 +39,14 @@ footer{display:flex;justify-content:space-between;align-items:center;margin-top:
 :focus-visible{outline:3px solid #C6A365;outline-offset:2px}[hidden]{display:none!important}h2{font:700 27px/1.1 "Bodoni 72","Bodoni MT",Didot,Georgia,serif;color:var(--wine);margin:40px 0 6px}
 </style></head><body><main>
 <h1>Twelve Rooms: prompts d tsawer</h1>
-<ol class="how"><li>Daba 3endna <b>${Object.keys(IMAGES).filter(has).length} mn ${Object.keys(IMAGES).length}</b> tswira f l’kit. Ba9i ${runs.length} prompt.</li><li>F Higgsfield: <b>Nano Banana</b>, l’quality li fabor. Result wa7ed kafi, 2 a7san ila kan fabor.</li><li>Kemmel l’lowel li b9a mn Wave 2 (<b>4:3</b>), mn be3d dir Wave 3 (<b>3:4</b>).</li><li>Copy prompt, Paste, Generate. Ma t7tajch t’downloadi. Mni tsali, goul lia “wave 3 tsala”.</li><li>“Single pictures” ghir backup: ma t7tajhomch daba.</li></ol>
-<nav aria-label="Filter"><button data-f="2" aria-pressed="true">Ba9i mn Wave 2 · 4:3</button><button data-f="3" aria-pressed="false">Wave 3 · 3:4</button><button data-f="s" aria-pressed="false">Single pictures</button><select aria-label="Room"><option value="">Kamlin l’byout</option>${ROOMS.map((o, i) => `<option value="${i}">${no(i)} ${o.room}</option>`).join('')}</select><span id="done"></span></nav>
+<ol class="how"><li>Daba 3endna <b>${Object.keys(IMAGES).filter(has).length} mn ${Object.keys(IMAGES).length}</b> tswira f l’kit. Ba9i ${runs.length} prompt.</li><li>F Higgsfield: <b>Nano Banana</b>, l’quality li fabor. Result wa7ed kafi, 2 a7san ila kan fabor.</li><li>Ratio: <b>4:3</b> f kolchi, b7al li derti 9bel. Ma tbeddel walo.</li><li>Copy prompt, Paste, Generate. Ma t7tajch t’downloadi. Mni tsali, goul lia “salit”.</li><li>“Single pictures” ghir backup: ma t7tajhomch daba.</li></ol>
+<nav aria-label="Filter"><button data-f="r" aria-pressed="true">Li b9aw: ${runs.length}</button><button data-f="s" aria-pressed="false">Single pictures</button><select aria-label="Room"><option value="">Kamlin l’byout</option>${ROOMS.map((o, i) => `<option value="${i}">${no(i)} ${o.room}</option>`).join('')}</select><span id="done"></span></nav>
 <p class="w" id="note"></p>
 <div class="grid">${runs.map(card).join('\n')}
 ${singles.map((m) => card({ wave: 's', id: m.id, title: m.name, ratio: m.ratio, prompt: m.prompt, room: m.room, note: 'backup' })).join('\n')}</div>
 </main><script>
-const notes=${JSON.stringify({ 2: `${runs.filter((r) => r.wave === 2).length} prompts. ${W[2][2]}`, 3: `${runs.filter((r) => r.wave === 3).length} prompts. ${W[3][2]}`, s: 'Hado backup: st3melhom ghir ila tswira mn sheet dyal 2 wla 4 ma 3ejbatekch.' })};
-let f='2';const A=[...document.querySelectorAll('article')],sel=document.querySelector('select'),done=document.getElementById('done');
+const notes=${JSON.stringify({ r: `Hado ${runs.length} homa li na9sin bach y’kmel l’kit.`, s: 'Hado backup: st3melhom ghir ila tswira mn sheet dyal 2 wla 4 ma 3ejbatekch.' })};
+let f='r';const A=[...document.querySelectorAll('article')],sel=document.querySelector('select'),done=document.getElementById('done');
 let saved={};try{saved=JSON.parse(localStorage.getItem('rooms')||'{}')}catch(e){}
 function draw(){A.forEach(a=>{a.hidden=a.dataset.w!==f||(sel.value!==''&&a.dataset.r!==sel.value)});document.getElementById('note').innerHTML=notes[f];const m=A.filter(a=>a.dataset.w!=='s');done.textContent=m.filter(a=>a.classList.contains('ok')).length+' / '+m.length+' generated'}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});sel.onchange=draw;
@@ -58,4 +59,4 @@ const row = (m) => `### ${m.id} · ${m.name}\n\n- **Category:** ${m.cat}\n- **Li
 const md = [`# Image library: ${Object.keys(IMAGES).length} pictures`, '', 'Every picture has a name, category, prompt, light, camera, ratio, place in the product and a variation. The 108 small pictures are made nine at a time with the sheet prompt of their room, so they are listed as one table per room.', '', '## Cover', '', row(IMAGES['00-1']), row(IMAGES['00-2'])];
 ROOMS.forEach((o, i) => { md.push(`## Room ${i + 1}: ${o.room} (${o.m}, ${o.theme})`, ''); for (let n = 1; n < 10; n++) md.push(row(IMAGES[`${no(i)}-${n}`])); md.push(`### ${no(i)}-10 to ${no(i)}-18 · nine small pictures`, '', '| Id | Picture | Place |', '|---|---|---|', ...Array.from({ length: 9 }, (_, n) => { const m = IMAGES[`${no(i)}-${n + 10}`]; return `| ${m.id} | ${m.name} | ${m.place} |`; }), '', '```text', S(`${no(i)}-D`).prompt, '```', ''); });
 fs.writeFileSync(path.join(HERE, 'IMAGE-LIBRARY.md'), md.join('\n'));
-console.log(runs.length, 'runs', [2, 3].map((w) => runs.filter((r) => r.wave === w).length), 'longest', Math.max(...runs.map((r) => r.prompt.length)), 'cats', Object.values(CATS).map((c) => `${c} ${Object.values(IMAGES).filter((m) => m.cat === c).length}`).join(', '));
+console.log(runs.length, 'runs', runs.map((r) => r.id).join(' '), 'longest', Math.max(...runs.map((r) => r.prompt.length)), 'cats', Object.values(CATS).map((c) => `${c} ${Object.values(IMAGES).filter((m) => m.cat === c).length}`).join(', '));

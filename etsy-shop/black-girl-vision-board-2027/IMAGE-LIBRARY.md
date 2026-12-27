@@ -480,7 +480,7 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Variation:** under water, seen from the side, bubbles
 
 ```text
-A full-figured Black woman in her mid forties with rich dark brown skin and shoulder-length two-strand twists in a black one-piece swimsuit and a bronze swimming cap rests her arms on the edge of a long indoor pool, water running down her face, laughing.
+A full-figured Black woman in her mid forties with rich dark brown skin and shoulder-length two-strand twists in a black long-sleeved swim top and a bronze swimming cap rests her arms on the edge of a long indoor pool, water running down her face, laughing.
 Light: green-blue reflections and light from a glass roof.
 Camera: at water level, face in the upper half, 50mm. Vertical 3:4 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: chocolate brown, caramel, cream and black; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
@@ -1008,7 +1008,7 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Variation:** she turns her head and we see her profile
 
 ```text
-A curvy Black woman in her late twenties with medium brown skin and waist-length knotless braids seen from behind on a balcony, waist-length knotless braids with small gold beads falling over a backless burgundy dress.
+A curvy Black woman in her late twenties with medium brown skin and waist-length knotless braids seen from behind on a balcony, waist-length knotless braids with small gold beads falling over a long burgundy satin dress.
 Light: soft evening sky light.
 Camera: full back, vertical, 85mm. Vertical 3:4 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: soft blush, ivory, rosewood and one touch of burgundy; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
@@ -1024,7 +1024,7 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Variation:** hands with a jar and no face
 
 ```text
-A tall slim Black woman in her early thirties with deep ebony skin and close-cropped natural hair pats cream onto her cheek at a bathroom window with a towel around her body and drops of water still on her shoulders.
+A tall slim Black woman in her early thirties with deep ebony skin and close-cropped natural hair pats cream onto her cheek at a bathroom window in a thick white bathrobe, a towel over one shoulder.
 Light: cool clean morning light.
 Camera: close, slightly from the side, 85mm. Vertical 3:4 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: soft blush, ivory, rosewood and one touch of burgundy; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.
@@ -1040,7 +1040,7 @@ Editorial lifestyle photograph for a high-end magazine, taken on a full-frame ca
 - **Variation:** only the row of clothes with the one burgundy coat
 
 ```text
-A Black woman in her early forties with golden brown skin and a sleek chin-length bob in a white shirt and bare legs stands in a walk-in closet with clothes in cream, caramel, chocolate and one burgundy coat, holding two shoes and thinking.
+A Black woman in her early forties with golden brown skin and a sleek chin-length bob in a white shirt and wide cream trousers stands barefoot in a walk-in closet with clothes in cream, caramel, chocolate and one burgundy coat, holding two shoes and thinking.
 Light: even warm closet light.
 Camera: full figure from the door, symmetrical shelves, 28mm. Vertical 3:4 frame.
 Editorial lifestyle photograph for a high-end magazine, taken on a full-frame camera with a prime lens, fine natural film grain. Color story: soft blush, ivory, rosewood and one touch of burgundy; natural white balance, no orange filter. Real unretouched skin with pores, fine hairs and true undertones, dark skin exposed properly with detail in highlights and shadows. Natural, unposed expression caught in the middle of a moment, correct hands with five fingers, real fabric folds. No text, letters, numbers, logos, brand names, watermark or frame anywhere. Black people, fictional, with individual faces that do not look like any celebrity.

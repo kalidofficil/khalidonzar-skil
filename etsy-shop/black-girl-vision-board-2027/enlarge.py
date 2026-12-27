@@ -29,7 +29,7 @@ def model():
     ini.append(nh.from_array(np.array([1, 1, 4, 4], 'f4'), 'sc'))
     n += [h.make_node('DepthToSpace', [x], ['ps'], blocksize=4, mode='CRD'), h.make_node('Resize', ['x', '', 'sc'], ['nn'], mode='nearest', coordinate_transformation_mode='asymmetric', nearest_mode='floor'), h.make_node('Add', ['ps', 'nn'], ['y'])]
     g = h.make_graph(n, 'g', [h.make_tensor_value_info('x', T.FLOAT, [1, 3, None, None])], [h.make_tensor_value_info('y', T.FLOAT, [1, 3, None, None])], ini)
-    m = h.make_model(g, opset_imports=[h.make_opsetid('', 13)]); m.ir_version = 8; return ort.InferenceSession(m.SerializeToString(), providers=['CPUExecutionProvider'])
+    m = h.make_model(g, opset_imports=[h.make_opsetid('', 13)]); m.ir_version = 8; o = ort.SessionOptions(); o.intra_op_num_threads = int(os.environ.get('SR_THREADS', 0)); return ort.InferenceSession(m.SerializeToString(), o, providers=['CPUExecutionProvider'])
 def run(s, im, t=384, p=12):
     a = np.asarray(im, 'f4').transpose(2, 0, 1)[None] / 255; H, W = a.shape[2:]; o = np.zeros((3, H * 4, W * 4), 'f4')
     for y in range(0, H, t):

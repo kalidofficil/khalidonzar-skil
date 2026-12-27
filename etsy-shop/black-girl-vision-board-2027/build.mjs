@@ -72,9 +72,18 @@ const saidPage = (o, i) => { const T = tones(o.bg), S = { bod: ['font-family:Bod
 const frame = (inner, x = '') => `<div class="cut" style="padding:.04in;min-height:0;min-width:0;${x}">${inner}</div>`;
 const bigPage = (o, i) => page(o.room, 'The big picture', `<div class="grid">${frame(img(i, 2))}</div>`, 'One picture, full size: start your board with it, or frame it');
 const threePage = (o, i) => page(o.room, '3 pictures to cut', `<div class="grid" style="grid-template:1fr 1.02fr/1fr 1fr">${frame(img(i, 3), 'grid-column:span 2')}${frame(img(i, 4))}${frame(img(i, 5))}</div>`);
-const fourPage = (o, i) => page(o.room, '4 pictures to cut', `<div class="grid" style="grid-template:1fr 1fr/1fr 1fr">${[6, 7, 8, 9].map((n) => frame(img(i, n))).join('')}</div>`);
+// Four pictures, four different sizes. S = one wide, one upright, two landscape. N = one large landscape over three slim ones.
+// M = a broad and a slim column (the number is the height of the top picture in the broad column). No entry = 2 x 2 upright.
+const FOUR = { 0: ['S', 7, 8, 6, 9], 1: ['S', 7, 9, 6, 8], 4: ['N', 9, 8, 6, 7], 6: ['M', 7, 9, 6, 8, 1], 7: ['S', 6, 7, 8, 9], 9: ['S', 9, 6, 7, 8], 10: ['S', 6, 9, 7, 8], 11: ['M', 9, 8, 6, 7, .583] };
+const fourPage = (o, i) => { const [k, ...n] = FOUR[i] || ['P', 6, 7, 8, 9], f = (m, x) => frame(img(i, n[m]), x);
+  const grid = k === 'S' ? `grid-template:4.6fr 2.3fr 2.3fr/1fr 1fr">${f(0, 'grid-column:span 2')}${f(1, 'grid-row:span 2')}${f(2)}${f(3)}`
+    : k === 'N' ? `grid-template:5.3fr 3.95fr/repeat(3,1fr)">${f(0, 'grid-column:span 3')}${f(1)}${f(2)}${f(3)}`
+      : k === 'M' ? `grid-template:1fr/4.5fr 2.7fr"><div class="grid" style="grid-template:${n[4]}fr 1fr/1fr">${f(0)}${f(1)}</div><div class="grid" style="grid-template:1fr 1fr/1fr">${f(2)}${f(3)}</div>`
+        : `grid-template:1fr 1fr/1fr 1fr">${f(0)}${f(1)}${f(2)}${f(3)}`;
+  return page(o.room, '4 pictures to cut', `<div class="grid" style="${grid}</div>`); };
 // Rooms whose small pictures came out wide: six bigger ones in pairs, then a row of three. The other rooms: 3 x 3 upright.
-const WIDE_SMALL = { 0: [10, 12, 14, 15, 17, 18, 11, 13, 16], 1: [12, 11, 15, 13, 18, 10, 14, 17, 16] };
+const WIDE_SMALL = { 0: [10, 12, 14, 15, 17, 18, 11, 13, 16], 1: [12, 11, 15, 13, 18, 10, 14, 17, 16], 2: [11, 16, 18, 10, 15, 13, 12, 14, 17], 3: [11, 12, 18, 14, 16, 17, 10, 13, 15],
+  4: [16, 10, 17, 15, 12, 13, 11, 14, 18], 7: [10, 11, 18, 14, 16, 15, 12, 13, 17], 8: [11, 14, 12, 16, 10, 17, 13, 15, 18], 9: [18, 10, 12, 14, 16, 17, 11, 13, 15], 10: [10, 11, 16, 17, 12, 18, 13, 14, 15], 11: [12, 13, 14, 15, 10, 18, 11, 16, 17] };
 const detailPage = (o, i) => page(o.room, '9 small pictures to cut', WIDE_SMALL[i] ? `<div class="grid" style="grid-template:repeat(3,1.56fr) 1fr/repeat(6,1fr)">${WIDE_SMALL[i].map((n, k) => frame(img(i, n), `grid-column:span ${k < 6 ? 3 : 2}`)).join('')}</div>` : `<div class="grid" style="grid-template:repeat(3,1fr)/repeat(3,1fr)">${Array.from({ length: 9 }, (_, n) => frame(img(i, n + 10))).join('')}</div>`, 'Small pictures fill the gaps between the big ones');
 const ALLCARDS = [...CARDS, ...TRAVEL_CARDS];
 const CO = [0, 2, 3, 1, 4, 0, 1, 3, 2, 4];
@@ -98,7 +107,9 @@ const tapePage = () => { const S = (d, c) => `url(&quot;data:image/svg+xml,${enc
 
 // ---- checks and passes ---------------------------------------------------------------------------
 const line = (l, x = '') => `<div style="display:flex;align-items:flex-end;gap:.08in;${x}"><span style="font:500 6.8pt Jost;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap">${l}</span><span style="flex:1;border-bottom:.8pt solid currentColor;height:.2in"></span></div>`;
-const guil = (c) => `repeating-radial-gradient(circle at 0 50%,transparent 0 6px,${c} 6px 6.7px),repeating-radial-gradient(circle at 100% 50%,transparent 0 6px,${c} 6px 6.7px)`;
+// fine circles like on a bank note, as drawn lines (a CSS gradient prints as a soft 72 dpi picture)
+const arcs = (x) => Array.from({ length: 80 }, (_, n) => { const r = 9.4 * n + 6, h = Math.min(r, 135), w = Math.sqrt(r * r - h * h), d = x ? -1 : 1; return `M${(x + d * w).toFixed(1)} ${140 - +h.toFixed(1)}A${r} ${r} 0 0 ${x ? 0 : 1} ${(x + d * w).toFixed(1)} ${(140 + h).toFixed(1)}`; }).join('');
+const guil = (c) => [0, 760].map((x) => `url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="760" height="280" viewBox="0 0 760 280"><path d="${arcs(x)}" fill="none" stroke="${c.slice(0, 7)}" stroke-opacity="${(parseInt(c.slice(7), 16) / 255).toFixed(2)}" stroke-width=".7"/></svg>`)}&quot;) ${x ? '100%' : '0'} 50% no-repeat`).join();
 const check = (head, bg, fg) => { count('vision checks'); return `<div class="cut" style="padding:.08in;min-height:0"><div style="height:100%;padding:.15in .24in;color:${fg};background:${guil(fg + '14')},${INK ? '#fff' : bg};border:1.4pt solid ${fg};display:flex;flex-direction:column;justify-content:space-between">
  <div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font:700 17pt Bodoni">${head}</div><div style="font:500 6.6pt Jost;letter-spacing:.16em;text-transform:uppercase;margin-top:.02in">Vision check · not real money</div></div><div style="width:1.7in">${line('Date')}</div></div>
  <div style="display:flex;gap:.2in;align-items:flex-end">${line('Pay to', 'flex:1')}<div style="border:1.2pt solid ${fg};background:#fff;width:1.55in;height:.36in;padding:.04in .1in;font:700 14pt Bodoni">$</div></div>
@@ -169,13 +180,14 @@ const keyPages = () => [0, 1].map((p) => page('The twelve keys', `6 keys to cut 
 const TPL = { a: ['p 1/1/6/5', 'd 1/5/4/7', 'w 4/5/6/7', 'd 6/1/9/3', 'w 6/3/7/7', 'd 7/3/9/5', 'k 7/5/9/7'], b: ['w 1/1/3/7', 'p 3/1/7/4', 'p 3/4/7/7', 'd 7/1/9/3', 'w 7/3/8/7', 'w 8/3/9/7'], c: ['p 1/1/5/7', 'w 5/1/6/7', 'd 6/1/9/3', 'd 6/3/9/5', 'd 6/5/9/7'], d: ['d 1/1/3/3', 'w 1/3/3/7', 'k 3/1/5/3', 'd 5/1/8/3', 'p 3/3/8/7', 'w 8/1/9/7'], e: ['p 1/1/5/4', 'w 1/4/2/7', 'w 2/4/5/7', 'w 5/1/6/7', 'd 6/1/9/3', 'p 6/3/9/7'], f: ['p 1/1/8/7', 'w 8/1/9/7'] };
 const S6 = 'afcebd';
 export const BOARDS = [
-  { name: 'Paid & Keyed', sub: 'money, home, career, business', key: [0, 3], p: ['04-1', '01-2', '04-3', '09-3', '10-3', '04-5', '10-1', '09-1'], d: ['01-10', '04-10', '01-12', '04-12', '09-10', '10-13', '09-12', '10-12', '04-16', '01-17', '10-15'],
+  { name: 'Paid & Keyed', sub: 'money, home, career, business', key: [0, 3], p: ['04-1', '01-2', '04-3', '09-3', '10-3', '04-5', '10-1', '09-1'], d: ['01-10', '04-10', '01-12', '04-12', '09-10', '10-13', '09-12', '10-12', '04-16', '01-17'],
     w: ['Debt Free|bod|wine0', 'my name on the deed|scr|blush1', 'Paid in Full|bod|caramel0', 'Home is a place I chose|ital|cream2', 'I ask for more|jos|cocoa0', 'The corner office is mine|ital|wine2', 'new keys, who this?|typ|cream5', '2027|bod|wine0', 'Open for business|lea|cocoa0', 'invested and unbothered|ital|caramel2', 'three streams of income|jos|cream3', 'My money has a plan|bod|cocoa3'] },
-  { name: 'Soft & Loved', sub: 'love, beauty, sisters, faith, rest', key: [1, 11], p: ['12-1', '06-2', '12-3', '02-3', '08-3', '08-2', '11-5', '12-2'], d: ['02-12', '06-10', '12-10', '11-11', '02-15', '06-18', '12-13', '08-11', '11-14', '12-18', '06-13'],
-    w: ['Rest is not a reward|bod|blush0', 'loved well|scr|wine0', 'Soft life, strong back|bod|cocoa3', 'I am the standard|ital|cream2', 'phone off|jos|wine0', 'He makes the coffee. I make the plans.|ital|blush1', 'my girls, my table|typ|cream5', '2027|bod|wine0', 'Unbothered and moisturized|lea|cocoa0', 'peace lives here|scr|blush2', 'slept eight hours|jos|cream3', 'It is already mine|bod|wine2'] },
-  { name: 'The Whole House', sub: 'pictures from every room', key: [6, 10], p: ['07-1', '03-2', '05-3', '05-2', '08-3', '10-2', '09-5', '02-2'], d: ['01-16', '07-12', '03-10', '04-11', '02-15', '06-15', '12-14', '11-10', '10-11', '09-13', '07-15'],
-    w: ['This is my year|bod|wine0', 'strong on purpose|scr|cocoa2', 'Passport ready|lea|caramel0', 'Four generations, one table|ital|cream2', 'booked and busy|jos|cocoa0', 'I graduated. I cried. I danced.|ital|wine2', 'on time for my own life|typ|cream5', '2027|bod|wine0', 'Watch me|lea|cocoa0', 'thankful and still hungry|ital|blush1', 'everything in season|jos|cream3', 'The best is on the way|bod|caramel2'] }];
-const POS = { '01-3': 88, '02-3': 30, '03-3': 32, '04-3': 4, '05-3': 50, '07-3': 90, '08-3': 78, '09-3': 50, '10-3': 100, '11-3': 74, '12-3': 38 };
+  { name: 'Soft & Loved', sub: 'love, beauty, sisters, faith, rest', key: [1, 11], p: ['12-1', '06-2', '12-3', '02-3', '08-3', '08-2', '11-5', '12-2'], d: ['02-12', '02-13', '12-10', '12-12', '02-15', '11-18', '12-13', '08-11', '11-14', '12-18'],
+    w: ['Rest is not a reward|bod|blush0', 'loved well|scr|wine0', 'I am the standard|bod|cocoa3', 'Soft life, strong back|ital|cream2', 'phone off|jos|wine0', 'He makes the coffee. I make the plans.|ital|blush0', 'my girls, my table|typ|cream5', '2027|bod|wine0', 'Unbothered and moisturized|lea|cocoa0', 'peace lives here|scr|blush2', 'slept eight hours|jos|cream3', 'It is already mine|bod|wine2'] },
+  { name: 'The Whole House', sub: 'pictures from every room', key: [6, 10], p: ['07-1', '03-2', '05-3', '06-1', '07-3', '10-2', '09-5', '02-2'], d: ['01-16', '03-18', '03-10', '04-11', '08-16', '08-18', '12-14', '11-10', '10-11', '05-10'],
+    w: ['This is my year|bod|wine0', 'passport ready|scr|cocoa2', 'Strong on purpose|lea|caramel0', 'Four generations, one table|ital|cream2', 'booked and busy|jos|cocoa0', 'thankful and still hungry|ital|wine2', 'on time for my own life|typ|cream5', '2027|bod|wine0', 'Watch me|lea|cocoa0', 'I graduated. I cried. I danced.|ital|blush0', 'everything in season|jos|cream3', 'The best is on the way|bod|caramel2'] }];
+const POS = { '01-3': 88, '02-3': 30, '03-3': 32, '04-3': 4, '05-3': 50, '07-3': 90, '08-3': 78, '09-3': 50, '10-3': 100, '11-3': 74, '12-3': 38,
+  '01-6': 68, '01-7': 39, '02-8': 52, '05-9': 4, '08-6': 0, '08-8': 72, '08-9': 61, '10-7': 90, '10-8': 77, '10-9': 100, '11-7': 39 };
 const pos = (id) => (id in POS ? `background-position:${POS[id]}% 50%;` : '');
 export const boardTiles = (b, small) => { const n = { p: 0, d: 0, w: 0, k: 0 }; return [...S6].map((t) => TPL[t].map((s) => { const [k, a] = s.split(' '), q = n[k]++; let inner;
   if (k === 'w') { const [txt, f, tn] = b.w[q].split('|'), [bg, fg] = tones(tn.slice(0, -1))[+tn.slice(-1)]; inner = `<div class="w" data-max="${small ? 30 : txt === '2027' ? 150 : 64}" data-h="${PAD[f] || 1}" style="width:100%;height:100%;${tone(bg, fg)}${small ? 'padding:1px 3px' : ''}"><span style="${FACE[f]}">${txt}</span></div>`; }
@@ -188,7 +200,7 @@ const boardPages = (b, bi) => { const big = boardTiles(b), sm = boardTiles(b, 1)
   ...big.map((t, i) => `<section class="page" style="padding:.32in .485in"><div class="cut" style="width:7.3in;height:10in">${boardGrid(t, 6)}</div><div class="foot"><span>${b.name} · sheet ${i + 1} of 6 · cut on the dashed line</span><span>The QuietWins Studio · Personal use only</span></div></section>`)]; };
 
 // ---- minis: all pictures again in planner size -------------------------------------------------------------
-const miniPages = () => Array.from({ length: 6 }, (_, p) => page('Planner minis', `Same pictures, small · ${p + 1} of 6`, [0, 1].map((h) => { const i = p * 2 + h, T = tones(ROOMS[i].bg); return `<div style="flex:1;min-height:0;display:flex;flex-direction:column;margin-top:${h ? .16 : 0}in"><div style="font:italic 700 12pt Bodoni;color:${C.cocoa};margin-bottom:.05in">${ROOMS[i].room}</div><div class="grid" style="gap:.05in;grid-template:repeat(3,1fr)/repeat(6,1fr)">${Array.from({ length: 18 }, (_, n) => { const id = `${no(i)}-${n + 1}`; return frame((has(id) ? photo(id, '', [], pos(id)).replace(/file:[^']+/, 'file://' + path.join(HERE, 'dist/small', id + '.jpg')) : '') || photo(id, '', [T[2][0], T[3][0], T[2][1]], has(id) ? '' : 'font-size:7pt'), 'padding:.02in'); }).join('')}</div></div>`; }).join(''), 'For planners, journals, phone cases and small boards'));
+const miniPages = () => Array.from({ length: 6 }, (_, p) => page('Planner minis', `Same pictures, small · ${p + 1} of 6`, [0, 1].map((h) => { const i = p * 2 + h, T = tones(ROOMS[i].bg); return `<div style="flex:1;min-height:0;display:flex;flex-direction:column;margin-top:${h ? .16 : 0}in"><div style="font:italic 700 12pt Bodoni;color:${C.cocoa};margin-bottom:.05in">${ROOMS[i].room}</div><div class="grid" style="gap:.05in;grid-template:repeat(3,1fr)/repeat(6,1fr)">${Array.from({ length: 18 }, (_, n) => { const id = `${no(i)}-${n + 1}`; return frame((has(id) ? photo(id, '', [], pos(id)).replace(/file:[^']+/, 'file://' + path.join(HERE, 'dist/mini', id + '.jpg')) : '') || photo(id, '', [T[2][0], T[3][0], T[2][1]], has(id) ? '' : 'font-size:7pt'), 'padding:.02in'); }).join('')}</div></div>`; }).join(''), 'For planners, journals, phone cases and small boards'));
 
 export const SETS = {
   '1-start-here-planner-party': () => [cover(), startPage(), planPage(), layoutPage(), ...goalPages(), rulesPage(), ...partyPages()],
@@ -215,7 +227,7 @@ s,d=sys.argv[1:]; os.makedirs(d,exist_ok=True)
 for f in glob.glob(s+'/*.*'):
   o=d+'/'+os.path.basename(f).rsplit('.',1)[0]+'.jpg'
   if not os.path.exists(o) or os.path.getmtime(o)<os.path.getmtime(f):
-    m=Image.open(f).convert('RGB'); m.thumbnail((620,620)); m.save(o,quality=84)`, path.join(HERE, 'photos'), path.join(HERE, 'dist/small')]);
+    m=Image.open(f).convert('RGB'); m.thumbnail((560,560)); m.save(o,quality=76)`, path.join(HERE, 'photos'), path.join(HERE, 'dist/mini')]);
 smallCopies();
 export const make = (set, ink) => { INK = ink; mi = bi = si = 0; for (const k in pieces) delete pieces[k]; const p = SETS[set](); INK = false; return p; };
 if (process.argv[1]?.endsWith('build.mjs')) {

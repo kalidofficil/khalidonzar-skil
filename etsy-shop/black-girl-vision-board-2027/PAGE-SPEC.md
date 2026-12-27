@@ -78,7 +78,7 @@
 | 3 | The Vault · Already true · 8 lines to cut | Lines to cut | Eight sentences said from December 2027. They replace the usual quotes | - | - | 7.4 × 1.7, 4 × 3.6 × 1.3, 2 × 7.4 × 1.4, 7.4 × 1.3 |
 | 4 | The Vault · 3 pictures to cut | Pictures | One wide and two tall pictures, so a board gets more than one shape | 01-3, 01-4, 01-5 | 7.3 × 4.6, 2 × 3.6 × 4.7 | 7.4 × 4.6, 2 × 3.6 × 4.7 |
 | 5 | The Vault · Money & Wealth · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 3 × 3.6 × 0.7, 3.7 × 0.7, 3.3 × 0.8, 4.0 × 0.8, 3.8 × 0.7, 3.5 × 0.7, 4.7 × 0.8, 2.6 × 0.8 |
-| 6 | The Vault · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 01-6, 01-7, 01-8, 01-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
+| 6 | The Vault · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 01-7, 01-8, 01-6, 01-9 | 7.3 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.2 | 7.4 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.3 |
 | 7 | The Vault · Money & Wealth · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 3.7 × 0.7, 2 × 3.6 × 0.7, 2 × 7.4 × 1.3, 2 × 4.8 × 0.8, 2.5 × 0.8, 4.1 × 0.7, 3.2 × 0.7, 2.4 × 0.8, 7.4 × 0.6 |
 | 8 | The Vault · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 01-10, 01-12, 01-14, 01-15, 01-17, 01-18, 01-11, 01-13, 01-16 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 9 | The Vault · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
@@ -88,7 +88,7 @@
 | 13 | The Suite · Already true · 8 lines to cut | Lines to cut | Eight sentences said from December 2027. They replace the usual quotes | - | - | 7.4 × 1.7, 4 × 3.6 × 1.3, 2 × 7.4 × 1.4, 7.4 × 1.3 |
 | 14 | The Suite · 3 pictures to cut | Pictures | One wide and two tall pictures, so a board gets more than one shape | 02-3, 02-4, 02-5 | 7.3 × 4.6, 2 × 3.6 × 4.7 | 7.4 × 4.6, 2 × 3.6 × 4.7 |
 | 15 | The Suite · Love · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 7.4 × 0.6, 2 × 3.9 × 0.7, 2 × 3.4 × 0.7, 2.5 × 0.8, 4.7 × 0.8, 3.2 × 0.7, 4.1 × 0.7, 4.9 × 0.8 |
-| 16 | The Suite · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 02-6, 02-7, 02-8, 02-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
+| 16 | The Suite · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 02-7, 02-9, 02-6, 02-8 | 7.3 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.2 | 7.4 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.3 |
 | 17 | The Suite · Love · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 3.3 × 0.8, 4.0 × 0.8, 3.5 × 0.7, 3.8 × 0.7, 2 × 7.4 × 1.3, 2 × 3.9 × 0.7, 2 × 3.4 × 0.7, 4.4 × 0.8, 2.9 × 0.8 |
 | 18 | The Suite · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 02-12, 02-11, 02-15, 02-13, 02-18, 02-10, 02-14, 02-17, 02-16 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 19 | The Suite · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
@@ -100,7 +100,7 @@
 | 25 | The Training Room · Health & Strength · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 4.0 × 0.7, 3.2 × 0.7, 2 × 7.4 × 1.3, 4.5 × 0.8, 2.8 × 0.8, 2 × 3.6 × 0.7, 3.1 × 0.8, 4.2 × 0.8, 7.4 × 0.6 |
 | 26 | The Training Room · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 03-6, 03-7, 03-8, 03-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
 | 27 | The Training Room · Health & Strength · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 7.4 × 0.6, 2 × 3.6 × 0.7, 3.3 × 0.8, 4.0 × 0.8, 3.3 × 0.7, 4.0 × 0.7, 4.3 × 0.8, 3.0 × 0.8 |
-| 28 | The Training Room · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 03-10, 03-11, 03-12, 03-13, 03-14, 03-15, 03-16, 03-17, 03-18 | 9 × 2.3 × 3.0 | 9 × 2.4 × 3.1 |
+| 28 | The Training Room · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 03-11, 03-16, 03-18, 03-10, 03-15, 03-13, 03-12, 03-14, 03-17 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 29 | The Training Room · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 30 | March · Month page · The Training Room | Month page | Keeps the kit in use after the first evening: one question, four steps, three habits | - | - | - |
 | 31 | APRIL · ROOM 4 OF 12 · door | Door | Opens the month and says which part of life it is. Can be framed; the same picture becomes the phone wallpaper | 04-1 | 5.0 × 6.8 | 7.7 × 10.4 |
@@ -110,7 +110,7 @@
 | 35 | The Front Door · My First Home · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2.7 × 0.8, 4.6 × 0.8, 4.4 × 0.7, 2.9 × 0.7, 2 × 7.4 × 1.3, 2 × 3.6 × 0.7, 4.5 × 0.8, 2.8 × 0.8, 2 × 3.5 × 0.7 |
 | 36 | The Front Door · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 04-6, 04-7, 04-8, 04-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
 | 37 | The Front Door · My First Home · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 2.9 × 0.7, 4.4 × 0.7, 3.1 × 0.8, 4.2 × 0.8, 3.0 × 0.7, 4.3 × 0.7, 2 × 3.6 × 0.7, 4.0 × 0.8 |
-| 38 | The Front Door · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 04-10, 04-11, 04-12, 04-13, 04-14, 04-15, 04-16, 04-17, 04-18 | 9 × 2.3 × 3.0 | 9 × 2.4 × 3.1 |
+| 38 | The Front Door · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 04-11, 04-12, 04-18, 04-14, 04-16, 04-17, 04-10, 04-13, 04-15 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 39 | The Front Door · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 40 | April · Month page · The Front Door | Month page | Keeps the kit in use after the first evening: one question, four steps, three habits | - | - | - |
 | 41 | MAY · ROOM 5 OF 12 · door | Door | Opens the month and says which part of life it is. Can be framed; the same picture becomes the phone wallpaper | 05-1 | 5.0 × 6.8 | 7.7 × 10.4 |
@@ -118,9 +118,9 @@
 | 43 | The Kitchen Table · Already true · 8 lines to cut | Lines to cut | Eight sentences said from December 2027. They replace the usual quotes | - | - | 7.4 × 1.7, 4 × 3.6 × 1.3, 2 × 7.4 × 1.4, 7.4 × 1.3 |
 | 44 | The Kitchen Table · 3 pictures to cut | Pictures | One wide and two tall pictures, so a board gets more than one shape | 05-3, 05-4, 05-5 | 7.3 × 4.6, 2 × 3.6 × 4.7 | 7.4 × 4.6, 2 × 3.6 × 4.7 |
 | 45 | The Kitchen Table · Family & Motherhood · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 4.0 × 0.7, 3 × 3.3 × 0.7, 2 × 7.4 × 1.3, 4.3 × 0.8, 3.0 × 0.8, 2 × 2.6 × 0.8, 4.6 × 0.8, 7.4 × 0.6, 3.4 × 0.7 |
-| 46 | The Kitchen Table · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 05-6, 05-7, 05-8, 05-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
+| 46 | The Kitchen Table · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 05-9, 05-8, 05-6, 05-7 | 7.3 × 5.3, 3 × 2.3 × 3.9 | 7.4 × 5.4, 3 × 2.4 × 4.0 |
 | 47 | The Kitchen Table · Family & Motherhood · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 7.4 × 0.6, 4.2 × 0.7, 3.1 × 0.7, 2.6 × 0.8, 4.7 × 0.8, 3 × 3.6 × 0.7, 4.3 × 0.8, 3.0 × 0.8 |
-| 48 | The Kitchen Table · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 05-10, 05-11, 05-12, 05-13, 05-14, 05-15, 05-16, 05-17, 05-18 | 9 × 2.3 × 3.0 | 9 × 2.4 × 3.1 |
+| 48 | The Kitchen Table · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 05-16, 05-10, 05-17, 05-15, 05-12, 05-13, 05-11, 05-14, 05-18 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 49 | The Kitchen Table · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 50 | May · Month page · The Kitchen Table | Month page | Keeps the kit in use after the first evening: one question, four steps, three habits | - | - | - |
 | 51 | JUNE · ROOM 6 OF 12 · door | Door | Opens the month and says which part of life it is. Can be framed; the same picture becomes the phone wallpaper | 06-1 | 5.0 × 6.8 | 7.7 × 10.4 |
@@ -143,7 +143,7 @@
 | 3 | The Terrace · Already true · 8 lines to cut | Lines to cut | Eight sentences said from December 2027. They replace the usual quotes | - | - | 7.4 × 1.7, 4 × 3.6 × 1.3, 2 × 7.4 × 1.4, 7.4 × 1.3 |
 | 4 | The Terrace · 3 pictures to cut | Pictures | One wide and two tall pictures, so a board gets more than one shape | 07-3, 07-4, 07-5 | 7.3 × 4.6, 2 × 3.6 × 4.7 | 7.4 × 4.6, 2 × 3.6 × 4.7 |
 | 5 | The Terrace · Travel & Adventure · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 4 × 3.6 × 0.7, 2 × 7.4 × 1.3, 4.4 × 0.8, 2 × 2.8 × 0.8, 3.9 × 0.7, 3.4 × 0.7, 2.6 × 0.8, 4.6 × 0.8, 7.4 × 0.6 |
-| 6 | The Terrace · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 07-6, 07-7, 07-8, 07-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
+| 6 | The Terrace · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 07-7, 07-9, 07-6, 07-8 | 2 × 4.5 × 4.6, 2 × 2.6 × 4.6 | 2 × 4.5 × 4.7, 2 × 2.7 × 4.7 |
 | 7 | The Terrace · Travel & Adventure · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 7.4 × 0.6, 2 × 3.4 × 0.7, 2 × 3.9 × 0.7, 2.8 × 0.8, 4.4 × 0.8, 4.1 × 0.7, 3.2 × 0.7, 4.6 × 0.8 |
 | 8 | The Terrace · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 07-10, 07-11, 07-12, 07-13, 07-14, 07-15, 07-16, 07-17, 07-18 | 9 × 2.3 × 3.0 | 9 × 2.4 × 3.1 |
 | 9 | The Terrace · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
@@ -153,9 +153,9 @@
 | 13 | The Living Room · Already true · 8 lines to cut | Lines to cut | Eight sentences said from December 2027. They replace the usual quotes | - | - | 7.4 × 1.7, 4 × 3.6 × 1.3, 2 × 7.4 × 1.4, 7.4 × 1.3 |
 | 14 | The Living Room · 3 pictures to cut | Pictures | One wide and two tall pictures, so a board gets more than one shape | 08-3, 08-4, 08-5 | 7.3 × 4.6, 2 × 3.6 × 4.7 | 7.4 × 4.6, 2 × 3.6 × 4.7 |
 | 15 | The Living Room · Sisterhood · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2.9 × 0.8, 4.4 × 0.8, 3 × 3.4 × 0.7, 2 × 3.9 × 0.7, 2 × 7.4 × 1.3, 3.3 × 0.7, 4.0 × 0.7, 4.7 × 0.8, 2.6 × 0.8 |
-| 16 | The Living Room · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 08-6, 08-7, 08-8, 08-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
+| 16 | The Living Room · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 08-6, 08-7, 08-8, 08-9 | 7.3 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.2 | 7.4 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.3 |
 | 17 | The Living Room · Sisterhood · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 2 × 4.0 × 0.7, 2 × 3.3 × 0.7, 2.7 × 0.8, 4.6 × 0.8, 3.8 × 0.7, 3.5 × 0.7, 3.7 × 0.8, 3.5 × 0.8 |
-| 18 | The Living Room · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 08-10, 08-11, 08-12, 08-13, 08-14, 08-15, 08-16, 08-17, 08-18 | 9 × 2.3 × 3.0 | 9 × 2.4 × 3.1 |
+| 18 | The Living Room · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 08-10, 08-11, 08-18, 08-14, 08-16, 08-15, 08-12, 08-13, 08-17 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 19 | The Living Room · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 20 | August · Month page · The Living Room | Month page | Keeps the kit in use after the first evening: one question, four steps, three habits | - | - | - |
 | 21 | SEPTEMBER · ROOM 9 OF 12 · door | Door | Opens the month and says which part of life it is. Can be framed; the same picture becomes the phone wallpaper | 09-1 | 5.0 × 6.8 | 7.7 × 10.4 |
@@ -165,7 +165,7 @@
 | 25 | The Corner Office · Career & Learning · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 3.4 × 0.7, 3.9 × 0.7, 2 × 7.4 × 1.3, 4.7 × 0.8, 2.5 × 0.8, 3.2 × 0.7, 4.1 × 0.7, 2.4 × 0.8, 4.8 × 0.8 |
 | 26 | The Corner Office · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 09-6, 09-7, 09-8, 09-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
 | 27 | The Corner Office · Career & Learning · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 7.4 × 0.6, 3.8 × 0.7, 3.5 × 0.7, 2.5 × 0.8, 4.7 × 0.8, 2 × 3.3 × 0.7, 2 × 4.0 × 0.7, 2 × 4.3 × 0.8 |
-| 28 | The Corner Office · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 09-10, 09-11, 09-12, 09-13, 09-14, 09-15, 09-16, 09-17, 09-18 | 9 × 2.3 × 3.0 | 9 × 2.4 × 3.1 |
+| 28 | The Corner Office · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 09-11, 09-14, 09-12, 09-16, 09-10, 09-17, 09-13, 09-15, 09-18 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 29 | The Corner Office · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 30 | September · Month page · The Corner Office | Month page | Keeps the kit in use after the first evening: one question, four steps, three habits | - | - | - |
 | 31 | OCTOBER · ROOM 10 OF 12 · door | Door | Opens the month and says which part of life it is. Can be framed; the same picture becomes the phone wallpaper | 10-1 | 5.0 × 6.8 | 7.7 × 10.4 |
@@ -173,9 +173,9 @@
 | 33 | The Atelier · Already true · 8 lines to cut | Lines to cut | Eight sentences said from December 2027. They replace the usual quotes | - | - | 7.4 × 1.7, 4 × 3.6 × 1.3, 2 × 7.4 × 1.4, 7.4 × 1.3 |
 | 34 | The Atelier · 3 pictures to cut | Pictures | One wide and two tall pictures, so a board gets more than one shape | 10-3, 10-4, 10-5 | 7.3 × 4.6, 2 × 3.6 × 4.7 | 7.4 × 4.6, 2 × 3.6 × 4.7 |
 | 35 | The Atelier · My Business · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 3.1 × 0.8, 2 × 4.2 × 0.8, 2 × 3.3 × 0.7, 3 × 4.0 × 0.7, 2 × 7.4 × 1.3, 4.3 × 0.7, 3.0 × 0.7, 4.5 × 0.8, 2.8 × 0.8 |
-| 36 | The Atelier · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 10-6, 10-7, 10-8, 10-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
+| 36 | The Atelier · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 10-9, 10-6, 10-7, 10-8 | 7.3 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.2 | 7.4 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.3 |
 | 37 | The Atelier · My Business · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 2 × 3.6 × 0.7, 2 × 2.6 × 0.8, 4.7 × 0.8, 3.3 × 0.7, 4.0 × 0.7, 3.4 × 0.7, 3.9 × 0.7, 4.6 × 0.8 |
-| 38 | The Atelier · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 10-10, 10-11, 10-12, 10-13, 10-14, 10-15, 10-16, 10-17, 10-18 | 9 × 2.3 × 3.0 | 9 × 2.4 × 3.1 |
+| 38 | The Atelier · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 10-18, 10-10, 10-12, 10-14, 10-16, 10-17, 10-11, 10-13, 10-15 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 39 | The Atelier · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 40 | October · Month page · The Atelier | Month page | Keeps the kit in use after the first evening: one question, four steps, three habits | - | - | - |
 | 41 | NOVEMBER · ROOM 11 OF 12 · door | Door | Opens the month and says which part of life it is. Can be framed; the same picture becomes the phone wallpaper | 11-1 | 5.0 × 6.8 | 7.7 × 10.4 |
@@ -183,9 +183,9 @@
 | 43 | The Quiet Room · Already true · 8 lines to cut | Lines to cut | Eight sentences said from December 2027. They replace the usual quotes | - | - | 7.4 × 1.7, 4 × 3.6 × 1.3, 2 × 7.4 × 1.4, 7.4 × 1.3 |
 | 44 | The Quiet Room · 3 pictures to cut | Pictures | One wide and two tall pictures, so a board gets more than one shape | 11-3, 11-4, 11-5 | 7.3 × 4.6, 2 × 3.6 × 4.7 | 7.4 × 4.6, 2 × 3.6 × 4.7 |
 | 45 | The Quiet Room · Faith & Purpose · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 4 × 3.6 × 0.7, 2 × 7.4 × 1.3, 4.4 × 0.8, 2.9 × 0.8, 4.0 × 0.7, 3.2 × 0.7, 3.0 × 0.8, 4.3 × 0.8, 7.4 × 0.6 |
-| 46 | The Quiet Room · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 11-6, 11-7, 11-8, 11-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
+| 46 | The Quiet Room · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 11-6, 11-9, 11-7, 11-8 | 7.3 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.2 | 7.4 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.3 |
 | 47 | The Quiet Room · Faith & Purpose · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 7.4 × 0.6, 2 × 3.4 × 0.7, 2 × 3.9 × 0.7, 2.4 × 0.8, 4.8 × 0.8, 3.3 × 0.7, 4.0 × 0.7, 3.9 × 0.8 |
-| 48 | The Quiet Room · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 11-10, 11-11, 11-12, 11-13, 11-14, 11-15, 11-16, 11-17, 11-18 | 9 × 2.3 × 3.0 | 9 × 2.4 × 3.1 |
+| 48 | The Quiet Room · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 11-10, 11-11, 11-16, 11-17, 11-12, 11-18, 11-13, 11-14, 11-15 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 49 | The Quiet Room · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 50 | November · Month page · The Quiet Room | Month page | Keeps the kit in use after the first evening: one question, four steps, three habits | - | - | - |
 | 51 | DECEMBER · ROOM 12 OF 12 · door | Door | Opens the month and says which part of life it is. Can be framed; the same picture becomes the phone wallpaper | 12-1 | 5.0 × 6.8 | 7.7 × 10.4 |
@@ -193,9 +193,9 @@
 | 53 | The Garden Room · Already true · 8 lines to cut | Lines to cut | Eight sentences said from December 2027. They replace the usual quotes | - | - | 7.4 × 1.7, 4 × 3.6 × 1.3, 2 × 7.4 × 1.4, 7.4 × 1.3 |
 | 54 | The Garden Room · 3 pictures to cut | Pictures | One wide and two tall pictures, so a board gets more than one shape | 12-3, 12-4, 12-5 | 7.3 × 4.6, 2 × 3.6 × 4.7 | 7.4 × 4.6, 2 × 3.6 × 4.7 |
 | 55 | The Garden Room · Rest & Soft Life · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 2.6 × 0.8, 4.7 × 0.8, 3.4 × 0.7, 3.9 × 0.7, 2 × 7.4 × 1.3, 3.7 × 0.7, 2 × 3.5 × 0.7, 4.6 × 0.8, 2.5 × 0.7 |
-| 56 | The Garden Room · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 12-6, 12-7, 12-8, 12-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
+| 56 | The Garden Room · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 12-9, 12-8, 12-6, 12-7 | 4.5 × 3.4, 4.5 × 5.9, 2 × 2.6 × 4.6 | 4.5 × 3.5, 4.5 × 5.9, 2 × 2.7 × 4.7 |
 | 57 | The Garden Room · Rest & Soft Life · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 4.5 × 0.7, 2.7 × 0.7, 2.9 × 0.8, 4.4 × 0.8, 3.1 × 0.7, 4.2 × 0.7, 3.4 × 0.7, 3.9 × 0.7 |
-| 58 | The Garden Room · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 12-10, 12-11, 12-12, 12-13, 12-14, 12-15, 12-16, 12-17, 12-18 | 9 × 2.3 × 3.0 | 9 × 2.4 × 3.1 |
+| 58 | The Garden Room · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 12-12, 12-13, 12-14, 12-15, 12-10, 12-18, 12-11, 12-16, 12-17 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 59 | The Garden Room · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 60 | December · Month page · The Garden Room | Month page | Keeps the kit in use after the first evening: one question, four steps, three habits | - | - | - |
 
@@ -210,20 +210,20 @@
 | 5 | Paid & Keyed · sheet 4 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 09-3, 09-12, 10-3 | 3.6 × 4.9, 2.4 × 3.7, 4.8 × 3.7 | 7.3 × 10.0 |
 | 6 | Paid & Keyed · sheet 5 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 04-5, 10-1, 10-12 | 2 × 3.6 × 4.9, 2.4 × 2.4 | 7.3 × 10.0 |
 | 7 | Paid & Keyed · sheet 6 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 04-16, 01-17, 09-1 | 2.4 × 2.4, 2.4 × 3.7, 4.8 × 6.2 | 7.3 × 10.0 |
-| 8 | Ready-made boards · Ready-made board 2 of 3 | Board guide | Shows the finished board and the order of its six sheets | 12-1, 02-12, 06-10, 12-10, 06-2, 12-3, 11-11, 02-15, 06-18, 02-3, 12-13, 08-3, 08-2, 11-5, 08-11, 11-14, 12-18, 12-2 | 2 × 1.4 × 1.8, 7 × 0.7 × 1.1, 3 × 0.7 × 0.7, 2.1 × 2.6, 2.1 × 1.5, 3 × 1.1 × 1.5, 1.4 × 1.1 | - |
-| 9 | Soft & Loved · sheet 1 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 12-1, 02-12, 06-10, 12-10 | 4.8 × 6.2, 2 × 2.4 × 3.7, 2.4 × 2.4 | 7.3 × 10.0 |
+| 8 | Ready-made boards · Ready-made board 2 of 3 | Board guide | Shows the finished board and the order of its six sheets | 12-1, 02-12, 02-13, 12-10, 06-2, 12-3, 12-12, 02-15, 11-18, 02-3, 12-13, 08-3, 08-2, 11-5, 08-11, 11-14, 12-18, 12-2 | 2 × 1.4 × 1.8, 7 × 0.7 × 1.1, 3 × 0.7 × 0.7, 2.1 × 2.6, 2.1 × 1.5, 3 × 1.1 × 1.5, 1.4 × 1.1 | - |
+| 9 | Soft & Loved · sheet 1 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 12-1, 02-12, 02-13, 12-10 | 4.8 × 6.2, 2 × 2.4 × 3.7, 2.4 × 2.4 | 7.3 × 10.0 |
 | 10 | Soft & Loved · sheet 2 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 06-2 | 7.2 × 8.7 | 7.3 × 10.0 |
-| 11 | Soft & Loved · sheet 3 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 12-3, 11-11, 02-15, 06-18 | 7.2 × 4.9, 3 × 2.4 × 3.7 | 7.3 × 10.0 |
+| 11 | Soft & Loved · sheet 3 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 12-3, 12-12, 02-15, 11-18 | 7.2 × 4.9, 3 × 2.4 × 3.7 | 7.3 × 10.0 |
 | 12 | Soft & Loved · sheet 4 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 02-3, 12-13, 08-3 | 3.6 × 4.9, 2.4 × 3.7, 4.8 × 3.7 | 7.3 × 10.0 |
 | 13 | Soft & Loved · sheet 5 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 08-2, 11-5, 08-11 | 2 × 3.6 × 4.9, 2.4 × 2.4 | 7.3 × 10.0 |
 | 14 | Soft & Loved · sheet 6 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 11-14, 12-18, 12-2 | 2.4 × 2.4, 2.4 × 3.7, 4.8 × 6.2 | 7.3 × 10.0 |
-| 15 | Ready-made boards · Ready-made board 3 of 3 | Board guide | Shows the finished board and the order of its six sheets | 07-1, 01-16, 07-12, 03-10, 03-2, 05-3, 04-11, 02-15, 06-15, 05-2, 12-14, 08-3, 10-2, 09-5, 11-10, 10-11, 09-13, 02-2 | 2 × 1.4 × 1.8, 7 × 0.7 × 1.1, 3 × 0.7 × 0.7, 2.1 × 2.6, 2.1 × 1.5, 3 × 1.1 × 1.5, 1.4 × 1.1 | - |
-| 16 | The Whole House · sheet 1 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 07-1, 01-16, 07-12, 03-10 | 4.8 × 6.2, 2 × 2.4 × 3.7, 2.4 × 2.4 | 7.3 × 10.0 |
+| 15 | Ready-made boards · Ready-made board 3 of 3 | Board guide | Shows the finished board and the order of its six sheets | 07-1, 01-16, 03-18, 03-10, 03-2, 05-3, 04-11, 08-16, 08-18, 06-1, 12-14, 07-3, 10-2, 09-5, 11-10, 10-11, 05-10, 02-2 | 2 × 1.4 × 1.8, 7 × 0.7 × 1.1, 3 × 0.7 × 0.7, 2.1 × 2.6, 2.1 × 1.5, 3 × 1.1 × 1.5, 1.4 × 1.1 | - |
+| 16 | The Whole House · sheet 1 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 07-1, 01-16, 03-18, 03-10 | 4.8 × 6.2, 2 × 2.4 × 3.7, 2.4 × 2.4 | 7.3 × 10.0 |
 | 17 | The Whole House · sheet 2 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 03-2 | 7.2 × 8.7 | 7.3 × 10.0 |
-| 18 | The Whole House · sheet 3 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 05-3, 04-11, 02-15, 06-15 | 7.2 × 4.9, 3 × 2.4 × 3.7 | 7.3 × 10.0 |
-| 19 | The Whole House · sheet 4 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 05-2, 12-14, 08-3 | 3.6 × 4.9, 2.4 × 3.7, 4.8 × 3.7 | 7.3 × 10.0 |
+| 18 | The Whole House · sheet 3 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 05-3, 04-11, 08-16, 08-18 | 7.2 × 4.9, 3 × 2.4 × 3.7 | 7.3 × 10.0 |
+| 19 | The Whole House · sheet 4 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 06-1, 12-14, 07-3 | 3.6 × 4.9, 2.4 × 3.7, 4.8 × 3.7 | 7.3 × 10.0 |
 | 20 | The Whole House · sheet 5 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 10-2, 09-5, 11-10 | 2 × 3.6 × 4.9, 2.4 × 2.4 | 7.3 × 10.0 |
-| 21 | The Whole House · sheet 6 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 10-11, 09-13, 02-2 | 2.4 × 2.4, 2.4 × 3.7, 4.8 × 6.2 | 7.3 × 10.0 |
+| 21 | The Whole House · sheet 6 of 6 | Board sheet | One of six sheets. No picture is split between two sheets, so taping does not have to be perfect | 10-11, 05-10, 02-2 | 2.4 × 2.4, 2.4 × 3.7, 4.8 × 6.2 | 7.3 × 10.0 |
 | 22 | The twelve keys · 6 keys to cut · 1 of 2 | Keys | The idea nobody else has: a dated key goes on the board when a dream happens | - | - | 6 × 3.6 × 3.0 |
 | 23 | The twelve keys · 6 keys to cut · 2 of 2 | Keys | The idea nobody else has: a dated key goes on the board when a dream happens | - | - | 6 × 3.6 × 3.0 |
 | 24 | Put yourself in it · 4 frames for your own photos | Photo frames | Her own face belongs on her own board | - | - | 4 × 3.6 × 4.4 |
