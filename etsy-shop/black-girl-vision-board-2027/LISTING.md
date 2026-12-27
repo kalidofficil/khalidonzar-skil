@@ -59,48 +59,49 @@ L'ar9am mn eRank (US), t9raw 27 dec 2026. KD = Keyword Difficulty (0 sahel, 100 
 ```text
 Black girl vision board kit 2027, ready to print: 216 vision board pictures, 657 stickers and 1,510 words and affirmations, made for Black women.
 
-Cut out what you love and build your own board, or print one of the 3 finished boards and hang it up tonight. 2,383 pieces in all, and you can download them right after you buy.
+Cut out what you love and build your own board. Short on time? Print one of the 3 finished boards, tape its six sheets together and have it on your wall tonight.
 
-Think of 2027 as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest.
+What makes this kit different: 2027 is a house with twelve rooms, one for each month. Money, love, health, home, family, beauty, travel, sisterhood, career, business, faith and rest. Every room has its own paper key. When a dream really happens, write the date on the key and hang it on your board.
 
-WHAT IS INSIDE (223 printable pages, PDF)
-• 216 vision board pictures: 18 for every part of life, from full page to small details
-• 3 finished boards, 6 sheets each, 21.9 x 20 in when taped together
-• 1,510 words and affirmations: 1,284 words and phrases, 96 "Already true" lines written as if it is December 2027, and 130 affirmation cards
-• The Word Book: 24 themes with 36 pieces each, like Wealth & Money, Natural Hair, Mama, Sisterhood, Soft Life and Faith
-• 657 vision board stickers: 279 photo and gold stickers (15 themes with 12 each, 48 women and families from our pictures, 30 things from the rooms, 12 gold keys, 2027 and gold words) and 126 drawn designs in 3 colors (378)
-• 12 paper keys with a date tag: when a dream really happens, hang its key on your board
-• 12 month pages: one question, four small steps, three habits
-• 5 goal pages, a floor plan of your year and 3 board layouts
-• 112 letters and numbers, 16 strips of paper tape
-• 8 vision checks, 8 boarding passes, 4 frames for your own photos
-• Every picture again in planner size
-• Party pack: 2 invitations, hosting plan, 16 talk cards, 8 bingo cards
-Extras: all 657 stickers as PNG files with a clear background, ink-saver version of the words and cards, 12 phone wallpapers
-
-THREE WAYS TO USE IT
-Tonight (30 minutes): print one finished board, tape the six sheets, hang it up.
-This weekend (2 hours): pick three rooms and build your own board.
-All year: one room, one month page and one key at a time.
+WHAT YOU GET
+2,383 pictures, words and stickers on 223 printable pages:
+• 216 vision board pictures, 18 for each month, from small details (2.3 x 1.5 in) up to a full page (7.3 x 9.4 in)
+• 1,510 words and affirmations: 1,284 words and phrases, 130 affirmation cards and 96 lines that speak as if it is already December 2027
+• 657 vision board stickers: 279 photo and gold stickers, plus 126 drawn designs in 3 colors each. On pages to print and as PNG files with a clear background
+• 3 finished boards, 21.9 x 20 in each
+• 12 keys and 12 month pages with one question, four small steps and three habits
+• 5 goal pages, a floor plan of your year and 3 board layouts to follow
+• Party pack: 2 invitations, a hosting plan, 16 talk cards and 8 bingo cards
+• 112 letters and numbers, 16 strips of paper tape, 8 vision checks, 8 boarding passes and 4 frames for your own photos
+• All 216 pictures again in planner size
+• Extras: ink-saver pages for the words and cards, and 12 phone wallpapers
 
 BLACK GIRL VISION BOARD PICTURES
-24 different women from their twenties to seventy, in many shades, sizes and hairstyles: locs, braids, afros, sleek bobs, short cuts, headscarves. Around them is the life you are building: a front door, house keys, a graduation cap, a cake with candles. No brand logos and no swear words.
+A vision board for Black women should look like Black women. You will meet 24 of them, from their twenties to seventy, in many shades and sizes, with locs, braids, afros, sleek bobs, short cuts and headscarves. Around them is the life you are building: Black love, family, friends, a front door, house keys, a graduation cap. No brand logos and no swear words.
+
+WORDS THAT SOUND LIKE YOU
+"My name on the deed." "Loved out loud." "Mama cried through the whole ceremony." "I slept eight hours and became a different woman." The Word Book has 24 themes to pick from, like Wealth & Money, Debt Free & Saving, Natural Hair, Mama, Sisterhood, Soft Life, Healing & Peace and Faith.
+
+THREE WAYS TO USE IT
+Tonight (30 minutes): print a finished board, tape it, hang it up.
+This weekend (2 hours): pick three rooms and make your own board.
+All year: open one room a month and add one new thing to your board.
 
 PAPER OR DIGITAL VISION BOARD
-Paper: print the sticker pages on sticker paper or plain paper and cut around the white border.
-Digital: drop the PNG stickers into a note or design app that can open pictures and build your board on your iPad. The 216 pictures are on the PDF pages, not in separate picture files.
+Paper: print the stickers on sticker paper, or on plain paper with a glue stick.
+Digital: place the PNG stickers in any note or design app that opens pictures, on your iPad or computer. Please note: the 216 pictures are on the PDF pages, not in separate picture files.
 
 VISION BOARD PARTY
-Hand out the invitations, follow the two-hour plan for 4 to 10 people and play the bingo. You may print pages for the guests at your own party.
+National Vision Board Day is Saturday, January 9, 2027. The two-hour hosting plan works for 4 to 10 people and tells you what to print, what to buy and when to start the bingo. You may print pages for the guests at your own party.
 
 PRINTING
-One page size that fits both US Letter and A4. Print at 100% (actual size). Photo paper or thick matte paper looks best, plain paper works too. A finished board fits on a 22 x 28 in poster board. No printer? A copy shop can print it from your phone.
+These vision board printables fit both US Letter and A4. Print at 100% (actual size). Thick matte or photo paper looks best, plain paper works too. A finished board fits on a 22 x 28 in poster board. No printer? A copy shop can print it from your phone.
 
 HOW YOU GET IT
-Instant download from Etsy: 4 PDF files and 1 ZIP. Nothing is shipped. On a phone, open Etsy in your browser to download.
+Instant download from Etsy: 4 PDF files and 1 ZIP. Nothing is shipped. On a phone, open Etsy in your browser, not in the app, to download.
 
 GOOD TO KNOW
-For personal use. You may print as often as you like for yourself, but please do not share or sell the files or the pictures.
+For personal use. Print as often as you like for yourself, but please do not share or sell the files or the pictures.
 Designed by The QuietWins Studio with the help of AI tools for design and production. The people and scenes in the pictures were made with AI image tools; they are not real people. The photo stickers were made with AI image tools too. The photos and the video of this listing are AI-made scenes and 3D renders, and every page, sticker and board you see in them is the real one from the kit. The handwriting is only an example.
 
 Something not right with a file? Send us a message and we will fix it.
