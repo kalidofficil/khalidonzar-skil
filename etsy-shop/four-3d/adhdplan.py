@@ -89,7 +89,7 @@ def dopamine():
     cup(-1.80, -.42, 0, .80, '#8FD3C1'); donut(-.62, -.46, .24, .205, '#EE6E9A', (70, 0, -10)); cupcake(.50, -.40, 0, .82); donut(1.24, -.58, .10, .16, '#B79BDC', (0, 0, 0), 5); brain(1.86, -.30, 0, .60, -14)
 @scene
 def links():
-    butter('MONTH TABS ON THE SIDE, ONE BAR ON EVERY PAGE', None); hp('Tap a date, land on that day', 'more than 10,000 links inside', size=.53); slate('rose-year', (-1.14, .25, 0), 1.78, 6, 7); slate('rose-day', (1.14, .05, 0), 1.78, -6, 7); arrow((-1.08, -.35, 1.74), (.60, -.35, 1.80), HOTP, .045, .52); pen((-.52, -.55, 1.10), (-.10, -.95, .42), '#FFFFFF')
+    butter('MONTH TABS ON THE SIDE, ONE BAR ON EVERY PAGE', None); hp('Tap a date, land on that day', 'more than 10,000 links inside', size=.53); slate('rose-year', (-1.14, .25, 0), 1.78, 6, 7); slate('rose-day', (1.14, .05, 0), 1.78, -6, 7); arrow((-1.08, -.35, 1.74), (.60, -.35, 1.80), HOTP, .045, .52); pen((-2.11, -.06, .89), (-1.50, -.62, .35), HOTP)
     for i, s in enumerate(('Start', 'Year', 'Today', 'Brain dump', 'Toolkit', 'Money', 'Notes')): pill(s, (-2.02, -1.44, -.80, 0, .82, 1.46, 2.02)[i], .10, -.62, .098, ROSE_ if i % 2 == 0 else '#FFFFFF', '#FFFFFF' if i % 2 == 0 else BERR, font='nu')
 @scene
 def tools():
@@ -97,10 +97,10 @@ def tools():
     for i, (n, t) in enumerate((('energy', 'Energy budget'), ('habits', 'Habit tracker'), ('smaller', 'Make it smaller'), ('meals', 'Meal plan'), ('projects', 'Projects'), ('rough', 'Rough day plan'), ('reset', 'Weekly reset'), ('goals', 'Gentle goals'))): r, k = divmod(i, 4); x, y, z = (k - 1.5) * (1.17, 1.12)[r], .66 - r * .75, (1.72, .60)[r]; card('G', (x, y, z), .82, (-4, 0, (1.5 - k) * 2), 1366 / 1024, .05, .04, page('G-rose-' + n), .62, .38); pill(t, x, z - .47, y - .10, .108, (ROSE_, HOTP, BERR, '#8A64B8', '#D9822B', '#6E2350', ROSE_, HOTP)[i], '#FFFFFF', font='nu')
 @scene
 def rough():
-    plumw('THE MINIMUM THAT COUNTS AS A GOOD DAY, THEN 10 TINY STEPS', None); hp('For days when it all slips', 'missing days is normal here', '#FFE9F0', '#F9D67C'); slate('rose-rough', (.38, .30, 0), 2.12, -3, 7); brain(-1.78, -.10, 0, 1.06, 12, sleepy=True); cup(1.98, -.60, 0, .60, '#F9D67C'); moon3((-1.86, .75, 1.86), .30)
+    plumw('THE MINIMUM THAT COUNTS AS A GOOD DAY, THEN 10 TINY STEPS', None); hp('For days when it all slips', 'missing days is normal here', '#FFE9F0', '#F9D67C'); slate('rose-rough', (.44, .30, 0), 2.10, -3, 7); brain(-1.64, -.16, 0, .98, 12, sleepy=True); cup(1.90, -.60, 0, .60, '#F9D67C'); moon3((-1.86, .75, 1.86), .30)
 @scene
 def money_():
-    butter('BUDGET, BILLS, SUBSCRIPTIONS, SAVINGS AND DEBT', None); hp('Money pages, minus the maths', 'write it once, tick it off'); slate('rose-money', (-.30, .30, 0), 2.12, 3, 7); stack(1.72, .05, 7, .19, seed=4); stack(2.14, -.12, 4, .19, seed=6); coin((1.66, -.52, .20), .20, (84, 0, -14)); coin((1.18, -.70, .02), .17); brain(-1.92, -.46, 0, .52, 14)
+    butter('BUDGET, BILLS, SUBSCRIPTIONS, SAVINGS AND DEBT', None); hp('Money pages, kept simple', 'write it once, tick it off'); slate('rose-money', (-.30, .30, 0), 2.12, 3, 7); stack(1.72, .05, 7, .19, seed=4); stack(2.14, -.12, 4, .19, seed=6); coin((1.66, -.52, .20), .20, (84, 0, -14)); coin((1.18, -.70, .02), .17); brain(-1.92, -.46, 0, .52, 14)
 SCENES['money'] = SCENES.pop('money_')
 @scene
 def dark():
