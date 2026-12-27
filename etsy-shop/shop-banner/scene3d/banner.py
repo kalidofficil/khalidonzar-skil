@@ -65,11 +65,11 @@ def words():
 def props():
     B = P['body']; K = '#FFF8F6'; sc = dict(glow=.72, base=.40) if NIGHT else dict(glow=.60, base=.44)
     lamp(-5.52, .72, 1.0, NIGHT); laptop('L-vision-berry', (-3.98, .60, 0), 2.02, 9, 13, body=B, keys=K, **sc)
-    phone('A-P-home', (-2.60, -.34, 0), 1.26, 13, 9, body=B, **sc)
+    phone('A-P-home', (-2.40, -.40, 0), 1.26, 13, 9, body=B, **sc)
     tablet('rose-P-home', (3.14, .46, 0), 1.56, -8, 9, body=B, **sc)
     tablet('shelf-L-', (4.47, -.10, 0), 1.33, -12, 9, body=B, **sc)
     z = books(1.62, .36, 0, [(.86, .60, .13, '#A8456F'), (.78, .56, .11, '#F0D3C4'), (.72, .52, .10, '#7B2C55')], 5, -8); candle(1.62, .32, .135, .22, '#F6DDD3', z)
-    cup(-1.72, .22, 0, .92, '#F6DDD3' if NIGHT else '#FFFFFF'); tulips(5.72, .85, 0, .92, 5, 8, (('#F4B7C6', '#D8527F'), ('#FFE3E6', '#F0A3BA')), '#F0CDC4')
+    cup(-1.62, .22, 0, .92, '#F6DDD3' if NIGHT else '#FFFFFF'); tulips(5.72, .85, 0, .92, 5, 8, (('#F4B7C6', '#D8527F'), ('#FFE3E6', '#F0A3BA')), '#F0CDC4')
     for i in range(7): token(-.96 + i * .32, .12, .135, i < 5, (i - 3) * -1.5)
     if NIGHT: fairy(2.60, WY - .12, 62, x0=-6.4, x1=6.4, sag=.15, swags=7)
 
