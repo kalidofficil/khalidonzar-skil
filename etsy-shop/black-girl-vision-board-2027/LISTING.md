@@ -4,35 +4,45 @@ Numbers below are the real counts of the finished files, all 216 pictures are in
 
 ## Title
 
-**Black Girl Vision Board Kit 2027, Vision Board Pictures for Black Women, Vision Board Stickers, Words, Affirmations, Printables, 3 Boards**
+**Black Girl Vision Board Kit 2027, Vision Board Pictures for Black Women, 657 Stickers, 1,510 Words & Affirmations, Vision Board Printables**
 
-3lach: l'kelma l'lowla = chno howa + l men. "vision board pictures" hiya a7san fursa li l9it.
-"vision board stickers" dkhlat l title f 27 dec: 117 recherche f chhar f l'moyenne, walakin **1,310 f décembre 2025** (3,671 concurrent, difficulty 75). "vision board affirmations" ta7t 20, dakchi 3lach bqat ghir kelma wa7da.
+138 mn 140 7erf. "&" merra wa7da (Etsy ma kay-9belhach joujat). 3lach hadchi b tertib:
+
+| Joz2 | 3lach |
+|---|---|
+| Black Girl Vision Board Kit 2027 | L'bab l'aktar shal lina (203 recherche, ghir 622 concurrent, KD 24). Aghlabiyat l'listings l'lowlin f had l'recherche kay-bdaw b had l'kelma. F t-telephone kat-ban hiya l'lowla |
+| Vision Board Pictures for Black Women | "vision board pictures" 205 / 891 / KD 32, w "for black women" 98 / 699 / KD 43 |
+| 657 Stickers, 1,510 Words & Affirmations | Ar9am 7a9i9iyin (l'script kay-7sebhom). Had jouj homa li fihom 7na ktar mn CeriseCraft (450 w 1,187 mktoubin f l'annonce dyalhom) |
+| Vision Board Printables | 808 / 21,022 / KD 71: l'kelma l'kbira, f l'akher |
+
+Ma dkhlatch "216": l'okhrin kay-ktbo 2,500+, w l'ra9m mktoub f awel satr d l'description. Ma kayn la "soft life" (ta7t 20) la "manifestation" (ta7t 20) la kelma d trademark.
 
 ## 13 tags
 
-| Tag | Searches / month | Competition | Difficulty |
-|---|---|---|---|
-| black vision board | 103 | 3,429 | 76 |
-| black girl vision | - | - | - |
-| black women vision | - | - | - |
-| vision board kit | 618 | 10,101 | 61 |
-| vision board images | 199 | 2,405 | 54 |
-| vision board photos | 93 | 1,935 | 66 |
-| vision board book | 118 | 1,565 | 56 |
-| vision board bundle | 96 | 3,346 | 77 |
-| vision board party | 295 | 25,667 | 97 |
-| digital vision board | 208 | 18,388 | 97 |
-| vision board cutouts | 27 | 103 | 29 |
-| 2027 vision board | <20 | 157 | - |
-| vision board sticker | 117 ("stickers") | 3,671 | 75 |
+| Tag | Recherche / chhar | Concurrent | KD | Dec 2025 | Jan 2026 | 3lach |
+|---|---|---|---|---|---|---|
+| black girl vision | ma 3refnach | 737 | - | - | - | Kay-3awed l'bab l'lowel (l'kelma kamla fiha 23 7erf, ma kat-dkhelch) |
+| black vision board | 103 | 3,429 | 76 | 1,200 | 10 | Chkoun l'kliyana |
+| vision board kit | 618 | 10,101 | 61 | 2,620 | 1,200 | L'kelma l'kbira li 9rib mn l'produit |
+| vision board images | 199 | 2,405 | 54 | 1,170 | 1,160 | Kelma khra 3la "pictures" |
+| vision board photos | 93 | 1,935 | 66 | 10 | 1,110 | Kat-tle3 f janvier |
+| vision board book | 118 | 1,565 | 56 | 1,360 | 10 | 223 page + Word Book |
+| 2027 vision board | <20 | 157 | 86 | - | - | "2026 vision board": 2,520 f dec 2025 w 1,310 f jan 2026. Li l 2027 ta9dir, machi 9yas |
+| digital vision board | 208 | 18,388 | 97 | 1,200 | 1,200 | PNG l iPad. Kat-ftah "black girl vision board digital" (101 / 381 / KD 29) |
+| vision board party | 295 | 25,667 | 97 | 2,310 | 1,190 | Party pack dakhel l'kit |
+| vision board invite | 101 | 498 | 35 | 1,200 | 10 | Test: 2 invitations dakhel. Ila jabt views bla clicks, bddelha |
+| vision board bundle | 96 | 3,346 | 77 | 1,140 | 10 | Kelma khra 3la kit |
+| vision board cutouts | 27 | 103 | 29 | 0 | 10 | S-ghira walakin khawya |
+| affirmation cards | 1,638 | 62,367 | 79 | 4,540 | 2,320 | 130 cards dakhel. S3iba l 7anout jdid; f oct w nov 2026 eRank 3ta ghir 10 |
 
-L'ar9am mn eRank (US, 26 dec). "-" = ma 9istohch. "<20" = eRank ma 3endoch ma3loumat kafya. Tags b <20 dkhelto 7it kay-koun l'mawsim dyalhom daba, w ma n9derch n-damnhom.
-"vision board stickers" fiha 21 7erf, dakchi 3lach t-7etat b l'mofrad (20). Khrjat f blasset "vision board words" (ta7t 20).
-**Kelmat li ma dkhlo f ta tag** (ktar mn 20 7erf) w dkhlo f title: "black girl vision board" (203 / 622 / 24), "vision board pictures" (205 / 891 / 32), "vision board printables" (808 / 21,022 / 71). "vision board supplies" (203, w 1,200 f décembre / 1,180 f janvier, walakin 25,674 concurrent) kbira 3la 7anout jdid.
+L'ar9am mn eRank (US), t9raw 27 dec 2026. KD = Keyword Difficulty (0 sahel, 100 s3ib). "<20" = ma kaynch ma3loumat kafya.
 
-**Category:** Paper & Party Supplies > Paper > Stationery > Design & Templates > Templates (chouf l'a9reb f Etsy). **Type:** digital, made by us.
+**Khrjo:** "vision board sticker" (l'mofrad: <20, KD 100; 117 li kant mktouba hna dyal "stickers", li fiha 21 7erf) w "black women vision" (ma 3refnach, w l'kelma f title). **Ma dkhlatch:** "pink vision board" (198 / 3,587 / KD 63), 7it l'boards dyalna bordeaux, machi werdiyin. "vision board template" (613 / KD 71), 7it li kay-9lleb 3liha kay-bghi chi 7aja editable. "vision board supplies" (203 / 25,674 / KD 100).
+
+**Category:** Art & Collectibles > Prints > Digital Prints. Fiha 1825424999 w 1855249547, jouj l'listings l'lowlin f "black girl vision board" (eRank kay-9edder 3,527 w 263 sales, ta9dir). **Attributes:** primary color red, secondary pink, holiday New Year's ila banat. **Type:** digital, made by us.
 **Price (ra2yi):** $8.90. Li kaybi3o mabin $5 w $10. Bla sale mzawer.
+
+**Mn ba3d 14 yom:** chouf f Etsy Stats > search terms chno jab views, w bddel ghir 2 wla 3 tags li jabo 0. Ma tbddelch title w tags w tswira f nefs n-nhar, bach n3erfo chno khdem.
 
 ## Files (max 5, 20 MB each)
 
@@ -45,23 +55,25 @@ L'ar9am mn eRank (US, 26 dec). "-" = ma 9istohch. "<20" = eRank ma 3endoch ma3lo
 ## Description
 
 ```text
-2027 is a house. Come and see your rooms.
+Black girl vision board kit 2027, ready to print: 216 vision board pictures, 657 stickers and 1,510 words and affirmations, made for Black women.
 
-This is a printable vision board kit for Black women, built as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest. 216 pictures, 1,510 words and affirmations and 657 stickers: 2,383 pieces in all, so you can print one finished board tonight or walk through the house all year.
+Cut out what you love and build your own board, or print one of the 3 finished boards and hang it up tonight. 2,383 pieces in all, and you can download them right after you buy.
 
-WHAT IS INSIDE (223 pages, PDF)
-• 216 pictures: 18 in every room, from full page to small details
-• 3 ready-to-print boards, 6 sheets each, 21.9 x 20 in when taped together
+Think of 2027 as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest.
+
+WHAT IS INSIDE (223 printable pages, PDF)
+• 216 vision board pictures: 18 for every part of life, from full page to small details
+• 3 finished boards, 6 sheets each, 21.9 x 20 in when taped together
 • 1,510 words and affirmations: 1,284 words and phrases, 96 "Already true" lines written as if it is December 2027, and 130 affirmation cards
-• The Word Book: 24 themes with 36 pieces each, from Wealth & Money, Natural Hair, Mama and Sisterhood to Soft Life, Faith and Left at the Door
-• 657 stickers: 279 photo and gold stickers (15 themes with 12 each, 48 women and families from our pictures, 30 things from the rooms, 12 gold keys, 2027 and gold words) and 126 drawn designs in 3 colors (378)
+• The Word Book: 24 themes with 36 pieces each, like Wealth & Money, Natural Hair, Mama, Sisterhood, Soft Life and Faith
+• 657 vision board stickers: 279 photo and gold stickers (15 themes with 12 each, 48 women and families from our pictures, 30 things from the rooms, 12 gold keys, 2027 and gold words) and 126 drawn designs in 3 colors (378)
 • 12 paper keys with a date tag: when a dream really happens, hang its key on your board
 • 12 month pages: one question, four small steps, three habits
 • 5 goal pages, a floor plan of your year and 3 board layouts
 • 112 letters and numbers, 16 strips of paper tape
 • 8 vision checks, 8 boarding passes, 4 frames for your own photos
 • Every picture again in planner size
-• Party pack: invitations, hosting plan, 16 talk cards, 8 bingo cards
+• Party pack: 2 invitations, hosting plan, 16 talk cards, 8 bingo cards
 Extras: all 657 stickers as PNG files with a clear background, ink-saver version of the words and cards, 12 phone wallpapers
 
 THREE WAYS TO USE IT
@@ -69,11 +81,15 @@ Tonight (30 minutes): print one finished board, tape the six sheets, hang it up.
 This weekend (2 hours): pick three rooms and build your own board.
 All year: one room, one month page and one key at a time.
 
-PAPER OR IPAD
-Print the sticker pages on sticker paper or plain paper and cut around the white border. Or drop the PNG stickers into a note or design app that can open pictures and build your board there.
+BLACK GIRL VISION BOARD PICTURES
+24 different women from their twenties to seventy, in many shades, sizes and hairstyles: locs, braids, afros, sleek bobs, short cuts, headscarves. Around them is the life you are building: a front door, house keys, a graduation cap, a cake with candles. No brand logos and no swear words.
 
-THE PICTURES
-24 different women from their twenties to seventy, in many shades, sizes and hairstyles: locs, braids, afros, sleek bobs, short cuts, headscarves. No brand logos and no swear words.
+PAPER OR DIGITAL VISION BOARD
+Paper: print the sticker pages on sticker paper or plain paper and cut around the white border.
+Digital: drop the PNG stickers into a note or design app that can open pictures and build your board on your iPad. The 216 pictures are on the PDF pages, not in separate picture files.
+
+VISION BOARD PARTY
+Hand out the invitations, follow the two-hour plan for 4 to 10 people and play the bingo. You may print pages for the guests at your own party.
 
 PRINTING
 One page size that fits both US Letter and A4. Print at 100% (actual size). Photo paper or thick matte paper looks best, plain paper works too. A finished board fits on a 22 x 28 in poster board. No printer? A copy shop can print it from your phone.
@@ -97,7 +113,7 @@ Version 2, 27 December. All in `listing/`, 2700 x 2025, everything important in 
 | 1 | Thumbnail: her laughing face in front of a wall of real pictures and words | A big face and a big title are what you can still read at the size of a stamp | Black girl vision board kit 2027: laughing Black woman with a big afro in front of a wall of vision board pictures and words like Debt Free and This is my year |
 | 2 | "On your wall tonight": the finished board, framed, in a sunny room | She sees her own home, not a file | Finished 2027 vision board with pictures of Black women, framed on a living room wall next to a woman watering her plant |
 | 3 | "Everything inside": all parts on a table with their numbers | The one photo that answers "what do I get?" | What is inside the black girl vision board kit: 216 pictures, 1,284 words and phrases, 96 lines, 130 affirmation cards, 3 finished boards, 12 keys, 657 stickers, letters and a party pack |
-| 4 | All 216 pictures at once | Honest: nothing hidden | All 216 vision board pictures for Black women on one page, one row for each month from January to December 2027 |
+| 4 | All 216 pictures at once | Honest: nothing hidden | Black girl vision board pictures, all 216 on one page, one row for each month from January to December 2027 |
 | 5 | NEW: 1,510 words and affirmations, with all 24 themes of the Word Book | The biggest number of the kit and real, readable pieces of every theme | 1,510 vision board words and affirmations for Black women, Word Book with 24 themes: money, home, career, love, mama, natural hair, travel, soft life, faith and more |
 | 6 | NEW: 657 stickers, a table full of the real ones | Shows what they feel like: photo stickers with a white border | 657 vision board stickers for 2027: Black women, burgundy door, gold keys, cash, wedding cake, afro pick, graduation cap and flowers, printable and PNG |
 | 7 | NEW: the photo stickers by theme | She looks for her own dream and finds it | Vision board stickers by theme: money, love, strong body, home, food and family, beauty, natural hair, travel, sisterhood, career, business, faith, rest, hobbies, flowers, women |

@@ -6,25 +6,27 @@ ST = json.load(open(H + '/stickers/list.json')); PH = len(ST); g = lambda k: sum
 designs = 126; DR = designs * 3; ALL = PH + DR; W = 420 + 96 + 130 + 864; W2 = 420 + 864; TOT = 216 + W + ALL
 ALT_B = f'Black girl vision board kit 2027: Black woman in a headwrap claps in front of her finished vision board, with stickers like a graduation cap, afro pick, passport and gold key, {TOT:,} words, stickers and pictures'
 FILES = ['1-start-here-words-stickers.pdf', '2-rooms-january-to-june.pdf', '3-rooms-july-to-december.pdf', '4-boards-keys-letters.pdf', 'extras.zip']
-TITLE = 'Black Girl Vision Board Kit 2027, Vision Board Pictures for Black Women, Vision Board Stickers, Words, Affirmations, Printables, 3 Boards'
-TAGS = 'black vision board, black girl vision, black women vision, vision board kit, vision board images, vision board photos, vision board book, vision board bundle, vision board party, digital vision board, vision board cutouts, 2027 vision board, vision board sticker'
-DESC = f"""2027 is a house. Come and see your rooms.
+TITLE = f'Black Girl Vision Board Kit 2027, Vision Board Pictures for Black Women, {ALL} Stickers, {W:,} Words & Affirmations, Vision Board Printables'
+TAGS = 'black girl vision, black vision board, vision board kit, vision board images, vision board photos, vision board book, 2027 vision board, digital vision board, vision board party, vision board invite, vision board bundle, vision board cutouts, affirmation cards'
+DESC = f"""Black girl vision board kit 2027, ready to print: 216 vision board pictures, {ALL} stickers and {W:,} words and affirmations, made for Black women.
 
-This is a printable vision board kit for Black women, built as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest. 216 pictures, {W:,} words and affirmations and {ALL} stickers: {TOT:,} pieces in all, so you can print one finished board tonight or walk through the house all year.
+Cut out what you love and build your own board, or print one of the 3 finished boards and hang it up tonight. {TOT:,} pieces in all, and you can download them right after you buy.
 
-WHAT IS INSIDE ({PAGES} pages, PDF)
-• 216 pictures: 18 in every room, from full page to small details
-• 3 ready-to-print boards, 6 sheets each, 21.9 x 20 in when taped together
+Think of 2027 as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest.
+
+WHAT IS INSIDE ({PAGES} printable pages, PDF)
+• 216 vision board pictures: 18 for every part of life, from full page to small details
+• 3 finished boards, 6 sheets each, 21.9 x 20 in when taped together
 • {W:,} words and affirmations: {W2:,} words and phrases, 96 "Already true" lines written as if it is December 2027, and 130 affirmation cards
-• The Word Book: 24 themes with 36 pieces each, from Wealth & Money, Natural Hair, Mama and Sisterhood to Soft Life, Faith and Left at the Door
-• {ALL} stickers: {PH} photo and gold stickers ({TH} themes with 12 each, {g('women')} women and families from our pictures, {g('rooms')} things from the rooms, 12 gold keys, 2027 and gold words) and {designs} drawn designs in 3 colors ({DR})
+• The Word Book: 24 themes with 36 pieces each, like Wealth & Money, Natural Hair, Mama, Sisterhood, Soft Life and Faith
+• {ALL} vision board stickers: {PH} photo and gold stickers ({TH} themes with 12 each, {g('women')} women and families from our pictures, {g('rooms')} things from the rooms, 12 gold keys, 2027 and gold words) and {designs} drawn designs in 3 colors ({DR})
 • 12 paper keys with a date tag: when a dream really happens, hang its key on your board
 • 12 month pages: one question, four small steps, three habits
 • 5 goal pages, a floor plan of your year and 3 board layouts
 • 112 letters and numbers, 16 strips of paper tape
 • 8 vision checks, 8 boarding passes, 4 frames for your own photos
 • Every picture again in planner size
-• Party pack: invitations, hosting plan, 16 talk cards, 8 bingo cards
+• Party pack: 2 invitations, hosting plan, 16 talk cards, 8 bingo cards
 Extras: all {ALL} stickers as PNG files with a clear background, ink-saver version of the words and cards, 12 phone wallpapers
 
 THREE WAYS TO USE IT
@@ -32,11 +34,15 @@ Tonight (30 minutes): print one finished board, tape the six sheets, hang it up.
 This weekend (2 hours): pick three rooms and build your own board.
 All year: one room, one month page and one key at a time.
 
-PAPER OR IPAD
-Print the sticker pages on sticker paper or plain paper and cut around the white border. Or drop the PNG stickers into a note or design app that can open pictures and build your board there.
+BLACK GIRL VISION BOARD PICTURES
+24 different women from their twenties to seventy, in many shades, sizes and hairstyles: locs, braids, afros, sleek bobs, short cuts, headscarves. Around them is the life you are building: a front door, house keys, a graduation cap, a cake with candles. No brand logos and no swear words.
 
-THE PICTURES
-24 different women from their twenties to seventy, in many shades, sizes and hairstyles: locs, braids, afros, sleek bobs, short cuts, headscarves. No brand logos and no swear words.
+PAPER OR DIGITAL VISION BOARD
+Paper: print the sticker pages on sticker paper or plain paper and cut around the white border.
+Digital: drop the PNG stickers into a note or design app that can open pictures and build your board on your iPad. The 216 pictures are on the PDF pages, not in separate picture files.
+
+VISION BOARD PARTY
+Hand out the invitations, follow the two-hour plan for 4 to 10 people and play the bingo. You may print pages for the guests at your own party.
 
 PRINTING
 One page size that fits both US Letter and A4. Print at 100% (actual size). Photo paper or thick matte paper looks best, plain paper works too. A finished board fits on a 22 x 28 in poster board. No printer? A copy shop can print it from your phone.
@@ -52,7 +58,7 @@ Something not right with a file? Send us a message and we will fix it."""
 P = [('01-thumbnail', 'Thumbnail: her laughing face in front of a wall of real pictures and words', 'A big face and a big title are what you can still read at the size of a stamp', 'Black girl vision board kit 2027: laughing Black woman with a big afro in front of a wall of vision board pictures and words like Debt Free and This is my year'),
  ('02-on-your-wall', '"On your wall tonight": the finished board, framed, in a sunny room', 'She sees her own home, not a file', 'Finished 2027 vision board with pictures of Black women, framed on a living room wall next to a woman watering her plant'),
  ('03-everything-inside', '"Everything inside": all parts on a table with their numbers', 'The one photo that answers "what do I get?"', f'What is inside the black girl vision board kit: 216 pictures, {W2:,} words and phrases, 96 lines, 130 affirmation cards, 3 finished boards, 12 keys, {ALL} stickers, letters and a party pack'),
- ('04-all-216-pictures', 'All 216 pictures at once', 'Honest: nothing hidden', 'All 216 vision board pictures for Black women on one page, one row for each month from January to December 2027'),
+ ('04-all-216-pictures', 'All 216 pictures at once', 'Honest: nothing hidden', 'Black girl vision board pictures, all 216 on one page, one row for each month from January to December 2027'),
  ('05-words-by-theme', f'NEW: {W:,} words and affirmations, with all 24 themes of the Word Book', 'The biggest number of the kit and real, readable pieces of every theme', f'{W:,} vision board words and affirmations for Black women, Word Book with 24 themes: money, home, career, love, mama, natural hair, travel, soft life, faith and more'),
  ('06-stickers', f'NEW: {ALL} stickers, a table full of the real ones', 'Shows what they feel like: photo stickers with a white border', f'{ALL} vision board stickers for 2027: Black women, burgundy door, gold keys, cash, wedding cake, afro pick, graduation cap and flowers, printable and PNG'),
  ('07-stickers-by-theme', f'NEW: the photo stickers by theme', 'She looks for her own dream and finds it', 'Vision board stickers by theme: money, love, strong body, home, food and family, beauty, natural hair, travel, sisterhood, career, business, faith, rest, hobbies, flowers, women'),
@@ -82,8 +88,10 @@ open(H + '/listing/ETSY-TEXT.txt', 'w').write(f"""BLACK GIRL VISION BOARD KIT 20
 3) PRICE
 8.90 USD, quantity 999
 
-4) TYPE
-Digital files. Upload the 5 files: {', '.join(FILES)}
+4) TYPE AND CATEGORY
+Category: Art & Collectibles > Prints > Digital Prints
+Primary color: red (burgundy). Secondary color: pink. Holiday: New Year's, if Etsy shows the field.
+Digital files, made by us. Upload the 5 files: {', '.join(FILES)}
 
 5) DESCRIPTION
 {DESC}
