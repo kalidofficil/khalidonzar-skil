@@ -53,7 +53,7 @@ Instant download from Etsy: 4 PDF files and 1 ZIP. Nothing is shipped. On a phon
 
 GOOD TO KNOW
 For personal use. Print as often as you like for yourself, but please do not share or sell the files or the pictures.
-Designed by The QuietWins Studio with the help of AI tools for design and production. The people and scenes in the pictures were made with AI image tools; they are not real people. The photo stickers were made with AI image tools too. The photos and the video of this listing are AI-made scenes and 3D renders, and every page, sticker and board you see in them is the real one from the kit. The handwriting is only an example.
+We designed this kit at The QuietWins Studio with the help of AI tools. The pictures and photo stickers were made with AI image tools, so the people in them are not real. The photos and video of this listing are AI and 3D scenes too, but every page, sticker and board you see in them is exactly what you download. The handwriting is just there to show you how it can look.
 
 Something not right with a file? Send us a message and we will fix it."""
 P = [('01-thumbnail', 'Thumbnail: her laughing face in front of a wall of real pictures and words', 'A big face and a big title are what you can still read at the size of a stamp', 'Black girl vision board kit 2027: laughing Black woman with a big afro in front of a wall of vision board pictures and words like Debt Free and This is my year'),
