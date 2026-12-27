@@ -7,7 +7,7 @@ import { C, css, has, HERE } from '../design.mjs';
 import { ROOMS } from '../rooms.mjs';
 import { open, BOARDS, boardTiles, boardGrid } from '../build.mjs';
 const [V, A, R, K, OUT, ...ST] = process.argv.slice(2), W = 1440, H = 1080, FPS = 30, T = 14.6, no = (i) => String(i + 1).padStart(2, '0'), f = (d, n) => `file://${path.resolve(d)}/${n}`;
-const P = { '06-3': '34% 50%', '06-9': '50% 10%', '05-7': '50% 20%', '01-3': '88% 50%', '02-3': '30% 50%', '04-3': '4% 50%', '07-3': '90% 50%', '08-3': '78% 50%', '10-3': '100% 50%', '11-3': '74% 50%', '12-3': '38% 50%', '01-7': '74% 50%', '08-6': '52% 50%', '08-8': '64% 50%', '10-7': '90% 50%', '10-8': '77% 50%', '10-9': '100% 50%' };
+const P = { '04-2': '50% 82%', '06-3': '34% 50%', '06-9': '50% 10%', '05-7': '50% 20%', '01-3': '88% 50%', '02-3': '30% 50%', '04-3': '4% 50%', '07-3': '90% 50%', '08-3': '78% 50%', '10-3': '100% 50%', '11-3': '74% 50%', '12-3': '38% 50%', '01-7': '74% 50%', '08-6': '52% 50%', '08-8': '64% 50%', '10-7': '90% 50%', '10-8': '77% 50%', '10-9': '100% 50%' };
 const pic = (id, st, d = 'ph') => `<div class="abs" style="${st};background:url('${f(A, `${d}/${id}.jpg`)}') ${P[id] || '50% 24%'}/cover"></div>`;
 const band = (id, t, u) => `<div class="abs band" id="${id}"><div style="font:900 94px/1 Bodoni;letter-spacing:-.02em">${t}</div>${u ? `<div style="font:500 42px/1.2 Jost;margin-top:14px;color:${C.champ}">${u}</div>` : ''}</div>`;
 // ---- video 1

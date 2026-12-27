@@ -1,4 +1,5 @@
 // The real kit as pictures for the 3D scenes. node scene3d/assets.mjs <assets>  -> <assets>/w/*.png (word strips of the boards), <assets>/p/<file>-<page>.jpg (pages, 1588 px wide)
+// By hand next to them: ph/ (photos/ at most 1100 px), th/ (at most 260 px), s/ (dist/extras/stickers-png as RGBA), wp/ (dist/extras/phone-wallpapers), cut/ (scene3d/plates/cut), b0-b2.jpg and table.png (scene3d/plates).
 import fs from 'fs';
 import path from 'path';
 import { css } from '../design.mjs';
