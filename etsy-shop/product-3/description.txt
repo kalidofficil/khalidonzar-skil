@@ -1,0 +1,48 @@
+Your whole 2027 budget, set up once.
+
+This budget spreadsheet works in Google Sheets and Excel. You type your bills, paydays and subscriptions one time, and the whole year fills in by itself: every month, the calendar, your accounts and 13 charts. It is a monthly budget planner, bill tracker, expense tracker and debt payoff tracker in one calm file.
+
+We made it for people who want to see where their money is going without spending their evenings on it.
+
+HOW IT WORKS (3 STEPS)
+1. Setup: pick your currency, add your accounts and your monthly budget.
+2. Recurring: add everything that repeats, one time. Weekly, every 2 or 4 weeks, twice a month, monthly, every 2, 3 or 6 months, yearly, or just once.
+3. Money Log: when you spend, add one line. About 10 seconds.
+That's it. No copy and paste, no formulas to touch.
+
+WHAT'S INSIDE (29 TABS)
+• Dashboard: what is left to spend this month, your everyday money right now, the lowest it gets in the next 30 days, what is coming up, and 6 charts
+• Recurring + Schedule: set it once. Change one date (a bigger bill, a skipped month) and the rest stays the same
+• Money Log: your spending tracker, one line per spend, with the account it comes from and goes to
+• Calendar: every bill and payday on its day, with your balance at the end of each day. A day turns pink when money gets low
+• This Week: a weekly budget for each category
+• 12 monthly tabs: planned vs actual, budget by category, 4 charts, and leftover money rolls into next month
+• Accounts: up to 10 accounts, today, at month end and at year end
+• Quarter, Year (4 charts) and Year by Category (a heat map of your year)
+• 50-30-20: or 60/20/20, 70/20/10, or your own split
+• Savings Goals: a savings tracker for each goal, so you see if you are on track
+• Debt Payoff: snowball or avalanche, with your debt-free date
+• Subscriptions: a subscription tracker with the monthly and yearly cost of each one. Mark the ones to cancel
+• Net Worth: month by month, mostly automatic
+
+13 CHARTS THAT DRAW THEMSELVES
+Type a number and every chart in the file updates. Nothing to set up.
+
+CALM AND ADHD-FRIENDLY
+We wanted this budget tracker to feel light, not like homework:
+• A Start Here page with 3 steps
+• You only type in the green cells
+• Example numbers inside, so you never start from a blank page
+• No bank login. Your numbers stay in your own file
+
+WORKS WITH
+Google Sheets (a free Google account is enough) or Excel 2010 and newer. Use it on a computer, tablet or phone. 2 themes: Sage (light) and Night (dark), each with example numbers or blank. Any currency.
+
+WHAT YOU DOWNLOAD
+START-HERE.pdf (with your Google Sheets copy links) + 4 Excel files. Instant download, nothing is shipped.
+
+GOOD TO KNOW
+For personal use. This is a budget template and planning tool, not financial advice. The numbers in the photos are examples. Questions? Send us a message anytime.
+
+HOW IT WAS MADE
+We designed and tested this spreadsheet at The QuietWins Studio, with the help of AI tools for design, formulas and production. Every photo and video shows the real spreadsheet with example numbers. The desk scenes around it are 3D renders.

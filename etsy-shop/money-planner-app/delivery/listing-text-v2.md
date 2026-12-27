@@ -68,6 +68,8 @@ Not worth it (eRank today): "budget app" (under 20 searches), "money planner" (u
 
 ## 3. Description
 
+> **Newer version (27 Dec 2026): `../description.txt` and `../LISTING.md`**, with the new photos, videos and alt text. The text below is the older one.
+
 Changes from the current text:
 - The opening line now starts with the exact product name.
 - The shop speaks as "we" (it was "me / I").

@@ -42,7 +42,7 @@ def add():
 
 @scene
 def bills():
-    day('#D9CFF0', '#FBF9FF', 'REPEATING BILLS COME BACK BY THEMSELVES', '#5E4A99', '#E9E2F8', tint=(.97, .94, 1)); hd('Never miss a due date', 'tick it off, done', c='#33285C'); book('bills', -.62, 2.7, 0); pop('a-coming', (1.44, -.3, 1.0), 1.56, (-5, 0, -8), t=.055, pad=.03); calblock('JAN', '18', (-1.98, -.62, .31), .54, '#6E5BB0', (-8, 0, 12), '#33285C')
+    day('#D9CFF0', '#FBF9FF', 'REPEATING BILLS COME BACK BY THEMSELVES', '#5E4A99', '#E9E2F8', tint=(.97, .94, 1)); hd("See what's due next", 'tick it off, done', c='#33285C'); book('bills', -.62, 2.7, 0); pop('a-coming', (1.44, -.3, 1.0), 1.56, (-5, 0, -8), t=.055, pad=.03); calblock('JAN', '18', (-1.98, -.62, .31), .54, '#6E5BB0', (-8, 0, 12), '#33285C')
 
 @scene
 def paycheck():

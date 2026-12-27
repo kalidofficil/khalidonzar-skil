@@ -26,7 +26,7 @@ if SET == 'budget':
     STK += [('month', ((i % 6 - 2.5) * .74, 1.21, 3.04 - (i // 6) * .57), .55, '2', lambda m=m, i=i: tile(m, ((i % 6 - 2.5) * .74, 1.21, 3.04 - (i // 6) * .57), .58, GRADE[1:5][i // 3], m.title(), lc='#23563F')) for i, m in enumerate(MONTHS)]
     STK += [('seal', (1.26, -.3, 1.56), .72, 'fly', lambda: seal((1.26, -.3, 1.56), .72, '2029', 'NOVEMBER', '#C8485E', '#FFFFFF', (-3, 0, 6), 'DEBT-FREE'))]
     TEXTS = {'edge': ('A', [T('GOOGLE SHEETS & EXCEL  •  BILLS  •  DEBT  •  SAVINGS', 'nu', .125, 0, -.167, 3.7, -.951, .002, .001)]), 'sub': ('A', [T('Budget Spreadsheet', 'fr', .5, 0, 1.95, 3.7, 1.28, .016, .005)])}
-    for k, s, w in (('line', 'Type one line', 2.5), ('all', 'Every page updates', 2.7), ('charts', '13 charts draw themselves', 2.9), ('cal', 'Every bill on its day', 2.8), ('debt', 'See your debt-free date', 2.85), ('once', 'Type your bills once', 2.8), ('year', 'Your year on one page', 2.85), ('worth', 'Watch your net worth climb', 2.9), ('night', 'Light or dark', 2.4)): TEXTS[k] = ('0', [T(s, 'fr', .34, 0, 2.0, w)])
+    for k, s, w in (('line', 'Type one line', 2.5), ('all', 'Every page updates', 2.7), ('charts', '13 live charts', 2.4), ('cal', 'Every bill on its day', 2.8), ('debt', 'See your debt-free date', 2.85), ('once', 'Type your bills once', 2.8), ('year', 'Your year on one page', 2.85), ('worth', 'Net worth, month by month', 2.85), ('night', 'Light or dark', 2.4)): TEXTS[k] = ('0', [T(s, 'fr', .34, 0, 2.0, w)])
     TEXTS['months'] = ('2', [T('and 12 months fill in', 'fr', .33, 0, 1.855, 3.4, 1.28, .012, .004)])
 elif SET == 'app':
     def room_(): room('#F6C6C2', '#FFF7F1', wy=WY, sf=.95, sh=.34); arch(0, 1.22, 3.5, 2.5, '#FBE0D8')
@@ -44,15 +44,15 @@ else:
     P4 = [('a-in', -1.40, 2.02, -5), ('a-bills', 1.40, 2.06, 5), ('a-saving', -1.62, 1.44, 4), ('a-spent', 1.62, 1.46, -4)]
     STK = [('tile', (x, .35, z), .52, 'A', lambda n=n, x=x, z=z, a=a: pop(n, (x, .35, z), 1.02, (-2, a, 0), t=.05, pad=.022)) for n, x, z, a in P4]
     STK += [('coin', (-.75 + i * .5, -.95, 1.3), .32, 'fly', lambda i=i: coin((-.75 + i * .5, -.95, 1.3), .16, (90, 0, 0))) for i in range(4)]
-    TEXTS = {'edge': ('A', [T(FOOT, 'nu', .125, 0, -.167, 3.7, -.951, .002, .001)]), 'title': ('A', [T('Budget Planner App', 'fr', .5, 0, 2.70, 3.9, 1.205, .016, .005)])}
-    for k, s, w in (('log', 'Log it in a few taps', 2.2), ('bill', 'Tick a bill, done', 2.0), ('save', 'Feed your savings', 2.1), ('words', 'Your month in words', 2.2), ('dark', 'Easy on your eyes', 2.1)): TEXTS[k] = ('0', [T(s, 'fr', .32, 0, 2.28, w, 1.205, .010, .0035)])
+    TEXTS = {'edge': ('A', [T(FOOT, 'nu', .125, 0, -.167, 3.7, -.951, .002, .001)]), 'title': ('A', [T('Budget Planner App', 'fr', .5, 0, 2.53, 3.9, 1.205, .016, .005)])}
+    for k, s, w in (('log', 'Log it in a few taps', 2.2), ('bill', 'Tick a bill, done', 2.0), ('save', 'Feed your savings', 2.1), ('words', 'Your month in words', 2.2), ('dark', 'Dark mode, too', 2.1)): TEXTS[k] = ('0', [T(s, 'fr', .32, 0, 2.15, w, 1.205, .010, .0035)])
 
 _, bg = made(room_); bg = [o for o in bg if o.type == 'MESH']; light(WY, tint=TINT)
 dev, tab_ = made(dev_); tab_ = [o for o in tab_ if o.type == 'MESH']; scr = next(o for o in tab_ if o.name.startswith('screen'))
 _, vase_ = made(props); vase_ = [o for o in vase_ if o.type != 'EMPTY']
 LX, LY, LR = (2.16, -.55, .16) if SET == 'budget' else (-1.40, -.66, .15) if SET == 'app' else (1.98, -.62, .15)
 if SET == 'budget': LX, LY, LR = -2.14, -.60, .17
-_, moon_ = made(lambda: (moonlamp(LX, LY, LR), fairy(1.72 if not PHONE else 2.52, 1.19, 34, sag=.11, swags=5))); mlight = next(o for o in moon_ if o.type == 'LIGHT'); moon_ = [o for o in moon_ if o.type in ('MESH', 'CURVE', 'FONT')]
+_, moon_ = made(lambda: (moonlamp(LX, LY, LR), fairy(1.72 if not PHONE else 3.08, 1.19, 34, sag=.11, swags=5))); mlight = next(o for o in moon_ if o.type == 'LIGHT'); moon_ = [o for o in moon_ if o.type in ('MESH', 'CURVE', 'FONT')]
 things = []
 for n, p, h, st, f in STK: c, o = made(f); things.append((n, list(p), [q for q in o if q.type != 'EMPTY'], h, st))
 stk = [q for s in things for q in s[2]]
@@ -124,7 +124,7 @@ def geo():
             P.append(v[t]); N.append(cn[lo]); U.append(uv.reshape(-1, 2)[lo]); e.to_mesh_clear()
         P, N, U = (np.concatenate(k).astype('f4') for k in (P, N, U)); parts.append({'name': name, 'count': len(P), 'offset': len(blob)}); blob += P.tobytes() + N.tobytes() + U.tobytes()
     add('wall', [x for x in bg if x.name.startswith('wall')]); add('panel', [x for x in bg if x.name.startswith(PANEL)]); add('shelf', [x for x in bg if x.name.startswith(('shelf', 'rail'))]); add('body', [x for x in tab_ if x is not scr]); add('screen', [scr]); add('vase', vase_); add('moon', moon_)
-    for i, s in enumerate(things): add(f'stk{i}', [x for x in s[2] if x.type == 'MESH' or s[0] == 'seal'])      # letters printed on a thing are already in its picture
+    for i, s in enumerate(things): add(f'stk{i}', [x for x in s[2] if x.type == 'MESH' or s[0] in ('seal', 'month')])      # letters printed on a thing are already in its picture
     open(os.path.join(OUT, 'geo.bin'), 'wb').write(blob); w, h = dev['wh']; bz = dev['bz'] if PHONE else 0; sw, sh = w / 2 - bz, h / 2 - bz; mw = scr.matrix_world
     json.dump({'parts': parts, 'screen': [list(mw @ Vector(p)) for p in ((-sw, -.0035, sh), (sw, -.0035, sh), (sw, -.0035, -sh), (-sw, -.0035, -sh))], 'moon': [LX, LY, LR + .05], 'page': [390, 844] if PHONE else [1400, 933] if SET == 'app' else [1306, 871], 'wallY': WY,
                'sun': list(Vector((.62, .66, -.42)).normalized()), 'stk': [{'n': s[0], 'h': s[3], 'pos': s[1], 'state': s[4]} for s in things]}, open(os.path.join(OUT, 'geo.json'), 'w')); print('GEO', len(blob) // 1000, 'kB', len(things), 'things', flush=True)

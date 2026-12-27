@@ -4,8 +4,8 @@
 import { createRequire } from 'node:module'; import { createServer } from 'node:http'; import { createReadStream, existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs'; import { spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright'), HERE = fileURLToPath(new URL('./', import.meta.url)), ENG = fileURLToPath(new URL('../../vision-planner-2027/listing-v2/video/', import.meta.url));
 const [FILM, PL, SC, OUT, W, N, ...REST] = process.argv.slice(2), MP4 = OUT.endsWith('.mp4'), FPS = 30, T = 15, MIME = { html: 'text/html', js: 'text/javascript', json: 'application/json', jpg: 'image/jpeg' };
-// the engine as it is, plus one thing: a film may pick which empty or filled wall is behind the scene right now
-const engine = readFileSync(ENG + 'film.js', 'utf8').replace("bind(p, 'A', 0, TEX.bg);", "bind(p, 'A', 0, TEX[st.bg || 'bg']);"); if (!engine.includes("TEX[st.bg || 'bg']")) throw new Error('film.js changed');
+// the engine as it is, plus one thing: a film may pick which wall is behind the scene right now, and which things have left a shadow on it
+const engine = readFileSync(ENG + 'film.js', 'utf8').replace("bind(p, 'A', 0, TEX.bg);", "bind(p, 'A', 0, TEX[st.bg || 'bg']);").replace("geo.stk.flatMap((b) => [b.pos[0], b.pos[2]])", "st.at || geo.stk.flatMap((b) => [b.pos[0], b.pos[2]])"); if (!engine.includes("TEX[st.bg || 'bg']") || !engine.includes('st.at ||')) throw new Error('film.js changed');
 const srv = createServer((q, r) => {
   const u = q.url.split('?')[0]; if (u === '/film.js') { r.writeHead(200, { 'content-type': MIME.js }); return r.end(engine); }
   const f = u.startsWith('/plates/') ? `${PL}/${u.slice(8)}` : u.startsWith('/screen/') ? `${SC}/${u.slice(8)}` : u === '/shots.js' ? HERE + 'shots.js' : ENG + u.slice(1); if (!existsSync(f) || u.includes('..')) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[f.split('.').pop()] || 'application/octet-stream', 'content-length': statSync(f).size }); createReadStream(f).pipe(r);

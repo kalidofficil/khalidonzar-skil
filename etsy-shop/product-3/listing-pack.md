@@ -1,5 +1,7 @@
 # Etsy listing pack: Set-It-Once Budget 2027 (annual + monthly, 29 tabs)
 
+> **Newer version (27 Dec 2026): `LISTING.md` and `description.txt`**, with the new photos, videos, alt text and description. This file keeps the research, the price and the older text.
+
 Rewrite the description in your own words before you publish. Keep the facts the same.
 Add the AI line at the end: "Designed, planned and tested by me, built with the help of AI tools."
 
