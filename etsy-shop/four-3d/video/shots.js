@@ -60,10 +60,10 @@ const toJar = (b, t, a, s, slot, d = 1.0) => { const u = (t - a) / d; if (u <= 0
 const JAR = [1.46, -.06, .93], AT = 0, SEAL = 2, GO = 3, AW = 6;
 const wide = (s) => [[-1.2, 5.1, 0, 1.36, -.5 * s, 2.05], [.85, 4.95, 0, 1.34, .1 * s, 2.03]], out = (s) => [[14.2, 4.95, 0, 1.34, -.1 * s, 2.03], [16.4, 5.1, 0, 1.36, .5 * s, 2.05]];
 FILMS.safe = ({ geo }) => {
-  const P = pageMap(geo), g = geo.stk, s = P.at(357, 530), K = [7.12, 7.42, 7.72];
+  const P = pageMap(geo), g = geo.stk, s = P.at(357, 530), K = [7.12, 99, 99];      // one bill, one coin: that is what the app gives
   const cam = camera([...wide(1), [2.0, 2.66, -.42, 1.08, .15, 1.7], [3.2, 2.58, -.40, 1.06, -.1, 1.7], [5.4, 2.56, -.38, 1.05, -.2, 1.68], [6.4, 2.62, -.36, 1.06, 0, 1.7], [7.5, 3.62, .07, 1.14, .15, 1.82], [8.9, 3.56, .05, 1.14, .05, 1.82], [10.0, 2.66, -.40, 1.08, -.1, 1.7], [11.4, 2.62, -.42, 1.08, .1, 1.7], [13.1, 2.62, -.40, 1.08, .2, 1.7], ...out(1)]);
   const W = { 0: [[1.9, 3.35]], 1: [[3.6, 5.5]], 2: [[7.0, 9.1]], 3: [[9.8, 11.4]], 4: [[11.75, 13.3]] };
-  return { camera: cam, state: (t) => ({ ...sunny(t, 0), gone: g.map(() => 0), stickers: g.map((b, i) => (i < 2 ? still(b) : i === SEAL ? sway(b, 1, t) : i < AW ? toJar(b, t, K[i - GO], s, JAR) : word(b, t, W[i - AW] || [], i))) }) };
+  return { camera: cam, state: (t) => ({ ...sunny(t, 0), gone: g.map(() => 0), stickers: g.map((b, i) => (i < 2 ? still(b) : i === SEAL ? sway(b, 1, t) : i < AW ? toJar(b, t, K[i - GO], s, JAR, 1.25) : word(b, t, W[i - AW] || [], i))) }) };
 };
 FILMS.calm = ({ geo }) => {
   const P = pageMap(geo), g = geo.stk, n = (t) => ss(10.85, 11.4, t) - ss(12.95, 13.6, t), s = P.at(100, 560), K = [3.42, 99, 99];
