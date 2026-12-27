@@ -1,5 +1,6 @@
 # The photos of the listing that show the board in a room. Loaded by world.py.
 SCENES = {}
+import json
 def scene(f): SCENES[f.__name__] = f; return f
 def console(wood='#8A5A3A', z=0, w=14, d=2.6): box('top', (w, d, .32), mat('wood' + wood, wood, .5, bump=(4, .18, .02), coat=.12), (0, -d / 2, z - .16), .03)
 def wall(c='#EADBCB'): box('wall', (60, .2, 40), mat('wall' + c, c, .93, bump=(1.6, .22, .05)), (0, .13, 5), .001)
@@ -81,6 +82,35 @@ def proud():
     for t, zz, sz in (('Black Girl', 6.5, 1.12), ('Vision Board Kit', 5.56, 1.12)): text(t, 'bod', sz, OPT.get('tc', WINE), 0, zz, .015, .03, .006, .94, fit=7.5)
     person('clap1', -1.95, -.4, OPT.get('pw', 3.9), -1.3)
     lamp(key=1050, fill=520, front=300, amb=.6); window_sun((-1.5, 0, 4.4), e=OPT.get('sun', 2.4)); camera(10.55, 3.957, 4.2, 17, 1.0, 11)
+
+def alphamat(path, base=.7, glow=.35, rough=.5):
+    """A picture with a clear background (sticker or cut-out) as a material."""
+    k = ('alpha', path, base, glow)
+    if k in _m: return _m[k]
+    m = _m[k] = picmat(path, base, glow, rough).copy(); n, l = m.node_tree.nodes, m.node_tree.links; tx = [q for q in n if q.type == 'TEX_IMAGE'][0]
+    mx = n.new('ShaderNodeMixShader'); tr = n.new('ShaderNodeBsdfTransparent'); l.new(tx.outputs[1], mx.inputs[0]); l.new(tr.outputs[0], mx.inputs[1]); l.new(n['Principled BSDF'].outputs[0], mx.inputs[2]); l.new(mx.outputs[0], n['Material Output'].inputs[0]); return m
+def fly(n, x, z, w, y=-.6, r=0, tx=0, tz=0, curl=.05, base=.72, glow=.34):
+    """A real sticker of the kit in the air: w = longer side, r = turn, tx/tz = tilt back / to the side, slightly bent like vinyl."""
+    path = f"{OPT.get('st') or ME + '/../stickers/png'}/{n}.png"; im = bpy.data.images.load(path, check_existing=True); a = im.size[0] / im.size[1]; W, H = (w, w / a) if a > 1 else (w * a, w); N = 14
+    me = bpy.data.meshes.new('fly'); bm = bmesh.new(); uv = bm.loops.layers.uv.new(); g = [[bm.verts.new(((i / N - .5) * W, -curl * w * (2 * i / N - 1) ** 2, (j / N - .5) * H)) for i in range(N + 1)] for j in range(N + 1)]
+    for j in range(N):
+        for i in range(N):
+            f = bm.faces.new((g[j][i], g[j][i + 1], g[j + 1][i + 1], g[j + 1][i])); f.smooth = True
+            for lp, (u, v) in zip(f.loops, ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))): lp[uv].uv = (u / N, v / N)
+    bm.to_mesh(me); bm.free(); me.materials.append(alphamat(path, base, glow, .38)); o = bpy.data.objects.new(n, me); col.objects.link(o); o.location = (x, y, z); o.rotation_euler = (R(tx), R(r), R(tz)); return o
+@scene
+def clap():
+    """Photo 1, version B, third edition: she claps and the stickers of the kit fly out; the finished board behind her, true number on a band.
+    OPT st: folder with the sticker PNGs (photo_stickers.py at 620 px, plus wine-heart and caramel-star from the drawn ones)."""
+    wall(OPT.get('wall', '#F1D0C4')); bs = OPT.get('bs', .86); board(1, OPT.get('bx', 2.3), OPT.get('bz', 3.012), y=-.12, s=bs, tapes=None, edge=.2)
+    tc = OPT.get('tc', '#4E000E')
+    text('Black Girl', 'bod', 1.75, tc, OPT.get('t1x', -3.66), OPT.get('t1z', 6.66), OPT.get('ty', -.06), .045, OPT.get('tb', .012), OPT.get('tt', .95), OPT.get('al', 'LEFT'), fit=OPT.get('t1', 5.15)); text('Vision Board Kit', 'bod', 1.35, tc, 0, OPT.get('t2z', 5.66), OPT.get('ty', -.06), .045, OPT.get('tb', .012), OPT.get('tt', .95), fit=OPT.get('t2', 7.34))
+    person(OPT.get('who', 'clap3'), OPT.get('px', -2.0), OPT.get('pz', .2), OPT.get('pw', 3.75), -1.3, glow=OPT.get('pg', .62), base=OPT.get('pb', .34))
+    for a in json.load(open(OPT.get('fly') or ME + '/clap-stickers.json')): fly(*a[:4], **(a[4] if len(a) > 4 else {}))
+    c = empty((0, -2.3, OPT.get('cz', .98))); slab('band', 12, 1.0, .004, 0, .1, mat('plate', '#5B0E1F', .5, bump=(60, .12, .004), coat=.15), .01, c); box('line', (12, .02, .035), mat('gold', '#C9A45C', .3, .9), (0, -.012, .47), .004, parent=c)
+    for t, x in OPT.get('nums', [[['2,383', 'words, stickers & pictures'], -1.12]]): text(t[0], 'bod', OPT.get('n1', .84), '#E7C67E', x, -.2, -.012, .012, .003, .96, 'RIGHT', parent=c, glow=.3); text(t[1], 'jos', OPT.get('n2', .46), '#FFF6EA', x + .08, -.165, -.012, .008, .002, 1.0, 'LEFT', parent=c, glow=.3)
+    for x in OPT.get('dots', []): text('•', 'jos', .5, '#D9B36A', x, -.19, -.012, .008, .002, 1.0, 'CENTER', parent=c, glow=.2)
+    lamp(key=950, fill=560, front=330, amb=.62); window_sun((OPT.get('sx', -.5), 0, 4.6), (-.5, .62, -.42), OPT.get('sun', 2.3), 5.2, 7.2, 3, 2, .22); camera(10.55, 3.957, 4.2, 17, 1.0, 11)
 
 def find(n):
     """a page (p/), a cut piece (c/), a strip of words (w/), a sticker (s/), a picture (ph/) or a board"""

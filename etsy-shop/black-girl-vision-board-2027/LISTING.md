@@ -47,7 +47,7 @@ L'ar9am mn eRank (US, 26 dec). "-" = ma 9istohch. "<20" = eRank ma 3endoch ma3lo
 ```text
 2027 is a house. Come and see your rooms.
 
-This is a printable vision board kit for Black women, built as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest. 216 pictures, 1,510 words and affirmations and 657 stickers, so you can print one finished board tonight or walk through the house all year.
+This is a printable vision board kit for Black women, built as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest. 216 pictures, 1,510 words and affirmations and 657 stickers: 2,383 pieces in all, so you can print one finished board tonight or walk through the house all year.
 
 WHAT IS INSIDE (223 pages, PDF)
 • 216 pictures: 18 in every room, from full page to small details
@@ -124,9 +124,15 @@ Four bestsellers of this niche were studied from the screen recordings (study on
 | | Idea | What I saw next to the 4 bestsellers at 320 and 160 px |
 |---|---|---|
 | **A `01-thumbnail.jpg` (start with this one)** | Wall of pictures, big laughing face, burgundy plate with the title | Face and title are the first thing you see, even at 160 px |
-| B `thumbnail-test/B-she-claps.jpg` | A woman claps in front of her finished board, blush wall | Calmer, shows the finished board better, title reads well too |
+| B `thumbnail-test/B-she-claps.jpg` (new edition, 27 Dec) | She claps, the finished board stands behind her, real stickers of the kit fly around them, "2,383 words, stickers & pictures" on a burgundy band | Person, title, finished board and the number can all be read at 160 px, and everything important is inside the centre square |
 
-We do not put "216 pictures" on the thumbnail: others print 1,900 or 3,100 there. Our point is big, warm pictures and finished boards; the number comes in photo 3 and 4.
+What changed in the new edition of B, and why:
+
+- **Title darker, first line bigger, with 2027 next to it.** Before, the year was only on the board and the wall around the first line was empty.
+- **Ten real stickers in the air** (balloon, cash, rose, ring box, afro pick, graduation cap, disco ball, passport, gold key, 2027). Buyers see in one look that there is more than pictures. Each one is a file of the kit.
+- **One number instead of none.** 216 pictures + 1,510 words and affirmations + 657 stickers = 2,383 pieces. "216 pictures" alone looks small next to 1,900 or 3,100. The band names words first because most pieces are words, so nobody expects 2,383 pictures.
+- **No cut words.** Her hands now clap in front of the wall, not in front of the board.
+- **New cut-out of the woman** from the big original picture, without the dark shine at the edges.
 
 **Test:** 14 days A. Then look at Shop Manager > Stats > this listing (views and visits), change only the first photo to B, 14 days again, keep the better one. Change nothing else in those four weeks, or the test says nothing.
 

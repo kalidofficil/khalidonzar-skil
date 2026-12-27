@@ -3,13 +3,14 @@
 import json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); PAGES = int(sys.argv[1])
 ST = json.load(open(H + '/stickers/list.json')); PH = len(ST); g = lambda k: sum(s['group'] == k for s in ST); TH = len({s['theme'] for s in ST if s['group'] == 'theme'})
-designs = 126; DR = designs * 3; ALL = PH + DR; W = 420 + 96 + 130 + 864; W2 = 420 + 864
+designs = 126; DR = designs * 3; ALL = PH + DR; W = 420 + 96 + 130 + 864; W2 = 420 + 864; TOT = 216 + W + ALL
+ALT_B = f'Black girl vision board kit 2027: Black woman in a headwrap claps in front of her finished vision board, with stickers like a graduation cap, afro pick, passport and gold key, {TOT:,} words, stickers and pictures'
 FILES = ['1-start-here-words-stickers.pdf', '2-rooms-january-to-june.pdf', '3-rooms-july-to-december.pdf', '4-boards-keys-letters.pdf', 'extras.zip']
 TITLE = 'Black Girl Vision Board Kit 2027, Vision Board Pictures for Black Women, Vision Board Stickers, Words, Affirmations, Printables, 3 Boards'
 TAGS = 'black vision board, black girl vision, black women vision, vision board kit, vision board images, vision board photos, vision board book, vision board bundle, vision board party, digital vision board, vision board cutouts, 2027 vision board, vision board sticker'
 DESC = f"""2027 is a house. Come and see your rooms.
 
-This is a printable vision board kit for Black women, built as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest. 216 pictures, {W:,} words and affirmations and {ALL} stickers, so you can print one finished board tonight or walk through the house all year.
+This is a printable vision board kit for Black women, built as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest. 216 pictures, {W:,} words and affirmations and {ALL} stickers: {TOT:,} pieces in all, so you can print one finished board tonight or walk through the house all year.
 
 WHAT IS INSIDE ({PAGES} pages, PDF)
 • 216 pictures: 18 in every room, from full page to small details
@@ -68,7 +69,7 @@ P = [('01-thumbnail', 'Thumbnail: her laughing face in front of a wall of real p
  ('18-month-pages', '"A page for every month": January filled in by hand', 'Reason to use it after January', 'January goal page filled in by hand next to the floor plan of the year, 2027 vision board planner printable'),
  ('19-party', '"Bring your girls"', 'Vision Board Day is January 9', 'Two Black women with vision board talk cards at a kitchen table, printable vision board party invitations and bingo'),
  ('20-how-it-works', '"Download, print, hang"', 'Honest: digital, sizes, AI', 'How the printable vision board kit works: download five files, print on US Letter or A4, cut and tape, hang it')]
-assert len(TITLE) <= 140 and all(len(t.strip()) <= 20 for t in TAGS.split(',')) and len(TAGS.split(',')) == 13 and len(P) == 20 and all(len(p[3]) <= 250 for p in P)
+assert len(TITLE) <= 140 and all(len(t.strip()) <= 20 for t in TAGS.split(',')) and len(TAGS.split(',')) == 13 and len(P) == 20 and all(len(p[3]) <= 250 for p in P) and len(ALT_B) <= 250
 nl = '\n'
 open(H + '/listing/ETSY-TEXT.txt', 'w').write(f"""BLACK GIRL VISION BOARD KIT 2027: COPY AND PASTE
 
@@ -89,6 +90,7 @@ Digital files. Upload the 5 files: {', '.join(FILES)}
 
 6) ALT TEXT, in the order of the photos
 {nl.join(f'{i + 1:02d}. {p[3]}' for i, p in enumerate(P))}
+For the second thumbnail (B-she-claps.jpg): {ALT_B}
 
 7) VIDEO
 Upload video-1-the-wall.mp4 (one video per listing). Keep video-2-how-it-works.mp4 for a later test, Pinterest and Instagram.
