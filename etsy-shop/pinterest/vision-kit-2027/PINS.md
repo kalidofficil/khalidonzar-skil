@@ -64,7 +64,7 @@ Pinterest > **Create > Pin**: upload the picture, paste title, description and l
 
 If Pinterest puts an "AI modified" label on a pin, leave it. It is true, and we say it in the description too.
 
-Two pins a day, UAE time: **20:30** (11:30 am in New York) and **04:30** (7:30 pm the evening before in New York). Weeks 3 and 4 use 17:30, 21:30 and 05:30, so nothing lands at the same minute.
+Two pins a day, UAE time: **20:30** (11:30 am in New York) and **04:30** (7:30 pm the evening before in New York). Weeks 3 and 4 use 17:30, 21:30 and 05:30, so nothing lands at the same minute. The two videos go out at 00:30 (3:30 pm the day before in New York).
 
 | # | Date (UAE) | Time | Pin | Board |
 |---|---|---|---|---|
@@ -98,8 +98,8 @@ Two pins a day, UAE time: **20:30** (11:30 am in New York) and **04:30** (7:30 p
 | 28 | Mon Jan 11 | 04:30 | 17-soft-life-vision-board.jpg | 2027 Vision Board Ideas |
 | 29 | Mon Jan 11 | 20:30 | 14-business-vision-board.jpg | 2027 Vision Board Ideas |
 | 30 | Tue Jan 12 | 04:30 | 30-vision-board-with-a-plan.jpg | How to Make a Vision Board |
-| extra | Fri Jan 1 | 12:30 | 31-video-travel-board.mp4 | 2027 Vision Board Ideas |
-| extra | Wed Jan 6 | 12:30 | 32-video-vision-board-letters.mp4 | 2027 Vision Board Ideas |
+| extra | Sat Jan 2 | 00:30 | 31-video-travel-board.mp4 | 2027 Vision Board Ideas |
+| extra | Thu Jan 7 | 00:30 | 32-video-vision-board-letters.mp4 | 2027 Vision Board Ideas |
 
 ## The 30 pins
 
@@ -345,14 +345,14 @@ Two pins a day, UAE time: **20:30** (11:30 am in New York) and **04:30** (7:30 p
 
 ## The 2 video pins
 
-### Fri Jan 1 · 12:30
+### Sat Jan 2 · 00:30
 **31-video-travel-board.mp4** · Board: 2027 Vision Board Ideas · 2nd board: Vision Board Pics: Black Women · Link: [YOUR KIT LINK]
 - Title: Watch a Travel Vision Board Come Together (Vision Board 2027)
 - Description: A travel vision board for 2027, one piece at a time: first the pictures, then the notes, then the passport on top. Start with the big photos and let the small things cover the gaps. All pieces are from our printable vision board kit for Black women. Pictures made with AI tools.
 - Keywords: travel vision board, vision board, vision board ideas, 2027 vision board, how to make a vision board
 - Cover: pick the last second, when everything is in place
 
-### Wed Jan 6 · 12:30
+### Thu Jan 7 · 00:30
 **32-video-vision-board-letters.mp4** · Board: 2027 Vision Board Ideas · 2nd board: Vision Board Words & Quotes · Link: [YOUR KIT LINK]
 - Title: Vision Board 2027 Letters, One by One
 - Description: Letter by letter: Vision Board 2027 out of torn paper, then the flowers, the key and the disco ball. The kit has 112 letters and numbers to print and cut, so you can also spell your own word of the year. Pictures made with AI tools.
