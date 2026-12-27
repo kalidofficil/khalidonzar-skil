@@ -109,7 +109,7 @@ One small win at a time. 💜
 
 Upload from the `about/` folder.
 
-**Video:** `quietwins-about-video.mp4` (25 s, 9 MB, no sound). It shows the intro card, the 5 products, then the outro card.
+**Video:** `shop-film/quietwins-shop-film-1080p.mp4` (43 s, 1920 x 1080, with original music). One cabinet, six rooms: a gold tick lands, the light goes on and the real product starts to work. It opens on the full cabinet, so the first picture already shows the whole shop. The older videos (`story/quietwins-brand-story.mp4`, `about/quietwins-about-video.mp4`) stay here only as a backup.
 
 **Photos and captions**, in this order:
 
