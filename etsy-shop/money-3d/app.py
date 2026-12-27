@@ -26,7 +26,8 @@ def thumb_b(): day('#F8DC94', '#FFFBF0', FOOT, '#8A5108', '#FCEBBB', tint=(1, .9
 def inside():
     room('#F6C6C2', '#FFF7F1', wy=1.3, sf=.95, sh=.34); text('EVERY PAGE TALKS TO THE OTHERS', 'nu', .125, BERRYP, 0, -.167, -.951, .002, .001, 1.06, fit=3.7); light(1.3, tint=(1, .93, .92)); camera(4.95, 1.34); hd('12 tools, one calm app', None, z=2.80, size=.56, wy=1.3)
     N = [('home', 'Home', ROSEP), ('spending', 'Spending', ROSEP), ('bills', 'Bills', ROSEP), ('subscriptions', 'Subscriptions', ROSEP), ('paycheck', 'Paycheck plan', MINT), ('budget', 'Monthly budget', MINT), ('calendar', 'Calendar', MINT), ('savings', 'Savings', LAVN), ('goals', 'Goals', LAVN), ('debt', 'Debt payoff', LAVN), ('reports', 'Reports', BUTR), ('settings', 'Settings', BUTR)]
-    for i, (k, n, e) in enumerate(N): r, j = divmod(i, 4); tile('A-T-' + k, ((j - 1.5) * 1.12, 1.18, 2.19 - r * .835), .86, 862 / 1180, mixc(e, '#C0506E', .18), n, ls=.105)
+    for i, (k, n, e) in enumerate(N):      # two rows on the wall, the third one stands on the shelf
+        r, j = divmod(i, 4); tile('A-T-' + k, ((j - 1.5) * (1.12, 1.12, 1.03)[r], (1.18, 1.18, -.30)[r], (2.19, 1.245, .49)[r]), (.955, .955, .88)[r], 862 / 1180, mixc(e, '#C0506E', .18), n, rot=(0, 0, 0) if r < 2 else (-5, 0, 0), ls=.105)
 
 @scene
 def safe():
@@ -89,7 +90,7 @@ def themes():
 
 @scene
 def dark():
-    std('#4A2340', '#5B3150', 'DARK MODE FOLLOWS EVERY THEME', '#FFD9A8', None, **{'key': 190, 'sun': .8, 'amb': .5, 'tint': (.95, .68, .86), 'fill': 110, 'front': 75}); arch(0, 1.21, 3.5, 2.5, '#5E3152'); hd('Easy on your eyes at night', 'dark mode, one tap', c='#FFE7D6', sc='#FFB9C9', size=.54, glow=.42); fairy(2.02, 1.18, 30, sag=.12, swags=5); book('home-dark', -.40, 2.5, 0, body='#7A5F72', keys='#3A2A36', glow=.95); cell('home-dark', (1.52, -.46, 0), 1.60, -9, body='#7A5F72', glow=.95); moonlamp(-2.04, -.30, .20, 0, 6); coin((-1.62, -.74, .14), .14, (84, 0, 14))
+    std('#4A2340', '#5B3150', 'DARK MODE FOLLOWS EVERY THEME', '#FFD9A8', None, **{'key': 190, 'sun': .8, 'amb': .5, 'tint': (.95, .68, .86), 'fill': 110, 'front': 75}); arch(0, 1.21, 3.5, 2.5, '#5E3152'); hd('Made for late nights', 'dark mode, one tap', c='#FFE7D6', sc='#FFB9C9', size=.54, glow=.42); fairy(2.02, 1.18, 30, sag=.12, swags=5); book('home-dark', -.40, 2.5, 0, body='#7A5F72', keys='#3A2A36', glow=.95); cell('home-dark', (1.52, -.46, 0), 1.60, -9, body='#7A5F72', glow=.95); moonlamp(-2.04, -.30, .20, 0, 6); coin((-1.62, -.74, .14), .14, (84, 0, 14))
 
 @scene
 def devices():

@@ -118,7 +118,7 @@ def subs():
 
 @scene
 def networth():
-    day(edge='YOUR ACCOUNTS AND DEBTS FILL IT IN FOR YOU'); hd('Watch your net worth climb', 'from $8,819 to a planned $27,891', size=.54); V = [8819, 10169, 12030, 15202, 16449, 17860, 19164, 20424, 21847, 25187, 26497, 27891]; C = [mixc('#CFE3C3', '#2F6B4D', i / 10) for i in range(11)] + [GOLD3]
+    day(edge='YOUR ACCOUNTS AND DEBTS FILL IT IN FOR YOU'); hd('Net worth, month by month', 'from $8,819 to a planned $27,891', size=.54); V = [8819, 10169, 12030, 15202, 16449, 17860, 19164, 20424, 21847, 25187, 26497, 27891]; C = [mixc('#CFE3C3', '#2F6B4D', i / 10) for i in range(11)] + [GOLD3]
     X = bars3(.0, .3, V, .30, .062, 1.80, C, [m.title() for m in MONTHS], d=.4, z=0, ls=.088)
     coin((X[-1][0], .3, X[-1][1] + .18), .17, (86, 0, -8)); pop('s-tiles2', (-1.34, -.4, 1.56), 1.6, (-4, 0, 6), pad=.03); pilea(-2.16, -.55, 0, .5, 7)
 
@@ -134,7 +134,7 @@ def tabs():
 @scene
 def themes():
     std('#C3D5B8', '#FBF8EF', 'BOTH ARE IN YOUR DOWNLOAD, BLANK OR WITH EXAMPLES', LEAF, None, tint=(.95, 1, .92)); box('dark', (5, .06, 6), mat('dk', '#1F3A2E', .9), (2.5, 1.28, 2), .001); box('darks', (5, 2.27, .02), mat('dks', '#2B4A3B', .5, coat=.2), (2.5, .17, .001), .002)
-    text('Light', 'fr', .62, INK, -1.24, 2.56, 1.24, .018, .005); text('or dark', 'fr', .62, '#FFF0CF', 1.24, 2.56, 1.24, .018, .005, glow=.35); text('sage, calm and bright', 'cv', .26, '#A8690F', -1.24, 2.22, 1.244, .004, .0015); text('night, easy on your eyes', 'cv', .26, '#FFD98F', 1.24, 2.22, 1.244, .004, .0015, glow=.35)
+    text('Light', 'fr', .62, INK, -1.24, 2.56, 1.24, .018, .005); text('or dark', 'fr', .62, '#FFF0CF', 1.24, 2.56, 1.24, .018, .005, glow=.35); text('sage, calm and bright', 'cv', .26, '#A8690F', -1.24, 2.22, 1.244, .004, .0015); text('night, deep and cozy', 'cv', .26, '#FFD98F', 1.24, 2.22, 1.244, .004, .0015, glow=.35)
     fairy(1.98, 1.22, 14, sag=.08, x0=.06, x1=2.6, swags=3); lap('S-L-dash', -1.23, 2.2, 3, body=BODY, keys=KEYS); lap('S-L-dash-night', 1.23, 2.2, -3, body='#5E6E64', keys='#26302B', glow=.95)
 
 @scene
