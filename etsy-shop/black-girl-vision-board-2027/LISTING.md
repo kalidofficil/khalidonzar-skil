@@ -34,37 +34,41 @@ L'ar9am mn eRank (US, 26 dec). "-" = ma 9istohch. "<20" = eRank ma 3endoch ma3lo
 
 ## Files (max 5, 20 MB each)
 
-1. `1-start-here-planner-party.pdf`
+1. `1-start-here-words-stickers.pdf`
 2. `2-rooms-january-to-june.pdf`
 3. `3-rooms-july-to-december.pdf`
-4. `4-boards-keys-stickers.pdf`
-5. `extras.zip` (14 MB): ink-saver words and cards, planner minis, 12 phone wallpapers, sticker PNGs
+4. `4-boards-keys-letters.pdf`
+5. `extras.zip`: all 620 stickers as PNG, ink-saver words and cards, 12 phone wallpapers
 
 ## Description
 
 ```text
 2027 is a house. Come and see your rooms.
 
-This is a printable vision board kit for Black women, built as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest. Print one finished board tonight, or walk through the house all year.
+This is a printable vision board kit for Black women, built as a house with twelve rooms. Every month opens one: money, love, health, home, family, beauty, travel, friendship, career, business, faith and rest. 216 pictures, 1,510 words and affirmations and 620 stickers, so you can print one finished board tonight or walk through the house all year.
 
-WHAT IS INSIDE (174 pages, PDF)
+WHAT IS INSIDE (223 pages, PDF)
 • 216 pictures: 18 in every room, from full page to small details
 • 3 ready-to-print boards, 6 sheets each, 21.9 x 20 in when taped together
-• 420 words and phrases in 7 type styles
-• 96 "Already true" lines, written as if it is December 2027
-• 130 affirmation cards
+• 1,510 words and affirmations: 1,284 words and phrases, 96 "Already true" lines written as if it is December 2027, and 130 affirmation cards
+• The Word Book: 24 themes with 36 pieces each, from Wealth & Money, Natural Hair, Mama and Sisterhood to Soft Life, Faith and Left at the Door
+• 620 stickers: 242 photo and gold stickers in 15 themes and more (11 of them are women from our pictures), plus 126 drawn designs in 3 colors (378)
 • 12 paper keys with a date tag: when a dream really happens, hang its key on your board
 • 12 month pages: one question, four small steps, three habits
 • 5 goal pages, a floor plan of your year and 3 board layouts
-• 126 stickers, 112 letters and numbers, 16 strips of paper tape
+• 112 letters and numbers, 16 strips of paper tape
 • 8 vision checks, 8 boarding passes, 4 frames for your own photos
+• Every picture again in planner size
 • Party pack: invitations, hosting plan, 16 talk cards, 8 bingo cards
-Extras: ink-saver version of the words and cards, small pictures for planners, 12 phone wallpapers, sticker PNG files
+Extras: all 620 stickers as PNG files with a clear background, ink-saver version of the words and cards, 12 phone wallpapers
 
 THREE WAYS TO USE IT
 Tonight (30 minutes): print one finished board, tape the six sheets, hang it up.
 This weekend (2 hours): pick three rooms and build your own board.
 All year: one room, one month page and one key at a time.
+
+PAPER OR IPAD
+Print the sticker pages on sticker paper or plain paper and cut around the white border. Or drop the PNG stickers into a note or design app that can open pictures and build your board there.
 
 THE PICTURES
 24 different women from their twenties to seventy, in many shades, sizes and hairstyles: locs, braids, afros, sleek bobs, short cuts, headscarves. No brand logos and no swear words.
@@ -77,7 +81,7 @@ Instant download from Etsy: 4 PDF files and 1 ZIP. Nothing is shipped. On a phon
 
 GOOD TO KNOW
 For personal use. You may print as often as you like for yourself, but please do not share or sell the files or the pictures.
-Designed by The QuietWins Studio with the help of AI tools for design and production. The people and scenes in the pictures were made with AI image tools; they are not real people. The photos and the video of this listing are AI-made scenes and 3D renders, and every page and board you see in them is the real one from the kit. The handwriting is only an example.
+Designed by The QuietWins Studio with the help of AI tools for design and production. The people and scenes in the pictures were made with AI image tools; they are not real people. The photo stickers were made with AI image tools too. The photos and the video of this listing are AI-made scenes and 3D renders, and every page, sticker and board you see in them is the real one from the kit. The handwriting is only an example.
 
 Something not right with a file? Send us a message and we will fix it.
 ```
@@ -88,26 +92,26 @@ Version 2, 27 December. All in `listing/`, 2700 x 2025, everything important in 
 
 | # | Photo | Why | Alt text |
 |---|---|---|---|
-| 1 | Thumbnail: her laughing face in front of a wall of real pictures and words | A big face and a big title are what you can still read at the size of a stamp; the wall behind shows abundance | Black girl vision board kit 2027: laughing Black woman with a big afro in front of a wall of vision board pictures and words like Debt Free and This is my year |
+| 1 | Thumbnail: her laughing face in front of a wall of real pictures and words | A big face and a big title are what you can still read at the size of a stamp | Black girl vision board kit 2027: laughing Black woman with a big afro in front of a wall of vision board pictures and words like Debt Free and This is my year |
 | 2 | "On your wall tonight": the finished board, framed, in a sunny room | She sees her own home, not a file | Finished 2027 vision board with pictures of Black women, framed on a living room wall next to a woman watering her plant |
-| 3 | "Everything inside": all parts on a table with their numbers | The one photo that answers "what do I get?" | What is inside the black girl vision board kit: 216 pictures, 420 words, 96 lines, 130 affirmation cards, 3 finished boards, 12 keys, 126 stickers, letters and a party pack |
-| 4 | All 216 pictures at once | Honest: nothing hidden, and it looks like a lot because it is | All 216 vision board pictures for Black women on one page, one row for each month from January to December 2027 |
-| 5 | January to March, big | Buyers want to see the faces | Vision board pictures of Black women and couples for money and wealth, love, and health and strength |
-| 6 | April to June, big | Same | Vision board pictures for a first home, Black family and motherhood, natural hair and beauty |
-| 7 | July to September, big | Same | Vision board pictures for travel and adventure, sisterhood, career and learning, with Black women of all ages |
-| 8 | October to December, big | Same | Vision board pictures for running her own business, faith and purpose, rest and soft life, with Black women of all ages |
-| 9 | "Three boards, already finished" | For everyone who has no time to cut | Three ready made 2027 vision boards for Black women, Paid and Keyed, Soft and Loved, The Whole House, six sheets each to print |
-| 10 | "Cut out what you love": a woman with scissors | Shows the kit in use; version 1 had no person at all | Woman cutting out a printed vision board picture of a burgundy front door, more photo cutouts and words on the table |
-| 11 | Real print sizes side by side | Small, blurry cutouts are the worry with cheap kits | Vision board photo sizes in inches: 7.3 x 9.4, 7.3 x 4.6, 3.6 x 4.7 and 3.6 x 2.4, printable pictures of Black women |
-| 12 | "Words that sound like her" | Our voice; makes her smile | Printable vision board words and quotes in burgundy, blush and caramel: Debt Free, Loved Out Loud, Homeowner, Black Love, Six Figures |
-| 13 | "When it happens, hang the key" | Our own idea, the reason to come back all year | Three paper key cards on gold ribbons, filled in with the date a goal came true, next to a smiling woman who claps |
-| 14 | "Every room has ten pages" | Shows real pages, not promises | Ten printable vision board pages for money goals: door page, pictures, words, affirmation cards and a month page |
-| 15 | "A page for every month": January filled in by hand | Reason to use it after January | January goal page filled in by hand next to the floor plan of the year, 2027 vision board planner printable |
-| 16 | "And all the little things" | Extras were never shown before | Vision board stickers, boarding passes, vision checks, party invitation and letters that spell my year |
-| 17 | "Bring your girls" | Vision Board Day is January 9 | Two Black women with vision board talk cards at a kitchen table, printable vision board party invitations and bingo |
-| 18 | "The rooms on your phone, too" | A second use of the same kit | Four phone wallpapers for 2027 from the black girl vision board kit: The Suite, The Corner Office, The Front Door, The Living Room |
-| 19 | "Download, print, hang" | Honest: digital, sizes, AI | How the printable vision board kit works: download five files, print on US Letter or A4, cut and tape, hang it |
-| 20 | "Your keys are waiting" | A warm ending | Hand holding a brass key on a burgundy ribbon in front of a burgundy door, black girl vision board kit 2027 |
+| 3 | "Everything inside": all parts on a table with their numbers | The one photo that answers "what do I get?" | What is inside the black girl vision board kit: 216 pictures, 1,284 words and phrases, 96 lines, 130 affirmation cards, 3 finished boards, 12 keys, 620 stickers, letters and a party pack |
+| 4 | All 216 pictures at once | Honest: nothing hidden | All 216 vision board pictures for Black women on one page, one row for each month from January to December 2027 |
+| 5 | NEW: 1,510 words and affirmations, all 24 themes | The biggest number of the kit and real, readable pieces of every theme | 1,510 vision board words and affirmations for Black women in 24 themes: money, home, career, love, mama, natural hair, travel, soft life, faith and more |
+| 6 | NEW: 620 stickers, a table full of the real ones | Shows what they feel like: photo stickers with a white border | 620 vision board stickers for 2027: Black women, burgundy door, gold keys, cash, wedding cake, afro pick, graduation cap and flowers, printable and PNG |
+| 7 | NEW: the photo stickers by theme | She looks for her own dream and finds it | Vision board stickers by theme: money, love, strong body, home, food and family, beauty, natural hair, travel, sisterhood, career, business, faith, rest, hobbies, flowers, women |
+| 8 | January to March, big | Buyers want to see the faces | Vision board pictures of Black women and couples for money and wealth, love, and health and strength |
+| 9 | April to June, big | Same | Vision board pictures for a first home, Black family and motherhood, natural hair and beauty |
+| 10 | July to September, big | Same | Vision board pictures for travel and adventure, sisterhood, career and learning, with Black women of all ages |
+| 11 | October to December, big | Same | Vision board pictures for running her own business, faith and purpose, rest and soft life, with Black women of all ages |
+| 12 | "Three boards, already finished" | For everyone who has no time to cut | Three ready made 2027 vision boards for Black women, Paid and Keyed, Soft and Loved, The Whole House, six sheets each to print |
+| 13 | "Cut out what you love": a woman with scissors | Shows the kit in use | Woman cutting out a printed vision board picture of a burgundy front door, more photo cutouts and words on the table |
+| 14 | "Words that sound like her" | Our voice; makes her smile | Printable vision board words and quotes in burgundy, blush and caramel: Debt Free, Loved Out Loud, Homeowner, Black Love, Six Figures |
+| 15 | "When it happens, hang the key" | Our own idea, the reason to come back all year | Three paper key cards on gold ribbons, filled in with the date a goal came true, next to a smiling woman who claps |
+| 16 | Real print sizes side by side | Small, blurry cutouts are the worry with cheap kits | Vision board photo sizes in inches: 7.3 x 9.4, 7.3 x 4.6, 3.6 x 4.7 and 3.6 x 2.4, printable pictures of Black women |
+| 17 | "And all the little things" | Letters, checks and passes are fun to find | Vision board letters that spell my year, boarding passes, vision checks, a party invitation and drawn stickers in burgundy and caramel |
+| 18 | "A page for every month": January filled in by hand | Reason to use it after January | January goal page filled in by hand next to the floor plan of the year, 2027 vision board planner printable |
+| 19 | "Bring your girls" | Vision Board Day is January 9 | Two Black women with vision board talk cards at a kitchen table, printable vision board party invitations and bingo |
+| 20 | "Download, print, hang" | Honest: digital, sizes, AI | How the printable vision board kit works: download five files, print on US Letter or A4, cut and tape, hang it |
 
 ### What changed against version 1, and why
 

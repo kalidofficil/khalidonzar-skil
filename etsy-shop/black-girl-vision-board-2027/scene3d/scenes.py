@@ -84,6 +84,7 @@ def proud():
 
 def find(n):
     """a page (p/), a cut piece (c/), a strip of words (w/), a sticker (s/), a picture (ph/) or a board"""
+    if n[0] == '/': return n
     for d, e in (('p', 'jpg'), ('c', 'png'), ('w', 'png'), ('s', 'png'), ('ph', 'jpg'), ('', 'jpg')):
         f = f'{A}/{d}/{n}.{e}' if d else f'{A}/{n}.{e}'
         if os.path.exists(f): return f
@@ -124,8 +125,8 @@ def above(fw, x=0, y=0, tilt=.01): camera_at((x, y - tilt, 24), (x, y, 0), fw, 1
 def inside():
     """Everything inside, laid out on a table. The words and numbers are set over the picture by listing2.mjs."""
     tabletop('#F0E2D5'); P = 2.16
-    for x, y, l in ((-6.35, 2.62, (('2-13', -5, .1, .1), ('3-14', 5, -.05, .05), ('2-4', -1, 0, 0))), (-3.95, 2.62, (('2-25', 4, .08, .1), ('2-5', -1.5, 0, 0))), (-6.35, -1.62, (('2-33', -4, -.1, .1), ('2-3', 1.5, 0, 0))), (-3.95, -1.62, (('4-26', 4, .1, .05), ('2-9', -1, 0, 0))),
-                    (3.95, 2.62, (('1-7', -4, -.1, .1), ('2-10', 1.5, 0, 0))), (6.35, 2.62, (('4-30', 5, .1, .1), ('4-29', -1.5, 0, 0))), (3.95, -1.62, (('4-28', -4, -.1, .1), ('4-27', 1, 0, 0))), (6.35, -1.62, (('1-15', 5, .1, .1), ('1-11', -1, 0, 0)))):
+    for x, y, l in ((-6.35, 2.62, (('2-13', -5, .1, .1), ('3-14', 5, -.05, .05), ('2-4', -1, 0, 0))), (-3.95, 2.62, (('2-25', 7, .1, .12), ('1-31', 3, .06, .06), ('1-19', -1.5, 0, 0))), (-6.35, -1.62, (('2-33', -4, -.1, .1), ('2-3', 1.5, 0, 0))), (-3.95, -1.62, (('4-26', 4, .1, .05), ('2-9', -1, 0, 0))),
+                    (3.95, 2.62, (('1-7', -4, -.1, .1), ('2-10', 1.5, 0, 0))), (6.35, 2.62, (('1-49', 7, .1, .12), ('1-46', 3, .06, .06), ('1-43', -1.5, 0, 0))), (3.95, -1.62, (('4-28', -4, -.1, .1), ('4-27', 1, 0, 0))), (6.35, -1.62, (('1-15', 5, .1, .1), ('1-11', -1, 0, 0)))):
         for i, (n, r, dx, dy) in enumerate(l): sheet(n, x + dx, y + dy, P, r, .012 + i * .03, .05 if i == len(l) - 1 else .006)
     sheet('b0', 0, 1.42, 5.0, 0, .012, .03)
     for i, (n, x, y, r) in enumerate((('22-1', -1.62, -2.35, 4), ('23-3', 1.62, -2.35, -5), ('22-4', 0, -2.42, -1))): sheet(n, x, y, 1.72, r, .012 + i * .02)
@@ -151,6 +152,12 @@ def extras():
     for i, (n, x, y, w, r) in enumerate((('wine-crown', -4.6, 1.5, 1.0, -10), ('caramel-afro', -3.4, 1.55, 1.15, 5), ('wine-headwrap', -2.15, 1.5, 1.1, -4), ('wine-heart', 2.05, 1.6, .95, 10), ('cocoa-locs', 3.2, 1.55, 1.15, -5), ('wine-hoops', 4.55, 1.55, .95, 6), ('caramel-house', -4.75, -2.35, 1.05, 8), ('wine-key', -3.55, -2.55, .95, -12),
         ('wine-plane', 3.6, -2.35, 1.05, 10), ('caramel-gradcap', 4.75, -2.45, 1.0, -8), ('wine-lipstick', .25, -1.05, .9, 12), ('caramel-coins', -.2, -.15, .9, -6), ('wine-pick', .65, .05, .9, 8), ('cocoa-butterfly', -4.85, -3.55, .85, 10), ('wine-sun', 4.85, -3.55, .9, 0), ('wine-perfume', -4.95, .55, .85, 5), ('wine-passport', 4.95, .95, .85, -5))): sheet(n, x, y, w, r, .12 + i * .003, .03, alpha=True, seed=i)
     for i, (n, x, r) in enumerate((('caramel-suitcase', -3.72, -6), ('wine-camera', -2.6, 8), ('caramel-cake', -1.5, -4), ('wine-rose', -.45, 7), ('cocoa-coffee', .6, -8), ('caramel-dumbbell', 1.7, 10), ('wine-ring', 2.75, -5), ('caramel-star', 3.75, 9))): sheet(n, x, -3.58 + .05 * (i % 2), .9, r, .2 + i * .003, .03, alpha=True, seed=40 + i)
+    above(11, 0, .02)
+@scene
+def stickers():
+    """A table full of the real stickers. Places come from pack.py: OPT pack = its json, OPT dirs = folders with the PNGs."""
+    import json; tabletop(OPT.get('c', '#E7C6BD'), 1.5)
+    for i, (n, x, y, w, r) in enumerate(json.load(open(OPT['pack']))): sheet(next(f'{d}/{n}.png' for d in OPT['dirs'] if os.path.exists(f'{d}/{n}.png')), x, y, w, r, .02 + (i % 7) * .006, .05, alpha=True, seed=i, glow=.3)
     above(11, 0, .02)
 LET = dict(M=13, Y=25, E=5, A=1, R=18)
 @scene
