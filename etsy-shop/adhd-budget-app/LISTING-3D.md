@@ -9,9 +9,9 @@ Designed by The QuietWins Studio with the help of AI tools. Every photo and vide
 
 ## Photos
 
-1. `01-thumbnail.jpg`: ADHD budget planner app on a phone showing $310.64 safe to spend until payday, next to a jar of gold coins, a plant and a 48 hours parking meter
+1. `01-thumbnail.jpg`: ADHD budget planner app on a phone showing $310.64 safe to spend until payday, next to a big safe-to-spend card, a jar of gold coins, a little plant and a free demo badge
 2. `02-safe-to-spend.jpg`: Safe to spend number in the ADHD-friendly budget app: $310.64 until payday, with bills, savings and debt already taken out
-3. `03-sixteen-tools.jpg`: The 16 tools of the budget app as little 3D signs: safe to spend, quick log, paycheck budget, bill calendar, savings pots, debt payoff and more
+3. `03-sixteen-tools.jpg`: The 16 tools of the budget app as little 3D cards: safe to spend, quick log, paycheck budget, bill calendar, savings pots, debt payoff and more
 4. `04-free-demo.jpg`: Free demo of the ADHD budget app on a phone with sample numbers, no sign up and nothing to install
 5. `05-log-a-spend.jpg`: Log a spend in three steps in the expense tracker app: tap, type and done, then see what is left right away
 6. `06-bill-tracker.jpg`: Bill tracker calendar in the budget planner app with due dates and paydays, and a tap to mark each bill paid
