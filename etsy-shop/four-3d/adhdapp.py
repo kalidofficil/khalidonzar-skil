@@ -64,9 +64,9 @@ def cover_(ink, sub, body='#F3E7D6', page_='home', sealc=TANG):
     text('ADHD Budget', 'fr', .76, ink, 0, 2.56, .95, .045, .007, .97, fit=4.55); text('Planner App', 'fr', .52, sub, -.96, 2.02, .95, .034, .005, .98, fit=2.55)
     cell(page_, (1.06, -.10, 0), 2.24, -8, 7, body); pop('q-hero', (-.90, -.22, .985), 2.36, (-5, 0, 5), t=.07, pad=.045, edge='#FFFFFF'); coinjar(2.02, .22, 0, 1.12, 18); sprout(.34, -.70, 0, .60, turn=20); coin((1.86, -.70, .14), .14, (84, 0, -12)); stack(-1.62, -.78, 3, .13, seed=4); coin((-1.26, -.82, .02), .13, (0, 0, 0)); stack(2.16, -.62, 2, .13, seed=7)
 @scene
-def thumb_a(): apricot(FOOTA, None); cover_(INKG, '#C2431F'); seal((2.02, -.10, 1.72), .80, 'Free', 'DEMO', TANG, '#FFFFFF', (4, 0, -8))
+def thumb_a(): apricot(FOOTA, None); cover_(INKG, '#C2431F'); seal((1.985, -.10, 1.72), .745, 'Free', 'DEMO', TANG, '#FFFFFF', (4, 0, -8))
 @scene
-def thumb_b(): deep(FOOTA, None); cover_('#FFF1D6', '#F9B36F', '#F3E7D6', 'home'); seal((2.02, -.10, 1.72), .80, 'Free', 'DEMO', TANG, '#FFFFFF', (4, 0, -8))
+def thumb_b(): deep(FOOTA, None); cover_('#FFF1D6', '#F9B36F', '#F3E7D6', 'home'); seal((1.985, -.10, 1.72), .745, 'Free', 'DEMO', TANG, '#FFFFFF', (4, 0, -8))
 @scene
 def safe():
     apricot('BILLS, SAVINGS AND DEBT ARE ALREADY TAKEN OUT', None); ha('One number you can trust', "what's safe to spend until payday"); cell('how', (-1.35, .05, 0), 2.20, 8); pop('q-hero', (.86, -.10, 1.30), 2.55, (-5, 0, -4), t=.07, pad=.045); sprout(1.98, -.45, 0, .72, turn=-15); stack(.42, -.55, 4, .15, seed=6); stack(.82, -.62, 2, .15, seed=8); coin((1.24, -.66, .15), .15, (84, 0, -12))
@@ -79,14 +79,14 @@ TOOLS = [('Safe to spend', '#3C6F55', 'fg'), ('Quick log', '#E2603A', 0), ('Payc
 def icon(k, g):
     """Little 3D signs for the 16 tools."""
     W_ = mat('icw', '#FFFFFF', .4, coat=.3); T = lambda s, z=-.1, h=.30: text(s, 'fr', h, '#FFFFFF', 0, z, -.012, .02, .004, parent=g)
-    B = lambda w, h, x=0, z=0, r=.03: slab('ic', w, h, r, -.035, 0, W_, .006, empty((x, -.005, z), (0, 0, 0), g))
+    B = lambda w, h, x=0, z=0, r=.03: slab('ic', w, h, min(r, w * .46, h * .46), -.035, 0, W_, .006, empty((x, -.005, z), (0, 0, 0), g))
     if k == 0: T('$')
     elif k == 1: plate('icp', [(-.03, -.13), (.03, -.13), (.03, -.03), (.13, -.03), (.13, .03), (.03, .03), (.03, .13), (-.03, .13), (-.03, .03), (-.13, .03), (-.13, -.03), (-.03, -.03)], .26, .26, -.035, 0, W_, .008, empty((0, -.005, 0), (0, 0, 0), g))
     elif k == 2: [B(.26, .055, 0, z) for z in (.09, 0)]; B(.15, .055, -.055, -.09)
     elif k == 3: B(.27, .06, 0, .10); [B(.07, .07, x, z, .015) for x in (-.10, 0, .10) for z in (0, -.10)]
-    elif k == 4: ring3((0, -.02, 0), .105, .028, W_, parent=g); B(.10, .05, .10, .09)
+    elif k == 4: ring3((0, -.02, 0), .105, .026, W_, parent=g); [plate('icr', [(-.075 * d, .052), (.045 * d, 0), (-.075 * d, -.052)], .12, .1, -.052, -.012, W_, .006, empty((x_, -.005, z_), (0, 0, 0), g)) for x_, z_, d in ((.03, .105, 1), (-.03, -.105, -1))]
     elif k == 5: [B(.11, .11, x, z) for x in (-.07, .07) for z in (-.07, .07)]
-    elif k == 6: ball((0, -.01, -.03), .115, W_, g, (1.15, .4, .9)); B(.10, .03, 0, .095)
+    elif k == 6: B(.22, .17, 0, -.065, .07); B(.27, .045, 0, .035); B(.085, .085, 0, .125, .04)
     elif k == 7: [B(.065, h, x, -.13 + h / 2, .015) for x, h in ((-.10, .27), (0, .18), (.10, .09))]
     elif k == 8: B(.065, .25, -.06); B(.065, .25, .06)
     elif k == 9: [B(.065, h, x, -.13 + h / 2, .015) for x, h in ((-.10, .10), (0, .17), (.10, .26))]
@@ -101,8 +101,8 @@ def inside():
     cream('EVERYTHING TALKS TO YOUR ONE NUMBER', None); ha('16 tools, one calm app', None, z=2.82); 
     for i, (n, c, _) in enumerate(TOOLS):
         r, k = divmod(i, 4); x, z = (k - 1.5) * 1.17, 2.20 - r * .60; g = empty((x, .55, z)); slab('app', 1.09, .53, .13, 0, .10, mat('apc', '#FFFFFF', .45, coat=.3), .014, g); q = empty((-.335, -.002, 0), (0, 0, 0), g); slab('ai', .35, .35, .09, -.05, .0, mat('ai' + c, c, .3, coat=.6), .012, q); q2 = empty((0, -.05, 0), (0, 0, 0), q); q2.scale = (.82,) * 3; icon(i, q2)
-        w = n.split(' '); L = [n] if len(n) < 9 else ([w[0], ' '.join(w[1:])] if len(w) == 2 else [' '.join(w[:-2]) , ' '.join(w[-2:])]) ; L = [' '.join(w[:2]).rstrip(','), '48 hours'] if '48' in n else (['Safe', 'to spend'] if n == 'Safe to spend' else L)
-        for j, s in enumerate(L): text(s, 'nu', .098, INKG, -.12, (-.036 if len(L) == 1 else .02 - j * .125), -.002, .003, .0008, align='LEFT', parent=g, fit=.62)
+        w = n.split(' '); L = [n] if len(n) < 9 or len(w) == 1 else ([w[0], ' '.join(w[1:])] if len(w) == 2 else [' '.join(w[:-2]) , ' '.join(w[-2:])]) ; L = [' '.join(w[:2]).rstrip(','), '48 hours'] if '48' in n else (['Safe', 'to spend'] if n == 'Safe to spend' else L)
+        for j, s in enumerate(L): text(s, 'nu', .112, INKG, -.12, (-.040 if len(L) == 1 else .028 - j * .138), -.002, .003, .0008, align='LEFT', parent=g, fit=.62)
 @scene
 def demo():
     apricot('SAMPLE NUMBERS INSIDE. NO SIGN UP, NOTHING TO INSTALL', None); ha('Try it before you buy', 'the free demo address is in the description'); cell('home', (0, -.12, 0), 2.24, 0, 7); seal((-1.56, .1, 1.28), 1.36, 'Free', 'DEMO', TANG, '#FFFFFF', (-4, 0, 8)); sprout(1.62, .0, 0, 1.25, SAGE, -10); coin((-.98, -.66, .15), .15, (84, 0, 14)); stack(-1.45, -.62, 3, .15, seed=3); coin((1.02, -.66, .02), .15)

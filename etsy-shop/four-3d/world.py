@@ -9,6 +9,8 @@ for _f in ('d', 'b', 'q', 'p'):
 from mathutils import noise as _nz
 from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
 
+_rr = rr
+def rr(w, h, r, n=16): return _rr(w, h, min(r, w * .4999, h * .4999), n)   # a corner can never be rounder than the shape itself
 def fbm(x, y, z=0, o=4): return _nz.fractal(Vector((x, y, z)), 1.0, 2.1, o)
 def field(name, x0, x1, y0, y1, nx, ny, f, m, loc=(0, 0, 0)):
     """A landscape: z = f(x, y)."""
