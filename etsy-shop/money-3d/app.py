@@ -86,7 +86,7 @@ def year():
 @scene
 def themes():
     day('#F8E9E2', '#FFFDFA', '5 THEMES, OR PICK ANY SHADE YOU LOVE', BERRYP, None, tint=(1, .97, .95)); hd('Make it yours', 'change it any time, in Settings', wy=1.3, size=.62)
-    for i, (n, c, b_) in enumerate((('home', '#F2B6BE', '#E9B9C0'), ('home-sage', '#C2D6B9', '#C5D3BD'), ('home-lavender', '#D3C5EE', '#CDC2E4'), ('home-ocean', '#B9D6EA', '#BACFDF'), ('home-clay', '#EBC3A8', '#E3C2AC'))): x = (i - 2) * .94; arch(x, 1.24, .90, 2.10, c); cell(n, (x, (.25, .05, -.12, .05, .25)[i], 0), 1.70, (6, 3, 0, -3, -6)[i], 7, body=b_); text(('Rose', 'Sage', 'Lavender', 'Ocean', 'Clay')[i], 'fr', .15, INK, x * .985, 1.86, .9, .004, .001)
+    for i, (n, c, b_) in enumerate((('home', '#F2B6BE', '#E9B9C0'), ('home-sage', '#C2D6B9', '#C5D3BD'), ('home-lavender', '#D3C5EE', '#CDC2E4'), ('home-ocean', '#B9D6EA', '#BACFDF'), ('home-clay', '#EBC3A8', '#E3C2AC'))): x = (i - 2) * .94; arch(x, 1.24, .90, 2.10, c); cell(n, (x, (.25, .05, -.12, .05, .25)[i], 0), 1.70, (6, 3, 0, -3, -6)[i], 7, body=b_); flat_on(text(('Rose', 'Sage', 'Lavender', 'Ocean', 'Clay')[i], 'fr', .15, INK, x * .985, 1.86, .9, .004, .001))
 
 @scene
 def dark():
