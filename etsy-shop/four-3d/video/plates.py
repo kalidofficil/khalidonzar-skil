@@ -19,5 +19,6 @@ a_ = src.index("LX, LY, LR = (2.16"); b_ = src.index("things = []"); src = src[:
 swap("night_ = area((-4.4, -2.4, 4.6), (.3, .6, 1.2), 1.2, 210, (.82, .72, 1) if SET != 'budget' else (.70, .92, .95))", "night_ = area(NIGHTLIGHT['loc'], (.3, .6, 1.2), NIGHTLIGHT['size'], NIGHTLIGHT['energy'], NIGHTLIGHT['color'])")
 swap("add('wall', [x for x in bg if x.name.startswith('wall')]); add('panel', [x for x in bg if x.name.startswith(PANEL)]); add('shelf', [x for x in bg if x.name.startswith(('shelf', 'rail'))])", "add('wall', [x for x in bg if x.name.startswith(WALL)]); add('shelf', [x for x in bg if x.name.startswith(SHELF)]); add('panel', [x for x in bg if not x.name.startswith(WALL + SHELF)])")
 swap("or s[0] in ('seal', 'month')]", "or s[0] not in ('num', 'coin')]"); swap("[LX, LY, LR + .05]", "LAMP"); swap("[390, 844] if PHONE else [1400, 933] if SET == 'app' else [1306, 871]", "PAGE"); swap("Vector((.62, .66, -.42))", "Vector(SUND)"); swap("bz = dev['bz'] if PHONE else 0", "bz = dev.get('bz', 0)")
+swap("add('vase', vase_)", "add('vase', [x for x in vase_ if x.type == 'MESH' and not x.name.startswith('band')])")      # letters on a spine are already in the picture
 swap("for o in stk + vase_: o.lightgroup = 'room'", "for o in stk + vase_ + bg: o.lightgroup = 'room'")
 exec(compile(src, 'plates-tail', 'exec'))
