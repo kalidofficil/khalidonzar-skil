@@ -1,6 +1,6 @@
 # 30 vision board pins for the Black Girl Vision Board Kit 2027
 
-Pictures: `01-...jpg` to `30-...jpg`, 2000 x 3000 (2:3).
+Pictures: `01-...jpg` to `30-...jpg`, 2000 x 3000 (2:3). Extra: 1 short video pin, `31-...mp4`.
 
 **Before you start:** the kit must be live on Etsy. Everywhere you see `[YOUR KIT LINK]`, paste the link of your own kit listing. If the kit goes live later, move all dates by the same number of days.
 
@@ -64,7 +64,7 @@ Pinterest > **Create > Pin**: upload the picture, paste title, description and l
 
 If Pinterest puts an "AI modified" label on a pin, leave it. It is true, and we say it in the description too.
 
-Two pins a day, UAE time: **20:30** (11:30 am in New York) and **04:30** (7:30 pm the evening before in New York). Weeks 3 and 4 use 17:30, 21:30 and 05:30, so nothing lands at the same minute.
+Two pins a day, UAE time: **20:30** (11:30 am in New York) and **04:30** (7:30 pm the evening before in New York). Weeks 3 and 4 use 17:30, 21:30 and 05:30, so nothing lands at the same minute. The video pins go out at 00:30 (3:30 pm the day before in New York).
 
 | # | Date (UAE) | Time | Pin | Board |
 |---|---|---|---|---|
@@ -98,6 +98,7 @@ Two pins a day, UAE time: **20:30** (11:30 am in New York) and **04:30** (7:30 p
 | 28 | Mon Jan 11 | 04:30 | 17-soft-life-vision-board.jpg | 2027 Vision Board Ideas |
 | 29 | Mon Jan 11 | 20:30 | 14-business-vision-board.jpg | 2027 Vision Board Ideas |
 | 30 | Tue Jan 12 | 04:30 | 30-vision-board-with-a-plan.jpg | How to Make a Vision Board |
+| extra | Sat Jan 2 | 00:30 | 31-video-travel-board.mp4 | 2027 Vision Board Ideas |
 
 ## The 30 pins
 
@@ -340,6 +341,15 @@ Two pins a day, UAE time: **20:30** (11:30 am in New York) and **04:30** (7:30 p
 - Description: A vision board with a plan: one part of your life a month, one question, four small steps and three habits. January is about money. When it happens, write the date on the paper key and hang it on your board. The 12 month pages and 12 keys are in our printable 2027 kit.
 - Keywords: vision board template, 2027 goals, goal planner, monthly goals, 2027 vision board, vision board ideas
 - Alt text: January goal page filled in by hand with steps and habits, a floor plan of the year, a burgundy key card and a dahlia on a blush table.
+
+## The video pins
+
+### Sat Jan 2 · 00:30
+**31-video-travel-board.mp4** · Board: 2027 Vision Board Ideas · 2nd board: Vision Board Pics: Black Women · Link: [YOUR KIT LINK]
+- Title: Watch a Travel Vision Board Come Together (Vision Board 2027)
+- Description: A travel vision board for 2027, one piece at a time: first the pictures, then the notes, then the passport on top. Start with the big photos and let the small things cover the gaps. All pieces are from our printable vision board kit for Black women. Pictures made with AI tools.
+- Keywords: travel vision board, vision board, vision board ideas, 2027 vision board, how to make a vision board
+- Cover: pick the last second, when everything is in place
 
 ## After 14 days
 
