@@ -59,9 +59,9 @@ L'ar9am mn eRank (US), t9raw 27 dec 2026. KD = Keyword Difficulty (0 sahel, 100 
 ```text
 Black girl vision board kit 2027, ready to print: 216 vision board pictures, 657 stickers and 1,510 words and affirmations, made for Black women.
 
-Cut out what you love and build your own board. Short on time? Print one of the 3 finished boards, tape its six sheets together and have it on your wall tonight.
+Cut out what you love and build your own board. Short on time? Print one of the 3 finished boards, trim and tape its six sheets and have it on your wall tonight.
 
-What makes this kit different: 2027 is a house with twelve rooms, one for each month. Money, love, health, home, family, beauty, travel, sisterhood, career, business, faith and rest. Every room has its own paper key. When a dream really happens, write the date on the key and hang it on your board.
+Think of 2027 as a house with twelve rooms, one for each month: money, love, health, home, family, beauty, travel, sisterhood, career, business, faith and rest. Every room has its own paper key. When a dream really happens, write the date on the key and hang it on your board.
 
 WHAT YOU GET
 2,383 pictures, words and stickers on 223 printable pages:
@@ -83,13 +83,13 @@ WORDS THAT SOUND LIKE YOU
 "My name on the deed." "Loved out loud." "Mama cried through the whole ceremony." "I slept eight hours and became a different woman." The Word Book has 24 themes to pick from, like Wealth & Money, Debt Free & Saving, Natural Hair, Mama, Sisterhood, Soft Life, Healing & Peace and Faith.
 
 THREE WAYS TO USE IT
-Tonight (30 minutes): print a finished board, tape it, hang it up.
+Tonight (30 minutes): print a finished board, trim and tape it, hang it up.
 This weekend (2 hours): pick three rooms and make your own board.
 All year: open one room a month and add one new thing to your board.
 
 PAPER OR DIGITAL VISION BOARD
 Paper: print the stickers on sticker paper, or on plain paper with a glue stick.
-Digital: place the PNG stickers in any note or design app that opens pictures, on your iPad or computer. Please note: the 216 pictures are on the PDF pages, not in separate picture files.
+Digital: place the PNG stickers in any note or design app that opens pictures, on your iPad or computer. The 216 pictures are on the PDF pages, not in separate picture files.
 
 VISION BOARD PARTY
 National Vision Board Day is Saturday, January 9, 2027. The two-hour hosting plan works for 4 to 10 people and tells you what to print, what to buy and when to start the bingo. You may print pages for the guests at your own party.
