@@ -84,25 +84,25 @@ Something not right with a file? Send us a message and we will fix it.
 
 ## Photos (15 of 20) and alt text
 
-Made by `node listing.mjs <folder>` from the real pages, 1 and 2 by `scene3d/world.py` (3D room, the real board on the wall). 2700 × 2025. Everything important sits in the middle square.
+Made by `node listing.mjs <folder>` from the real pages, 1 and 2 by `scene3d/world.py` (3D room, the real board on the wall); those two and the video are ready in `listing/`. 2700 × 2025. Everything important sits in the middle square.
 
 | # | Photo | Why | Alt text |
 |---|---|---|---|
-| 1 | Thumbnail: 3 versions, see below | Says what, for whom, which year | Black girl vision board kit 2027 printable: a finished vision board collage with pictures of Black women, a home, money and career words and the year 2027 |
+| 1 | Thumbnail: the board Soft & Loved on a burgundy wall | Says what, for whom, which year | Black girl vision board kit 2027 printable: a finished vision board on a burgundy wall with pictures of Black women, soft life words and the year 2027 |
 | 2 | "On your wall tonight": the finished board Paid & Keyed on a wall, over a shelf | Only 1 of 40 thumbnails showed a finished board on a wall | Ready made vision board for Black women hanging on a wall, printed from six sheets, 21.9 x 20 inches |
-| 2b | Three boards, already finished | She sees all three before she buys | Three finished 2027 vision boards for Black women: Paid and Keyed, Soft and Loved, The Whole House, six sheets each to print |
-| 3 | Everything inside | Numbers in one look | What is inside the 2027 vision board kit: 216 vision board pictures, 3 ready boards, 420 words, 130 affirmation cards, 126 stickers and a party pack |
-| 4 | 216 pictures, 24 women | The biggest complaint-in-waiting of this niche: the same face everywhere | Vision board pictures of Black women of every age, skin tone, size and hairstyle, photo cutouts to print |
-| 5 | Already true | Our voice; makes her smile | Vision board words and quotes written as if it is December 2027, such as I paid it off and I walked across that stage at 52 |
-| 6 | Twelve rooms, twelve keys | The new idea | Twelve printable paper keys, one for each month and life goal of the 2027 vision board |
-| 7 | Every room has ten pages | Answers "what do I really get?" | Ten printable vision board pages for money goals: pictures, words, affirmation cards and a month page |
-| 8 | What is different here | Comparison | Comparison of common vision board kits with the Twelve Rooms vision board kit for Black women |
-| 9 | Start where you are | Takes away "I have no time" | Three ways to make a vision board: tonight in 30 minutes, this weekend, or one room a month all year |
-| 10 | Words that sound like her | Close look at the type | Printable vision board words, affirmation cards and quotes for Black women in burgundy, blush and cocoa |
-| 11 | A page for every month | Use after January | Monthly goal page and floor plan of the year from the 2027 vision board planner printable |
-| 12 | Bring the girls | Vision board party | Vision board party printables: invitations, talk cards and bingo cards |
-| 13 | Download, print, hang | Honest: digital, AI, sizes | How the printable vision board kit works: download, print on US Letter or A4, cut and hang |
-| 14 | "Your keys are waiting": the key in her hand | A warm ending | Hand holding a brass key on a burgundy ribbon, 2027 vision board kit for Black women |
+| 3 | Three boards, already finished | She sees all three before she buys | Three finished 2027 vision boards for Black women: Paid and Keyed, Soft and Loved, The Whole House, six sheets each to print |
+| 4 | Everything inside | Numbers in one look | What is inside the 2027 vision board kit: 216 vision board pictures, 3 ready boards, 420 words, 130 affirmation cards, 126 stickers and a party pack |
+| 5 | 216 pictures, 24 women | The biggest complaint-in-waiting of this niche: the same face everywhere | Vision board pictures of Black women of every age, skin tone, size and hairstyle, photo cutouts to print |
+| 6 | Already true | Our voice; makes her smile | Vision board words and quotes written as if it is December 2027, such as I paid it off and I walked across that stage at 52 |
+| 7 | Twelve rooms, twelve keys | The new idea | Twelve printable paper keys, one for each month and life goal of the 2027 vision board |
+| 8 | Every room has ten pages | Answers "what do I really get?" | Ten printable vision board pages for money goals: pictures, words, affirmation cards and a month page |
+| 9 | What is different here | Comparison | Comparison of common vision board kits with the Twelve Rooms vision board kit for Black women |
+| 10 | Start where you are | Takes away "I have no time" | Three ways to make a vision board: tonight in 30 minutes, this weekend, or one room a month all year |
+| 11 | Words that sound like her | Close look at the type | Printable vision board words, affirmation cards and quotes for Black women in burgundy, blush and cocoa |
+| 12 | A page for every month | Use after January | Monthly goal page and floor plan of the year from the 2027 vision board planner printable |
+| 13 | Bring the girls | Vision board party | Vision board party printables: invitations, talk cards and bingo cards |
+| 14 | Download, print, hang | Honest: digital, AI, sizes | How the printable vision board kit works: download, print on US Letter or A4, cut and hang |
+| 15 | "Your keys are waiting": the key in her hand | A warm ending | Hand holding a brass key on a burgundy ribbon, 2027 vision board kit for Black women |
 
 ### Thumbnail: D won
 
@@ -119,7 +119,7 @@ Four versions stood in a grid next to 20 real competitors at phone size (240 px 
 
 ## Video (14 seconds, no sound)
 
-Made by `node scene3d/film.mjs <assets> <out.mp4>`. Every shot opens through a door.
+Made by `node scene3d/film.mjs <assets> <out.mp4>` (assets = `scene3d/plates/` + `dist/.shots/b0-b2.jpg`). Every shot opens through a door.
 
 | Seconds | Picture | Words on screen |
 |---|---|---|
