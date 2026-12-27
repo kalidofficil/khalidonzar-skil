@@ -6,7 +6,7 @@ ST = json.load(open(H + '/stickers/list.json')); PH = len(ST); g = lambda k: sum
 designs = 126; DR = designs * 3; ALL = PH + DR; W = 420 + 96 + 130 + 864; W2 = 420 + 864; TOT = 216 + W + ALL
 ALT_B = f'Black girl vision board kit 2027: Black woman in a headwrap claps in front of her finished vision board, with stickers like a graduation cap, afro pick, passport and gold key, {TOT:,} words, stickers and pictures'
 FILES = ['1-start-here-words-stickers.pdf', '2-rooms-january-to-june.pdf', '3-rooms-july-to-december.pdf', '4-boards-keys-letters.pdf', 'extras.zip']
-TITLE = f'Black Girl Vision Board Kit 2027, Vision Board Pictures for Black Women, {ALL} Stickers, {W:,} Words & Affirmations, Vision Board Printables'
+TITLE = f'Black Girl Vision Board Kit 2027, Black Women Vision Board Pictures, {ALL} Stickers, {W:,} Words & Affirmations, Vision Board Printables'
 TAGS = 'black girl vision, black vision board, vision board kit, vision board images, vision board photos, vision board book, 2027 vision board, digital vision board, vision board party, vision board invite, vision board bundle, vision board cutouts, affirmation cards'
 DESC = f"""Black girl vision board kit 2027, ready to print: 216 vision board pictures, {ALL} stickers and {W:,} words and affirmations, made for Black women.
 
