@@ -9,7 +9,7 @@ def book(name, x, w, turn=0, **k): return lap('A-L-' + name, x, w, turn, **{'bod
 def cell(n, loc, h=1.5, turn=0, lean=8, **k): return phone('A-P-' + n, loc, h, turn, lean, **{'body': BODY, **k})
 def tile(path, loc, w, ratio, edge='#FFFFFF', name=None, rot=(0, 0, 0), lc=INK, ls=.1, pad=.025, parent=None):
     h = w * ratio; c = empty(loc, tuple(R(a) for a in rot), parent); slab('tf', w + 2 * pad, h + 2 * pad, .05, 0, .035, mat('pe' + edge, edge, .45, coat=.25), .01, c); slab('tp', w, h, .03, -.0014, -.0014, picmat(page(path), .6, .42, .5), 0, c)
-    if name: text(name, 'nu', ls, lc, 0, -h / 2 - pad - ls * 1.12, .01, .003, .001, 1.02, parent=c, fit=w * 1.04)
+    if name: flat_on(text(name, 'nu', ls, lc, 0, -h / 2 - pad - ls * 1.12, .01, .003, .001, 1.02, parent=c, fit=w * 1.04))      # no shadow: it would read as the name printed twice
     return c
 FOOT = 'PAY ONCE  •  WORKS OFFLINE  •  NO BANK LOGIN'
 def cover(ink, wink=None):
