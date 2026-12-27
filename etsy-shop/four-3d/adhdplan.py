@@ -51,8 +51,8 @@ def pen(p0, p1, c='#FFFFFF'): return stylus(p0, p1, .038, c)
 FOOTP = '343 PAGES  •  10,000+ LINKS  •  GOODNOTES, NOTABILITY + MORE'
 
 def cover_(ink, sub, dark=False):
-    text('ADHD Planner', 'fr', .80, ink, 0, 2.52, .95, .045, .007, .97, fit=4.5); text('2027', 'fr', .54, sub, -1.72, 1.98, .95, .034, .005, .98); text('digital  •  daily', 'nu', .165, ink, -1.72, 1.74, .95, .012, .003, 1.02)
-    slate('plumnight-day' if not dark else 'blush-week', (1.38, .52, 0), 1.72, -9, 7, '#6B3A58' if not dark else '#F3E3DE'); slate('rose-day', (.30, -.12, 0), 2.00, 0, 8); pop('p-one', (.52, -.80, .235), 1.86, (-10, 0, -2), t=.05, pad=.035, edge='#FFFFFF' if not dark else '#FFE9F0'); brain(-1.68, -.22, 0, 1.12, 14); sticky(['one thing', 'at a time'], (1.98, -.62, .40), .56, '#FFE27A' if dark else '#FF9FBB', (-6, 0, -10), size=.165)
+    text('ADHD Planner', 'fr', .80, ink, 0, 2.52, .95, .045, .007, .97, fit=4.5); text('2027', 'fr', .54, sub, -1.66, 1.98, .95, .034, .005, .98); text('digital  •  daily', 'nu', .165, ink, -1.66, 1.74, .95, .012, .003, 1.02)
+    slate('plumnight-day' if not dark else 'blush-week', (1.38, .52, 0), 1.72, -9, 7, '#6B3A58' if not dark else '#F3E3DE'); slate('rose-day', (.34, -.12, 0), 2.00, 0, 8); pop('p-one', (.50, -.80, .235), 1.84, (-10, 0, -2), t=.05, pad=.035, edge='#FFFFFF' if not dark else '#FFE9F0'); brain(-1.60, -.24, 0, 1.05, 14); sticky(['one thing', 'at a time'], (1.86, -.62, .40), .54, '#FFE27A' if dark else '#FF9FBB', (-6, 0, -10), size=.165)
 @scene
 def thumb_a(): butter(FOOTP, None); cover_(INKP, HOTP)
 @scene
