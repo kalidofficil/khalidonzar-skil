@@ -75,7 +75,7 @@ def travel():
 def family():
     cloth('#EBD7BE'); sheet(P('paper-lin'), 0, 0, 9.5, 0, .004, 0, h=14.4, alpha=True) if os.path.exists(P('paper-lin')) else None
     lay([('pr-05-2p', -2.55, 4.25, 4.5, -3), ('pr-05-3', 2.35, 5.25, 4.7, 4), ('pr-05-6p', 3.2, 1.75, 3.3, 5), ('pr-05-9', -2.6, -3.0, 4.7, 3), ('pr-05-5p', 2.75, -4.0, 3.9, -4), ('pr-05-8', -3.4, -6.35, 2.9, -5), ('pr-05-10', .15, -6.85, 3.2, 3, .3), ('t-family', -.35, -.72, 5.6, 1.5, .26), ('n-recipe', .3, 1.75, 2.6, -5, .22), ('n-table', -1.05, -5.0, 3.1, -4, .34)], 11)
-    lay([('*food-and-family-sweet-potato-pie', 4.05, -6.75, 1.9, 10, .28), ('*flowers-cotton-stem', -4.1, 6.85, 1.8, -18, .28), ('*sisterhood-photo-frames', 4.15, -1.35, 1.5, 8, .28), ('*food-and-family-burgundy-pot', -4.0, -1.1, 1.7, -6, .28), ('*food-and-family-rolling-pin', .2, 6.9, 1.9, 24, .28)], 50)
+    lay([('*food-and-family-sweet-potato-pie', 4.05, -6.75, 1.9, 10, .28), ('*flowers-sunflower', -4.0, 6.75, 2.0, -12, .28), ('*sisterhood-photo-frames', 4.15, -1.35, 1.5, 8, .28), ('*food-and-family-burgundy-pot', -4.0, -1.1, 1.7, -6, .28), ('*food-and-family-rolling-pin', .2, 6.9, 1.9, 24, .28)], 50)
     toplight(1.9); above(10, 0, 0, .02)
 @scene
 def business():

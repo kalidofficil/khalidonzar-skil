@@ -7,8 +7,9 @@ Everything here is ready to copy into Etsy. The files sit in this folder.
 | Where in Etsy | File | Size |
 |---|---|---|
 | Shop icon | `etsy-shop-icon-500-plum.png` (main) or `etsy-shop-icon-500-blush.png` | 500 × 500 |
-| Big banner | `etsy-banner-3360x840.jpg` | 3360 × 840 |
-| Mini banner (only if you choose it) | `etsy-mini-banner-1200x300.jpg` | 1200 × 300 |
+| Big banner | `banner-A-evening-3360x840.jpg` (main) or `banner-B-morning-3360x840.jpg` | 3360 × 840 |
+
+The banner is a 3D room made with code (`scene3d/banner.py`, then `finish.py`). The screens on it are real pages of four products: Vision Planner, Money Planner App, Ultimate 2027 Planner and Reading Journal. The seven round badges are the slogan: five small wins done, two to go. The lower edge of banner A melts into `#541D3D`, the colour of the shop header. The older flat banner is in `old/`.
 
 Use the **plum** icon: it matches the banner. Keep the blush icon for Pinterest or Instagram.
 
