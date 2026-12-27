@@ -80,13 +80,13 @@ def monthly():
 @scene
 def braindump():
     butter('A BRAIN DUMP ON EVERY DAILY PAGE, TOO', None); hp('Empty your head here', 'then sort it: today, a day, help, let go'); brain(-1.30, .05, 0, 1.42, 8)
-    for s, x, y, z, r, c in ((['birthday', 'card'], -2.12, .3, 1.86, 9, '#FF9FBB'), (['call', 'grandma'], -1.36, .45, 1.92, -5, '#FFE9A8'), (['dentist', 'forms'], -.60, .3, 1.78, -10, '#BFE3D2'), (['return the', 'parcel'], -2.0, -.62, .27, 12, '#D9C8F2'), (['herb', 'garden!'], -.50, -.62, .27, -12, '#FFC49B')): sticky(s, (x, y, z), .54, c, (-5, 0, r), size=.145, h=.54 if isinstance(s, list) else .36)
+    for s, x, y, z, r, c in ((['birthday', 'card'], -2.12, .3, 1.86, 9, '#FF9FBB'), (['call', 'grandma'], -1.36, .45, 1.92, -5, '#FFE9A8'), (['dentist', 'forms'], -.60, .3, 1.78, -10, '#BFE3D2'), (['return the', 'parcel'], -1.88, -.66, .27, 12, '#D9C8F2'), (['herb', 'garden!'], -.50, -.62, .27, -12, '#FFC49B')): sticky(s, (x, y, z), .54, c, (-5, 0, r), size=.145, h=.54 if isinstance(s, list) else .36)
     for i, n in enumerate(('p-bd1', 'p-bd2', 'p-bd3', 'p-bd4')): r, k = divmod(i, 2); pop(n, (.74 + k * 1.02, .15 - r * .3, 1.72 - r * 1.08), .92, (-5, 0, -4), t=.05, pad=.03, edge=('#D93A78', '#F4B94A', '#8FD3C1', '#B79BDC')[i])
 @scene
 def dopamine():
-    rosy('ORDER FROM HERE INSTEAD OF SCROLLING', None); hp('A menu for low days', 'your own dopamine menu')
+    rosy('FILL IT ONCE, PICK FROM IT ON HARD DAYS', None); hp('A menu for low days', 'your own dopamine menu')
     for i, n in enumerate(('p-start', 'p-mains', 'p-sides', 'p-dess')): pop(n, ((i - 1.5) * 1.17, .35, 1.44), 1.06, (-4, 0, (1.5 - i) * 3), t=.06, pad=.03, edge=('#8FD3C1', '#F4B94A', '#B79BDC', '#EE6E9A')[i])
-    cup(-1.80, -.42, 0, .80, '#8FD3C1'); donut(-.62, -.46, .24, .205, '#EE6E9A', (70, 0, -10)); cupcake(.58, -.40, 0, .82); donut(1.32, -.58, .10, .16, '#B79BDC', (0, 0, 0), 5); brain(1.98, -.30, 0, .62, -14)
+    cup(-1.80, -.42, 0, .80, '#8FD3C1'); donut(-.62, -.46, .24, .205, '#EE6E9A', (70, 0, -10)); cupcake(.50, -.40, 0, .82); donut(1.24, -.58, .10, .16, '#B79BDC', (0, 0, 0), 5); brain(1.86, -.30, 0, .60, -14)
 @scene
 def links():
     butter('MONTH TABS ON THE SIDE, ONE BAR ON EVERY PAGE', None); hp('Tap a date, land on that day', 'more than 10,000 links inside', size=.53); slate('rose-year', (-1.14, .25, 0), 1.78, 6, 7); slate('rose-day', (1.14, .05, 0), 1.78, -6, 7); arrow((-1.08, -.35, 1.74), (.60, -.35, 1.80), HOTP, .045, .52); pen((-.52, -.55, 1.10), (-.10, -.95, .42), '#FFFFFF')
