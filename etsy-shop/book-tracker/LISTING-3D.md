@@ -20,8 +20,8 @@ Designed by The QuietWins Studio with the help of AI tools. Every photo and vide
 9. `09-stars-and-spice.jpg`: Book rating with half stars and spice level peppers, plus genre, trope and format, in the reading log spreadsheet
 10. `10-series-tracker.jpg`: Series tracker spreadsheet that shows which books of a series you have read, what is on your TBR and what comes next
 11. `11-reading-habit.jpg`: Reading habit tracker with a coloured square for each reading day, 6,989 pages on 236 days in the example year
-12. `12-reading-challenge.jpg`: Reading challenge with 24 prompts on a bingo-style board that tick themselves when you finish the book
-13. `13-reading-calendar.jpg`: Reading calendar for September with book covers on the day each book was finished, plus library returns and new releases
+12. `12-reading-challenge.jpg`: Reading challenge with 24 prompts, each with your book, its cover and a done tick, showing 15 of 24 done
+13. `13-reading-calendar.jpg`: Reading calendar for September with book covers on the day each book was finished, next to the four books and their dates
 14. `14-year-in-books.jpg`: Year in books page with 21 books finished, 9,898 pages turned, 59.7 audiobook hours and a 4.2 average rating
 15. `15-wishlist.jpg`: Book wishlist with prices, a total and release date countdowns inside the book tracker spreadsheet
 16. `16-genres.jpg`: 20 coloured book genres in the reading tracker, with your own genres, tropes and formats in the Setup tab

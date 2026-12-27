@@ -173,8 +173,9 @@ def challenge():
 @scene
 def calendar():
     blush('STARTS, LIBRARY RETURNS AND NEW RELEASES SHOW UP TOO', None); hb('Your month in covers', 'each book lands on the day you finish it', 'day', z=2.80); ipad('B-T-calendar', (-.78, .30, 0), 2.12, 5, 8)
-    for i, (n, x, y, r) in enumerate(((24, 1.10, .50, -4), (25, 1.80, .42, -8), (26, 1.24, -.18, -6))): tome(n, (x, y, 0), 1.12 if i < 2 else .94, .14, (-7, 0, r))
-    calblock('SEP', '4 books', (1.92, -.50, .27), .52, ROSEB)
+    box('shelfc', (1.62, .44, .07), woodm('#D9A06B'), (1.50, .55, 1.075), .012)
+    for i, (n, d) in enumerate(((23, 6), (24, 10), (25, 13), (26, 15))):
+        x, z = 1.13 + (i % 2) * .74, 1.11 if i < 2 else 0; tome(n, (x, .52 if i < 2 else .30, z), .90, .13, (-5, 0, -5)); pill(f'Sep {d}', x - .07, z + .115, .22 if i < 2 else -.02, .098, GOLDB, INKB, font='nu')
 @scene
 def wrapped():
     rasp('TOP GENRE, TOP TROPE, TOP AUTHOR AND YOUR BUSIEST MONTH', None); hb('Your year, all wrapped up', 'made to screenshot and share', z=2.80)
