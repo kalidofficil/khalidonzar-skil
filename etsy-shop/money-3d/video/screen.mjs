@@ -88,5 +88,6 @@ const open = async () => {
 };
 const step = (p, t) => p.evaluate((x) => window.render(x), t);
 if (STILLS.length) { const { p } = await open(); let i = 0; for (const t of STILLS.map(Number)) { for (; i / FPS < t; i++) await step(p, (i + .5) / FPS); await p.screenshot({ path: `${OUT}/s-${t.toFixed(2).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 85 }); } }
-else { const { p, track } = await open(), idx = []; let last = null, n = 0; for (let i = 0; i < T * FPS; i++) { const s = await step(p, (i + .5) / FPS); if (s !== last) { last = s; await p.screenshot({ path: `${OUT}/${n++}.jpg`, type: 'jpeg', quality: 93 }); } idx.push(n - 1); } writeFileSync(`${OUT}/track.json`, JSON.stringify({ ...track, idx, n })); console.log(FILM, 'screens', n); }
+else { const { p, track } = await open(), idx = []; let last = null, n = 0; for (let i = 0; i < T * FPS; i++) { const s = await step(p, (i + .5) / FPS); if (s !== last) { last = s; await p.screenshot({ path: `${OUT}/${n++}.jpg`, type: 'jpeg', quality: 93 }); } idx.push(n - 1); } if (PHONE) idx.forEach((v, i) => { if (v === n - 1) idx[i] = 0; });   // the last home screen is the first one again, so the film loops and fits the four cards
+  writeFileSync(`${OUT}/track.json`, JSON.stringify({ ...track, idx, n })); console.log(FILM, 'screens', n); }
 await b.close(); srv?.close();
