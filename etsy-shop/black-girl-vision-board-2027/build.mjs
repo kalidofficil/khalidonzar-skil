@@ -74,7 +74,7 @@ const bigPage = (o, i) => page(o.room, 'The big picture', `<div class="grid">${f
 const threePage = (o, i) => page(o.room, '3 pictures to cut', `<div class="grid" style="grid-template:1fr 1.02fr/1fr 1fr">${frame(img(i, 3), 'grid-column:span 2')}${frame(img(i, 4))}${frame(img(i, 5))}</div>`);
 // Four pictures, four different sizes. S = one wide, one upright, two landscape. N = one large landscape over three slim ones.
 // M = a broad and a slim column (the number is the height of the top picture in the broad column). No entry = 2 x 2 upright.
-const FOUR = { 0: ['S', 7, 8, 6, 9], 1: ['S', 7, 9, 6, 8], 4: ['N', 9, 8, 6, 7], 6: ['M', 7, 9, 6, 8, 1], 7: ['S', 6, 7, 8, 9], 9: ['S', 9, 6, 7, 8], 10: ['S', 6, 9, 7, 8], 11: ['M', 9, 8, 6, 7, .583] };
+const FOUR = { 0: ['S', 7, 8, 6, 9], 1: ['S', 7, 9, 6, 8], 2: ['S', 7, 8, 6, 9], 5: ['M', 7, 6, 9, 8, 1], 4: ['N', 9, 8, 6, 7], 6: ['M', 7, 9, 6, 8, 1], 7: ['S', 6, 7, 8, 9], 9: ['S', 9, 6, 7, 8], 10: ['S', 6, 9, 7, 8], 11: ['M', 9, 8, 6, 7, .583] };
 const fourPage = (o, i) => { const [k, ...n] = FOUR[i] || ['P', 6, 7, 8, 9], f = (m, x) => frame(img(i, n[m]), x);
   const grid = k === 'S' ? `grid-template:4.6fr 2.3fr 2.3fr/1fr 1fr">${f(0, 'grid-column:span 2')}${f(1, 'grid-row:span 2')}${f(2)}${f(3)}`
     : k === 'N' ? `grid-template:5.3fr 3.95fr/repeat(3,1fr)">${f(0, 'grid-column:span 3')}${f(1)}${f(2)}${f(3)}`
@@ -82,7 +82,7 @@ const fourPage = (o, i) => { const [k, ...n] = FOUR[i] || ['P', 6, 7, 8, 9], f =
         : `grid-template:1fr 1fr/1fr 1fr">${f(0)}${f(1)}${f(2)}${f(3)}`;
   return page(o.room, '4 pictures to cut', `<div class="grid" style="${grid}</div>`); };
 // Rooms whose small pictures came out wide: six bigger ones in pairs, then a row of three. The other rooms: 3 x 3 upright.
-const WIDE_SMALL = { 0: [10, 12, 14, 15, 17, 18, 11, 13, 16], 1: [12, 11, 15, 13, 18, 10, 14, 17, 16], 2: [11, 16, 18, 10, 15, 13, 12, 14, 17], 3: [11, 12, 18, 14, 16, 17, 10, 13, 15],
+const WIDE_SMALL = { 5: [10, 15, 12, 18, 13, 16, 11, 14, 17], 6: [12, 10, 15, 13, 16, 17, 11, 14, 18], 0: [10, 12, 14, 15, 17, 18, 11, 13, 16], 1: [12, 11, 15, 13, 18, 10, 14, 17, 16], 2: [11, 16, 18, 10, 15, 13, 12, 14, 17], 3: [11, 12, 18, 14, 16, 17, 10, 13, 15],
   4: [16, 10, 17, 15, 12, 13, 11, 14, 18], 7: [10, 11, 18, 14, 16, 15, 12, 13, 17], 8: [11, 14, 12, 16, 10, 17, 13, 15, 18], 9: [18, 10, 12, 14, 16, 17, 11, 13, 15], 10: [10, 11, 16, 17, 12, 18, 13, 14, 15], 11: [12, 13, 14, 15, 10, 18, 11, 16, 17] };
 const detailPage = (o, i) => page(o.room, '9 small pictures to cut', WIDE_SMALL[i] ? `<div class="grid" style="grid-template:repeat(3,1.56fr) 1fr/repeat(6,1fr)">${WIDE_SMALL[i].map((n, k) => frame(img(i, n), `grid-column:span ${k < 6 ? 3 : 2}`)).join('')}</div>` : `<div class="grid" style="grid-template:repeat(3,1fr)/repeat(3,1fr)">${Array.from({ length: 9 }, (_, n) => frame(img(i, n + 10))).join('')}</div>`, 'Small pictures fill the gaps between the big ones');
 const ALLCARDS = [...CARDS, ...TRAVEL_CARDS];
@@ -186,7 +186,7 @@ export const BOARDS = [
     w: ['Rest is not a reward|bod|blush0', 'loved well|scr|wine0', 'I am the standard|bod|cocoa3', 'Soft life, strong back|ital|cream2', 'phone off|jos|wine0', 'He makes the coffee. I make the plans.|ital|blush0', 'my girls, my table|typ|cream5', '2027|bod|wine0', 'Unbothered and moisturized|lea|cocoa0', 'peace lives here|scr|blush2', 'slept eight hours|jos|cream3', 'It is already mine|bod|wine2'] },
   { name: 'The Whole House', sub: 'pictures from every room', key: [6, 10], p: ['07-1', '03-2', '05-3', '06-1', '07-3', '10-2', '09-5', '02-2'], d: ['01-16', '03-18', '03-10', '04-11', '08-16', '08-18', '12-14', '11-10', '10-11', '05-10'],
     w: ['This is my year|bod|wine0', 'passport ready|scr|cocoa2', 'Strong on purpose|lea|caramel0', 'Four generations, one table|ital|cream2', 'booked and busy|jos|cocoa0', 'thankful and still hungry|ital|wine2', 'on time for my own life|typ|cream5', '2027|bod|wine0', 'Watch me|lea|cocoa0', 'I graduated. I cried. I danced.|ital|blush0', 'everything in season|jos|cream3', 'The best is on the way|bod|caramel2'] }];
-const POS = { '01-3': 88, '02-3': 30, '03-3': 32, '04-3': 4, '05-3': 50, '07-3': 90, '08-3': 78, '09-3': 50, '10-3': 100, '11-3': 74, '12-3': 38,
+const POS = { '06-3': 34, '01-3': 88, '02-3': 30, '03-3': 32, '04-3': 4, '05-3': 50, '07-3': 90, '08-3': 78, '09-3': 50, '10-3': 100, '11-3': 74, '12-3': 38,
   '01-6': 68, '01-7': 39, '02-8': 52, '05-9': 4, '08-6': 0, '08-8': 72, '08-9': 61, '10-7': 90, '10-8': 77, '10-9': 100, '11-7': 39 };
 const pos = (id) => (id in POS ? `background-position:${POS[id]}% 50%;` : '');
 export const boardTiles = (b, small) => { const n = { p: 0, d: 0, w: 0, k: 0 }; return [...S6].map((t) => TPL[t].map((s) => { const [k, a] = s.split(' '), q = n[k]++; let inner;

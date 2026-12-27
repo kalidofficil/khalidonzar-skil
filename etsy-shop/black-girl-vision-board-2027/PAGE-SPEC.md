@@ -98,7 +98,7 @@
 | 23 | The Training Room · Already true · 8 lines to cut | Lines to cut | Eight sentences said from December 2027. They replace the usual quotes | - | - | 7.4 × 1.7, 4 × 3.6 × 1.3, 2 × 7.4 × 1.4, 7.4 × 1.3 |
 | 24 | The Training Room · 3 pictures to cut | Pictures | One wide and two tall pictures, so a board gets more than one shape | 03-3, 03-4, 03-5 | 7.3 × 4.6, 2 × 3.6 × 4.7 | 7.4 × 4.6, 2 × 3.6 × 4.7 |
 | 25 | The Training Room · Health & Strength · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 4.0 × 0.7, 3.2 × 0.7, 2 × 7.4 × 1.3, 4.5 × 0.8, 2.8 × 0.8, 2 × 3.6 × 0.7, 3.1 × 0.8, 4.2 × 0.8, 7.4 × 0.6 |
-| 26 | The Training Room · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 03-6, 03-7, 03-8, 03-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
+| 26 | The Training Room · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 03-7, 03-8, 03-6, 03-9 | 7.3 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.2 | 7.4 × 4.6, 3.6 × 4.7, 2 × 3.6 × 2.3 |
 | 27 | The Training Room · Health & Strength · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 7.4 × 0.6, 2 × 3.6 × 0.7, 3.3 × 0.8, 4.0 × 0.8, 3.3 × 0.7, 4.0 × 0.7, 4.3 × 0.8, 3.0 × 0.8 |
 | 28 | The Training Room · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 03-11, 03-16, 03-18, 03-10, 03-15, 03-13, 03-12, 03-14, 03-17 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 29 | The Training Room · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
@@ -128,9 +128,9 @@
 | 53 | The Vanity · Already true · 8 lines to cut | Lines to cut | Eight sentences said from December 2027. They replace the usual quotes | - | - | 7.4 × 1.7, 4 × 3.6 × 1.3, 2 × 7.4 × 1.4, 7.4 × 1.3 |
 | 54 | The Vanity · 3 pictures to cut | Pictures | One wide and two tall pictures, so a board gets more than one shape | 06-3, 06-4, 06-5 | 7.3 × 4.6, 2 × 3.6 × 4.7 | 7.4 × 4.6, 2 × 3.6 × 4.7 |
 | 55 | The Vanity · Hair & Beauty · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2.6 × 0.8, 4.7 × 0.8, 3 × 3.6 × 0.7, 2 × 7.4 × 1.3, 3.8 × 0.7, 3.5 × 0.7, 2 × 4.6 × 0.8, 2 × 2.7 × 0.8, 3.9 × 0.7 |
-| 56 | The Vanity · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 06-6, 06-7, 06-8, 06-9 | 4 × 3.6 × 4.6 | 4 × 3.6 × 4.7 |
+| 56 | The Vanity · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 06-7, 06-6, 06-9, 06-8 | 2 × 4.5 × 4.6, 2 × 2.6 × 4.6 | 2 × 4.5 × 4.7, 2 × 2.7 × 4.7 |
 | 57 | The Vanity · Hair & Beauty · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 4.1 × 0.7, 3.1 × 0.7, 2 × 2.6 × 0.8, 2 × 4.7 × 0.8, 2 × 3.4 × 0.7, 2 × 3.9 × 0.7, 4.4 × 0.8, 2.9 × 0.8 |
-| 58 | The Vanity · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 06-10, 06-11, 06-12, 06-13, 06-14, 06-15, 06-16, 06-17, 06-18 | 9 × 2.3 × 3.0 | 9 × 2.4 × 3.1 |
+| 58 | The Vanity · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 06-10, 06-15, 06-12, 06-18, 06-13, 06-16, 06-11, 06-14, 06-17 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 59 | The Vanity · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 60 | June · Month page · The Vanity | Month page | Keeps the kit in use after the first evening: one question, four steps, three habits | - | - | - |
 
@@ -145,7 +145,7 @@
 | 5 | The Terrace · Travel & Adventure · words 1 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 4 × 3.6 × 0.7, 2 × 7.4 × 1.3, 4.4 × 0.8, 2 × 2.8 × 0.8, 3.9 × 0.7, 3.4 × 0.7, 2.6 × 0.8, 4.6 × 0.8, 7.4 × 0.6 |
 | 6 | The Terrace · 4 pictures to cut | Pictures | Four medium pictures that tell the story of the room | 07-7, 07-9, 07-6, 07-8 | 2 × 4.5 × 4.6, 2 × 2.6 × 4.6 | 2 × 4.5 × 4.7, 2 × 2.7 × 4.7 |
 | 7 | The Terrace · Travel & Adventure · words 2 of 2 | Words | Seventeen words in seven type styles and three sizes, so the board does not look like one font | - | - | 2 × 7.4 × 1.3, 7.4 × 0.6, 2 × 3.4 × 0.7, 2 × 3.9 × 0.7, 2.8 × 0.8, 4.4 × 0.8, 4.1 × 0.7, 3.2 × 0.7, 4.6 × 0.8 |
-| 8 | The Terrace · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 07-10, 07-11, 07-12, 07-13, 07-14, 07-15, 07-16, 07-17, 07-18 | 9 × 2.3 × 3.0 | 9 × 2.4 × 3.1 |
+| 8 | The Terrace · 9 small pictures to cut | Pictures | Objects and close-ups that fill the gaps between big pictures | 07-12, 07-10, 07-15, 07-13, 07-16, 07-17, 07-11, 07-14, 07-18 | 6 × 3.6 × 2.4, 3 × 2.3 × 1.5 | 6 × 3.6 × 2.5, 3 × 2.4 × 1.6 |
 | 9 | The Terrace · 10 affirmation cards to cut | Cards | Ten cards for the board, a mirror, a wallet or a planner | - | - | 10 × 3.6 × 1.8 |
 | 10 | July · Month page · The Terrace | Month page | Keeps the kit in use after the first evening: one question, four steps, three habits | - | - | - |
 | 11 | AUGUST · ROOM 8 OF 12 · door | Door | Opens the month and says which part of life it is. Can be framed; the same picture becomes the phone wallpaper | 08-1 | 5.0 × 6.8 | 7.7 × 10.4 |

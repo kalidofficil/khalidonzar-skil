@@ -1,6 +1,6 @@
 # Listing: Black Girl Vision Board Kit 2027
 
-Numbers below are the real counts of the built pages. **216 pictures is true only when the last 33 are in; today it is 183 + 2 for the cover** (`node build.mjs` prints it).
+Numbers below are the real counts of the finished files, all 216 pictures are in (`node build.mjs` prints them).
 
 ## Title
 
@@ -38,7 +38,7 @@ L'ar9am mn eRank (US, 26 dec). "-" = ma 9istohch. "<20" = eRank ma 3endoch ma3lo
 2. `2-rooms-january-to-june.pdf`
 3. `3-rooms-july-to-december.pdf`
 4. `4-boards-keys-stickers.pdf`
-5. `extras.zip` (12.8 MB today): ink-saver words and cards, planner minis, 12 phone wallpapers, sticker PNGs
+5. `extras.zip` (14 MB): ink-saver words and cards, planner minis, 12 phone wallpapers, sticker PNGs
 
 ## Description
 
@@ -84,7 +84,7 @@ Something not right with a file? Send us a message and we will fix it.
 
 ## Photos (15 of 20) and alt text
 
-Made by `node listing.mjs <folder>` from the real pages, 1 and 2 by `scene3d/world.py` (3D room, the real board on the wall); those two and the video are ready in `listing/`. 2700 × 2025. Everything important sits in the middle square.
+Made by `node listing.mjs <folder>` from the real pages, 1 and 2 by `scene3d/world.py` (3D room, the real board on the wall). All 15 and the video are ready in `listing/`. 2700 × 2025. Everything important sits in the middle square.
 
 | # | Photo | Why | Alt text |
 |---|---|---|---|
