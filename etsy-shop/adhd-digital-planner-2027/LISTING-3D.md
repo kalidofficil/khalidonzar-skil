@@ -23,7 +23,7 @@ Designed by The QuietWins Studio with the help of AI tools. Every photo and vide
 12. `12-money-pages.jpg`: Money pages in the digital planner for budget, bills, subscriptions, savings and debt, with stacks of gold coins
 13. `13-dark-mode.jpg`: Dark mode digital planner in Plum Night on a tablet, with a moon, clouds and a sleeping pink brain
 14. `14-five-colours.jpg`: 2027 digital planner in five colours on five tablets: Blush, Rose, Berry, Plum and Plum Night
-15. `15-covers.jpg`: Five digital planner covers for 2027 on two shelves, to swap in your note app
+15. `15-covers.jpg`: Five digital planner covers for 2027 in pink, white and dark plum, to swap in your note app
 16. `16-stickers.jpg`: Digital planner stickers for GoodNotes: brain break, small steps, I did it, body double and snack break, plus moods and progress bars
 17. `17-dated-or-undated.jpg`: Dated 2027 planner with 343 pages and undated planner with 109 pages, with weeks that start on Monday or Sunday
 18. `18-works-with.jpg`: Digital planner on a laptop and a tablet, for GoodNotes, Notability, Noteshelf, Xodo, Samsung Notes, Flexcil and Penly
