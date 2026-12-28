@@ -13,7 +13,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = fileURLToPath(new URL('./', import.meta.url));
 const FONT_DIR = HERE + '../adhd-budget-app/src/fonts/';
 const SAMPLE = !!process.env.SAMPLE;   // SAMPLE=1: example handwriting on a few pages, for listing photos only
-const OUT = HERE + (SAMPLE ? 'samples/' : 'dist/');
+const OUT = process.env.BUNDLE ? process.env.BUNDLE + '/' : HERE + (SAMPLE ? 'samples/' : 'dist/'); // BUNDLE: the Reading Bundle edition, with its own last page
 mkdirSync(OUT, { recursive: true });
 
 export const SHOP_URL = 'https://www.etsy.com/shop/QuietWinsMoney';
@@ -268,7 +268,7 @@ function pages() {
   add(cover(2), 'covers');
   add(cover(3));
   add(`<div class="thanks">${svg(P.moon, 46, 1.4)}<h2>Thank you for <em>reading with us</em></h2>
-    <p>Happy reading! If you want to see your shelves fill up by themselves, our book tracker spreadsheet does the counting for you.</p>
+    <p>${process.env.BUNDLE ? 'Happy reading! Want to see your shelves fill up by themselves? Your bundle also has two book tracker spreadsheets that do the counting for you. The links are in START-HERE.pdf.' : 'Happy reading! If you want to see your shelves fill up by themselves, our book tracker spreadsheet does the counting for you.'}</p>
     <a href="${SHOP_URL}">Visit QuietWinsMoney on Etsy</a>
     <p class="small">For personal use. Please don't share or resell the files. Our own design and words; made by The QuietWins Studio.</p></div>`);
   return out;

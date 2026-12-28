@@ -1,0 +1,35 @@
+# Two ZIPs for the shop owner: everything for the listing page, and the 5 files the buyer gets.   python3 pack.py <buyer folder> <out folder>
+import os, re, sys, zipfile
+BUY, OUT = sys.argv[1:3]; D = os.path.dirname(os.path.abspath(__file__)); md = open(D + '/LISTING.md').read(); desc = open(D + '/description.txt').read(); os.makedirs(OUT, exist_ok=True)
+alts = re.findall(r'^\d+\. `([^`]+\.jpg)`: (.+)$', md, re.M); second, second_alt = re.search(r'`(01b[^`]+)`: (.+)', md).groups(); title = md.split('## Title')[1].split('\n')[2]; tags = md.split('Copy and paste:\n\n')[1].split('\n')[0]; T = tags.split(', ')
+assert len(alts) == 20 and len(T) == 13 == len(set(T)) and max(map(len, T)) <= 20 and len(title) <= 140 and max(len(a) for _, a in alts) <= 250
+files = [(f'{D}/listing-photos-3d/{f}', f'1-PHOTOS/{f}') for f, _ in alts] + [(f'{D}/listing-video/reading-bundle-video.mp4', '2-VIDEO/reading-bundle-video.mp4'), (f'{D}/listing-photos-3d/{second}', f'4-SECOND-THUMBNAIL-FOR-LATER/{second}')]; miss = [a for a, _ in files if not os.path.exists(a)]
+if miss: sys.exit('NOT READY, missing:\n' + '\n'.join(miss))
+start = f'''READING BUNDLE 2027: kifach t-lister l'produit f Etsy (listing JDIDA)
+
+Khassek 2 ZIP: had wa7ed (LISTING) w l'akhor (BUYER-FILES).
+
+1. Etsy > Shop Manager > Listings > Add a listing.  Ashel: 7ell l'listing dyal "Book Tracker", dir Copy, w beddel fiha kolchi.
+2. PHOTOS: uploadi "1-PHOTOS" b tartib 01 -> 20. 01 hiya l'thumbnail.
+3. VIDEO: uploadi "2-VIDEO/reading-bundle-video.mp4".
+4. TITLE: copy men "3-WORDS/title.txt".
+5. DESCRIPTION: copy kolha men "3-WORDS/description.txt". Khelli l'jomla dyal AI.
+6. PRICE: 14.99 USD. Quantity: 999.
+7. DIGITAL FILES: 7ell ZIP "BUYER-FILES" 3ndek f l'PC, w uploadi l'5 files li fih (START-HERE.pdf + 4 zip).
+   MOHIM: uploadi l'4 zip kima homa, ma-t7ellhomch.
+   Ila derti Copy men listing okhra: mse7 l'files l'9dam 9bel.
+8. TAGS: copy men "3-WORDS/tags.txt" (13).
+9. ALT TEXT: kol tswira 3ndha jomla f "3-WORDS/alt-text.txt".
+10. "How it's made": I did / With the help of AI tools, b7al l'listings l'khrin.
+11. Preview, w men be3d Publish.
+
+Men be3d ma t-publie: Etsy Ads > "Greater visibility" 3la had l'listing.
+"4-SECOND-THUMBNAIL-FOR-LATER": khelliha l test mn b3d (2 semaines).
+'''
+z = f'{OUT}/Reading-Bundle-1-LISTING.zip'
+with zipfile.ZipFile(z, 'w', zipfile.ZIP_STORED) as Z:
+    w = lambda n, s: Z.writestr(f'Reading-Bundle-1-LISTING/{n}', s); w('0-START-HERE.txt', start); [Z.write(a, f'Reading-Bundle-1-LISTING/{b}') for a, b in files]
+    w('3-WORDS/title.txt', title + '\n'); w('3-WORDS/tags.txt', tags + '\n'); w('3-WORDS/description.txt', desc); w('3-WORDS/alt-text.txt', '\n\n'.join(f'{f}\n{a}' for f, a in alts + [(second, second_alt)]) + '\n')
+b = sorted(os.listdir(BUY)); assert len(b) == 5 and all(os.path.getsize(f'{BUY}/{f}') < 20 * 2 ** 20 for f in b), b; y = f'{OUT}/Reading-Bundle-2-BUYER-FILES.zip'
+with zipfile.ZipFile(y, 'w', zipfile.ZIP_STORED) as Z: [Z.write(f'{BUY}/{f}', f'Reading-Bundle-2-BUYER-FILES/{f}') for f in b]
+for f in (z, y): assert zipfile.ZipFile(f).testzip() is None; print(f, f'{os.path.getsize(f) / 1e6:.1f} MB', len(zipfile.ZipFile(f).namelist()), 'files')

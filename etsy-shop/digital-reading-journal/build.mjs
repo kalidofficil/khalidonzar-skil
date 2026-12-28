@@ -13,7 +13,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const HERE = fileURLToPath(new URL('./', import.meta.url));
 const FONT_DIR = HERE + '../adhd-budget-app/src/fonts/';
 const MERGE = HERE + '../adhd-digital-planner-2027/merge_layers.py';
-const OUT = HERE + 'dist/';
+const BUNDLE = !!process.env.BUNDLE; // the Reading Bundle edition: the last page points to the trackers in the same bundle
+const OUT = process.env.BUNDLE ? process.env.BUNDLE + '/' : HERE + 'dist/';
 mkdirSync(OUT, { recursive: true });
 
 export const SHOP_URL = 'https://www.etsy.com/shop/QuietWinsMoney';
@@ -338,8 +339,8 @@ function moreChallenges(T) {
 
 function lists(T) {
   const P = [];
-  P.push(spread({ id: 'tbr', nav: 'tbr', left: `${kicker('To be read')}${h1('My TBR', 'Add books the moment you hear about them.')}${tbl(['Title', 'Author', 'Genre', 'Own it', 'Read'], 20, ['40%', '28%', '16%', '8%', '8%'])}`,
-    right: `${ghost('x', 'x', 'x')}${tbl(['Title', 'Author', 'Genre', 'Own it', 'Read'], 20, ['40%', '28%', '16%', '8%', '8%'])}` }));
+  P.push(spread({ id: 'tbr', nav: 'tbr', left: `${kicker('To be read')}${h1('My TBR', 'Add books the moment you hear about them.')}${tbl(['Title', 'Author', 'Genre', 'Own it', 'Read'], 20, ['40%', '28%', '16%', '8%', '8%'], 'tbr')}`,
+    right: `${ghost('x', 'x', 'x')}${tbl(['Title', 'Author', 'Genre', 'Own it', 'Read'], 20, ['40%', '28%', '16%', '8%', '8%'], 'tbr')}` }));
   P.push(spread({ id: 'wish', nav: 'tbr', left: `${kicker('Wishlist')}${h1('Books to buy', 'With the price and release date, so you can plan.')}${tbl(['Title', 'Author', 'Price', 'Out on', 'Got it'], 19, ['36%', '26%', '13%', '15%', '10%'])}`,
     right: `${kicker('Library loans')}${h1('Borrowed books', 'Never pay a late fee again.')}${tbl(['Title', 'Library', 'Borrowed', 'Due', 'Back'], 12, ['36%', '22%', '15%', '15%', '12%'])}
       ${row(box('Holds & requests', checks(4, 34), 'flex:1', 'library'), box('Lent to friends', checks(4, 34), 'flex:1', 'heart'))}` }));
@@ -373,8 +374,8 @@ function lists(T) {
       ${box('Need help?', `<div class="lead" style="font-size:17px">Send us a message on Etsy. We answer every message and we are happy to help you set up your journal.</div>`, '', 'chat')}
       ${box('Tips', `<div class="list">${['Copy a sticker with the lasso tool, then paste it anywhere', 'Need more review pages? Duplicate any page in your app', 'Turn on read-only or hide the toolbar to tap links easily', 'Write month names with the month stickers'].map((t) => `<div class="li" style="font-size:14.5px">${icon(I.sparkle, 15, 2)}${t}</div>`).join('')}</div>`, '', 'sparkle')}
       <div class="decorow">${stack(T, 120)}${mug(T, 96)}${plant(T, 130)}</div>`,
-    right: `${kicker('More from QuietWins')}${h1('Want it to do the maths for you?')}
-      <div class="lead">Our <b>Cozy Library Book Tracker</b> is a spreadsheet for Google Sheets and Excel. Type a book once and it fills your shelves, cover gallery, stats and year in books by itself.</div>
+    right: `${kicker(BUNDLE ? 'Also in your bundle' : 'More from QuietWins')}${h1('Want it to do the maths for you?')}
+      <div class="lead">${BUNDLE ? 'Your bundle has two book trackers for Google Sheets and Excel: <b>Cozy Library</b> and <b>Moonlit Library</b>. Type a book once and your shelves, cover gallery, stats and year in books fill in by themselves. Your copy links are in START-HERE.pdf.' : 'Our <b>Cozy Library Book Tracker</b> is a spreadsheet for Google Sheets and Excel. Type a book once and it fills your shelves, cover gallery, stats and year in books by itself.'}</div>
       <div class="list">${['Covers appear from the ISBN', 'Shelves with coloured spines', 'Charts for books, pages and genres', 'TBR jar, series and reading challenge', 'Light and dark themes'].map((t) => `<div class="li">${icon(I.check, 16, 2.4)}${t}</div>`).join('')}</div>
       <a class="cvbtn shop" href="${SHOP_URL}">Visit the QuietWins shop ${icon(I.right, 20, 2.4)}</a>` }));
   return P;
@@ -511,7 +512,7 @@ ${T.dark ? `.cvt{color:${T.accent}}` : ''}
 .pal{display:flex;gap:10px;padding:4px 0}.pal i{width:40px;height:40px;border-radius:50%;border:1.8px dashed ${T.dark ? T.edge : '#cfb3c0'}}
 .pal.ic span{width:40px;height:40px;border-radius:50%;background:${T.soft};color:${T.accent};display:grid;place-items:center}
 .li.sm{height:34px}
-.tbl.sm td{height:34px}
+.tbl.sm td{height:34px}.tbl.tbr td{height:36px}
 .qk{flex:1;border:1.6px solid ${T.line};border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;background:${T.paper}}
 .qkt{display:flex;align-items:center;gap:12px}.qn{font:600 20px Fraunces;color:${T.accent};margin-right:auto}
 .qf{display:flex;gap:5px}.qf i{width:28px;height:28px;border-radius:50%;border:1.5px solid ${T.line};display:grid;place-items:center;color:${T.muted}}
