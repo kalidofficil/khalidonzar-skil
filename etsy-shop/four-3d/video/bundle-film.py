@@ -39,16 +39,16 @@ def stack(n, count, t, start, dur, m, stamp=None):
         c, s = np.cos(np.radians(rot)) / sc, np.sin(np.radians(rot)) / sc; X, Y = m[0] - ox - dx, m[1] - oy - dy; M = ((c * X + s * Y + ox).astype('f4'), (-s * X + c * Y + oy).astype('f4')); l = cv2.remap(a, *M, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)[..., None] * ss(0, .22, q[i]); base = base * (1 - l) + l * look(plate(f'{n}-{i + 1}'), M)
     return base
 # ---------- what is on the screens ----------
-SHW = 2839   # width of the shelves page in its own pixels (PAGES.books in screen.mjs)
+SHELF = ((290, 461, 1500, 2.70, 3.25, [150, 275, 368, 461, 555, 648, 745, 910, 1005, 1099, 1193, 1286, 1380, 1500]), (549, 815, 1111, 2.95, 3.60, [148 + 31.2 * i for i in range(21)] + [880 + 31.2 * i for i in range(1, 8)]), (903, 1051, 415, 3.45, 3.75, [148 + 31.2 * i for i in range(9)]))
 TRK = json.load(open(SC + '/track.json'))['idx']
 @lru_cache(8)
 def tracker(i): return cv2.resize(rd(f'{SC}/{i}.jpg'), (1660, 1107), interpolation=cv2.INTER_AREA)
 def tscreen(t):   # the film of the tracker, a bit faster: a row is typed, the cover comes; then the shelves fill, book by book
     if t < 2.62: return tracker(TRK[int(lerp(2.05, 6.0, cl((t - .28) / 2.25)) * 30)])
-    o = tracker(TRK[int(12.9 * 30)]).copy(); k = 1660 / 1306; q = 1306 / SHW
-    for x, y, w, h, a, b in ((250, 385, 2320, 290, 2.70, 3.25), (250, 820, 1650, 475, 2.95, 3.60), (250, 1420, 460, 478, 3.45, 3.75)):
-        u = round(cl((t - a) / (b - a)) * 22) / 22; x0, x1, y0, y1 = (x + w * u) * q * k, (x + w) * q * k, (46 + y * q) * k, min((46 + (y + h) * q) * k, (871 - 44) * k)
-        if u < 1: o[round(y0):round(y1), round(x0):round(x1)] = (248, 231, 239)
+    o = tracker(TRK[int(12.9 * 30)]).copy()   # one book at a time: x0 = the edge after the last book that is already there (pixels of the 1660 px screen)
+    for y0, y1, end, a, b, X in SHELF:
+        n = round(cl((t - a) / (b - a)) * (len(X) - 1)); x0 = round(X[n])
+        if n < len(X) - 1: o[y0:y1, x0:end] = (247, 232, 240)
     return o
 @lru_cache(None)
 def pieces():
