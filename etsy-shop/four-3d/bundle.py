@@ -9,7 +9,10 @@ def teal(edge=None, fl='#256A66', **k): std('#2F7F79', '#FFF1E2', edge, '#1E5C57
 def night_(edge=None, fl='#1A2350', **k): std('#26305F', '#E9DDF3', edge, '#3A2F7A', fl, **{'tint': (.86, .86, 1), 'key': 235, 'sun': 1.0, 'amb': .45, 'fill': 120, 'front': 85, **k})
 def hr(t, sub=None, on='dark', **k): d = on == 'dark'; head(t, sub, c=CRM if d else PLUMI, **{'z': 2.80, 'sc': BUTT if d else '#D4482E', **k})
 def jr(name, loc, h=1.6, turn=0, lean=7, body='#F3E3DE', **k): bz = .055; W = (h - 2 * bz) * 1366 / 1024 + 2 * bz; return tablet3('J-' + name, loc, W, h, bz, .11, .055, turn, lean, body, t=.06, **k)
-def moonl(name, x, w, turn=0, **k): return lap('M-L-' + name, x, w, turn, **{'body': '#3A4270', 'keys': '#232A4C', 'back': 1.1, **k})
+def moonl(name, x, w, turn=0, dz=0, **k):
+    g = lap('M-L-' + name, x, w, turn, **{'body': '#3A4270', 'keys': '#232A4C', 'back': 1.1, **k}); q = g
+    while q.parent: q = q.parent
+    q.location.z += dz; return g
 def sheet_(k, loc, h, rot=(-6, 0, 0), parent=None, glow=.22, t=.006, bend=True):
     """One printed page (US Letter)."""
     w = h * 8.5 / 11; c = empty(loc, tuple(R(a) for a in rot), parent); slab('pg', w, h, .006, 0, t, mat('pgp', '#FFFEFA', .8), .001, c); slab('pf', w, h, .006, -.0014, -.0014, picmat(page('K-' + k), .74, glow, .55, .05), 0, c); c['wh'] = (w, h); return c
@@ -21,11 +24,13 @@ def binder(k, loc, h, rot=(-7, 0, 0), color=EMER, parent=None, t=.13, n=15, ring
         z = (i / (n - 1) - .5) * h * .90; a = [2 * math.pi * j / 24 for j in range(25)]; tube([(-w / 2 + .035 + .075 * math.cos(b), t / 2 + (.5 * t + .045) * math.sin(b), z) for b in a], .0085, M, q)
     g['w'] = w; return g
 
+def title_(ink, sub):   # close to the wall, so the shadow of the title stays under its own letters
+    text('Reading Bundle', 'fr', .925, ink, 0, 2.771, 1.70, .05, .008, .97, fit=5.02); text('BOOK TRACKERS  +  READING JOURNALS', 'nu', .226, sub, 0, 2.415, 1.70, .008, .002, 1.02, fit=4.74)
 def cover_(mood):
     foot = 'GOOGLE SHEETS  •  EXCEL  •  GOODNOTES  •  PRINTABLE PDF'
     if mood == 'a': coral(foot, None, wy=1.95); ink, sub, bg, fg = CRM, PLUMI, PLUMI, BUTT
     else: teal(foot, None, wy=1.95); ink, sub, bg, fg = CRM, BUTT, '#C93F2B', CRM
-    text('Reading Bundle', 'fr', .925, ink, 0, 2.771, 1.70, .05, .008, .97, fit=5.02); text('BOOK TRACKERS  +  READING JOURNALS', 'nu', .226, sub, 0, 2.415, 1.70, .008, .002, 1.02, fit=4.74)   # close to the wall, so the shadow of the title stays under its own letters
+    title_(ink, sub)
     lap('B-L-shelves', -1.17, 2.36, 8, body='#EFD3DB', keys='#FFFFFF', back=1.12, front=-.62); moonl('gallery', 1.17, 2.36, -8, front=-.62, back=1.12)
     jr('rose-shelf', (.02, -.70, 0), 1.24, 0, 9); binder('emerald-1', (-1.66, -.60, 0), 1.24, (-8, 0, 10)); jr('midnight-review', (1.64, -.62, 0), .92, -10, 9, '#2B2F55')
     seal((0, -.10, 1.70), .84, '5 in 1', 'BUNDLE', bg, fg)
@@ -155,9 +160,9 @@ def f_print():
     yield lambda: binder('emerald-1', (-1.66, -.26, 0), 1.44, (-8, 0, 10))
     yield lambda: binder('navy-1', (1.70, -.26, 0), 1.44, (-8, 0, -8), NAVY)
 def f_all():
-    coral('GOOGLE SHEETS  •  EXCEL  •  GOODNOTES  •  PRINTABLE PDF', None, wy=1.95); text('Reading Bundle', 'fr', .86, CRM, 0, 2.72, .95, .05, .008, .97, fit=4.66); text('BOOK TRACKERS  +  READING JOURNALS', 'nu', .176, PLUMI, 0, 2.40, .95, .008, .002, 1.02, fit=4.4)
+    coral('GOOGLE SHEETS  •  EXCEL  •  GOODNOTES  •  PRINTABLE PDF', None, wy=1.95); title_(CRM, PLUMI)
     yield lambda: lap('B-L-shelves', -1.17, 2.36, 8, body='#EFD3DB', keys='#FFFFFF', back=1.12, front=-.62)
-    yield lambda: moonl('gallery', 1.17, 2.36, -8, front=-.62, back=1.12)
+    yield lambda: moonl('gallery', 1.17, 2.36, -8, front=-.62, back=1.12, dz=.012)   # a hair higher, so the two keyboards do not cut into each other
     yield lambda: binder('emerald-1', (-1.66, -.60, 0), 1.24, (-8, 0, 10))
     yield lambda: jr('midnight-review', (1.64, -.62, 0), .92, -10, 9, '#2B2F55')
     yield lambda: jr('rose-shelf', (.02, -.70, 0), 1.24, 0, 9)
