@@ -98,7 +98,7 @@ if __name__ == '__main__':
         with Pool(2) as p: ims = p.map(frame, STILLS)
         for t, im in zip(STILLS, ims): cv2.imwrite(f'{OUT}/{t:05.2f}.jpg', im, [1, 92])
     else:
-        N = round(END * FPS); ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
+        N = round(END * FPS); ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-an', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
         with Pool(4) as p:
             for im in p.imap(frame, [i / FPS for i in range(N)], chunksize=6): ff.stdin.write(im.tobytes())
         ff.stdin.close(); ff.wait(); print(OUT, N / FPS, 's', round(os.path.getsize(OUT) / 1e6, 1), 'MB')

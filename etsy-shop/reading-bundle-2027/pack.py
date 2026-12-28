@@ -9,7 +9,8 @@ start = f'''READING BUNDLE 2027: kifach t-lister l'produit f Etsy (listing JDIDA
 
 Khassek 2 ZIP: had wa7ed (LISTING) w l'akhor (BUYER-FILES).
 
-1. Etsy > Shop Manager > Listings > Add a listing.  Ashel: 7ell l'listing dyal "Book Tracker", dir Copy, w beddel fiha kolchi.
+1. Etsy > Shop Manager > Listings. Ashel tari9a: 3la l'listing dyal "Book Tracker" dir Copy (category w l'ba9i kay-b9aw s7a7).
+   Mn b3d Copy, mse7 mn l'listing l'jdida: ga3 t'tsawr, l'video, w l'digital files l'9dam.
 2. PHOTOS: uploadi "1-PHOTOS" b tartib 01 -> 20. 01 hiya l'thumbnail.
 3. VIDEO: uploadi "2-VIDEO/reading-bundle-video.mp4".
 4. TITLE: copy men "3-WORDS/title.txt".
@@ -17,7 +18,6 @@ Khassek 2 ZIP: had wa7ed (LISTING) w l'akhor (BUYER-FILES).
 6. PRICE: 14.99 USD. Quantity: 999.
 7. DIGITAL FILES: 7ell ZIP "BUYER-FILES" 3ndek f l'PC, w uploadi l'5 files li fih (START-HERE.pdf + 4 zip).
    MOHIM: uploadi l'4 zip kima homa, ma-t7ellhomch.
-   Ila derti Copy men listing okhra: mse7 l'files l'9dam 9bel.
 8. TAGS: copy men "3-WORDS/tags.txt" (13).
 9. ALT TEXT: kol tswira 3ndha jomla f "3-WORDS/alt-text.txt".
 10. "How it's made": I did / With the help of AI tools, b7al l'listings l'khrin.

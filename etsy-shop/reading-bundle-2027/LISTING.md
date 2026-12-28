@@ -58,7 +58,7 @@ It is the last part of the description ("A little honest note"). Please keep it.
 4. `04-cozy-library.jpg`: Cozy Library book tracker spreadsheet on a laptop, with digital bookshelves that fill in by themselves, 21 books and 9,898 pages read in the example year
 5. `05-type-the-isbn.jpg`: Type the ISBN of a book and its cover appears in the book tracker, from the free Open Library catalog
 6. `06-tap-a-spine.jpg`: Digital reading journal for GoodNotes on two tablets: write a title on a book spine, tap it and its review page opens
-7. `07-print-the-pages.jpg`: Printable book review journal pages: a full review page, a color-in bookshelf, book bingo and covers in white and in the Night version
+7. `07-print-the-pages.jpg`: Printable book review journal pages: a full review page, a color-in bookshelf, book bingo, and the light and Night covers
 8. `08-moonlit-library.jpg`: Moonlit Library book tracker in dark mode on a laptop and a tablet, with bookshelves and a cover gallery on a night blue background
 9. `09-monthly-goals.jpg`: Monthly reading goals with moons that fill up as you read, next to a book of the month card with cover, stars and a quote
 10. `10-review-and-moodboard.jpg`: Book review page and a moodboard for the same book side by side in the digital reading journal for iPad
