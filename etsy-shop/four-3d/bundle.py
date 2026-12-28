@@ -25,7 +25,7 @@ def cover_(mood):
     foot = 'GOOGLE SHEETS  •  EXCEL  •  GOODNOTES  •  PRINTABLE PDF'
     if mood == 'a': coral(foot, None, wy=1.95); ink, sub, bg, fg = CRM, PLUMI, PLUMI, BUTT
     else: teal(foot, None, wy=1.95); ink, sub, bg, fg = CRM, BUTT, '#C93F2B', CRM
-    text('Reading Bundle', 'fr', .86, ink, 0, 2.72, .95, .05, .008, .97, fit=4.66); text('BOOK TRACKERS  +  READING JOURNALS', 'nu', .176, sub, 0, 2.40, .95, .008, .002, 1.02, fit=4.4)
+    text('Reading Bundle', 'fr', .925, ink, 0, 2.771, 1.70, .05, .008, .97, fit=5.02); text('BOOK TRACKERS  +  READING JOURNALS', 'nu', .226, sub, 0, 2.415, 1.70, .008, .002, 1.02, fit=4.74)   # close to the wall, so the shadow of the title stays under its own letters
     lap('B-L-shelves', -1.17, 2.36, 8, body='#EFD3DB', keys='#FFFFFF', back=1.12, front=-.62); moonl('gallery', 1.17, 2.36, -8, front=-.62, back=1.12)
     jr('rose-shelf', (.02, -.70, 0), 1.24, 0, 9); binder('emerald-1', (-1.66, -.60, 0), 1.24, (-8, 0, 10)); jr('midnight-review', (1.64, -.62, 0), .92, -10, 9, '#2B2F55')
     seal((0, -.10, 1.70), .84, '5 in 1', 'BUNDLE', bg, fg)
