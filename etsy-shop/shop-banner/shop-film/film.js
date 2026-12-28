@@ -132,9 +132,10 @@ window.renderFrame = async (i, N0, still) => {
   const t0 = i / 30, st0 = S.state(t0 + .008); near = st0.near.map(String); const keep = new Set(near); for (const n of Object.keys(RAW)) { const v = n.split('-')[0]; if (v !== 'wide' && !n.endsWith('-env') && !keep.has(v)) drop(n); } if (st0.kw < .999) for (const v of near) for (const n of ofView(v)) await load(n);
   for (const s of SCR) await loadPage(s, st0.page[s.g.name]);
   for (const n of Object.keys(RAW)) { if (st0.kw <= 0 && !live0(n)) continue; mixLight(n, st0.light); }
+  const ca = S.camera(t0), cb = S.camera(t0 + 1 / 60), step = (d) => Math.max(1.1, Math.min(4, Math.abs(d) / ca.fw * W / N * .62)), bx = step(cb.tx - ca.tx), by = step(cb.tz - ca.tz);        // in a fast move the pixel gets as wide as one step, so the blur stays soft
   gl.bindFramebuffer(gl.FRAMEBUFFER, SUM.f); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
   for (let k = 0; k < N; k++) {
-    const t = t0 + (still ? 0 : .5 * (k + .5) / N / 30), a = halton(k + 1, 2) * 2 * Math.PI, r = Math.sqrt(halton(k + 1, 3)), cs = S.camera(t), jx = (halton(k + 1, 5) - .5) * 2.2 / W, jy = (halton(k + 1, 7) - .5) * 2.2 / H; scene(t, camera(cs, jx, jy, [Math.cos(a) * r * cs.ap, Math.sin(a) * r * cs.ap]), S.state(t));
+    const t = t0 + (still ? 0 : .5 * (k + .5) / N / 30), a = halton(k + 1, 2) * 2 * Math.PI, r = Math.sqrt(halton(k + 1, 3)), cs = S.camera(t), jx = (halton(k + 1, 5) - .5) * 2 * bx / W, jy = (halton(k + 1, 7) - .5) * 2 * by / H; scene(t, camera(cs, jx, jy, [Math.cos(a) * r * cs.ap, Math.sin(a) * r * cs.ap]), S.state(t));
     gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); pass(PR.copy, SUM, [['t', ONE.t]]);
   }
   gl.disable(gl.BLEND); pass(PR.bright, B0, [['t', SUM.t]], (p) => { gl.uniform1f(p.u('k'), 1 / N); gl.uniform2f(p.u('px'), 1 / W, 1 / H); }); for (const s of [1, 2.2]) { pass(PR.blur, B1, [['t', B0.t]], (p) => gl.uniform2f(p.u('d'), s / BW, 0)); pass(PR.blur, B0, [['t', B1.t]], (p) => gl.uniform2f(p.u('d'), 0, s / BH)); }

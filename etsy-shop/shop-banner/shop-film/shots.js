@@ -51,7 +51,7 @@ export const SHOTS = (geo) => {
   };
   // ---------- lights ----------
   const lamp = (k, t) => { if (t < 12 && k >= 0 && t < LAND[k] - .01 && t < B(7)) return 1 - ss(0, .13, t - OFF[k]); const u = t - LAND[k]; if (u < 0) return 0; return (u < .07 ? u / .07 * .7 : u < .13 ? .7 - (u - .07) / .06 * .35 : u < .24 ? .35 + (u - .13) / .11 * .85 : 1.2 - .2 * ss(.24, .8, u)) * (1 + .22 * Math.exp(-Math.pow((t - (FLIP + .1 + k * .1)) / .16, 2))); };
-  const light = (t) => { const on = [0, 1, 2, 3, 4, 5].map((k) => lamp(k, t)), n = on.reduce((a, b) => a + Math.min(1, b), 0) / 6, L = { amb: mix([.50, .40, .68], [1, 1, 1], n), top: mix([.30, .22, .34], [1, 1, 1], ss(.2, 1, n)) }; on.forEach((v, k) => { L['r' + (k + 1)] = [v * .90, v * .90, v * .90]; }); return { L, on, n }; };
+  const light = (t) => { const on = [0, 1, 2, 3, 4, 5].map((k) => lamp(k, t)), n = on.reduce((a, b) => a + Math.min(1, b), 0) / 6, L = { amb: mix([.78, .62, 1.0], [1, 1, 1], n), top: mix([.42, .32, .46], [1, 1, 1], ss(.2, 1, n)) }; on.forEach((v, k) => { L['r' + (k + 1)] = [v * .90, v * .90, v * .90]; }); return { L, on, n }; };
   // ---------- gold ticks ----------
   const coin = (k, t) => {
     const [x0, z0] = ORG[k], c = [0, 0, 0], X = x0 + CX_, Z = z0 + CR; let p = [X, CY_, Z], ry = 0, rz = .16 * Math.sin(k * 2.1 + .6), rx = -.10, s = 1; const lit = Math.max(.55, lamp(k, t));
