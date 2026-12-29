@@ -31,3 +31,6 @@ Good to know
 - `?today=2026-12-29` fixes the date for tests and pictures.
 - The Library opens as a cover wall with the review of one book beside it (`peek()` in `3-pages.js`).
 - Decorations come from `../book-tracker/make_decor.js`, example covers are ours (public domain books).
+
+- `covers-art/` holds what the example covers and the decorations are made of: `grade.py` gives our own watercolors new colors, `make.mjs` draws the 42 covers, `tints.py` picks their spine colors, `decor.mjs` writes the 34 small things (`src/decor.json`, 12 of them are earned). The fonts for the covers come from the @fontsource packages.
+- Shelves are filled by `board()` in `2-art.js`: standing books, lying piles and decorations. `D.ord` is rainbow or date, `D.off` are hidden decorations.
