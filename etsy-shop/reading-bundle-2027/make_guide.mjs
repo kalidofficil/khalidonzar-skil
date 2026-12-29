@@ -1,8 +1,8 @@
-// START-HERE.pdf of the Reading Bundle (the guide the buyer opens first).   node make_guide.mjs <out.pdf>
+// 0-START-HERE-Reading-Bundle-Guide.pdf of the Reading Bundle (the guide the buyer opens first).   node make_guide.mjs <out.pdf>
 // Reads the Google Sheets copy links from the two tracker folders, so a changed link only has to be changed there.
 import fs from 'fs'; import path from 'path'; import { createRequire } from 'module'; import { fileURLToPath } from 'url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const H = path.dirname(fileURLToPath(import.meta.url)), R = path.join(H, '..'), OUT = process.argv[2] || path.join(H, 'START-HERE.pdf');
+const H = path.dirname(fileURLToPath(import.meta.url)), R = path.join(H, '..'), OUT = process.argv[2] || path.join(H, '0-START-HERE-Reading-Bundle-Guide.pdf');
 const C = JSON.parse(fs.readFileSync(R + '/book-tracker/links.json')), M = JSON.parse(fs.readFileSync(R + '/book-tracker-dark-premium/links.json'));
 const L = { ce: C.blush_example, cb: C.blush_blank, ne: C.night_example, nb: C.night_blank, me: M.example, mb: M.blank };
 for (const [k, v] of Object.entries(L)) if (!/^https:\/\/docs\.google\.com\/spreadsheets\/d\/[^/]+\/copy$/.test(v || '')) throw new Error('not a /copy link: ' + k);
@@ -40,7 +40,7 @@ ${page(1, '#D9512F', '#FFE0A8', 'Start here', 'Your Reading Bundle is ready', 'T
   </div>
   <h2>What is in your download</h2>
   <div class="card"><ul style="list-style:none;padding:0">
-    <li><b>START-HERE.pdf</b> · this guide, with your 6 Google Sheets links. Please keep it.</li>
+    <li><b>0-START-HERE-Reading-Bundle-Guide.pdf</b> · this guide, with your 6 Google Sheets links. Please keep it.</li>
     <li><b>1-TYPE-IT-Book-Trackers-Excel.zip</b> · 6 Excel files</li>
     <li><b>2-WRITE-IT-Digital-Journal-Light.zip</b> · Blush, Rose, Berry, Plum</li>
     <li><b>3-WRITE-IT-Digital-Journal-Dark.zip</b> · Plum Night, Midnight Ink, Forest Night, Espresso</li>

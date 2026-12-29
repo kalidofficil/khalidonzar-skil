@@ -16,7 +16,7 @@ Khassek 2 ZIP: had wa7ed (LISTING) w l'akhor (BUYER-FILES).
 4. TITLE: copy men "3-WORDS/title.txt".
 5. DESCRIPTION: copy kolha men "3-WORDS/description.txt". Khelli l'jomla dyal AI.
 6. PRICE: 14.99 USD. Quantity: 999.
-7. DIGITAL FILES: 7ell ZIP "BUYER-FILES" 3ndek f l'PC, w uploadi l'5 files li fih (START-HERE.pdf + 4 zip).
+7. DIGITAL FILES: 7ell ZIP "BUYER-FILES" 3ndek f l'PC, w uploadi l'5 files li fih (0-START-HERE-Reading-Bundle-Guide.pdf + 4 zip).
    MOHIM: uploadi l'4 zip kima homa, ma-t7ellhomch.
 8. TAGS: copy men "3-WORDS/tags.txt" (13).
 9. ALT TEXT: kol tswira 3ndha jomla f "3-WORDS/alt-text.txt".

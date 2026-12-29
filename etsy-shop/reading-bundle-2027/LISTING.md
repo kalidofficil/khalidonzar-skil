@@ -44,7 +44,7 @@ reading journal, book tracker, reading tracker, book journal, reading log, book 
 
 ## Files for the buyer (Digital files, 5 of 5)
 
-`START-HERE.pdf`, `1-TYPE-IT-Book-Trackers-Excel.zip`, `2-WRITE-IT-Digital-Journal-Light.zip`, `3-WRITE-IT-Digital-Journal-Dark.zip`, `4-PRINT-IT-Book-Review-Journal.zip`. Each one is under 12 MB (Etsy allows 20 MB). They are not in the repository: build them with `make_bundle.py`.
+`0-START-HERE-Reading-Bundle-Guide.pdf`, `1-TYPE-IT-Book-Trackers-Excel.zip`, `2-WRITE-IT-Digital-Journal-Light.zip`, `3-WRITE-IT-Digital-Journal-Dark.zip`, `4-PRINT-IT-Book-Review-Journal.zip`. Each one is under 12 MB (Etsy allows 20 MB). They are not in the repository: build them with `make_bundle.py`.
 
 ## AI line
 
