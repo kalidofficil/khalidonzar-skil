@@ -26,14 +26,16 @@ def binder(k, loc, h, rot=(-7, 0, 0), color=EMER, parent=None, t=.13, n=15, ring
 
 def title_(ink, sub):   # close to the wall, so the shadow of the title stays under its own letters
     text('Reading Bundle', 'fr', .925, ink, 0, 2.771, 1.70, .05, .008, .97, fit=5.02); text('BOOK TRACKERS  +  READING JOURNALS', 'nu', .226, sub, 0, 2.415, 1.70, .008, .002, 1.02, fit=4.74)
-def cover_(mood):
-    foot = 'GOOGLE SHEETS  •  EXCEL  •  GOODNOTES  •  PRINTABLE PDF'
+def cover_(mood):   # Etsy cuts the sides off in search: words and products all stand in the middle square, only props outside it
+    foot = 'GOOGLE SHEETS  •  GOODNOTES  •  PRINTABLE'
     if mood == 'a': coral(foot, None, wy=1.95); ink, sub, bg, fg = CRM, PLUMI, PLUMI, BUTT
     else: teal(foot, None, wy=1.95); ink, sub, bg, fg = CRM, BUTT, '#C93F2B', CRM
-    title_(ink, sub)
-    lap('B-L-shelves', -1.17, 2.36, 8, body='#EFD3DB', keys='#FFFFFF', back=1.12, front=-.62); moonl('gallery', 1.17, 2.36, -8, front=-.62, back=1.12)
-    jr('rose-shelf', (.02, -.70, 0), 1.24, 0, 9); binder('emerald-1', (-1.66, -.60, 0), 1.24, (-8, 0, 10)); jr('midnight-review', (1.64, -.62, 0), .92, -10, 9, '#2B2F55')
-    seal((0, -.10, 1.70), .84, '5 in 1', 'BUNDLE', bg, fg)
+    for w, z in (('Reading', 2.69), ('Bundle', 2.00)): text(w, 'fr', .99, ink, 0, z, 1.70, .05, .008, .97, fit=3.3)
+    text('BOOK TRACKERS + READING JOURNALS', 'nu', .215, sub, 0, 1.705, 1.70, .008, .002, 1.0, fit=3.4)
+    lap('B-L-shelves', -.87, 1.76, 8, body='#EFD3DB', keys='#FFFFFF', back=1.12, front=-.62); moonl('gallery', .87, 1.76, -8, front=-.62, back=1.12, dz=.012)
+    jr('rose-shelf', (.02, -.70, 0), .95, 0, 9); binder('emerald-1', (-1.24, -.62, 0), .98, (-8, 0, 10)); jr('midnight-review', (1.21, -.64, 0), .72, -10, 9, '#2B2F55')
+    seal((0, -.10, 1.24), .70, '5 in 1', 'BUNDLE', bg, fg)
+    tome(18, (-2.20, .10, 0), .82, .14, (-7, 0, 12)); zz = pile([(28, .16), (12, .14)], 2.18, .10, 0, .52, 3, 3); cat3(2.18, .08, zz, .38, 6)
 @scene
 def thumb_a(): cover_('a')
 @scene
