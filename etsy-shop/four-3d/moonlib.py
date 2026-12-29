@@ -102,13 +102,13 @@ def lib_forest(): cover_lib('forest', ('W-L-shelves-forest', 'W-L-library-forest
 
 def item(x, z, f, a, b, y=.3, c='#FFC46B'):
     """One line of the list: a little shelf friend of the app on a round tile, what it is, and what it does."""
-    g = empty((x, y, z)); r = .142; plate('it', [(r * math.cos(2 * math.pi * i / 90), r * math.sin(2 * math.pi * i / 90)) for i in range(90)], 2 * r, 2 * r, 0, .05, mat('itm' + c, c, .4, coat=.4, glow=.40), .015, g); fig(f, (x, y - .05, z - .122), .255, glow=.55, t=.04)
+    g = empty((x, y, z)); r = .142; plate('it', [(r * math.cos(2 * math.pi * i / 90), r * math.sin(2 * math.pi * i / 90)) for i in range(90)], 2 * r, 2 * r, 0, .05, mat('itm' + c, c, .4, coat=.4, glow=.40), .015, g); fig(f, (x, y - .05, z - .098), .205, glow=.55, t=.04)
     text(a, 'nu', .145, '#FFFFFF', x + .27, z + .035, y, .004, .001, 1.02, align='LEFT', glow=.8); text(b, 'n7', .118, '#EAD9F2', x + .27, z - .115, y, .002, .0006, 1.0, align='LEFT', glow=.7)
 @scene
 def lib_home():
     desk('night', '-l'); text('Your', 'sa', .46, '#FFC46B', -1.60, 2.72, .95, .010, .004, 1.0, glow=.8); text('Reading Room', 'fr', .56, '#FFF6E6', .28, 2.62, .95, .025, .007, .98, glow=.62); text('Log a book once. Every part updates by itself.', 'nu', .15, '#FFFFFF', 0, 2.33, .95, .003, .001, 1.02, glow=.8)
     for i, (f, a, b, c) in enumerate((('moonlamp', 'Yearly goal', 'the moon fills up as you read', '#9FC2FF'), ('stack', 'Reading now', 'pages or audiobook minutes', '#FF9EC0'), ('plant', 'Shelves that fill up', 'in rainbow order or by date', '#A9E8C6'), ('clock', 'Charts', 'stars, genres, months, week', '#FFD978'), ('jar', 'Up next', 'from your TBR jar', '#CDB6FF'), ('roses', 'Wishlist', 'prices and release dates', '#FF9EC0'))): item(-2.14, 1.87 - i * .325, f, a, b, y=-.1, c=c)
-    lap('W-L-home', 1.42, 3.10, -3, 7, front=-.72, back=2.2, body='#A9A4C2', keys='#3A3656', glow=1.05, base=.10); pillar(-.42, -.30, 0, .11, .30); pop('w-genres', (.42, -.80, .30), .98, (-14, 0, 4), glow=.95, base=.12, edge='#FF9EC0'); pop('w-months', (1.60, -.86, .30), 1.16, (-14, 0, -4), glow=.95, base=.12, edge='#9FC2FF')
+    lap('W-L-home', 1.42, 3.10, -3, 7, front=-.46, back=2.2, body='#A9A4C2', keys='#3A3656', glow=1.05, base=.10); pillar(-.42, -.30, 0, .11, .30); pop('w-genres', (.42, -.62, .345), .98, (-14, 0, 4), glow=.95, base=.12, edge='#FF9EC0'); pop('w-months', (1.60, -.64, .345), 1.16, (-14, 0, -4), glow=.95, base=.12, edge='#9FC2FF')
 
 # ---------- plates of the walk-through films (video/walk.mjs + video/walk-film.py): title on top, and a dark window on the desk that the film fills with the running app ----------
 WIN = (3.868, 2.294)   # window in units; the camera makes 1 unit = 387.9 px at y = 0 in a 1920 px picture
