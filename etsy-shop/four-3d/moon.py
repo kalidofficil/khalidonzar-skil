@@ -86,15 +86,15 @@ def bay(x0, x1, zs, top, y=1.6, d=.52, wood='#6C5BD0', back='#2A2163', t=.07):
     for z in zs: box('cz', (w - t, d - .01, t), M, (xm, y - d / 2, z - t / 2), .01)
     box('ct', (w + .12, d + .05, t * 1.4), M, (xm, y - d / 2 - .01, top + t * .7), .016)
 
-FACTS = 'WORKS OFFLINE  •  NO SUBSCRIPTION  •  PHONE, TABLET, LAPTOP'
+FACTS = 'WORKS OFFLINE  •  NO SUBSCRIPTION'
 def cover_(mood):   # Etsy cuts the sides off in search: words and devices stand in the middle square, only shelves outside it
     d = mood == 'a'
     if d: dusk(FACTS); wood, back, ink, sub, fr = '#6C5BD0', '#251C5C', '#FFF6E4', BUTT, '#7C6BE6'
     else: rose(FACTS); wood, back, ink, sub, fr = '#F08FB0', '#FFF1F3', INKM, '#B8245F', '#F08FB0'
-    text('Book Tracker', 'fr', 1.2, ink, 0, 2.63, 1.42, .05, .008, .98, fit=4.14, glow=.22 if d else 0); text('READING JOURNAL APP', 'nu', .28, sub, 0, 2.27, 1.42, .012, .003, 1.05, fit=3.55, glow=.25 if d else 0)
+    text('Book Tracker', 'fr', 1.2, ink, 0, 2.63, 1.42 if d else 1.55, .05, .008, .98, fit=4.14, glow=.22 if d else 0); text('READING JOURNAL APP', 'nu', .28, sub, 0, 2.27, 1.42 if d else 1.585, .012, .003, 1.05, fit=3.55, glow=.25 if d else 0)
     window(0, 1.58, .58, 2.30, 1.56, .50, .0, 1.05, fr, cat=False, name='a' + mood, sky=None if d else [(0, '#8FA0F0'), (.5, '#C9A2EA'), (.85, '#FFC1CF'), (1, '#FFDDC4')], hills=('#6A4AA8', '#4A3590', '#33276E') if d else ('#B79AE6', '#9A7BD6', '#7F63C4'))
     for s, A_, B_ in ((-1, [0, 1, 2, 3, 'monstera'], ['cat', 8, 9, 10, 11]), (1, [14, 15, 16, 17, 'lavender'], [20, 21, 22, 'mushroom'])): a, b = (-2.95, -1.42) if s < 0 else (1.42, 2.95); bay(a, b, (.86,), 1.80, wood=wood, back=back); shelfrow(A_, (a + b) / 2, 1.22, .86, 1.36, 3 + s); shelfrow(B_, (a + b) / 2, 1.22, 0, 1.36, 5 + s)
-    lights(-2.95, -1.30, 2.09, 1.06, 9, .10, 2); lights(1.30, 2.95, 2.09, 1.06, 9, .10, 2); ml('home', -.34, 2.20, 5, r='' if d else 'day'); mp('library', (1.22, -.34, 0), 1.60, -9, 7, r='day' if d else ''); seal((1.66, -.20, 1.86), .62, 'Free', 'DEMO', '#FF5F7E', '#FFFFFF', (4, 0, -8))
+    lights(-2.95, -1.30, 2.09, 1.06, 9, .10, 2); lights(1.30, 2.95, 2.09, 1.06, 9, .10, 2); ml('home', -.34, 2.20, 5, r='' if d else 'day'); mp('library', (1.22, -.34, 0), 1.60, -9, 7, r='day' if d else ''); seal((1.49, -.20, 1.87), .58, 'Free', 'DEMO', '#FF5F7E', '#FFFFFF', (4, 0, -8))
 @scene
 def thumb_a(): cover_('a')
 @scene
@@ -153,7 +153,7 @@ def session():
     lathe('cplate', [(0, 0), (.42, 0), (.50, .05), (.48, .06), (.38, .03), (0, .03)], mat('cpl', '#C58BD6', .3, coat=.6), (-1.42, -.18, 0)); lathe('cwax', [(0, .03), (.17, .03), (.17, .98), (.155, 1.0), (.12, .975), (0, .965)], mat('cwx', '#FFF1DC', .45, sss=.35), (-1.42, -.18, 0)); flame3(-1.42, -.18, .98, 1.5)
     tome(BN['The Strange Case of Dr Jekyll and Mr Hyde'], (1.50, .15, 0), 1.20, .20, (-7, 0, -12)); fig('catnap', (1.72, -.60, 0), .72, -8); fig('mug', (.98, -.66, 0), .46, 0)
 def flame3(x, y, z, s=1):
-    f = bpy.data.materials.new('flame3'); f.use_nodes = True; e = f.node_tree.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = rgb('#FFB347'); e.inputs[1].default_value = 1.6; f.node_tree.links.new(e.outputs[0], f.node_tree.nodes['Material Output'].inputs[0]); g = empty((x, y, z)); g.scale = (s,) * 3; lathe('wick', [(0, 0), (.009, 0), (.009, .05), (0, .05)], mat('wick', '#2A1A14', .9), (0, 0, 0), 12, g); lathe('fl', [(0, .02), (.04, .05), (.055, .10), (.042, .17), (.018, .24), (0, .30)], f, (0, 0, 0), 32, g)
+    f = bpy.data.materials.new('flame3'); f.use_nodes = True; e = f.node_tree.nodes.new('ShaderNodeEmission'); e.inputs[0].default_value = rgb('#FFB347'); e.inputs[1].default_value = 1.6; f.node_tree.links.new(e.outputs[0], f.node_tree.nodes['Material Output'].inputs[0]); g = empty((x, y, z)); g.scale = (s,) * 3; lathe('wick', [(0, 0), (.009, 0), (.009, .05), (0, .05)], mat('wick', '#2A1A14', .9), (0, 0, 0), 12, g); lathe('fl', [(0, .035)] + [(.052 * math.sin(math.pi * u ** .62) ** .9 * (1 - .25 * u) + .0002, .035 + .185 * u) for u in [i / 40 for i in range(1, 40)]] + [(0, .22)], f, (0, 0, 0), 32, g)
     p = bpy.data.lights.new('fp', 'POINT'); p.energy = 9; p.color = (1, .66, .34); p.shadow_soft_size = .08; o = bpy.data.objects.new('fp', p); col.objects.link(o); o.location = (x, y - .05, z + .42 * s)
 @scene
 def cal():

@@ -34,3 +34,10 @@ Good to know
 
 - `covers-art/` holds what the example covers and the decorations are made of: `grade.py` gives our own watercolors new colors, `make.mjs` draws the 42 covers, `tints.py` picks their spine colors, `decor.mjs` writes the 34 small things (`src/decor.json`, 12 of them are earned). The fonts for the covers come from the @fontsource packages.
 - Shelves are filled by `board()` in `2-art.js`: standing books, lying piles and decorations. `D.ord` is rainbow or date, `D.off` are hidden decorations.
+
+Listing pack (photos and films are 3D scenes with the real app on the screens)
+
+1. `node ../four-3d/shots-moon.mjs <assets>`: app screens for the photos.
+2. `../four-3d/world.py <assets> moon <scene> <out.png> 2400 16`: one photo (scenes in `../four-3d/moon.py`), then `python3 ../four-3d/finish.py moon <folder>` writes `listing-photos-3d/`.
+3. `node ../four-3d/video/live-moon.mjs`: plays the app and records it. `../four-3d/video/bundle-plates.py` with `FILM_KEY=moon` renders the empty rooms, `../four-3d/video/moon-film.py` puts both together into `listing-video/`.
+4. `node pack.mjs <shots>` makes the buyer files, `python3 pack_listing.py <out>` makes the two ZIPs for uploading. Text: `LISTING.md`, `description.txt`.

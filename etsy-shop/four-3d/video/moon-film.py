@@ -15,7 +15,7 @@ def part(n, t, d):
     if n == 'end': return stack('end', 5, t, (.10, .28, .46, .60, .86), .46, cam(plate('end-0').shape, 1 + .03 * (1 - ss(0, 1.6, t)), .5, .55), stamp=4)
     x = app(T, a + d)
     if n == 'home': k = ss(.5, 1.3, t) - ss(3.75, 4.4, t); o = zoomed(n, t, x, 1 + .22 * k, lerp(.5, .60, k), u=u); label(o, 'The moon grows with your goal', t, 1.5, 4.0, INK, BUT); return o
-    if n == 'lib': k = ss(.5, 1.1, t); o = zoomed(n, t, x, 1 + .42 * k, lerp(.5, .58, k), lerp(.5, .37, k), u=u); label(o, 'Stars, review, quotes, diary', t, 1.15, 9, INK, BUT); return o
+    if n == 'lib': k = ss(.8, 1.4, t); o = zoomed(n, t, x, 1 + .42 * k, lerp(.5, .58, k), lerp(.5, .37, k), u=u); label(o, 'Stars, review, quotes, diary', t, 1.35, 9, INK, BUT); return o
     if n == 'stats': o = zoomed(n, t, x, 1 + .05 * u, .5, u=u); label(o, 'It counts everything for you', t, .35, 9, INK, BUT); return o
     if n == 'rooms': o = zoomed(n, t, x, 1 + .05 * u, .5, u=u); label(o, 'Change it any time', t, .45, 9, INK, BUT); return o
     if n == 'add': k = ss(.65, 1.35, t) - ss(4.55, 5.1, t); o = zoomed(n, t, x, 1 + .72 * k, lerp(.5, .52, k), u=u); label(o, 'Title, author or ISBN', t, 1.35, 3.25, INK, BUT); label(o, 'Example covers shown here', t, 3.45, 4.9, INK, BUT); return o
