@@ -31,7 +31,9 @@ const FORM = {
 };
 const shown = () => { const n = F.n; F.n = 1e9; V.library(); F.n = n; return LASTLIST };
 document.addEventListener('click', e => { if (e.target.id == 'over') return act.x(); const t = e.target.closest('button,[data-star]'); if (!t) { if (more && !e.target.closest('.sheet')) { more = false; draw(1) } return } for (const k in t.dataset) if (has(act, k)) return act[k](t.dataset[k], t) });
-document.addEventListener('error', e => { const i = e.target; if (i.closest?.('.cvs')) return i.parentNode.remove(); if (i.tagName == 'IMG' && i.classList.contains('cv')) { const b = D.books.find(b => src(b) == i.getAttribute('src')); if (b) i.outerHTML = nocv(b) } }, true);
+document.addEventListener('error', e => { const i = e.target; if (i.closest?.('.cvs')) return i.parentNode.remove(); if (i.closest?.('.fnd')) return i.replaceWith(document.createElement('i')); if (i.tagName == 'IMG' && i.classList.contains('cv')) { const b = D.books.find(b => src(b) == i.getAttribute('src')); if (b) i.outerHTML = nocv(b) } }, true);
+// The free Netlify plan puts its badge in the bottom right corner. We make room for it, so it never covers a button.
+const room4 = () => { document.documentElement.dataset.badge = document.querySelector('#nl-badge-frame,#nl-hud-frame') ? 1 : '' }; new MutationObserver(room4).observe(document.body, { childList: true }); room4();
 document.addEventListener('submit', e => { e.preventDefault(); const k = e.target.getAttribute('id'); if (has(FORM, k)) FORM[k](e.target) });
 document.addEventListener('change', async e => {
   const t = e.target, d = t.dataset, file = t.files?.[0]; if (d.page) { const b = get(d.page), full = +t.value >= b.pages && b.pages; moveTo(b, t.value); again(full ? 'Last page! Tap Finished when you are ready' : ''); if ($('.dr')) openBook(b.id) } else if (d.f && d.f != 'q') { F[d.f] = t.value; draw(1) } else if (d.j) { J[d.j] = t.value; draw(1) } else if ('year' in d) { year = +t.value; draw(1) } else if (t.closest('#bf') && (t.name == 'st' || t.name == 'fmt')) fields();

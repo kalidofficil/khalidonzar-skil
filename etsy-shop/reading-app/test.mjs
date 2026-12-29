@@ -83,5 +83,9 @@ async function demo() {
   // two tabs of one library
   const A = await open(); await A.empty(); const p2 = await A.c.newPage(); await p2.goto(url); await p2.waitForSelector('h1'); await A.add({ t: 'From tab one', st: 'reading' }); await p2.waitForSelector('main >> text=From tab one'); ok('second tab follows', true); await A.c.close();
 }
-await Promise.all([basics(), bookpage(), session()]); await search(); await Promise.all([wall(), shelves(), files(), big(), demo()]);   // search changes how the catalog answers, so it runs alone
+async function badge() {   // the free Netlify plan lays its badge (201 x 64) over the bottom right corner
+  const top = (p, s) => p.$$eval(s, L => L.filter(x => x.offsetParent !== null || getComputedStyle(x).position == 'fixed').every(x => { x.scrollIntoView({ block: 'nearest' }); const r = x.getBoundingClientRect(); return [[.5, .5], [.88, .6]].every(([i, j]) => x.contains(document.elementFromPoint(r.x + r.width * i, r.y + r.height * j))) })), put = p => p.evaluate(() => { const f = document.createElement('iframe'); f.id = 'nl-badge-frame'; f.style.cssText = 'position:fixed;bottom:0;right:0;border:0;width:201px;height:64px;z-index:2147483645'; document.body.append(f) });
+  for (const [w, h] of [[390, 664], [320, 568], [1360, 768]]) { const T = await open({ viewport: { width: w, height: h } }), { p } = T; await put(p); await T.W(); ok('badge menu ' + w, await top(p, '#nav button')); await p.click('.add'); await p.waitForSelector('#bf'); await p.$eval('.dr', d => d.scrollTo(0, 1e6)); await T.W(); ok('badge form ' + w, await top(p, '#bf .end .btn')); await T.esc(); if (w < 760) { await p.click('[data-more]'); ok('badge more ' + w, await top(p, '.sheet button')) } ok('badge width ' + w, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await T.c.close() }
+}
+await Promise.all([basics(), bookpage(), session()]); await search(); await Promise.all([wall(), shelves(), files(), big(), demo(), badge()]);   // search changes how the catalog answers, so it runs alone
 await b.close(); console.log(`${n - bad} of ${n} checks pass`); process.exit(bad ? 1 : 0);
