@@ -16,7 +16,7 @@ node pack.mjs <outdir>         # release/: START HERE PDF, offline file, two Net
 | `src/js/1-core.js` | data model, cleaning of everything that comes in, storage, example library, keepsakes, challenges |
 | `src/js/2-art.js` | window scene, weather, window friends, spines, small charts |
 | `src/js/3-pages.js` | the ten pages and the menu |
-| `src/js/4-dialogs.js` | book page, add and edit, book search and covers (Open Library), settings, welcome |
+| `src/js/4-dialogs.js` | book page, add and edit, add many books, book search and covers of all editions (Open Library), settings, welcome |
 | `src/js/5-session.js` | candle timer and sounds (made with Web Audio, no audio files) |
 | `src/js/6-cards.js` | picture cards (year, month, quote, book) and the printed journal |
 | `src/js/7-io.js` | CSV in and out, backup |
@@ -29,4 +29,5 @@ Good to know
 - No sync between devices. A backup file moves the library.
 - Cover pictures come from covers.openlibrary.org. If the browser may not copy one, the app keeps its address and shows it online only.
 - `?today=2026-12-29` fixes the date for tests and pictures.
+- The Library opens as a cover wall with the review of one book beside it (`peek()` in `3-pages.js`).
 - Decorations come from `../book-tracker/make_decor.js`, example covers are ours (public domain books).
