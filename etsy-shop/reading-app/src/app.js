@@ -1,7 +1,7 @@
 'use strict';
 const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const KEY = 'moonlit-library-v1', NOW = new URLSearchParams(location.search).get('today') ? new Date(new URLSearchParams(location.search).get('today') + 'T20:00') : new Date();
-const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), PAL = ['#e9b3c6', '#b9a7ee', '#9dc0ee', '#f2dcab', '#a5d3bf', '#f1bd9f', '#d5c3f2', '#8fa6e0', '#e0a0b4', '#c8dcc0'];
+const iso = d => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), PAL = { da: ['#ff9fc0', '#c5b3f5', '#a8e0c4', '#ffe29a', '#8fbcf5', '#f7b58f', '#f5c3e0', '#9fd8e6'], db: ['#8a3440', '#476450', '#2f4a63', '#e0b04e', '#a8623a', '#6a4b6e'], dc: ['#ff8fb3', '#ffb088', '#ffd166', '#8ddcc0', '#8cc4f7', '#b79af0'] }[document.documentElement.className] || ['#e9b3c6', '#b9a7ee', '#9dc0ee', '#f2dcab', '#a5d3bf', '#f1bd9f', '#d5c3f2', '#8fa6e0', '#e0a0b4', '#c8dcc0'];
 const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '), ST = { read: 'Finished', reading: 'Reading now', tbr: 'To be read', wish: 'Wishlist', dnf: 'Did not finish' }, FMT = ['Paperback', 'Hardcover', 'E-book', 'Audiobook'];
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7), num = n => Number(n || 0).toLocaleString('en-US');
 function sample() {   // made-up reading log of public-domain books, always inside the last twelve months
