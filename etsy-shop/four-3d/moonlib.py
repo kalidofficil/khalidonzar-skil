@@ -109,3 +109,14 @@ def lib_home():
     desk('night', '-l'); text('Your', 'sa', .46, '#FFC46B', -1.60, 2.72, .95, .010, .004, 1.0, glow=.8); text('Reading Room', 'fr', .56, '#FFF6E6', .28, 2.62, .95, .025, .007, .98, glow=.62); text('Log a book once. Every part updates by itself.', 'nu', .15, '#FFFFFF', 0, 2.33, .95, .003, .001, 1.02, glow=.8)
     for i, (f, a, b, c) in enumerate((('moonlamp', 'Yearly goal', 'the moon fills up as you read', '#9FC2FF'), ('stack', 'Reading now', 'pages or audiobook minutes', '#FF9EC0'), ('plant', 'Shelves that fill up', 'in rainbow order or by date', '#A9E8C6'), ('clock', 'Charts', 'stars, genres, months, week', '#FFD978'), ('jar', 'Up next', 'from your TBR jar', '#CDB6FF'), ('roses', 'Wishlist', 'prices and release dates', '#FF9EC0'))): item(-2.14, 1.87 - i * .325, f, a, b, y=-.1, c=c)
     lap('W-L-home', 1.42, 3.10, -3, 7, front=-.72, back=2.2, body='#A9A4C2', keys='#3A3656', glow=1.05, base=.10); pillar(-.42, -.30, 0, .11, .30); pop('w-genres', (.42, -.80, .30), .98, (-14, 0, 4), glow=.95, base=.12, edge='#FF9EC0'); pop('w-months', (1.60, -.86, .30), 1.16, (-14, 0, -4), glow=.95, base=.12, edge='#9FC2FF')
+
+# ---------- plates of the walk-through films (video/walk.mjs + video/walk-film.py): title on top, and a dark window on the desk that the film fills with the running app ----------
+WIN = (3.868, 2.294)   # window in units; the camera makes 1 unit = 387.9 px at y = 0 in a 1920 px picture
+def filmroom(k, w1, w2, x1, x2):
+    L = LIB[k]; desk(k); S.camera.data.shift_y = (1.40 - S.camera.location.z) / 4.95; bpy.data.cameras[0].dof.focus_distance = 8.9; accent = '#FFC46B'
+    slab('win', WIN[0], WIN[1], .075, 0, .07, mat('win', '#171433', .35, coat=.3), .012, empty((0, 0, WIN[1] / 2 + .004)))
+    text(w1, 'sa', .60, accent, x1, 2.62, .12, .012, .005, 1.0, glow=.85); text(w2, 'fr', .56 if len(w2) > 8 else .62, '#FFF6E6', x2, 2.62, .12, .025, .007, .98, glow=.62)
+    C = L['cloth']; z = oldbooks(-2.34, .52, [(.86, .72, .20, C[1], ''), (.80, .68, .18, C[3], ''), (.78, .64, .17, C[6], '')], 0, 8, 2); pillar(-2.24, .46, z, .12, .42); pillar(-2.17, -.42, 0, .11, .26)
+    z = oldbooks(2.36, .42, [(.9, .75, .21, C[3], ''), (.84, .7, .18, C[0], '')], 0, -8, 5); catsit((2.16, .40, z), .92, -10)
+for _k in ('night', 'plum', 'forest'):
+    for _n, _a in (('look', ('Look', 'Inside the App', -1.50, .48)), ('read', ('Add, Read', '& Rate', -.62, 1.10))): SCENES[f'film_{_n}_{_k}'] = (lambda k=_k, a=_a: filmroom(k, *a))

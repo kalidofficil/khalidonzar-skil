@@ -40,4 +40,5 @@ Listing pack (photos and films are 3D scenes with the real app on the screens)
 1. `node ../four-3d/shots-moon.mjs <assets>`: app screens for the photos.
 2. `../four-3d/world.py <assets> moon <scene> <out.png> 2400 16`: one photo (scenes in `../four-3d/moon.py`; the library thumbnails `lib_*` are in `moonlib.py`, which first needs `room_*` and `moonlib-bg.py`), then `python3 ../four-3d/finish.py moon <folder>` writes `listing-photos-3d/`.
 3. `node ../four-3d/video/live-moon.mjs`: plays the app and records it. `../four-3d/video/bundle-plates.py` with `FILM_KEY=moon` renders the empty rooms, `../four-3d/video/moon-film.py` puts both together into `listing-video/`.
+4. The two walk-through films: `node ../four-3d/video/walk.mjs <look|read> <folder>` taps through the real app and takes 30 pictures a second, `film_*` scenes of `../four-3d/moonlib.py` are the empty desk, `python3 ../four-3d/video/walk-film.py` puts them together.
 4. `node pack.mjs <shots>` makes the buyer files, `python3 pack_listing.py <out>` makes the two ZIPs for uploading. Text: `LISTING.md`, `description.txt`.

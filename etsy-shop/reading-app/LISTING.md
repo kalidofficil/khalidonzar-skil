@@ -90,5 +90,6 @@ Start with the navy one. If the listing gets views but few clicks after about 2 
 
 Etsy takes one video for each listing. Start with the first.
 
-1. `1-shelves-fill-up.mp4` (14.8 seconds, no sound, 1440 x 1080): the shelves fill up and the moon grows, a book gets its page, the year stats, the six rooms.
-2. `2-add-read-rate.mp4` (14.9 seconds): type a book and its cover comes, shake the TBR jar, read by candlelight, rate it. Also good for Pinterest.
+1. `1-look-inside-the-app.mp4` (14.8 seconds, no sound, 1920 x 1440): a walk through the real app, tap by tap, on a desk in an old library: reading room, charts, a book page, shelves, the TBR jar, the cover wall, and the room changes its color.
+2. `2-add-read-and-rate.mp4` (14.6 seconds, no sound, 1920 x 1440): one book from start to end: find it, read by candlelight, note the page, half stars and spice, and it stands on the shelf.
+3. `3-shelves-fill-up.mp4` (14.8 seconds) and `4-phone-add-read-rate.mp4` (14.9 seconds): the 3D films. Good for Pinterest.
