@@ -1,0 +1,36 @@
+// What happens on the screen in the two films of the Moonlit Library app: the real app with its example library, tapped live.
+//   node live-moon.mjs <shelves|read> <out> [still times...]      -> one JPG per changed frame plus track.json
+// The player (taps, typing, scrolling) is the one of ../../money-3d/video/screen.mjs. Open Library is answered with our own drawn covers.
+import { createRequire } from 'node:module'; import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'; import { fileURLToPath } from 'node:url';
+const { chromium } = createRequire('/')('playwright'), [FILM, OUT, ...STILLS] = process.argv.slice(2), FPS = 30, PH = FILM === 'read', T = PH ? 12.9 : 12.5; mkdirSync(OUT, { recursive: true });
+const APP = fileURLToPath(new URL('../../reading-app/', import.meta.url)), src = readFileSync(fileURLToPath(new URL('../../money-3d/video/screen.mjs', import.meta.url)), 'utf8'), a0 = src.indexOf('function player('), PLAYER = src.slice(a0, src.indexOf('// ---------- the spreadsheet: its own pages')).replaceAll('#A34C66', '#FF5F9A').replaceAll('#1F6B4D', '#FF5F9A').replaceAll('rgba(163,76,102,.25)', 'rgba(255,95,154,.28)').replaceAll('rgba(31,107,77,.22)', 'rgba(255,95,154,.28)').replace('function player', 'function');
+
+function story({ film }) {
+  const F = window.film, { $, $$, ev, go, tween, io, mid, wait } = F, root = document.scrollingElement, vis = q => $$(q).find(e => e.getBoundingClientRect().width), hush = () => $('#toast')?.classList.remove('on');
+  const tap = (a, b, q, f) => go(a, b, mid(() => vis(q)), async () => { f ? await f() : vis(q).click(); await wait(50) }), scroll = (a, b, y) => { let y0; ev(a, () => { y0 = root.scrollTop }); tween(a + .001, b, u => { if (y0 === undefined) return ''; root.scrollTop = y0 + (y - y0) * io(u); return root.scrollTop.toFixed(1) }) };
+  const see = v => { act.go(v); root.scrollTop = 0 }, room = r => () => { D.room = r; draw(1) };
+  if (film === 'shelves') {
+    const all = D.books.slice(), logs = D.log.slice(), upto = n => { const L = all.filter((b, i) => i < n || i >= 26), ids = new Set(L.map(b => b.id)); D.books = L; D.log = logs.filter(l => ids.has(l.id)); draw(1) }; let last = 26;
+    ev(1.0, () => upto(last = 2)); tween(1.25, 3.75, u => { const n = 2 + Math.round(24 * u); if (n !== last) upto(last = n); return n });
+    ev(4.6, () => { upto(26); see('library') }); tap(5.0, 5.55, '.wb[title="Pride and Prejudice"]'); tap(6.35, 6.8, '.wb[title="The Secret Garden"]');
+    ev(7.6, () => see('stats')); scroll(8.35, 9.1, 520); ev(9.9, () => see('home')); ['forest', 'plum', 'sea', 'day', 'linen'].forEach((r, i) => ev(10.35 + i * .42, room(r)));
+  } else {
+    const emma = D.books.findIndex(b => b.t === 'Emma'), keep = D.books[emma]; D.books.splice(emma, 1); D.jar = null; draw(1);   // Emma is not in the library yet, so the film can add it
+    const type = (a, b, s) => tween(a, b, u => { const i = $('#of input'); if (!i || i.dataset.done) return ''; i.value = s.slice(0, Math.round(u * s.length)); if (u >= 1) i.dataset.done = 1; return i.value });
+    tap(.75, 1.05, '[data-add]'); type(1.4, 2.0, 'emma'); tap(2.15, 2.4, '#of .btn.p'); tap(3.0, 3.35, '.fnd button', async () => { vis('.fnd button').click(); await wait(300); $('.dr').scrollTop = 0 }); ev(4.6, async () => { $('#bf').requestSubmit(); await wait(60); see('library') });
+    ev(5.4, async () => { hush(); see('tbr'); await wait(30) }); go(5.6, 5.95, mid(() => vis('[data-shake]')), null); tween(6.02, 6.62, u => { const j = $('#jar'); if (j) { j.style.transformOrigin = '50% 90%'; j.style.transform = `rotate(${Math.sin(u * 25) * 9 * (1 - u)}deg)` } return u.toFixed(2) });
+    ev(6.64, async () => { const r = Math.random, L = inJar().filter(b => b.id !== D.jar), i = L.findIndex(b => b.t === 'The Time Machine'); Math.random = () => (i + .5) / L.length; act.shake(); await wait(60); Math.random = r }); scroll(6.9, 7.3, 190);
+    ev(8.2, async () => { hush(); D.sound = 'rain'; D.sess = null; sit(D.books.find(b => b.t.startsWith('The Strange')).id); await wait(60) }); tween(8.6, 10.6, u => { if (!D.sess) return ''; Object.assign(D.sess, { run: true, acc: 0, t0: Date.now() - u * 24.9 * 6e4 }); beat(); return u.toFixed(3) });
+    ev(10.7, async () => { leave(); D.sess = null; D.books.splice(emma, 0, keep); Object.assign(keep, { rate: 0, spice: 0, moods: [] }); finish(keep); await wait(60) });
+    const st = (k, n) => () => $$(`[data-rk=${k}] button`)[n], hit = (a, b, q) => go(a, b, mid(q), () => q().click()), mood = () => $$('.md .chip').find(e => e.textContent === 'Romantic'); hit(10.95, 11.2, st('rate', 4)); hit(11.38, 11.5, st('rate', 4)); hit(11.62, 11.85, st('spice', 1)); hit(12.0, 12.2, mood);
+  }
+}
+const b = await chromium.launch(), TITLES = JSON.parse(readFileSync(APP + 'src/sample.json')).map(x => x[0]), CV = i => readFileSync(`${APP}src/covers/${String(i).padStart(2, '0')}.jpg`), H = { 'access-control-allow-origin': '*' }, doc = (t, y, p) => ({ key: '/works/' + t, title: t, author_name: ['Jane Austen'], first_publish_year: y, number_of_pages_median: p, cover_i: TITLES.indexOf(t) + 1000 });
+const c = await b.newContext({ viewport: PH ? { width: 390, height: 844 } : { width: 1400, height: 933 }, deviceScaleFactor: PH ? 2.6 : 1.5, reducedMotion: 'reduce' }), p = await c.newPage(); p.on('pageerror', e => console.error('PAGE', e.message));
+await p.route('https://covers.openlibrary.org/**', r => { const m = r.request().url().match(/id\/(\d+)/); return m ? r.fulfill({ contentType: 'image/jpeg', body: CV(+m[1] - 1000), headers: H }) : r.abort() }); await p.route('https://openlibrary.org/**', r => r.fulfill({ json: { docs: [doc('Emma', 1815, 474), doc('Persuasion', 1817, 249), doc('Mansfield Park', 1814, 507)] }, headers: H }));
+const html = readFileSync(APP + 'dist/demo.html', 'utf8'), end = html.lastIndexOf('})();</script>'), i0 = html.lastIndexOf('<script>(()=>{'); writeFileSync(OUT + '/_app.html', html.slice(0, i0) + '<script>' + html.slice(i0 + 14, end) + html.slice(end + 5));   // the same app without its outer wrapper, so the film can set the state
+await p.goto(`file://${OUT}/_app.html?today=2026-12-29`); await p.waitForSelector('h1'); await p.addStyleTag({ content: '.demo,.note:has([data-blank]){display:none!important}*:focus,*:focus-visible{outline:none!important}' }); await p.evaluate(() => document.fonts.ready); await p.evaluate(`(${PLAYER})(${JSON.stringify({ film: 'x', phone: PH })})`); await p.evaluate(story, { film: FILM }); const track = await p.evaluate(() => window.start()); await p.waitForTimeout(250);
+const step = t => p.evaluate(x => window.render(x), t);
+if (STILLS.length) { let i = 0; for (const t of STILLS.map(Number)) { for (; i / FPS < t; i++) await step((i + .5) / FPS); await p.waitForTimeout(60); await p.screenshot({ path: `${OUT}/s-${t.toFixed(2).padStart(5, '0')}.jpg`, type: 'jpeg', quality: 85 }) } }
+else { const idx = []; let last = null, n = 0; for (let i = 0; i < T * FPS; i++) { const s = await step((i + .5) / FPS); if (s !== last) { last = s; await p.screenshot({ path: `${OUT}/${n++}.jpg`, type: 'jpeg', quality: 92 }) } idx.push(n - 1) } writeFileSync(`${OUT}/track.json`, JSON.stringify({ ...track, idx, n })); console.log(FILM, 'screens', n) }
+await b.close();

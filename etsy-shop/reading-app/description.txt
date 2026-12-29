@@ -1,0 +1,56 @@
+A cozy book tracker app and digital reading journal in one. Every book you finish lands on your shelf in rainbow order, and a little moon in the window grows until you reach your reading goal.
+
+Try it before you buy. Our free demo is here: quietwins-moonlit-demo.netlify.app
+(It opens with example books and saves nothing, so click everything.)
+
+★ YOUR LITTLE LIBRARY
+• Reading room: your shelves, your moon, what you are reading now, your stars and genres
+• Shelves that fill themselves, by rainbow or by date
+• Library: a wall of covers with search, filters and sorting
+• TBR jar: can't choose? Shake it and it picks your next read by mood, genre or length
+• Wishlist with prices and release dates
+• Reading calendar for pages, audiobook minutes and finished books
+• Series tracker that shows which book is missing
+• 34 reading prompts in 6 constellations. Read one, light a star
+• Quote wall for the lines you want to keep
+• Year stats: books by month, reading days, genres, formats, authors, moods and small records
+
+★ ADD A BOOK IN SECONDS
+• Type a title, author or ISBN and tap Find it. The app looks for the cover, author and page count in Open Library, a free book catalog.
+• Wrong cover? Choose another one or add your own photo.
+• Paste a whole list of books at once, or bring the CSV file you export from Goodreads or StoryGraph.
+
+★ KEEP HOW IT FELT
+• Half stars, spice hearts, moods and tropes
+• Reviews, quotes and a small diary for each book
+• Dates, format, rereads and your own shelves like "Comfort reads"
+• A finish-by date that tells you how many pages a day
+
+★ THE COZY PART
+• Light a candle and read, with rain, a fireplace, waves or a night garden
+• 6 rooms: Midnight, Forest Cabin, Plum Velvet, Deep Sea, Rose Morning, Linen and Sage
+• A cat, a bunny or an owl in your window
+• 34 little things for your shelves, 12 of them earned by reading
+• Pretty cards of your year, your month, a book or a quote to save and share
+• Print your year as a journal or save it as a PDF
+
+★ WHAT YOU GET (instant download, nothing is shipped)
+1. A START HERE guide (PDF) with your private app link
+2. An offline copy of the app for your laptop (ZIP with one HTML file)
+
+★ HOW IT WORKS
+• It opens in your browser on iPhone, iPad, Android, Mac, Windows or Chromebook. Add it to your home screen and it feels like a normal app. It is not in the App Store or on Google Play.
+• One payment. No subscription, no account, no ads.
+• After the first visit it works offline. You only need the internet to look up books and covers.
+• Your books stay on your own device. We never see them.
+
+★ GOOD TO KNOW BEFORE YOU BUY
+• Devices do not sync. Your phone and your laptop each keep their own library. To move your books, save a backup file and open it on the other device.
+• Clearing your browser data also clears your library, so please save a backup now and then. It takes one tap.
+• Open Library knows a lot of books, but not every one. You can always type a book in yourself.
+• This is an app, not a spreadsheet. If you prefer Google Sheets or Excel, our shop has that too.
+• For your personal use.
+
+A little honest note: we design and test everything ourselves at The QuietWins Studio, with AI tools as our helpers. The example covers were made with AI help, for classic books. The room in our photos is a 3D render, and the app you see on the screens is the real one.
+
+Questions? Send us a message. We love talking about books.

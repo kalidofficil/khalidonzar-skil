@@ -1,11 +1,12 @@
-# The plates of the Reading Bundle film.   python bundle-plates.py <assets> <out> <type|moon|write|print|all> <width> <samples> [threads]
+# The plates of the Reading Bundle film.   python bundle-plates.py <assets> <out> <type|moon|write|print|all> <width> <samples> [threads]      (FILM_KEY=moon for the Moonlit Library app: home|lib|stats|rooms|add|jar|candle|rate|end)
 # type/moon/write: a room with one white screen + a map that says which point of the screen each pixel shows (uv) + the depth, so the film can play the real pages on it.
 # print/all: the empty room, then one plate for every thing that lands, each with its own cut-out mask, + the depth of the full picture.
 import sys, os, inspect
 VID = os.path.dirname(os.path.abspath(__file__)); F4D = os.path.dirname(VID); A, OUT, FILM_ = sys.argv[1:4]; WPX_, SPP_ = int(sys.argv[4]), int(sys.argv[5]); TH = int(sys.argv[6]) if len(sys.argv) > 6 else 0; os.makedirs(OUT, exist_ok=True)
 from PIL import Image as PI
-for n in ('B-L-white', 'M-L-white', 'J-white'): PI.new('RGB', (64, 64), 'white').save(f'{A}/pages/{n}.png')
-sys.argv = ['world.py', A, 'bundle', 'none', OUT, str(WPX_), str(SPP_)] + (['{"threads": %d}' % TH] if TH else []); W3 = os.path.join(F4D, 'world.py')
+KEY_ = os.environ.get('FILM_KEY', 'bundle')   # which scene file: bundle.py or moon.py
+for n in ('B-L-white', 'M-L-white', 'J-white', 'W-L-white', 'W-P-white'): PI.new('RGB', (64, 64), 'white').save(f'{A}/pages/{n}.png')
+sys.argv = ['world.py', A, KEY_, 'none', OUT, str(WPX_), str(SPP_)] + (['{"threads": %d}' % TH] if TH else []); W3 = os.path.join(F4D, 'world.py')
 exec(compile(open(W3).read().replace('os.path.abspath(__file__)', repr(W3), 1), 'four.py', 'exec'))
 def shot(name, exr=False, **k):
     global OUT_; exec(compile(_b.replace('bpy.ops.render.render(write_still=True)', ''), 'render', 'exec'), globals())

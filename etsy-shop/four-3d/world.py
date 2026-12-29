@@ -4,7 +4,7 @@
 import sys, os, json
 F4 = os.path.dirname(os.path.abspath(__file__)); GO = sys.argv[1:]; _m3 = os.path.join(F4, '../money-3d/world.py')
 exec(compile(open(_m3).read().replace('os.path.abspath(__file__)', repr(os.path.abspath(_m3)), 1).split("exec(open(f'{M3}/{ARG[1]}.py')")[0], 'm3', 'exec'))
-for _f in ('d', 'b', 'q', 'p', 'm'):
+for _f in ('d', 'b', 'q', 'p', 'm', 'w'):
     if os.path.exists(f'{A}/cut/{_f}.json'): CUTS.update(json.load(open(f'{A}/cut/{_f}.json')))
 from mathutils import noise as _nz
 from PIL import Image as _I, ImageDraw as _D, ImageFont as _F
