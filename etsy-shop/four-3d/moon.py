@@ -235,3 +235,4 @@ def f_end():
     yield lambda: fig('mushroom', (2.16, .10, 0), .80, -10)
     yield lambda: seal((1.80, -.30, 1.86), .68, 'Free', 'DEMO', '#FF5F7E', '#FFFFFF', (4, 0, -8))
 FILM = dict(home=f_home, lib=f_lib, stats=f_stats, rooms=f_rooms, add=f_add, jar=f_jar, candle=f_candle, rate=f_rate, end=f_end)
+exec(open(f'{F4}/moonlib.py').read())   # the old library at night: thumbnails lib_* and the reading-room photo

@@ -56,11 +56,11 @@ It is near the end of the description ("A little honest note"). Please keep it.
 
 ## Photos
 
-1. `01-thumbnail.jpg`: Book tracker app on a laptop and phone in a night reading room with rainbow bookshelves and a moon window, digital reading journal with free demo
-2. `02-rainbow-shelves.jpg`: Digital bookshelf in rainbow order: finished books line up on a shelf above a laptop with the reading tracker app
-3. `03-ten-pages.jpg`: The 10 pages of the book tracker app on phones: reading room, shelves, library, TBR jar, wishlist, calendar, series, challenges, quotes and year stats
-4. `04-type-it-get-the-cover.jpg`: How to add a book in three steps: type it, tap your book, and the cover, author and page count are filled in
-5. `05-year-at-a-glance.jpg`: Reading dashboard with genres, books by month, 8,208 pages read, 55 hours listened and a 4.3 star average
+1. `01-thumbnail.jpg`: Cozy book tracker app on three laptops and a phone, on a wooden desk in an old library at night, with bookshelves, TBR jar, wishlist, reviews and reading stats
+2. `02-your-reading-room.jpg`: Reading dashboard on a laptop with bookshelves, a moon that shows the yearly goal, genres and books by month charts, next to a list of what it shows
+3. `03-rainbow-shelves.jpg`: Digital bookshelf in rainbow order: finished books line up on a shelf above a laptop with the reading tracker app
+4. `04-ten-pages.jpg`: The 10 pages of the book tracker app on phones: reading room, shelves, library, TBR jar, wishlist, calendar, series, challenges, quotes and year stats
+5. `05-type-it-get-the-cover.jpg`: How to add a book in three steps: type it, tap your book, and the cover, author and page count are filled in
 6. `06-tbr-jar.jpg`: TBR jar in the reading app: shake the jar full of paper slips and it picks your next book
 7. `07-book-page.jpg`: Book review journal page on a tablet with cover, stars, moods, trope, review and favorite quote
 8. `08-half-stars-and-spice.jpg`: Half star ratings and spice hearts for a book, 4.5 stars and spice 2 of 5, next to a daisy book cover
@@ -77,11 +77,14 @@ It is near the end of the description ("A little honest note"). Please keep it.
 19. `19-phone-tablet-laptop.jpg`: The reading tracker on a laptop, tablet and phone, works offline, private, with no account
 20. `20-good-to-know.jpg`: Good to know: what you download, how the app opens, where your books are saved, how covers work and how it was made
 
-## Second thumbnail
+## Other thumbnails
 
-`01b-thumbnail-day.jpg`: Book tracker app on a laptop and phone in a pink morning room with rainbow bookshelves and a moon window, digital reading journal with free demo
+- `01b-thumbnail-plum.jpg`: Cozy book tracker app in plum on laptops and a phone, on a wooden desk in a library at night with candles, old books and a black cat
+- `01c-thumbnail-forest.jpg`: Cozy book tracker app in forest green on laptops and a phone, on a wooden desk in a library at night with candles, old books and a black cat
+- `01d-thumbnail-window.jpg`: Book tracker app on a laptop and phone in a night reading room with rainbow bookshelves and a moon window, digital reading journal with free demo
+- `01e-thumbnail-pink.jpg`: Book tracker app on a laptop and phone in a pink morning room with rainbow bookshelves and a moon window, digital reading journal with free demo
 
-Start with the night one. If the listing gets views but few clicks after about 2 weeks, try the pink one.
+Start with the navy one. If the listing gets views but few clicks after about 2 weeks, try the plum one. Change only the first photo, so you know what made the difference.
 
 ## Videos
 
