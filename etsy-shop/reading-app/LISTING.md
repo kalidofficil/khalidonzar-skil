@@ -2,9 +2,9 @@
 
 The reading app of the shop: one link that opens on phone, tablet and laptop, plus an offline copy. The shop also sells a spreadsheet with the same name, so the title, the photos and the description always say "app".
 
-## Title (86 characters)
+## Title (136 characters)
 
-Book Tracker App and Digital Reading Journal, Cozy Reading Log for Phone, iPad, Laptop
+Book Tracker App and Digital Reading Journal with Automatic Covers, Reading Tracker, Reading Log, Book Review Journal for Phone & Laptop
 
 ## Price
 
