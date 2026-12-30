@@ -19,22 +19,23 @@ $14.99, the regular price from day one: no crossed-out price, no countdown. Most
 | 3 | reading tracker | 15 | 1,713 | 77 |
 | 4 | book journal | 12 | 1,617 | 100 |
 | 5 | reading log | 11 | 1,168 | 76 |
-| 6 | booktok | 7 | 914 | 100 |
+| 6 | book reading journal | 20 | 246 (1,180 in January 2026) | 100 |
 | 7 | book review journal | 19 | 887 | 63 |
 | 8 | book log | 8 | 205 | 100 |
 | 9 | digital book tracker | 20 | 105 | 100 |
 | 10 | book tracker app | 16 | under 20 | 76 |
 | 11 | book lover gift | 15 | 6,938 | 100 |
-| 12 | bookish gifts | 13 | 2,612 | 100 |
-| 13 | gifts for readers | 17 | 2,493 | 100 |
+| 12 | book tracker journal | 20 | 208 (1,200 in January 2026) | 100 |
+| 13 | digital book journal | 20 | 113 (1,250 in January 2026) | 100 |
 
 "book tracker app" is small on Etsy, but it has only 134 competing listings, it says exactly what we sell, and Google shows about 1,300 searches a month for it.
+Changed on 31 Dec 2026: booktok, bookish gifts and gifts for readers went out. People who search them mostly want objects, and Christmas is over.
 In the title, because it is too long for a tag: "digital reading journal" (888, difficulty 77).
 Left out: "book tracker spreadsheet" (794, but this is not a spreadsheet), "romantasy" (333, the example books are classics), "tbr tracker", "reading app" (both under 20).
 
 Copy and paste:
 
-reading journal, book tracker, reading tracker, book journal, reading log, booktok, book review journal, book log, digital book tracker, book tracker app, book lover gift, bookish gifts, gifts for readers
+reading journal, book tracker, reading tracker, book journal, reading log, book reading journal, book review journal, book log, digital book tracker, book tracker app, book lover gift, book tracker journal, digital book journal
 
 ## Settings
 
