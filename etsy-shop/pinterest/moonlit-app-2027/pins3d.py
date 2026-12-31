@@ -67,8 +67,8 @@ def lib():
 @scene
 def jar_():
     std('#FF9A7E', '#FFE9DC', None, INKM, None, 1.6, tint=(1, .9, .85), sun=1.7); s = 2.55
-    g = jar(-.44, .55, 0, s, None, 0, lid='#FF6F9A'); rnd = random.Random(3); q = empty((0, -.322, .50), (0, R(-3), 0), g); slab('lbl', .38, .125, .03, 0, .006, mat('lblp', '#FFFDF7', .7), .002, q); text('read me next', 'cv', .105, INKM, 0, -.028, -.002, .002, .0008, parent=q, fit=.34)
-    for i in range(74): a, r_ = rnd.uniform(0, 6.28), .215 * math.sqrt(rnd.random()); c = RAIN[(i * 7) % 16]; box('slip', (.17, .07, .026), mat('slj' + c, c, .75), (r_ * math.cos(a), r_ * math.sin(a), .05 + .56 * i / 74), .008, (rnd.uniform(-.5, .5), rnd.uniform(-.5, .5), rnd.uniform(0, 6)), g)
+    g = jar(-.44, .55, 0, s, None, 0, lid='#FF6F9A'); rnd = random.Random(3); q = empty((0, -.322, .50), (0, R(-3), 0), g); slab('lbl', .38, .125, .03, 0, .006, mat('lblp', '#FFFDF7', .7), .002, q)
+    for i in range(74): a, r_ = rnd.uniform(0, 6.28), .185 * math.sqrt(rnd.random()); c = RAIN[(i * 7) % 16]; box('slip', (.17, .07, .026), mat('slj' + c, c, .75), (r_ * math.cos(a), r_ * math.sin(a), .05 + .56 * i / 74), .008, (rnd.uniform(-.5, .5), rnd.uniform(-.5, .5), rnd.uniform(0, 6)), g)
     for i in range(9): c = RAIN[(i * 5) % 16]; box('slip', (.34, .14, .022), mat('slip' + c, c, .8), (-.95 + .30 * i + rnd.uniform(-.08, .08), -.62 + rnd.uniform(-.14, .22), .012), .006, (0, 0, R(rnd.uniform(-70, 70))))
     mp('tbr', (.82, -.22, 0), 1.86, -7, 7, r='day', body='#F1D3DE'); fig('ghost', (-1.18, -.32, 0), .62, 10); cam()
 @scene
