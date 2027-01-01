@@ -112,6 +112,19 @@ def clap():
     for x in OPT.get('dots', []): text('•', 'jos', .5, '#D9B36A', x, -.19, -.012, .008, .002, 1.0, 'CENTER', parent=c, glow=.2)
     lamp(key=950, fill=560, front=330, amb=.62); window_sun((OPT.get('sx', -.5), 0, 4.6), (-.5, .62, -.42), OPT.get('sun', 2.3), 5.2, 7.2, 3, 2, .22); camera(10.55, 3.957, 4.2, 17, 1.0, 11)
 
+@scene
+def clap45():
+    """Photo 1, version B, fourth edition: the same picture, but every word fits the middle 60 % (Etsy's search grid cuts a 4:3 photo to 4:5).
+    Free corners in that crop: top left ("Popular now") and bottom right (video button). OPT st: see clap."""
+    wall(OPT.get('wall', '#F1D0C4')); board(1, OPT.get('bx', 1.2), OPT.get('bz', 3.2), y=-.12, s=OPT.get('bs', .608), tapes=None, edge=.2); tc = '#4E000E'
+    for t, z, w in OPT.get('title', [['Black Girl', 6.17, 5.58], ['Vision Board Kit', 5.37, 5.62]]): text(t, 'bod', 1.5, tc, OPT.get('tx', 0), z, -.06, .045, .012, .95, fit=w)
+    person('clap3', OPT.get('px', -1.86), OPT.get('pz', .2), OPT.get('pw', 2.83), -1.3, glow=.62, base=.34)
+    for a in json.load(open(OPT.get('fly') or ME + '/clap45-stickers.json')): fly(*a[:4], **(a[4] if len(a) > 4 else {}))
+    c = empty((0, -2.3, .98)); slab('band', 12, 1.0, .004, 0, .1, mat('plate', '#5B0E1F', .5, bump=(60, .12, .004), coat=.15), .01, c); box('line', (12, .02, .035), mat('gold', '#C9A45C', .3, .9), (0, -.012, .47), .004, parent=c)
+    nx = OPT.get('nx', -.36); text('2,383', 'bod', .92, '#E7C67E', nx, -.21, -.012, .012, .003, .96, 'RIGHT', parent=c, glow=.3)
+    for t, z in (('words, stickers', .06), ('& pictures', -.31)): text(t, 'jos', OPT.get('n2', .42), '#FFF6EA', nx + .14, z, -.012, .008, .002, 1.0, 'LEFT', parent=c, glow=.3)
+    lamp(key=950, fill=560, front=330, amb=.62); window_sun((-.5, 0, 4.6), (-.5, .62, -.42), 2.3, 5.2, 7.2, 3, 2, .22); camera(10.55, 3.957, 4.2, 17, 1.0, 11)
+
 def find(n):
     """a page (p/), a cut piece (c/), a strip of words (w/), a sticker (s/), a picture (ph/) or a board"""
     if n[0] == '/': return n
