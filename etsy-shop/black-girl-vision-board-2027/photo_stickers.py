@@ -7,7 +7,7 @@ import numpy as np, cv2
 from PIL import Image
 import imagequant, oxipng, io
 from concurrent.futures import ThreadPoolExecutor
-HERE = os.path.dirname(os.path.abspath(__file__)); src, out = sys.argv[1], os.environ.get('OUT', HERE + '/stickers'); SIZE = int(sys.argv[2]) if len(sys.argv) > 2 else 480
+HERE = os.environ.get('KIT') or os.path.dirname(os.path.abspath(__file__)); src, out = sys.argv[1], os.environ.get('OUT', HERE + '/stickers'); SIZE = int(sys.argv[2]) if len(sys.argv) > 2 else 480
 L = json.load(open(HERE + '/stickers/list.json')); os.makedirs(out + '/png', exist_ok=True); os.makedirs(out + '/jpg', exist_ok=True)
 DI, NC = float(os.environ.get('DI', .6)), int(os.environ.get('NC', 192))
 def one(o):

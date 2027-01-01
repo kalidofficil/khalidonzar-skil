@@ -37,7 +37,8 @@
 {
 "file": "deadlift",
 "name": "deadlift",
-"src": "06-1"
+"src": "06-1",
+"keep": 1
 },
 {
 "file": "shoulder-press",
@@ -117,12 +118,20 @@
 {
 "file": "graduate",
 "name": "graduate",
-"src": "14-1"
+"src": "14-1",
+"crop": [
+0,
+0,
+0.62,
+1
+],
+"keep": 2
 },
 {
 "file": "saxophone",
 "name": "saxophone",
-"src": "14-3"
+"src": "14-3",
+"keep": 1
 },
 {
 "file": "market-crate",
