@@ -6,6 +6,9 @@ import { CAST } from './images.mjs';
 // One camera, one light, one colour story for the whole set.
 export const CAMERA = 'Real photograph, full-frame camera, natural depth of field, fine film grain, crisp focus on the subject, true textures of leather, metal, stone, wool and water.';
 export const LIGHT = 'Look: dark cinematic luxury. Low warm practical light or last sunset light against deep shadow, clean highlights, blacks that still hold detail. Color story: midnight black, deep forest green, espresso and cognac brown, warm brass and gold light, with cool blue only in evening sky and water. Natural skin tone, no orange filter, no HDR look, no plastic smoothness.';
+// Soul 2 tests (Jan 1): best faces and skin, but it ignores grids and long rule lists. So: one picture, short ending.
+export const SOUL = new Set(['H01', 'H02', 'H08', 'H11']);
+export const SOUL_END = 'Color photograph, dark cinematic luxury, low warm light against deep shadow, midnight black, deep forest green, cognac brown and brass. Real skin texture, rich true undertones, natural hands. Plain clothes and objects, nothing written anywhere.';
 export const PEOPLE = 'All people are fictional Black people with their own individual faces, not similar to any celebrity. Dark skin is lit with care: rich true undertones, soft highlights on cheekbones and hands, visible pores and beard hair, never grey, never lightened. Correct hands with five fingers, believable posture, clothes with real folds and seams.';
 export const CLEAN = 'Every car, motorcycle, watch, plane, boat, bag, phone and bottle is an invented design without badge, emblem or model name, number plates are blank. No text, letters, numbers, logos, signs, captions, watermark or border graphics.';
 
@@ -23,7 +26,7 @@ export const HEROES = [
 ['The Long Table', 'Boss', `{I} in a charcoal double-breasted suit sits at the head of a long dark walnut table in a high office at night, sleeves of his shirt neat, fingertips together, listening. Six people on both sides are soft silhouettes in the foreground. Behind him a wall of glass and a city after sunset. A line of low brass pendant lamps leads to his face, which is the brightest point of the picture. Camera at table height from the far end, 50mm lens.`],
 ['Hers and His', 'Power couple', `{J} in a black dinner jacket and a Black woman with deep brown skin, short natural hair and a long emerald satin dress come down a wide stone staircase of a grand hotel at night, hand in hand, laughing at something only they know. Warm light from tall doors behind them, a black car without badges waiting soft in the foreground. Real movement in the dress, no posing. 70mm lens, full figures, the steps lead up to them.`],
 ['All of It', 'Family and legacy', `{E}, seen from behind, walks up the stone driveway of his large modern house at dusk with his small son on his shoulders and his daughter pulling him by the hand. All windows are lit, his wife stands in the open front door as a warm silhouette, an unbadged dark car is parked at the side. Long soft shadows, wet stone, big old trees. 35mm lens from low behind them, the house fills the upper half. It feels like coming home after a long fight.`],
-].map(([title, theme, s], i) => ({ id: `H${String(i + 1).padStart(2, '0')}`, title, theme, n: 1, scenes: [s] }));
+].map(([title, theme, s], i) => ({ id: `H${String(i + 1).padStart(2, '0')}`, title, theme, n: 1, scenes: [s] })).map((s) => ({ ...s, model: SOUL.has(s.id) ? 'Soul 2' : 'Nano Banana 3' }));
 
 // title | theme | 4 scenes: top left, top right, bottom left, bottom right
 export const SHEETS = [
@@ -51,7 +54,7 @@ export const SHEETS = [
 ['The Circle', 'Brotherhood', `five Black men of different ages raise crystal glasses around a fire pit at night, warm faces, real laughter|{E} hits a golf ball on a misty green at sunrise, frozen at the end of the swing|{P} and {D} play chess in leather armchairs by a fireplace, both leaning in|{I} embraces a friend, a Black man in a dark suit, after good news in a hotel lobby, eyes closed`],
 ['Family Money', 'Wealth you pass on', `{H} gives an old gold watch to his grown grandson at a dark wooden table, both hands around it|{J} in a suit crouches to his little daughter in a party dress and lets her wear his big sunglasses, villa steps at dusk|a Black family of five in elegant evening clothes runs laughing over the lawn of a big lit house, seen from far|{B} teaches his son to drive in a classic car on a private tree-lined road, both faces in low sun`],
 ['Cold Peaks, Quiet Mornings', 'Freedom and peace', `{A} skis down a steep untouched slope, snow flying, last light on the peaks|a glass cabin glowing in a dark snowy forest at night, smoke from the chimney|{L} sits in a steaming outdoor hot tub among snow-covered pines, head back, eyes closed|{M} by a big stone fireplace in a mountain lodge with a cup and a sleeping dark dog beside his chair`],
-].map(([title, theme, s], i) => ({ id: `L${String(i + 1).padStart(2, '0')}`, title, theme, n: 4, scenes: s.split('|') }));
+].map(([title, theme, s], i) => ({ id: `L${String(i + 1).padStart(2, '0')}`, title, theme, n: 4, model: 'Nano Banana 3', scenes: s.split('|') }));
 
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
 const fill = (x) => cap(x.replace(/\{(\w)\}/g, (_, k) => { if (!CAST[k]) throw new Error(k); return CAST[k]; }));
@@ -61,7 +64,7 @@ for (const s of [...HEROES, ...SHEETS]) {
   const on = s.scenes.flatMap((x) => [...x.matchAll(/\{(\w)\}/g)].map((m) => m[1]));
   if (s.scenes.length !== s.n || new Set(on).size !== on.length) throw new Error(`${s.id}: ${s.scenes.length} scenes, cast ${on}`);
   on.forEach((k) => { used[k] = (used[k] || 0) + 1; });
-  s.prompt = s.n === 1
+  s.prompt = s.model === 'Soul 2' ? `${fill(s.scenes[0])}\n${SOUL_END}` : s.n === 1
     ? `Vertical 3:4 photograph, one single picture that fills the whole frame.\n${fill(s.scenes[0])}\n${CAMERA} ${LIGHT} ${PEOPLE} ${CLEAN}`
     : `One vertical 3:4 image made of four separate portrait photographs in a strict grid of 2 columns and 2 rows. All four cells are the same size, with a straight pure white gutter between them and a thin pure white border around the sheet. Each cell is a complete, finished magazine photograph with its own place, camera distance and background. Nothing crosses a gutter, no person appears twice, heads and hands stay fully inside their cell.\n${s.scenes.map((x, i) => `${place[i]}: ${fill(x)}.`).join('\n')}\n${CAMERA} ${LIGHT} ${PEOPLE} ${CLEAN}`;
 }
