@@ -155,6 +155,8 @@ What changed in the new edition of B, and why:
 
 **Fourth edition of B (1 Jan 2027, `scene3d/scenes.py` scene `clap45`).** In Etsy's search grid a 4:3 photo is cut to 4:5, so only the middle 60 % of the width is seen. In the edition of 27 Dec the title, "2027" and the line on the band were cut there. Now all words, the woman and the finished board are inside that middle part. The corners under the "Popular now" label (top left) and the video button (bottom right) have no words. Colours, woman, board, stickers and the number are the same as before. Rule for every new thumbnail: **all words inside the middle 60 % of the width**.
 
+**Thumbnail C `thumbnail-test/C-moody-wall.jpg` (1 Jan 2027, `node moody.mjs <out.jpg>`).** Portrait 2400 x 3000 (4:5), so the search grid cuts nothing. A dark wall of 22 real pictures of the kit with words of the kit, title in the middle. No brand logos. The pictures are a little darker here than in the files. Next to the search page B is seen faster at phone size, C looks more like a mood board: change only one thing at a time.
+
 **Test:** 14 days A. Then look at Shop Manager > Stats > this listing (views and visits), change only the first photo to B, 14 days again, keep the better one. Change nothing else in those four weeks, or the test says nothing.
 
 ## Videos (14.6 seconds each, 1440 x 1080, no sound)
