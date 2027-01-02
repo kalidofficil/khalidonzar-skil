@@ -22,7 +22,8 @@ body{font:400 10.5pt/1.45 Work;color:${C.ink};background:#fff}
 p+p{margin-top:.08in}h2{font:400 15pt/1.15 Alfa;color:${C.forest};margin-bottom:.07in}
 .ln{border-bottom:.8pt solid #9c8f7f;height:.34in}`;
 export const has = (id) => fs.existsSync(`${HERE}/photos/${id}.jpg`);
-export const ph = (id, pos = '', style = '') => `<div class="ph" style="background-image:url(file://${HERE}/photos/${id}.jpg);${pos ? `background-position:${pos};` : ''}${style}"></div>`;
+// size: '' = the picture in photos/; print copies made by prep.py: 'l' large, 'm' medium, 's' small
+export const ph = (id, pos = '', style = '', size = '') => `<div class="ph" style="background-image:url(file://${HERE}/${size ? `dist/img/${size === 'm' ? '' : size + '-'}` : 'photos/'}${id}.jpg);${pos ? `background-position:${pos};` : ''}${style}"></div>`;
 // Makes every word as large as its box allows, on one line or two. Runs in the page.
 export const FIT = () => { for (const el of document.querySelectorAll('.w')) { const s = el.firstElementChild, cs = getComputedStyle(el), W = el.clientWidth - parseFloat(cs.paddingLeft) * 2, H = el.clientHeight - parseFloat(cs.paddingTop) * 2, max = +(el.dataset.max || 60) * 4 / 3, txt = s.textContent, yel = s.style.fontFamily.includes('Yellow');
   const best = (h) => { s.innerHTML = h; let lo = 5, hi = max; for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; s.style.fontSize = m + 'px'; s.offsetWidth * (yel ? 1.09 : 1) <= W && s.offsetHeight <= H ? lo = m : hi = m; } return lo; };

@@ -1,5 +1,181 @@
 [
 {
+"file": "black-tuxedo",
+"name": "black tuxedo",
+"src": "L18-2"
+},
+{
+"file": "green-suit-at-night",
+"name": "green suit at night",
+"src": "L14-1"
+},
+{
+"file": "biker",
+"name": "biker",
+"src": "L04-1"
+},
+{
+"file": "first-class",
+"name": "first class",
+"src": "L11-1"
+},
+{
+"file": "horse-on-the-beach",
+"name": "horse on the beach",
+"src": "L13-3"
+},
+{
+"file": "boxer",
+"name": "boxer",
+"src": "L20-4"
+},
+{
+"file": "skier",
+"name": "skier",
+"src": "L24-1"
+},
+{
+"file": "balcony-kiss",
+"name": "balcony kiss",
+"src": "L21-3"
+},
+{
+"file": "dad-and-daughter",
+"name": "dad and daughter",
+"src": "L23-2"
+},
+{
+"file": "money-rain",
+"name": "money rain",
+"src": "L07-2"
+},
+{
+"file": "green-watch",
+"name": "green watch",
+"src": "L05-1",
+"crop": [
+0.44,
+0.25,
+0.74,
+0.5
+],
+"keep": 1
+},
+{
+"file": "black-watch",
+"name": "black watch",
+"src": "L05-1",
+"crop": [
+0.08,
+0.36,
+0.38,
+0.64
+],
+"keep": 1
+},
+{
+"file": "white-watch",
+"name": "white watch",
+"src": "L05-1",
+"crop": [
+0.32,
+0.59,
+0.64,
+0.88
+],
+"keep": 1
+},
+{
+"file": "brown-watch",
+"name": "brown watch",
+"src": "L05-1",
+"crop": [
+0.66,
+0.45,
+0.99,
+0.73
+],
+"keep": 1
+},
+{
+"file": "gold-bars",
+"name": "gold bars",
+"src": "L07-3"
+},
+{
+"file": "briefcase-of-cash",
+"name": "briefcase of cash",
+"src": "L07-1",
+"keep": 1
+},
+{
+"file": "red-sports-car",
+"name": "red sports car",
+"src": "L01-1"
+},
+{
+"file": "green-roadster",
+"name": "green roadster",
+"src": "L03-1"
+},
+{
+"file": "helicopter",
+"name": "helicopter",
+"src": "L14-4",
+"keep": 1
+},
+{
+"file": "yacht",
+"name": "yacht",
+"src": "L12-1",
+"keep": 1
+},
+{
+"file": "private-jet",
+"name": "private jet",
+"src": "L10-2"
+},
+{
+"file": "cologne",
+"name": "cologne",
+"src": "L19-4",
+"fill": 1
+},
+{
+"file": "steak",
+"name": "steak",
+"src": "L21-2"
+},
+{
+"file": "whiskey-glass",
+"name": "whiskey glass",
+"src": "L06-3",
+"crop": [
+0.52,
+0,
+1,
+1
+],
+"keep": 1
+},
+{
+"file": "bow-tie-and-cufflinks",
+"name": "bow tie and cufflinks",
+"src": "L06-3",
+"crop": [
+0,
+0,
+0.52,
+1
+],
+"keep": 3
+},
+{
+"file": "pool-breakfast",
+"name": "pool breakfast",
+"src": "L13-4"
+},
+{
 "file": "green-suit",
 "name": "green suit",
 "src": "01-1"
@@ -33,12 +209,6 @@
 "file": "open-arms",
 "name": "open arms",
 "src": "04-6"
-},
-{
-"file": "deadlift",
-"name": "deadlift",
-"src": "06-1",
-"keep": 1
 },
 {
 "file": "shoulder-press",
@@ -211,7 +381,8 @@
 {
 "file": "wedding-bands",
 "name": "wedding bands",
-"src": "08-7"
+"src": "08-7",
+"keep": 1
 },
 {
 "file": "red-roses",
@@ -277,11 +448,6 @@
 "file": "paint-palette",
 "name": "paint palette",
 "src": "14-9"
-},
-{
-"file": "oats-and-figs",
-"name": "oats and figs",
-"src": "15-7"
 },
 {
 "file": "lemon-water",
