@@ -50,20 +50,23 @@ We made this kit at The QuietWins Studio. The pictures came to life with AI tool
 
 Something not right with a file? Send us a message and we will fix it.`;
 const ALT = [
-  `Black men vision board kit 2027 printable with ${PICTURES} pictures: man in a dark suit in a car, red sports car, gold watch, gold bars, yacht, villa, dad with his baby`,
-  'Finished 2027 luxury vision board for men in a wooden frame on a dark green wall, with a private jet, watches, a red sports car and words like The good life',
-  `What is inside the mens vision board kit: ${PICTURES} pictures, ${PHRASES} words and phrases, ${CARDS} affirmation cards, ${STICKERS} stickers, 4 finished boards and 5 plan pages`,
-  'Luxury vision board pictures for Black men: red sports car, private jet, watch box, gold bars, yacht, helicopter, black tuxedo and a big house at dusk',
+  `Black men vision board kit 2027, printable, ${PICTURES} pictures: bearded man in a dark suit with a red sports car, green watch, private jet, yacht, villa and boxer around him`,
+  `Dark hall with all ${PICTURES} vision board pictures of the kit on both walls and a finished 2027 vision board for men at the end`,
+  'Finished 2027 luxury vision board for men in a dark frame on a green wall, with a private jet, watches, a red sports car and words like The good life',
+  `What is inside the mens vision board kit: ${PICTURES} pictures, ${PHRASES} words and phrases, ${CARDS} affirmation cards, ${STICKERS} stickers, 4 finished boards and 5 plan pages on a walnut table`,
+  'Luxury vision board pictures for Black men: private jet, red supercar, watch box, couple on hotel stairs, yacht, gold chain, overwater villa and tailored suit',
   `All ${LUXURY} luxury vision board images in the kit on one page: cars, watches, money, jets, yachts, suits, penthouse and estate`,
   `${LIFE} vision board pictures of Black men in real life, from career and fatherhood to faith, gym, travel and legacy`,
-  'Four ready made 2027 vision boards for Black men: The Good Life, The Builder, Dad and Out There, six sheets each to print',
+  'Four ready made 2027 vision boards for Black men in frames on a green wall: The Good Life, The Builder, Dad and Out There',
+  'Making a vision board for men at a walnut table with cut out pictures of cars, watches and a yacht, scissors and black coffee',
   `All ${STICKERS} vision board stickers for men: photo cutouts of a red sports car, gold bars, watch, yacht, Black men in suits, and badges like Debt Free and Dad`,
+  'Printable stickers for men on a brown leather notebook: man in a black tuxedo, red sports car, gold bars, green watch, private jet and boxing gloves',
   'Vision board words for men in green, cognac and brass: Millionaire, Own the building, Debt free, Dad, Black love, Multiple streams of income',
+  `Affirmation cards for Black men in forest green, brown and brass, printable, eight of ${CARDS} cards`,
   'Vision board pictures of Black men for career and business, skilled trades, fatherhood and faith',
   'Vision board pictures of Black men for brotherhood, gym and strength, sport and outdoors, and Black love',
   'Vision board pictures of Black men for travel, first home, style and grooming, and money',
   'Vision board pictures of Black men for rest and peace of mind, learning and creativity, healthy food, and legacy with grandfather, son and grandson',
-  `Affirmation cards for Black men in forest green, brown and brass, printable, eight of ${CARDS} cards`,
   'Vision board picture sizes in inches: 7.4 x 9.6, 7.4 x 5.3, 3.6 x 4.4 and 3.6 x 2.6, plus small copies for a planner',
   'Plan pages of the 2027 vision board kit for men: letter from December, nine parts of my life, twelve monthly wins and twelve question cards',
   'How the printable vision board kit for men works: download the PDF files, print on US Letter or A4, cut, hang it'];
@@ -90,13 +93,13 @@ Upload the 5 files: ${FILES.join(', ')}
 ${DESC}
 
 6) PHOTOS
-Upload them in the order of the numbers, 01 first.
+Upload all 20 in the order of the numbers, 01 first. 01 is the thumbnail.
 
 7) ALT TEXT, in the order of the photos
 ${ALT.map((a, i) => `${String(i + 1).padStart(2, '0')}. ${a}`).join('\n')}
 
-8) VIDEO
-Upload video-black-men-kit.mp4
+8) VIDEO (Etsy takes one per listing)
+Upload video-1-the-hall.mp4. Keep video-2-from-file-to-wall.mp4 for Pinterest, or change to it after two weeks and compare.
 
 9) AFTER JANUARY 9
 Delete the sentence "National Vision Board Day is Saturday, January 9, 2027." from the description.

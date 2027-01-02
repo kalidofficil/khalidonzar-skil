@@ -1,18 +1,16 @@
-// The thumbnail: a wall of the real pictures of the kit around one dark title, portrait 4:5 so Etsy's search grid cuts nothing. All words stay in the middle.
-//   node thumb.mjs <out.jpg>
-import { createRequire } from 'module'; import { FONTS, HERE } from './design.mjs'; import fs from 'fs'; import { PICTURES } from './counts.mjs';
-const { chromium } = createRequire(import.meta.url)('playwright'); const OUT = process.argv[2], W = 2400, HH = 3000;
-// picture, x, y, w, h, px %, py %, light
-const T = [
-  ['L05-3', 0, 0, 640, 560, 40, 62, .95], ['L01-1', 0, 572, 640, 560, 50, 86, 1.35], ['H01', 652, 0, 890, 1132, 50, 12, 1.25], ['H11', 1554, 0, 846, 560, 60, 50, 1.35], ['L07-3', 1554, 572, 417, 560, 50, 45, 1.05], ['L10-3', 1983, 572, 417, 560, 30, 78, 1.05],
-  ['03-5', 0, 1892, 846, 548, 70, 40, 1.05], ['L16-1', 0, 2452, 417, 548, 62, 60, 1.35], ['L20-4', 429, 2452, 417, 548, 60, 36, 1.2], ['H06', 858, 1892, 890, 1108, 50, 62, 1.15], ['L13-1', 1760, 1892, 640, 548, 50, 62, 1.25], ['16-1', 1760, 2452, 640, 548, 50, 20, 1.02]];
-const html = `<!doctype html><meta charset="utf-8"><style>${FONTS}
-body{margin:0;background:#0b0805}#w{position:relative;width:${W}px;height:${HH}px;overflow:hidden;background:#0b0805}.t{position:absolute;background-size:cover}
-.k{position:absolute;left:0;width:100%;text-align:center;color:#F9F1E2;white-space:nowrap}</style><div id="w">
-${T.map(([n, x, y, w, h, px, py, l]) => `<div class="t" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url(file://${HERE}/photos/${n}.jpg);background-position:${px}% ${py}%;filter:brightness(${l}) contrast(1.02)"></div>`).join('')}
-<div class="k" style="top:1146px;font:400 312px/1 Alfa">BLACK MEN</div>
-<div class="k" style="top:1452px;font:800 262px/1 Big;letter-spacing:.075em;text-indent:.075em;color:#DDB263">VISION BOARD KIT</div>
-<div class="k" style="top:1722px;display:flex;justify-content:center;align-items:center;gap:56px"><span style="background:#9C4E27;font:400 118px/1 Alfa;padding:8px 40px 20px">2027</span><span style="font:700 84px/1 Work;letter-spacing:.06em">${PICTURES} PICTURES + WORDS</span></div>
-</div>`;
-fs.mkdirSync(`${HERE}/dist`, { recursive: true }); const f = `${HERE}/dist/.thumb.html`; fs.writeFileSync(f, html);
-const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: HH } }); await p.goto('file://' + f); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: OUT, type: 'jpeg', quality: 93 }); await b.close(); fs.unlinkSync(f);
+// The thumbnail, portrait 4:5 so Etsy's search grid cuts nothing. Only real pictures of the kit. Words stay in the middle, top left and bottom right stay free of words.
+//   node thumb.mjs <out.jpg> [a|b]      a = the man steps out of a wall of pictures, b = a dense wall with the title in the middle
+//   The film takes the same layout from thumb-wall.mjs.
+import { createRequire } from 'module'; import { FONTS, HERE } from './design.mjs'; import fs from 'fs'; import path from 'path'; import { PICTURES } from './counts.mjs'; import { WALLS } from './thumb-wall.mjs';
+const { chromium } = createRequire(import.meta.url)('playwright'); const OUT = path.resolve(process.argv[2]), V = process.argv[3] || 'a', W = 2400, HH = 3000;
+// the letters are solid 3D letters, made by scene3d/letters.py
+const L = (n, x, y, w, s = '') => `<img src="file://${HERE}/listing/letters/${n}.webp" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;filter:drop-shadow(0 22px 22px #000c) drop-shadow(0 4px 5px #0009)${s}">`;
+const words = (y) => `${L('men', 24, y - 24, 2352, ' brightness(1.13)')}${L('kit', 130, y + 312, 2140)}<div class="k" style="top:${y + 660}px;font:700 96px/1 Work;letter-spacing:.055em;text-shadow:0 4px 14px #000,0 0 30px #000"><span style="background:linear-gradient(170deg,#C06A3A,#8A3F1C);font:400 128px/1 Alfa;letter-spacing:0;padding:2px 40px 20px;margin-right:46px;text-shadow:none;box-shadow:0 12px 26px #000a;vertical-align:-14px">2027</span>${PICTURES} PICTURES + WORDS</div>`;
+const T = WALLS[V].map(([n, x, y, w, h, px, py, l]) => `<div class="t" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;background-image:url(file://${HERE}/photos/${n}.jpg);background-position:${px}% ${py}%;filter:brightness(${l}) contrast(1.03)"></div>`).join('');
+const a = () => { const side = T.split('</div>'), left = side.slice(1, 3).join('</div>') + '</div>', rest = [side[0], ...side.slice(3)].join('</div>'); return `${rest}<div class="t" style="inset:0;background:radial-gradient(980px 1080px at 1230px 1230px,#070504 36%,#07050400)"></div><div class="t" style="left:560px;top:180px;width:1500px;height:1400px;background:radial-gradient(closest-side,#9A5A2677 20%,#6b3a1640 55%,#0000)"></div>
+<div class="t" style="left:470px;top:60px;width:1740px;height:2250px;background-size:1740px 2320px;background-image:url(file://${HERE}/listing/cut/H01.webp);filter:brightness(1.14) contrast(1.02) drop-shadow(0 0 34px #000a)"></div>${left}
+<div class="t" style="left:0;top:1220px;width:2400px;height:1110px;background:linear-gradient(#07050400,#070504 38%)"></div>${words(1515)}`; };
+const b2 = () => `${T}${words(1106)}`;
+const html = `<!doctype html><meta charset="utf-8"><style>${FONTS}body{margin:0;background:#070504}#w{position:relative;width:${W}px;height:${HH}px;overflow:hidden;background:#070504}.t{position:absolute;background-size:cover;background-repeat:no-repeat}.k{position:absolute;left:0;width:100%;text-align:center;color:#FBF3E4;white-space:nowrap}</style><div id="w">${V === 'a' ? a() : b2()}</div>`;
+fs.mkdirSync(`${HERE}/dist`, { recursive: true }); const f = `${HERE}/dist/.thumb-${V}.html`; fs.writeFileSync(f, html);
+const b = await chromium.launch(), p = await b.newPage({ viewport: { width: W, height: HH } }); p.on('requestfailed', (r) => console.log('MISSING', r.url())); await p.goto('file://' + f); await p.evaluate(() => document.fonts.ready); await p.screenshot({ path: OUT, type: 'jpeg', quality: 93 }); await b.close();
