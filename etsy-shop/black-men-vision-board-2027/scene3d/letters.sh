@@ -6,6 +6,7 @@ go() { while IFS='|' read -r k t w; do [ -f "$1/$k.png" ] || "$P" -B "$H/letters
 "$P" -B "$H/letters.py" "$A/alfa.ttf" cream "BLACK MEN" "$O/men.png" 2400 32 1; "$P" -B "$H/letters.py" "$A/big.ttf" gold "VISION BOARD KIT" "$O/kit.png" 2300 48 1.06
 go "$O/h" <<'X'
 pictures|252 PICTURES|2000
+hall|PICTURES|1500
 wall|ON YOUR WALL TONIGHT|2100
 inside|EVERYTHING INSIDE|2000
 luxury|THE LUXURY COLLECTION|2100

@@ -51,7 +51,7 @@ We made this kit at The QuietWins Studio. The pictures came to life with AI tool
 Something not right with a file? Send us a message and we will fix it.`;
 const ALT = [
   `Black men vision board kit 2027, printable, ${PICTURES} pictures: bearded man in a dark suit with a red sports car, green watch, private jet, yacht, villa and boxer around him`,
-  `Dark hall with all ${PICTURES} vision board pictures of the kit on both walls and a finished 2027 vision board for men at the end`,
+  `Dark hall with vision board pictures of Black men on both walls, a big gold ${PICTURES} on the floor and a finished 2027 vision board at the end`,
   'Finished 2027 luxury vision board for men in a dark frame on a green wall, with a private jet, watches, a red sports car and words like The good life',
   `What is inside the mens vision board kit: ${PICTURES} pictures, ${PHRASES} words and phrases, ${CARDS} affirmation cards, ${STICKERS} stickers, 4 finished boards and 5 plan pages on a walnut table`,
   'Luxury vision board pictures for Black men: private jet, red supercar, watch box, couple on hotel stairs, yacht, gold chain, overwater villa and tailored suit',
