@@ -1,6 +1,6 @@
 // Writes listing/ETSY-TEXT.txt with the counted numbers of the kit. node listing-text.mjs
 import fs from 'fs'; import { HERE } from './design.mjs'; import { SETS } from './build.mjs'; import { PICTURES, LUXURY, PHRASES, CARDS, PHOTO_ST, STICKERS, TOTAL } from './counts.mjs'; import { BADGES } from './content.mjs';
-const PAGES = Object.values(SETS).flat().length, FILES = [...Object.keys(SETS).map((n) => n + '.pdf'), 'extras.zip'];
+const PAGES = Object.values(SETS).flat().length, FILES = [...Object.keys(SETS).map((n) => n + '.pdf'), '5-stickers-png-boards-jpg.zip'];
 const TITLE = `Black Men Vision Board Kit 2027, Mens Vision Board Pictures, ${PICTURES} Images, Luxury Cars, Watches, Money, Affirmation Cards, Stickers, Printable`;
 const TAGS = ['mens vision board', 'vision board for men', '2027 vision board', 'vision board kit', 'black men vision', 'black vision board', 'vision board images', 'vision board photos', 'vision board sticker', 'vision board party', 'vision board cutouts', 'affirmation cards', 'luxury vision board'];
 const LIFE = PICTURES - LUXURY;
